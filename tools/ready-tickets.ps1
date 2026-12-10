@@ -145,7 +145,7 @@ function Get-DependsOn {
     }
 
     $value = $candidates[0]
-    $shown = ($value -replace '\s+', ' ')
+    $shown = Get-SafeText $value
     if ($shown.Length -gt 40) {
         $shown = $shown.Substring(0, 40)
     }
@@ -210,7 +210,7 @@ $decisions = foreach ($issue in ($blocked | Sort-Object { [int]$_.number })) {
                     }) -join ', ')
         }
     }
-    [pscustomobject]@{ Number = $number; Title = "$($issue.title)"; Decision = $decision; Detail = $detail }
+    [pscustomobject]@{ Number = $number; Title = (Get-SafeText "$($issue.title)"); Decision = $decision; Detail = $detail }
 }
 $decisions = @($decisions)
 

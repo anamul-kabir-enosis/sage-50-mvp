@@ -225,6 +225,19 @@ Describe 'ready-tickets' {
             @($run.Output -match ('^#43 unparseable \| ' + [regex]::Escape($issue.title) + " \| Depends on value not readable: 'WSA-02'$")).Count | Should -Be 1
             $run.Output | Should -Contain 'summary: examined=1 unblock=0 still-blocked=0 unparseable=1'
         }
+
+        It 'DryRun_TitleAndUnreadableValueHoldUrl_PrintsUrlPlaceholder' -Tag 'FR-023', 'FR-026' {
+            $title = 'Fixture task tracked at https://example.test/board/44'
+            $issue = New-FixtureIssue -Number 44 -Title $title -Body "> **Depends on:** see https://example.test/board/7 `u{00B7} **Blocks:** none`n"
+            Set-BoardMock -Blocked @($issue) -States @{}
+
+            $run = Invoke-ReadyTickets -Parameters @{ Repo = $repo; DryRun = $true }
+
+            $run.ExitCode | Should -Be 0
+            $run.Output | Should -Contain "#44 unparseable | Fixture task tracked at <url> | Depends on value not readable: 'see <url>'"
+            @($run.Output -match 'https?://').Count | Should -Be 0
+            $run.Output | Should -Contain 'summary: examined=1 unblock=0 still-blocked=0 unparseable=1'
+        }
     }
 
     Context 'LiveRun' {
