@@ -6,7 +6,7 @@ Issue #2 cites no CO-/MD-/IN-/AC-/T id, so the Requirement column holds the FR i
 The Pester NUnit XML exports no tags: the rows below map each Pester test name to its scenario or test id.
 -->
 
-**Issue**: #2 | **Branch**: `wsa-01-repository-bootstrap-agentic-workflow` | **Candidate**: `c21afca4e1a64b69a7963f6916022504621dedbe` (last commit before the evidence-completion commit)
+**Issue**: #2 | **Branch**: `wsa-01-repository-bootstrap-agentic-workflow` | **Candidate**: `9646fa5f940938d1b05201fe611538e33e052ae3` (last commit before the convergence evidence commit)
 
 | Requirement | Scenario | Test | Evidence |
 | --- | --- | --- | --- |
@@ -58,6 +58,9 @@ The Pester NUnit XML exports no tags: the rows below map each Pester test name t
 | FR-021 | T-R2a | `tools/tests/ready-tickets.Tests.ps1` / `ready-tickets › Arguments` / `Repo_Malformed_FailsWithoutGhCalls` | `docs/evidence/WSA-01/pester-red.xml`, `docs/evidence/WSA-01/pester-green.xml` |
 | FR-021 | T-R2b | `tools/tests/ready-tickets.Tests.ps1` / `ready-tickets › Arguments` / `Repo_Omitted_FailsWithoutPromptOrGhCalls` | `docs/evidence/WSA-01/pester-red.xml`, `docs/evidence/WSA-01/pester-green.xml` |
 | FR-021 | T-P1 | `tools/tests/ready-tickets.Tests.ps1` / `ready-tickets › DryRun` / `DryRun_DependsOnWordsInProse_AreNotADependsOnLine` | `docs/evidence/WSA-01/pester-red.xml`, `docs/evidence/WSA-01/pester-green.xml` |
+| FR-021, FR-023 | Plain board line (supporting) | `tools/tests/ready-tickets.Tests.ps1` / `ready-tickets › DryRun` / `DryRun_PlainDependsOnLine_ReadsDependencies` | `docs/evidence/WSA-01/pester-green.xml` |
+| FR-021, FR-023 | Prose line before the board line (supporting) | `tools/tests/ready-tickets.Tests.ps1` / `ready-tickets › DryRun` / `DryRun_ProseLineStartsWithDependsOn_ReadsLaterBoardLine` | `docs/evidence/WSA-01/pester-green.xml` |
+| FR-021, FR-023 | Unreadable Depends on value (supporting) | `tools/tests/ready-tickets.Tests.ps1` / `ready-tickets › DryRun` / `DryRun_DependsOnValueUnreadable_ReportsUnparseable` | `docs/evidence/WSA-01/pester-green.xml` |
 | FR-024, FR-026 | SC-003, SC-004 | Real dry run against `<owner/repo>`: exit 0, elapsed under 60 s in the header line; label snapshots before and after are identical; every open `status:blocked` issue appears once | `docs/evidence/WSA-01/ready-tickets-dryrun.txt`, `docs/evidence/WSA-01/labels-before.json`, `docs/evidence/WSA-01/labels-after.json` |
 | FR-038 | SC-006 | `git ls-files docs .github tools`; `git diff --name-only developemnt...HEAD -- docs` against the research R14 allow-list; `Test-OwnedPaths.ps1` reports zero violations | `docs/evidence/WSA-01/ls-files.txt`, `docs/evidence/WSA-01/docs-diff.txt`, `docs/evidence/WSA-01/owned-paths.txt` |
 | FR-039 | Pester version (ARC009) | The Pester version that `tools/tests/Invoke-ToolTests.ps1` loads (`Import-Module Pester -MinimumVersion 5.0`) | `docs/evidence/WSA-01/pester-version.txt` |

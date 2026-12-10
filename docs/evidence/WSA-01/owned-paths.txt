@@ -1,7 +1,7 @@
 {
   "ok": true,
   "base_commit": "e9a4e7dfb8bf34785c52d7259795c4de3945de40",
-  "checked": 33,
+  "checked": 34,
   "violations": [],
   "patterns": [
     "README.md",
