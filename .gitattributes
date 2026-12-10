@@ -1,1 +1,30 @@
+* text=auto
+
+*.sln eol=crlf
+*.vcxproj eol=crlf
+*.vcxproj.filters eol=crlf
+*.csproj eol=crlf
+*.props eol=crlf
+*.targets eol=crlf
+*.rc eol=crlf
+*.rc2 eol=crlf
+*.cmd eol=crlf
+*.bat eol=crlf
+
+*.ps1 eol=lf
+*.psm1 eol=lf
+*.psd1 eol=lf
+*.sh eol=lf
+*.sql eol=lf
+
+*.png binary
+*.ico binary
+*.bmp binary
+*.cur binary
+*.pdf binary
+*.snk binary
+*.dll binary
+*.exe binary
+*.pdb binary
+
 docs/spec/workshop-accounting-mvp-specification.md -text

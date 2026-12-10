@@ -1,0 +1,28 @@
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{c,cpp,h,hpp,inl}]
+indent_style = space
+indent_size = 4
+charset = utf-8-bom
+
+[*.cs]
+indent_style = space
+indent_size = 4
+charset = utf-8-bom
+
+[*.{ps1,psm1,psd1}]
+indent_style = space
+indent_size = 4
+charset = utf-8
+
+[*.{json,yml,yaml,xml,props,targets,*proj}]
+indent_style = space
+indent_size = 2
