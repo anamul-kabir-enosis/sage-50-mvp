@@ -76,7 +76,6 @@ ipch/
 *.ncb
 *.suo
 *.pdb
-!dist/**/*.pdb
 
 # Agentic workflow (see .agent/README.md)
 specs/
