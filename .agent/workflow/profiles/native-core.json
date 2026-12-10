@@ -1,0 +1,20 @@
+{
+  "id": "native-core",
+  "description": "Native shared library and posting DLL (C++, transactional posting rules)",
+  "default_risk_tier": "high",
+  "ui_surface": false,
+  "primary_verification": ["unit-native", "integration-db"],
+  "path_prefixes": ["src/native/Workshop.Common/", "src/native/Workshop.Posting/", "tests/native/"],
+  "rules": ["native-cpp-conventions", "com-ado-conventions", "test-conventions"],
+  "test_projects": ["tests/native/Workshop.Native.Tests"],
+  "foundational_test_infra": true,
+  "customer_review": {
+    "discovery": "both",
+    "release": "both",
+    "by_risk_tier": {
+      "low": { "discovery": "none", "release": "none" },
+      "medium": { "discovery": "success-review", "release": "support-review" },
+      "high": { "discovery": "both", "release": "both" }
+    }
+  }
+}

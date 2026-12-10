@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "pipeline": "wsa-feature",
+  "ticket_key": "WSA-00",
+  "issue_number": 0,
+  "branch": "wsa-00-placeholder",
+  "profile": "docs",
+  "risk_tier": "medium",
+  "current_phase": "intake.workflow_approve",
+  "status": "in_progress",
+  "ux_run_id": null,
+  "revisions": {
+    "spec.md": null,
+    "plan.md": null,
+    "tasks.md": null,
+    "test-profile.md": null,
+    "acceptance-tests.md": null,
+    "test-infra-proposal.md": null
+  },
+  "gates": {
+    "workflow_approve": { "status": "pending", "human_owner": ["tech_lead"] },
+    "spec_review": { "status": "pending" },
+    "customer_review_spec": { "status": "pending" },
+    "spec_signoff": { "status": "pending", "human_owner": ["success", "support"] },
+    "test_infra_proposal": { "status": "pending", "human_owner": ["tech_lead"] },
+    "architect_review": { "status": "pending" },
+    "architecture_signoff": { "status": "pending", "human_owner": ["tech_lead"] },
+    "start_implement": { "status": "pending", "human_owner": ["tech_lead"] },
+    "tech_lead_review": { "status": "pending" },
+    "merge_ready": { "status": "pending", "human_owner": ["tech_lead"] },
+    "customer_review_ux": { "status": "pending" },
+    "ux_acceptance": { "status": "pending", "human_owner": ["success", "support"] }
+  },
+  "test_session": {
+    "profile": "docs",
+    "status": "missing",
+    "db_ready": false,
+    "last_build": null,
+    "last_verify_command": null,
+    "last_impact": null
+  },
+  "implement": {
+    "completed_waves": [],
+    "commits": []
+  },
+  "history": []
+}

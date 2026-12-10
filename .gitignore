@@ -55,3 +55,12 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Agentic workflow (see .agent/README.md)
+specs/
+.worktrees/
+.claude/
+.scratchpad/
+
+# Workflow evidence is committed even when a file or folder name matches a build-output pattern above.
+!docs/evidence/**

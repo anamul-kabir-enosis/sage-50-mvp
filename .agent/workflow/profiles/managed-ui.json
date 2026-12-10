@@ -1,0 +1,20 @@
+{
+  "id": "managed-ui",
+  "description": "WinForms views and the .NET Framework 4.8 STA launcher",
+  "default_risk_tier": "medium",
+  "ui_surface": true,
+  "primary_verification": ["unit-managed", "ui-automation"],
+  "path_prefixes": ["src/managed/Workshop.UI/", "src/managed/Workshop.Launcher/"],
+  "rules": ["csharp-winforms-conventions", "test-conventions"],
+  "test_projects": ["tests/managed/Workshop.Core.Tests", "tests/managed/Workshop.Acceptance"],
+  "foundational_test_infra": true,
+  "customer_review": {
+    "discovery": "both",
+    "release": "both",
+    "by_risk_tier": {
+      "low": { "discovery": "none", "release": "none" },
+      "medium": { "discovery": "success-review", "release": "support-review" },
+      "high": { "discovery": "both", "release": "both" }
+    }
+  }
+}

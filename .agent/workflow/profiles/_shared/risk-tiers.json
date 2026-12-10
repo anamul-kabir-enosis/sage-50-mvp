@@ -1,0 +1,40 @@
+{
+  "risk_tiers": {
+    "low": {
+      "human_gates": {
+        "workflow_approve": "mandatory",
+        "test_infra_proposal": "mandatory_when_partial",
+        "spec_signoff": "off",
+        "architecture_signoff": "off",
+        "start_implement": "off",
+        "merge_ready": "optional",
+        "ux_acceptance": "optional"
+      },
+      "refine_steps": { "spec": false, "plan": false, "tasks": true, "code": true }
+    },
+    "medium": {
+      "human_gates": {
+        "workflow_approve": "mandatory",
+        "test_infra_proposal": "mandatory_when_partial",
+        "spec_signoff": "optional",
+        "architecture_signoff": "optional",
+        "start_implement": "optional",
+        "merge_ready": "optional",
+        "ux_acceptance": "mandatory"
+      },
+      "refine_steps": { "spec": true, "plan": true, "tasks": true, "code": true }
+    },
+    "high": {
+      "human_gates": {
+        "workflow_approve": "mandatory",
+        "test_infra_proposal": "mandatory_when_partial",
+        "spec_signoff": "mandatory",
+        "architecture_signoff": "mandatory",
+        "start_implement": "mandatory",
+        "merge_ready": "mandatory",
+        "ux_acceptance": "mandatory"
+      },
+      "refine_steps": { "spec": true, "plan": true, "tasks": true, "code": true }
+    }
+  }
+}

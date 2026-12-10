@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "profiles": ["native-ui", "native-core", "native-data", "bridge", "managed-ui", "managed-data", "database", "acceptance", "build-infra", "docs"],
+  "composite": "cross-stack",
+  "notes": "Resolve-Profile.ps1 matches each owned path prefix against path_prefixes. More than one matched layer (docs ignored when code matches) resolves to cross-stack, whose verification/rules/test_projects are the union of the matched layers and whose risk tier is the highest of them."
+}

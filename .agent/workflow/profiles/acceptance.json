@@ -1,0 +1,20 @@
+{
+  "id": "acceptance",
+  "description": "FlaUI end-to-end acceptance suite and reference workflow",
+  "default_risk_tier": "medium",
+  "ui_surface": true,
+  "primary_verification": ["ui-automation", "acceptance-full"],
+  "path_prefixes": ["tests/managed/Workshop.Acceptance/"],
+  "rules": ["csharp-winforms-conventions", "test-conventions"],
+  "test_projects": ["tests/managed/Workshop.Acceptance"],
+  "foundational_test_infra": true,
+  "customer_review": {
+    "discovery": "both",
+    "release": "both",
+    "by_risk_tier": {
+      "low": { "discovery": "none", "release": "none" },
+      "medium": { "discovery": "success-review", "release": "support-review" },
+      "high": { "discovery": "both", "release": "both" }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "description": "Canonical ordered steps for wsa-feature-run. Materialized into FEATURE_DIR/workflow.json -> pipeline_steps with per-step enabled. Step ids MUST match phases.json.",
+  "steps": [
+    { "order": 10,  "id": "intake.profile",            "skill": "parent", "kind": "script", "script": ".agent/workflow/scripts/Resolve-Profile.ps1" },
+    { "order": 20,  "id": "intake.worktree",           "skill": "parent", "kind": "script", "script": ".agent/workflow/scripts/New-FeatureWorktree.ps1" },
+    { "order": 30,  "id": "intake.materialize",        "skill": "parent", "kind": "script", "script": ".agent/workflow/scripts/Initialize-FeatureArtifacts.ps1" },
+    { "order": 40,  "id": "intake.workflow_approve",   "skill": "parent", "kind": "human_gate", "gate": "workflow_approve" },
+
+    { "order": 100, "id": "discovery.specify",          "skill": "sdd-specify", "kind": "agent" },
+    { "order": 110, "id": "discovery.clarify",          "skill": "sdd-clarify", "kind": "agent" },
+    { "order": 120, "id": "discovery.strategic_analysis","skill": "strategic-analysis", "kind": "agent", "optional": true },
+    { "order": 130, "id": "discovery.refine_spec",      "skill": "evaluate-and-refine", "kind": "agent", "evaluate_target": "spec" },
+    { "order": 140, "id": "discovery.spec_review",      "skill": "sdd-review-specs", "kind": "agent", "gate": "spec_review" },
+    { "order": 150, "id": "discovery.customer_review_spec", "skill": "wsa-feature-review-customer", "kind": "agent", "gate": "customer_review_spec", "customer_review_phase": "discovery" },
+    { "order": 160, "id": "discovery.spec_signoff",     "skill": "parent", "kind": "human_gate", "gate": "spec_signoff" },
+
+    { "order": 200, "id": "design.plan",                "skill": "sdd-plan", "kind": "agent" },
+    { "order": 210, "id": "design.test_infra_detect",   "skill": "wsa-feature-test-infra-detect", "kind": "agent" },
+    { "order": 220, "id": "design.test_infra_proposal", "skill": "parent", "kind": "human_gate", "gate": "test_infra_proposal", "optional": true },
+    { "order": 230, "id": "design.architect_review",    "skill": "architect-review", "kind": "agent", "gate": "architect_review" },
+    { "order": 240, "id": "design.refine_plan",         "skill": "evaluate-and-refine", "kind": "agent", "evaluate_target": "plan" },
+    { "order": 250, "id": "design.architecture_signoff","skill": "parent", "kind": "human_gate", "gate": "architecture_signoff" },
+
+    { "order": 300, "id": "execution.acceptance_test_design", "skill": "wsa-feature-acceptance-test-design", "kind": "agent" },
+    { "order": 310, "id": "execution.tasks",            "skill": "sdd-tasks", "kind": "agent" },
+    { "order": 320, "id": "execution.unit_test_scope",  "skill": "wsa-feature-unit-test-scope", "kind": "agent" },
+    { "order": 330, "id": "execution.refine_tasks",     "skill": "evaluate-and-refine", "kind": "agent", "evaluate_target": "tasks" },
+    { "order": 340, "id": "execution.analyze",          "skill": "sdd-analyze", "kind": "agent" },
+    { "order": 350, "id": "execution.analyze_fix",      "skill": "evaluate-and-refine", "kind": "agent", "optional": true, "evaluate_target": "analyze" },
+    { "order": 360, "id": "execution.start_implement",  "skill": "parent", "kind": "human_gate", "gate": "start_implement" },
+
+    { "order": 400, "id": "implement.phase",            "skill": "sdd-implement", "kind": "agent", "repeatable": true },
+    { "order": 410, "id": "implement.verify",           "skill": "wsa-feature-implement-verify", "kind": "agent", "repeatable": true },
+    { "order": 420, "id": "implement.converge",         "skill": "sdd-converge", "kind": "agent", "repeatable": true },
+
+    { "order": 500, "id": "release.tech_lead_review",   "skill": "tech-lead-review", "kind": "agent", "gate": "tech_lead_review" },
+    { "order": 510, "id": "release.refine_code",        "skill": "evaluate-and-refine", "kind": "agent", "evaluate_target": "code" },
+    { "order": 520, "id": "release.merge_ready",        "skill": "parent", "kind": "human_gate", "gate": "merge_ready" },
+    { "order": 530, "id": "release.ui_automation",      "skill": "wsa-feature-ui-automation", "kind": "agent", "optional": true },
+    { "order": 540, "id": "release.customer_review_ux", "skill": "wsa-feature-review-customer", "kind": "agent", "gate": "customer_review_ux", "optional": true, "customer_review_phase": "release" },
+    { "order": 550, "id": "release.ux_acceptance",      "skill": "parent", "kind": "human_gate", "gate": "ux_acceptance" },
+    { "order": 560, "id": "release.open_pr",            "skill": "parent", "kind": "script", "script": ".agent/workflow/scripts/Complete-Feature.ps1" }
+  ]
+}

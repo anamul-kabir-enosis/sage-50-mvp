@@ -1,0 +1,7 @@
+{
+  "pipeline_short_circuits": [
+    { "id": "discovery-write", "step_ids": ["discovery.specify", "discovery.clarify"] },
+    { "id": "design-plan-detect", "step_ids": ["design.plan", "design.test_infra_detect"] },
+    { "id": "execution-tasks-scope", "step_ids": ["execution.tasks", "execution.unit_test_scope"] }
+  ]
+}

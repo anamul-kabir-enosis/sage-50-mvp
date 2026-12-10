@@ -1,0 +1,20 @@
+{
+  "id": "database",
+  "description": "PostgreSQL 18 catalog and company schemas, migrations, fixtures",
+  "default_risk_tier": "high",
+  "ui_surface": false,
+  "primary_verification": ["integration-db"],
+  "path_prefixes": ["db/", "tests/Fixtures/"],
+  "rules": ["sql-npgsql-conventions", "test-conventions"],
+  "test_projects": ["tests/managed/Workshop.Data.Tests"],
+  "foundational_test_infra": true,
+  "customer_review": {
+    "discovery": "both",
+    "release": "both",
+    "by_risk_tier": {
+      "low": { "discovery": "none", "release": "none" },
+      "medium": { "discovery": "success-review", "release": "support-review" },
+      "high": { "discovery": "both", "release": "both" }
+    }
+  }
+}

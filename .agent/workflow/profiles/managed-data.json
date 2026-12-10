@@ -1,0 +1,20 @@
+{
+  "id": "managed-data",
+  "description": "Managed core, contracts, Npgsql data access and COM session-status service",
+  "default_risk_tier": "medium",
+  "ui_surface": false,
+  "primary_verification": ["unit-managed", "integration-db"],
+  "path_prefixes": ["src/managed/Workshop.Core/", "src/managed/Workshop.Contracts/", "src/managed/Workshop.Data/", "src/managed/Workshop.ComServices/", "tests/managed/Workshop.Core.Tests/", "tests/managed/Workshop.Data.Tests/"],
+  "rules": ["csharp-winforms-conventions", "sql-npgsql-conventions", "com-ado-conventions", "test-conventions"],
+  "test_projects": ["tests/managed/Workshop.Core.Tests", "tests/managed/Workshop.Data.Tests"],
+  "foundational_test_infra": true,
+  "customer_review": {
+    "discovery": "both",
+    "release": "both",
+    "by_risk_tier": {
+      "low": { "discovery": "none", "release": "none" },
+      "medium": { "discovery": "success-review", "release": "support-review" },
+      "high": { "discovery": "both", "release": "both" }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "docs",
+  "description": "Documentation-only tickets (guides, ADRs, provenance)",
+  "default_risk_tier": "low",
+  "ui_surface": false,
+  "primary_verification": [
+    "none"
+  ],
+  "path_prefixes": [
+    "docs/",
+    "README.md",
+    "CLAUDE.md",
+    "AGENTS.md"
+  ],
+  "rules": [],
+  "test_projects": [],
+  "foundational_test_infra": false,
+  "customer_review": {
+    "release": "none",
+    "discovery": "none"
+  }
+}

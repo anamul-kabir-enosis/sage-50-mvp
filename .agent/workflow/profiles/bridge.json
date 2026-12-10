@@ -1,0 +1,20 @@
+{
+  "id": "bridge",
+  "description": "C++/CLI mixed-mode bridge between MFC shell and managed WinForms/services",
+  "default_risk_tier": "high",
+  "ui_surface": false,
+  "primary_verification": ["unit-managed", "unit-native"],
+  "path_prefixes": ["src/bridge/"],
+  "rules": ["cppcli-bridge-conventions", "native-cpp-conventions", "csharp-winforms-conventions", "test-conventions"],
+  "test_projects": ["tests/managed/Workshop.Core.Tests", "tests/native/Workshop.Native.Tests"],
+  "foundational_test_infra": true,
+  "customer_review": {
+    "discovery": "both",
+    "release": "both",
+    "by_risk_tier": {
+      "low": { "discovery": "none", "release": "none" },
+      "medium": { "discovery": "success-review", "release": "support-review" },
+      "high": { "discovery": "both", "release": "both" }
+    }
+  }
+}

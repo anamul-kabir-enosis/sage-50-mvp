@@ -1,0 +1,32 @@
+{
+  "id": "build-infra",
+  "description": "Solution, MSBuild props, build/test/setup scripts, CI templates",
+  "default_risk_tier": "medium",
+  "ui_surface": false,
+  "primary_verification": [
+    "build-only"
+  ],
+  "path_prefixes": [
+    "Workshop.sln",
+    "build/",
+    "tools/",
+    ".github/",
+    "integration/",
+    "dist/",
+    "Directory.Build.props",
+    "Directory.Build.targets",
+    ".gitignore",
+    ".gitattributes",
+    ".editorconfig",
+    ".env.example"
+  ],
+  "rules": [
+    "test-conventions"
+  ],
+  "test_projects": [],
+  "foundational_test_infra": true,
+  "customer_review": {
+    "release": "none",
+    "discovery": "none"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "pipeline": "wsa-feature",
+  "github_repo": "anamul-kabir-enosis/sage-50-mvp",
+  "base_branch": "developemnt",
+  "ticket_key_pattern": "^WSA-[0-9]{2}$",
+  "branch_format": "wsa-{nn}-{slug}",
+  "feature_dir_root": "specs",
+  "worktree_root": ".worktrees",
+  "default_tdd_mode": "wave",
+  "max_er_iterations": 3,
+  "postgres": {
+    "catalog_db_format": "wsa_catalog_{key}",
+    "test_db_prefix_format": "wsa_test_{key}_",
+    "catalog_env": "WSA_CATALOG_DB",
+    "test_db_prefix_env": "WSA_TEST_DB_PREFIX",
+    "config_override_env": "WSA_CONFIG"
+  },
+  "ui_lock": {
+    "file": "%ProgramData%/wsa/desktop-ui.lock",
+    "timeout_minutes": 45
+  },
+  "build": {
+    "script": "build/build.ps1",
+    "configurations": ["Debug|x86", "Release|x86"]
+  },
+  "labels": {
+    "in_progress": "agent:in-progress",
+    "review": "agent:review",
+    "blocked": "agent:blocked"
+  }
+}
