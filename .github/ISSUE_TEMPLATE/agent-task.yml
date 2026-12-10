@@ -33,10 +33,12 @@ body:
     id: owned_paths
     attributes:
       label: Owned paths
-      description: The paths this ticket may edit, one glob per line, relative to the repository root. Every other path is read-only to it.
+      description: |
+        The paths this ticket may edit, relative to the repository root. Every other path is read-only to it.
+        Write one line per path as in the example: `- **Owns:**` followed by the glob in backticks. Intake reads only lines of that shape until it can read this Owned paths section (contract change CC-2); a bare glob line gives the ticket no owned path.
       placeholder: |
-        src/example/**
-        tests/example/**
+        - **Owns:** `src/example/**`
+        - **Owns:** `tests/example/**`
     validations:
       required: true
   - type: textarea
