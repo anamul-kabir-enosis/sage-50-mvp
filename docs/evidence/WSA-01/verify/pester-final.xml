@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="nunit_schema_2.5.xsd" name="Pester" total="22" errors="0" failures="0" not-run="0" inconclusive="0" ignored="0" skipped="0" invalid="0" date="2026-12-11" time="05:14:47">
+  <environment platform="Microsoft Windows 11 Pro|C:\WINDOWS|\Device\Harddisk0\Partition3" nunit-version="2.5.8.0" clr-version="11.0.1" os-version="10.0.26300" />
+  <culture-info current-culture="en-US" current-uiculture="en-US" />
+  <test-suite type="TestFixture" name="Pester" executed="True" result="Success" success="True" time="1.6752" asserts="0" description="Pester">
+    <results>
+      <test-suite type="TestFixture" name="{repo}\tools\tests\ready-tickets.Tests.ps1" executed="True" result="Success" success="True" time="1.6752" asserts="0" description="{repo}\tools\tests\ready-tickets.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="ready-tickets" executed="True" result="Success" success="True" time="1.3077" asserts="0" description="ready-tickets">
+            <results>
+              <test-suite type="TestFixture" name="ready-tickets.DryRun" executed="True" result="Success" success="True" time="0.7079" asserts="0" description="ready-tickets.DryRun">
+                <results>
+                  <test-case description="DryRun_AllDependenciesClosed_ListsUnblockAndEditsNothing" name="ready-tickets.DryRun.DryRun_AllDependenciesClosed_ListsUnblockAndEditsNothing" time="0.2639" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="DryRun_DependencyOpen_ReportsStillBlockedByOpenIssue" name="ready-tickets.DryRun.DryRun_DependencyOpen_ReportsStillBlockedByOpenIssue" time="0.0372" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="DryRun_BlocksIssuesOpen_IgnoresBlocksAndUnblocks" name="ready-tickets.DryRun.DryRun_BlocksIssuesOpen_IgnoresBlocksAndUnblocks" time="0.04" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="DryRun_DependsOnNone_Unblocks" name="ready-tickets.DryRun.DryRun_DependsOnNone_Unblocks" time="0.056" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="DryRun_IssueNumberAfterBlocks_IsNotADependency" name="ready-tickets.DryRun.DryRun_IssueNumberAfterBlocks_IsNotADependency" time="0.0408" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="DryRun_IssueListAtLimit_FailsNotAllExamined" name="ready-tickets.DryRun.DryRun_IssueListAtLimit_FailsNotAllExamined" time="0.1168" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="DryRun_DependsOnWordsInProse_AreNotADependsOnLine" name="ready-tickets.DryRun.DryRun_DependsOnWordsInProse_AreNotADependsOnLine" time="0.0305" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="DryRun_IssueFormDependsOnSection_ReadsEveryListedDependency" name="ready-tickets.DryRun.DryRun_IssueFormDependsOnSection_ReadsEveryListedDependency" time="0.0229" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="DryRun_PlainDependsOnLine_ReadsDependencies" name="ready-tickets.DryRun.DryRun_PlainDependsOnLine_ReadsDependencies" time="0.0229" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="DryRun_ProseLineStartsWithDependsOn_ReadsLaterBoardLine" name="ready-tickets.DryRun.DryRun_ProseLineStartsWithDependsOn_ReadsLaterBoardLine" time="0.0279" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="DryRun_DependsOnValueUnreadable_ReportsUnparseable" name="ready-tickets.DryRun.DryRun_DependsOnValueUnreadable_ReportsUnparseable" time="0.026" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ready-tickets.LiveRun" executed="True" result="Success" success="True" time="1.1936" asserts="0" description="ready-tickets.LiveRun">
+                <results>
+                  <test-case description="LiveRun_NoDependsOnLine_ReportsUnparseableAndEditsNothing" name="ready-tickets.LiveRun.LiveRun_NoDependsOnLine_ReportsUnparseableAndEditsNothing" time="0.1053" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="LiveRun_DependencyNotFound_ReportsStillBlockedAndEditsNothing" name="ready-tickets.LiveRun.LiveRun_DependencyNotFound_ReportsStillBlockedAndEditsNothing" time="0.0487" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="LiveRun_OneReadyOneBlocked_SwapsLabelsOnReadyIssueOnly" name="ready-tickets.LiveRun.LiveRun_OneReadyOneBlocked_SwapsLabelsOnReadyIssueOnly" time="0.0932" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="LiveRun_AfterSwapWithNoNewClosure_UnblocksNothing" name="ready-tickets.LiveRun.LiveRun_AfterSwapWithNoNewClosure_UnblocksNothing" time="0.0343" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="LiveRun_GhNotAuthenticated_FailsWithLoginHintAndEditsNothing" name="ready-tickets.LiveRun.LiveRun_GhNotAuthenticated_FailsWithLoginHintAndEditsNothing" time="0.0368" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="LiveRun_RemoveLabelFailsOnFirstReadyIssue_ReportsPartialAndStops" name="ready-tickets.LiveRun.LiveRun_RemoveLabelFailsOnFirstReadyIssue_ReportsPartialAndStops" time="0.0585" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="LiveRun_AddLabelFails_ReportsFailedAndSkipsRemove" name="ready-tickets.LiveRun.LiveRun_AddLabelFails_ReportsFailedAndSkipsRemove" time="0.0391" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="LiveRun_IssueHoldsBothLabels_ConvergesToAgentReady" name="ready-tickets.LiveRun.LiveRun_IssueHoldsBothLabels_ConvergesToAgentReady" time="0.0396" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="LiveRun_AgentReadyLabelMissing_FailsWithoutEdits" name="ready-tickets.LiveRun.LiveRun_AgentReadyLabelMissing_FailsWithoutEdits" time="0.0265" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="ready-tickets.Arguments" executed="True" result="Success" success="True" time="1.2272" asserts="0" description="ready-tickets.Arguments">
+                <results>
+                  <test-case description="Repo_Malformed_FailsWithoutGhCalls" name="ready-tickets.Arguments.Repo_Malformed_FailsWithoutGhCalls" time="0.0181" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="Repo_Omitted_FailsWithoutPromptOrGhCalls" name="ready-tickets.Arguments.Repo_Omitted_FailsWithoutPromptOrGhCalls" time="0.0116" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+    </results>
+  </test-suite>
+</test-results>
