@@ -23,6 +23,6 @@ indent_style = space
 indent_size = 4
 charset = utf-8
 
-[*.{json,yml,yaml,xml,props,targets,*proj}]
+[*.{json,yml,yaml,xml,props,targets,*proj,filters}]
 indent_style = space
 indent_size = 2
