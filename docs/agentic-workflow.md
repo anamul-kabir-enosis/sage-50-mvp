@@ -48,7 +48,7 @@ The seven phases run in this order: Understand → Plan → Implement → Verify
 
 | Phase | Pipeline steps |
 | --- | --- |
-| Understand | `intake.profile`, `intake.worktree`, `intake.materialize`, `intake.workflow_approve`, `discovery.specify`, `discovery.clarify`, `discovery.refine_spec`, `discovery.spec_review`, `discovery.spec_signoff` |
+| Understand | `intake.profile`, `intake.worktree`, `intake.materialize`, `intake.workflow_approve`, `discovery.specify`, `discovery.clarify`, `discovery.strategic_analysis` (optional, off by default), `discovery.refine_spec`, `discovery.spec_review`, `discovery.customer_review_spec` (gate-bound), `discovery.spec_signoff` |
 | Plan | `design.plan`, `design.test_infra_detect`, `design.test_infra_proposal`, `design.architect_review`, `design.refine_plan`, `design.architecture_signoff` (then the plan-summary issue comment), `execution.acceptance_test_design`, `execution.tasks`, `execution.unit_test_scope`, `execution.refine_tasks`, `execution.analyze`, `execution.analyze_fix`, `execution.start_implement` |
 | Implement | `implement.phase`, `implement.converge` |
 | Verify | `implement.verify` (batches red, green, final), `release.tech_lead_review`, `release.refine_code`, `release.ui_automation` |
