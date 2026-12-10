@@ -191,6 +191,40 @@ Describe 'ready-tickets' {
             $run.ExitCode | Should -Be 0
             @($run.Output -match ('^#40 unblock \| ' + [regex]::Escape($issue.title) + ' \| depends on: #3 \(closed\), #5 \(closed\)$')).Count | Should -Be 1
         }
+
+        It 'DryRun_PlainDependsOnLine_ReadsDependencies' -Tag 'FR-021', 'FR-023' {
+            $issue = New-FixtureIssue -Number 41 -Body "Fixture task body.`n`nDepends on: #2 | Blocks: #4`n"
+            Set-BoardMock -Blocked @($issue) -States @{ 2 = 'CLOSED'; 4 = 'OPEN' }
+
+            $run = Invoke-ReadyTickets -Parameters @{ Repo = $repo; DryRun = $true }
+
+            $run.ExitCode | Should -Be 0
+            @($run.Output -match ('^#41 unblock \| ' + [regex]::Escape($issue.title) + ' \| depends on: #2 \(closed\)$')).Count | Should -Be 1
+            $run.Output | Should -Contain 'summary: examined=1 unblock=1 still-blocked=0 unparseable=0'
+        }
+
+        It 'DryRun_ProseLineStartsWithDependsOn_ReadsLaterBoardLine' -Tag 'FR-021', 'FR-023' {
+            $body = "Depends on how the board looks.`n`n> **Depends on:** #2 `u{00B7} **Blocks:** none`n"
+            $issue = New-FixtureIssue -Number 42 -Body $body
+            Set-BoardMock -Blocked @($issue) -States @{ 2 = 'CLOSED' }
+
+            $run = Invoke-ReadyTickets -Parameters @{ Repo = $repo; DryRun = $true }
+
+            $run.ExitCode | Should -Be 0
+            @($run.Output -match ('^#42 unblock \| ' + [regex]::Escape($issue.title) + ' \| depends on: #2 \(closed\)$')).Count | Should -Be 1
+            $run.Output | Should -Contain 'summary: examined=1 unblock=1 still-blocked=0 unparseable=0'
+        }
+
+        It 'DryRun_DependsOnValueUnreadable_ReportsUnparseable' -Tag 'FR-021', 'FR-023' {
+            $issue = New-FixtureIssue -Number 43 -Body "> **Depends on:** WSA-02 `u{00B7} **Blocks:** none`n"
+            Set-BoardMock -Blocked @($issue) -States @{}
+
+            $run = Invoke-ReadyTickets -Parameters @{ Repo = $repo; DryRun = $true }
+
+            $run.ExitCode | Should -Be 0
+            @($run.Output -match ('^#43 unparseable \| ' + [regex]::Escape($issue.title) + " \| Depends on value not readable: 'WSA-02'$")).Count | Should -Be 1
+            $run.Output | Should -Contain 'summary: examined=1 unblock=0 still-blocked=0 unparseable=1'
+        }
     }
 
     Context 'LiveRun' {
