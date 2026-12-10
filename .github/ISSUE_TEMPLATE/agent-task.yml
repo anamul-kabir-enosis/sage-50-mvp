@@ -1,0 +1,69 @@
+name: Agent task
+description: One WSA ticket for a build agent, with the fields the workflow reads.
+title: "[WSA-nn] "
+body:
+  - type: input
+    id: key
+    attributes:
+      label: Key
+      description: The ticket key, `WSA-nn` with two digits. Repeat it in the title after `[WSA-nn]`.
+      placeholder: WSA-nn
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: |
+        What the ticket delivers and why, in a few sentences.
+        Also keep the board line `> **Depends on:** #n, #m · **Blocks:** #k` (or `none`) as the first line of this field. Intake reads only that line until it can read the Depends on field below (contract change CC-2).
+      placeholder: |
+        > **Depends on:** none · **Blocks:** none
+    validations:
+      required: true
+  - type: input
+    id: depends_on
+    attributes:
+      label: Depends on
+      description: "`none` or `#n, #m`"
+      placeholder: none
+    validations:
+      required: true
+  - type: textarea
+    id: owned_paths
+    attributes:
+      label: Owned paths
+      description: The paths this ticket may edit, one glob per line, relative to the repository root. Every other path is read-only to it.
+      placeholder: |
+        src/example/**
+        tests/example/**
+    validations:
+      required: true
+  - type: textarea
+    id: contracts
+    attributes:
+      label: Contracts
+      description: The contracts the ticket provides and the ones it consumes, with the owning ticket of each.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance
+      description: The acceptance criteria, one per line, with the spec ids they cover.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: The commands and checks that prove the criteria, with test filters and any debugger checkpoint.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The files the ticket leaves under `docs/evidence/WSA-nn/` and the traceability file `docs/traceability/WSA-nn.md`.
+    validations:
+      required: true

@@ -1,0 +1,35 @@
+name: Contract change
+description: Ask the owning ticket to change a file that the requesting ticket does not own.
+title: "[contract-change] "
+labels: ["contract-change"]
+body:
+  - type: input
+    id: requesting_ticket
+    attributes:
+      label: Requesting ticket
+      description: The ticket that needs the change, `WSA-nn (#n)`.
+      placeholder: WSA-nn (#n)
+    validations:
+      required: true
+  - type: input
+    id: owning_ticket
+    attributes:
+      label: Owning ticket
+      description: The ticket whose owned paths hold the file, `WSA-nn (#n)`.
+      placeholder: WSA-nn (#n)
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: File
+      description: The path of the file to change, relative to the repository root.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Change
+      description: The needed change and why. Say how the requesting ticket continues meanwhile (a stub behind an adapter in its own owned paths) or that it is stopped.
+    validations:
+      required: true
