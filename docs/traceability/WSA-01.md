@@ -6,7 +6,7 @@ Issue #2 cites no CO-/MD-/IN-/AC-/T id, so the Requirement column holds the FR i
 The Pester NUnit XML exports no tags: the rows below map each Pester test name to its scenario or test id.
 -->
 
-**Issue**: #2 | **Branch**: `wsa-01-repository-bootstrap-agentic-workflow` | **Candidate**: pending (filled when the evidence is complete)
+**Issue**: #2 | **Branch**: `wsa-01-repository-bootstrap-agentic-workflow` | **Candidate**: `c21afca4e1a64b69a7963f6916022504621dedbe` (last commit before the evidence-completion commit)
 
 | Requirement | Scenario | Test | Evidence |
 | --- | --- | --- | --- |
