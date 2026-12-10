@@ -6,7 +6,7 @@ Moves blocked tickets whose dependencies are closed from status:blocked to agent
 Reads every open issue labelled status:blocked, finds its Depends-on value and checks the state
 of each dependency. An issue is ready when its value is "none" or every dependency is closed.
 
-Depends-on shapes, first match wins:
+Depends-on shapes, first readable match wins (a value with a #<n> number or "none"; other matches are skipped):
 - the board line "> **Depends on:** #2, #5", cut at the Blocks label that may follow on the same line;
 - the issue-form section "### Depends on" followed by "none" or "#3, #5".
 
@@ -111,7 +111,7 @@ function Get-GhList {
 function Get-DependsOn {
     param([AllowEmptyString()][string]$Body)
 
-    $value = $null
+    $candidates = [System.Collections.Generic.List[string]]::new()
     foreach ($line in ($Body -split '\r?\n')) {
         $label = [regex]::Match($line, '^\s*(>\s*)?(\*\*)?Depends\s+on:?(\*\*)?:?\s*', 'IgnoreCase')
         if ($label.Success) {
@@ -120,30 +120,31 @@ function Get-DependsOn {
             if ($blocks.Success) {
                 $rest = $rest.Substring(0, $blocks.Index)
             }
-            $value = $rest.Trim()
-            break
+            $candidates.Add($rest.Trim())
         }
     }
 
-    if ($null -eq $value) {
-        $section = [regex]::Match($Body, '(?ms)^###[ \t]+Depends on[ \t]*\r?$(.*?)(?=^###[ \t]|\z)', 'IgnoreCase')
-        if ($section.Success) {
-            $value = $section.Groups[1].Value.Trim()
-        }
+    $section = [regex]::Match($Body, '(?ms)^###[ \t]+Depends on[ \t]*\r?$(.*?)(?=^###[ \t]|\z)', 'IgnoreCase')
+    if ($section.Success) {
+        $candidates.Add($section.Groups[1].Value.Trim())
     }
 
-    if ($null -eq $value) {
+    if ($candidates.Count -eq 0) {
         return [pscustomobject]@{ Parsed = $false; Numbers = @(); Detail = 'no Depends on line' }
     }
 
-    $numbers = @([regex]::Matches($value, '#(\d+)') | ForEach-Object { [int]$_.Groups[1].Value } | Sort-Object -Unique)
-    if ($numbers.Count -eq 0 -and $value -match '^(?i)none\b') {
-        return [pscustomobject]@{ Parsed = $true; Numbers = @(); Detail = $null }
-    }
-    if ($numbers.Count -gt 0) {
-        return [pscustomobject]@{ Parsed = $true; Numbers = $numbers; Detail = $null }
+    # A line-start match without a readable value (for example prose) does not stop the scan.
+    foreach ($candidate in $candidates) {
+        $numbers = @([regex]::Matches($candidate, '#(\d+)') | ForEach-Object { [int]$_.Groups[1].Value } | Sort-Object -Unique)
+        if ($numbers.Count -gt 0) {
+            return [pscustomobject]@{ Parsed = $true; Numbers = $numbers; Detail = $null }
+        }
+        if ($candidate -match '^(?i)none\b') {
+            return [pscustomobject]@{ Parsed = $true; Numbers = @(); Detail = $null }
+        }
     }
 
+    $value = $candidates[0]
     $shown = ($value -replace '\s+', ' ')
     if ($shown.Length -gt 40) {
         $shown = $shown.Substring(0, 40)
