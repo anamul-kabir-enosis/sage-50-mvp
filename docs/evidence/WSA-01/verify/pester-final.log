@@ -1,0 +1,34 @@
+Pester v6.2.0
+
+Running tests from 1 files.
+
+Running tests from '{repo}\tools\tests\ready-tickets.Tests.ps1'
+Describing ready-tickets
+ Context DryRun
+   [+] DryRun_AllDependenciesClosed_ListsUnblockAndEditsNothing 271ms
+   [+] DryRun_DependencyOpen_ReportsStillBlockedByOpenIssue 42ms
+   [+] DryRun_BlocksIssuesOpen_IgnoresBlocksAndUnblocks 25ms
+   [+] DryRun_DependsOnNone_Unblocks 48ms
+   [+] DryRun_IssueNumberAfterBlocks_IsNotADependency 30ms
+   [+] DryRun_IssueListAtLimit_FailsNotAllExamined 108ms
+   [+] DryRun_DependsOnWordsInProse_AreNotADependsOnLine 28ms
+   [+] DryRun_IssueFormDependsOnSection_ReadsEveryListedDependency 33ms
+   [+] DryRun_PlainDependsOnLine_ReadsDependencies 27ms
+   [+] DryRun_ProseLineStartsWithDependsOn_ReadsLaterBoardLine 27ms
+   [+] DryRun_DependsOnValueUnreadable_ReportsUnparseable 30ms
+   [+] DryRun_TitleAndUnreadableValueHoldUrl_PrintsUrlPlaceholder 28ms
+ Context LiveRun
+   [+] LiveRun_NoDependsOnLine_ReportsUnparseableAndEditsNothing 77ms
+   [+] LiveRun_DependencyNotFound_ReportsStillBlockedAndEditsNothing 34ms
+   [+] LiveRun_OneReadyOneBlocked_SwapsLabelsOnReadyIssueOnly 87ms
+   [+] LiveRun_AfterSwapWithNoNewClosure_UnblocksNothing 30ms
+   [+] LiveRun_GhNotAuthenticated_FailsWithLoginHintAndEditsNothing 23ms
+   [+] LiveRun_RemoveLabelFailsOnFirstReadyIssue_ReportsPartialAndStops 43ms
+   [+] LiveRun_AddLabelFails_ReportsFailedAndSkipsRemove 41ms
+   [+] LiveRun_IssueHoldsBothLabels_ConvergesToAgentReady 36ms
+   [+] LiveRun_AgentReadyLabelMissing_FailsWithoutEdits 24ms
+ Context Arguments
+   [+] Repo_Malformed_FailsWithoutGhCalls 11ms
+   [+] Repo_Omitted_FailsWithoutPromptOrGhCalls 12ms
+Tests completed in 1.79s
+Tests Passed: 23, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0

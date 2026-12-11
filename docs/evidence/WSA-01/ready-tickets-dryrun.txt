@@ -1,0 +1,23 @@
+start_utc=2026-12-10T23:27:20Z elapsed_s=3.9 exit=0
+ready-tickets mode=dry-run
+#3 still blocked | [WSA-02] Multi-project x86 solution skeleton, MSBuild configurations and CI | blocked by: #2 (open)
+#4 still blocked | [WSA-03] Startup chain — C# launcher → C++/CLI bridge → MFC shell, and native → WinForms launch | blocked by: #3 (open)
+#5 still blocked | [WSA-04] COM session-status service with application-lifetime class factory | blocked by: #4 (open)
+#6 still blocked | [WSA-05] PostgreSQL 18 dev environment and dual data-path proof (ADO/ODBC + Npgsql) | blocked by: #3 (open)
+#7 still blocked | [WSA-06] Catalog and company schema v1, shared migrations and starter chart | blocked by: #6 (open)
+#8 still blocked | [WSA-07] Acceptance test harness — UI automation, fixture reset and controlled fault hooks | blocked by: #4 (open), #6 (open)
+#9 still blocked | [WSA-08] Managed company provisioning and application catalog (Npgsql) | blocked by: #7 (open)
+#10 still blocked | [WSA-09] Company session lifecycle — Open, Close, Switch, Exit across native and managed stacks | blocked by: #4 (open), #5 (open), #7 (open)
+#11 still blocked | [WSA-10] Managed master-data domain and Npgsql repositories (customer, vendor) | blocked by: #7 (open)
+#12 still blocked | [WSA-11] Native keyed-record adapter over COM ADO / x86 ODBC | blocked by: #6 (open), #7 (open)
+#13 still blocked | [WSA-12] MFC company chooser and resource-backed Create Company wizard | blocked by: #9 (open), #10 (open)
+#14 still blocked | [WSA-13] WinForms customer and vendor maintenance launched from the MFC shell | blocked by: #10 (open), #11 (open)
+#15 still blocked | [WSA-14] Native MFC stock item maintenance with primary-vendor lookup and opening stock posting | blocked by: #10 (open), #12 (open)
+#16 still blocked | [WSA-15] Native posting DLL — atomic, idempotent sales-invoice posting with stock and journal | blocked by: #12 (open)
+#17 still blocked | [WSA-16] Native MFC sales invoice editor — new, Save and post, and view mode by invoice key | blocked by: #10 (open), #12 (open), #16 (open)
+#18 still blocked | [WSA-17] Read-only accounting view — invoice journal lines and affected stock balance | blocked by: #7 (open), #10 (open)
+#19 still blocked | [WSA-18] Managed invoice list with filters and drill-down to the native invoice window | blocked by: #10 (open), #17 (open), #18 (open)
+#20 still blocked | [WSA-19] End-to-end acceptance suite T01–T10 and reference-workflow evidence | blocked by: #8 (open), #13 (open), #14 (open), #15 (open), #17 (open), #19 (open)
+#21 still blocked | [WSA-20] Packaging, local setup/reset, architecture and debugger guide, trainee handoff docs | blocked by: #13 (open), #14 (open), #15 (open), #17 (open), #19 (open)
+#22 still blocked | [WSA-21] Independent candidate review, provenance verification and handoff record | blocked by: #20 (open), #21 (open)
+summary: examined=20 unblock=0 still-blocked=20 unparseable=0

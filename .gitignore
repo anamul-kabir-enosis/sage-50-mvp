@@ -56,6 +56,27 @@ CodeCoverage/
 TestResult.xml
 nunit-*.xml
 
+# Visual Studio / C++
+.vs/
+packages/
+ipch/
+*.user
+*.aps
+*.VC.db
+*.VC.opendb
+*.ipch
+*.sdf
+*.opensdf
+*.ilk
+*.tlog/
+*.idb
+*.iobj
+*.ipdb
+*.pch
+*.ncb
+*.suo
+*.pdb
+
 # Agentic workflow (see .agent/README.md)
 specs/
 .worktrees/

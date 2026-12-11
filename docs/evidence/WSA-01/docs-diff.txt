@@ -1,0 +1,17 @@
+docs/agentic-workflow.md
+docs/decisions/0000-template.md
+docs/decisions/README.md
+docs/evidence/README.md
+docs/evidence/WSA-01/check-attr.txt
+docs/evidence/WSA-01/labels-after.json
+docs/evidence/WSA-01/labels-before.json
+docs/evidence/WSA-01/pester-green.xml
+docs/evidence/WSA-01/pester-red.xml
+docs/evidence/WSA-01/ready-tickets-dryrun.txt
+docs/evidence/WSA-01/renormalize.txt
+docs/evidence/WSA-01/status-samples.txt
+docs/provenance.md
+docs/spec/README.md
+docs/spec/workshop-accounting-mvp-specification.md
+docs/traceability/README.md
+docs/traceability/WSA-01.md

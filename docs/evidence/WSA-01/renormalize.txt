@@ -1,0 +1,4 @@
+M  .gitattributes
+M  .gitignore
+M  README.md
+outside-owned-paths: 0

@@ -1,0 +1,5 @@
+?? docs/evidence/WSA-01/probe.txt
+.gitignore:81:specs/	specs/
+.gitignore:82:.worktrees/	.worktrees/
+.gitignore:83:.claude/	.claude/
+.gitignore:84:.scratchpad/	.scratchpad/
