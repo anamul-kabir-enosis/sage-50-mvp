@@ -52,3 +52,5 @@ Total tests: 3
 
 RED notes: DiagnosticsIdsCollisionTests is a guard (no AC row) and passed in RED; all 10 Hello and self-test tests failed in RED on their RED messages. Release tests are guards that pass against the already Release-clean launcher.
 
+
+T093 cross-reference (US4-AC3): the retained Debug --diagnostics-selftest log is docs/evidence/WSA-03/selftest.log (shell-exit code=0, 'selftest round-trip passed'). It carries CP01-CP04, CP06, CP07, CP09-CP11; CP05 and CP08 are not logged by the self-test.
