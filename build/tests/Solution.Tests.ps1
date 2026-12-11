@@ -156,3 +156,40 @@ Describe 'Launcher entry point' {
         $source | Should -Match '\[STAThread\]\s*(?:internal|public|private)?\s*static\s+int\s+Main\s*\(' -Because 'the launcher Main must carry [STAThread] (FR-018)'
     }
 }
+
+Describe 'CI workflow' {
+    BeforeAll {
+        $script:WorkflowText = Get-Content -LiteralPath (Join-Path $script:RepoRoot '.github' 'workflows' 'build.yml') -Raw
+        $script:AdrPath = Join-Path $script:RepoRoot 'docs' 'decisions' 'ADR-0002-ci-runner.md'
+    }
+
+    It 'Workflow_PullRequest_BuildsDebugAndReleaseAndUploadsLauncherAndPdbs' -Tag 'US4', 'US4-AC1', 'FR-015' {
+        $text = $script:WorkflowText
+        $text | Should -Match '(?m)^on:\s*\r?\n\s+pull_request:' -Because 'pull requests trigger the build'
+        $text | Should -Match 'runs-on:\s*windows-' -Because 'the build needs a Windows runner'
+        $text | Should -Match 'configuration:\s*\[\s*Debug\s*,\s*Release\s*\]' -Because 'both configurations build'
+        $text | Should -Match 'RestoreLockedMode:\s*.?true.?' -Because 'CI restores in locked mode (FR-007)'
+        $text | Should -Match 'build/build\.ps1\s+-Configuration\s+\$\{\{\s*matrix\.configuration\s*\}\}.*-Test' -Because 'each job builds and tests through build.ps1'
+        $text | Should -Match 'upload-artifact' -Because 'the run publishes artifacts'
+        $text | Should -Match 'Workshop\.Launcher\.exe' -Because 'the launcher executable is uploaded'
+        $text | Should -Match '\*\.pdb' -Because 'PDBs are uploaded'
+    }
+
+    It 'Workflow_MissingComponents_AreInstalledBeforeBuildAndCheckResultIsRecordedInAdr' -Tag 'US4', 'US4-AC3', 'FR-016' {
+        $text = $script:WorkflowText
+        $check = $text.IndexOf('required-components.json')
+        $install = $text.IndexOf('vs_installer')
+        $build = $text.IndexOf('build/build.ps1')
+        $check | Should -BeGreaterThan -1 -Because 'the workflow checks the component list'
+        $install | Should -BeGreaterThan -1 -Because 'the workflow installs missing components'
+        $check | Should -BeLessThan $build -Because 'the check runs before the build'
+        $install | Should -BeLessThan $build -Because 'the install runs before the build'
+
+        $adr = Get-Content -LiteralPath $script:AdrPath -Raw
+        $adr | Should -Match '(?m)^##\s+Component check result' -Because 'the ADR has a check-result section'
+        $section = [regex]::Match($adr, '(?ms)^##\s+Component check result\s*(?<body>.*?)(?=^##\s|\z)').Groups['body'].Value.Trim()
+        $section.Length | Should -BeGreaterThan 0 -Because 'the section is not empty'
+        $section | Should -Match 'pending first run|https://github\.com/\S+/actions/runs/\d+' -Because 'it holds the marker or the recorded run'
+        $adr | Should -Match 'self-hosted' -Because 'the ADR states the self-hosted fallback'
+    }
+}

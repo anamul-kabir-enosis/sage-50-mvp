@@ -49,8 +49,14 @@ $common = @("/p:Configuration=$Configuration", '/p:Platform=x86', '/nologo', '/v
 
 $restoreArgs = @($solution, '/t:Restore') + $common
 if ($env:CI -eq 'true') { $restoreArgs += '/p:RestoreLockedMode=true' }
-& $tooling.MSBuild @restoreArgs
-if ($LASTEXITCODE -ne 0) { [Console]::Error.WriteLine('Restore failed.'); exit 1 }
+$restoreLines = New-Object System.Collections.Generic.List[string]
+& $tooling.MSBuild @restoreArgs 2>&1 | ForEach-Object { $text = "$_"; $restoreLines.Add($text); Write-Host $text }
+if ($LASTEXITCODE -ne 0) {
+    $drift = ConvertTo-LockFileDriftMessage -RestoreOutput ($restoreLines -join [Environment]::NewLine)
+    if ($drift) { [Console]::Error.WriteLine($drift) }
+    [Console]::Error.WriteLine('Restore failed.')
+    exit 1
+}
 
 if ($Clean) {
     & $tooling.MSBuild $solution '/t:Clean' @common

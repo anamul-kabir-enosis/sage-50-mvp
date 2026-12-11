@@ -105,3 +105,26 @@ Describe 'Build command with real builds' {
         $result.ExitCode | Should -Be 0 -Because $result.Output
     }
 }
+
+Describe 'Lock file drift' {
+    BeforeAll {
+        . (Join-Path $script:RepoRoot 'build' 'BuildCommon.ps1')
+    }
+
+    It 'Restore_LockFileDrift_FailsNamingTheOutOfDateLockFile' -Tag 'US4', 'US4-AC2', 'FR-007' {
+        $lock = 'C:\work\src\managed\Workshop.Core\packages.lock.json'
+        $text = @(
+            'Restoring packages for C:\work\src\managed\Workshop.Core\Workshop.Core.csproj...'
+            "C:\work\src\managed\Workshop.Core\Workshop.Core.csproj : error NU1004: The packages lock file is inconsistent with the project dependencies so not all packages can be installed. Run a NuGet restore with RestoreLockedMode=false to update the lock file. [$lock]"
+        ) -join [Environment]::NewLine
+
+        $message = ConvertTo-LockFileDriftMessage -RestoreOutput $text
+
+        $message | Should -Match ([regex]::Escape($lock)) -Because 'the message names the out-of-date lock file'
+        $message | Should -Match 'out of date' -Because 'the message says what is wrong'
+    }
+
+    It 'Restore_NoDrift_ReturnsNoMessage' -Tag 'US4', 'US4-AC2', 'FR-007' {
+        ConvertTo-LockFileDriftMessage -RestoreOutput 'Restored C:\work\x.csproj (in 1 sec).' | Should -BeNullOrEmpty
+    }
+}

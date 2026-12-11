@@ -14,6 +14,8 @@ jobs:
         configuration: [Debug, Release]
     env:
       CI: 'true'
+      RestoreLockedMode: 'true'
+      RestoreLockedMode: 'true'
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +55,7 @@ jobs:
         with:
           name: workshop-${{ matrix.configuration }}
           path: |
-            out/${{ matrix.configuration }}/**/*.exe
+            out/${{ matrix.configuration }}/**/Workshop.Launcher.exe
             out/${{ matrix.configuration }}/**/*.dll
             out/${{ matrix.configuration }}/**/*.pdb
           if-no-files-found: error

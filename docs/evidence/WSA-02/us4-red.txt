@@ -1,0 +1,86 @@
+Pester v6.2.0
+
+Running tests from 3 files.
+
+Running tests from 'C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildCommand.Tests.ps1'
+Describing Lock file drift
+  [-] Restore_LockFileDrift_FailsNamingTheOutOfDateLockFile 84ms
+   Expected regular expression 'C:\\work\\src\\managed\\Workshop\.Core\\packages\.lock\.json' to match <empty>, because the message names the out-of-date lock file, but it did not match.
+   at $message | Should -Match ([regex]::Escape($lock)) -Because 'the message names the out-of-date lock file', C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildCommand.Tests.ps1:123
+  [+] Restore_NoDrift_ReturnsNoMessage 17ms
+Filter 'Tag' set to ('US4').
+Filters selected 4 tests to run.
+
+Running tests from 'C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\Solution.Tests.ps1'
+Describing CI workflow
+  [-] Workflow_PullRequest_BuildsDebugAndReleaseAndUploadsLauncherAndPdbs 19ms
+   Expected regular expression 'RestoreLockedMode:\s*.?true.?' to match 'name: build
+   on:
+     pull_request:
+     push:
+       branches: [main]
+   jobs:
+     build:
+       runs-on: windows-2022
+       strategy:
+         fail-fast: false
+         matrix:
+           configuration: [Debug, Release]
+       env:
+         CI: 'true'
+       steps:
+         - uses: actions/checkout@v4
+         - uses: actions/cache@v4
+           with:
+             path: ~/.nuget/packages
+             key: nuget-${{ runner.os }}-${{ hashFiles('**/packages.lock.json') }}
+         - name: Check required Visual Studio components
+           shell: pwsh
+           run: |
+             $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+             $components = (Get-Content build/required-components.json -Raw | ConvertFrom-Json).components
+             $instance = & $vswhere -latest -products * -property installationPath
+             $installer = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vs_installer.exe'
+             foreach ($c in $components) {
+               if (-not (& $vswhere -products * -requires $c.id -property installationPath)) {
+                 Write-Host "Missing component $($c.id); installing"
+                 Start-Process -FilePath $installer -ArgumentList @('modify', '--installPath', "`"$instance`"", '--add', $c.id, '--quiet', '--norestart', '--force') -Wait
+               }
+             }
+             $stillMissing = $components | Where-Object { -not (& $vswhere -products * -requires $_.id -property installationPath) }
+             if ($stillMissing) {
+               $stillMissing | ForEach-Object { Write-Error "Missing Visual Studio component: $($_.id) ($($_.name)). See docs/decisions/ADR-0002-ci-runner.md." }
+               exit 2
+             }
+         - name: Build tests
+           shell: pwsh
+           run: pwsh -File build/tests/Invoke-BuildTests.ps1 -SkipSlow
+         - name: Build and test
+           shell: pwsh
+           run: pwsh -File build/build.ps1 -Configuration ${{ matrix.configuration }} -Clean -Test
+         - uses: actions/upload-artifact@v4
+           with:
+             name: workshop-${{ matrix.configuration }}
+             path: |
+               out/${{ matrix.configuration }}/**/*.exe
+               out/${{ matrix.configuration }}/**/*.dll
+               out/${{ matrix.configuration }}/**/*.pdb
+             if-no-files-found: error
+   ', because CI restores in locked mode (FR-007), but it did not match.
+   at $text | Should -Match 'RestoreLockedMode:\s*.?true.?' -Because 'CI restores in locked mode (FR-007)', C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\Solution.Tests.ps1:171
+  [-] Workflow_MissingComponents_AreInstalledBeforeBuildAndCheckResultIsRecordedInAdr 54ms
+   Expected regular expression '(?m)^##\s+Component check result' to match '# ADR-0002: CI runner and toolset components
+   ## Status
+   Proposed
+   ## Context
+   The build needs the v142 toolset, MFC and C++/CLI for v142, Windows SDK 10.0.22621 and the test tools (`build/required-components.json`). A GitHub-hosted Windows image may lack some of them (WSA-02, FR-015, FR-016).
+   ## Decision
+   Skeleton. Run `.github/workflows/build.yml` on the pinned `windows-2022` image, check every component of `build/required-components.json` with `vswhere`, and install a missing one with the Visual Studio installer before the build. The result of the component check in the first green run is recorded here when that run exists. If a component cannot be installed on the hosted image, a self-hosted runner is required and this record says so.
+   ## Consequences
+   The component list has one source, `build/required-components.json`. A later ticket that needs another component edits that file only.
+   ## Ticket
+   WSA-02 (issue #3).
+   ', because the ADR has a check-result section, but it did not match.
+   at $adr | Should -Match '(?m)^##\s+Component check result' -Because 'the ADR has a check-result section', C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\Solution.Tests.ps1:189
+Tests completed in 961ms
+Tests Passed: 1, Failed: 3, Skipped: 0, Inconclusive: 0, NotRun: 21

@@ -108,3 +108,27 @@ function Invoke-VstestRun {
     }
     return $worst
 }
+
+function ConvertTo-LockFileDriftMessage {
+    <# Turns restore output that holds NU1004 (lock file inconsistent with the project) into a message naming each
+       out-of-date packages.lock.json. Returns $null when the output holds no NU1004. #>
+    [CmdletBinding()]
+    param([string]$RestoreOutput)
+    $locks = [System.Collections.Generic.List[string]]::new()
+    foreach ($line in ($RestoreOutput -split '\r?\n')) {
+        if ($line -notmatch 'NU1004') { continue }
+        $lock = $null
+        $direct = [regex]::Match($line, '[A-Za-z]:[^\[\]:*?"<>|]*?packages\.lock\.json|[^\s\[\]:*?"<>|]*packages\.lock\.json')
+        if ($direct.Success) { $lock = $direct.Value }
+        else {
+            $project = [regex]::Match($line, '(?<p>[A-Za-z]:[^\[\]:*?"<>|]*?\.[a-z]*proj)')
+            if ($project.Success) { $lock = Join-Path (Split-Path -Parent $project.Groups['p'].Value) 'packages.lock.json' }
+        }
+        if (-not $lock) { $lock = 'packages.lock.json (path not reported by restore)' }
+        if (-not $locks.Contains($lock)) { $locks.Add($lock) }
+    }
+    if ($locks.Count -eq 0) { return $null }
+    $nl = [Environment]::NewLine
+    $names = ($locks | ForEach-Object { "  $_" }) -join $nl
+    return "Restore failed (NU1004): these lock files are out of date:$nl$names$nl" + 'Run a restore without RestoreLockedMode, review the change and commit the updated lock file.'
+}
