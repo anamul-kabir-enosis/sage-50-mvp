@@ -1,0 +1,61 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.08
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.08
+TestCaseFilter: TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\out\Debug\Workshop.Acceptance.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\out\Debug\Workshop.Core.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Passed IsReady_StubSession_ReturnsFalse [< 1 ms]
+  Passed NotAvailableYet_EveryStubHandlerInvokedDirectly_ShowsMessageOnce [1 ms]
+  Passed StubHandler_Invoked_LeavesSessionStateUnchanged [< 1 ms]
+  Passed Ids_AllHeadersIncludedTogether_StayInReservedRangesWithInclusiveBoundaries [< 1 ms]
+  Passed Ids_AllHeadersIncludedTogether_ShareNoValue [< 1 ms]
+
+Test Run Successful.
+Total tests: 5
+     Passed: 5
+ Total time: 3.6228 Seconds

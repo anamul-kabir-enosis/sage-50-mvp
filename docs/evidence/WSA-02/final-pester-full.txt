@@ -1,0 +1,66 @@
+[95mPester v6.2.0[0m
+[95m
+[95mRunning tests from 3 files.[0m
+[95m
+[95mRunning tests from 'C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildCommand.Tests.ps1'[0m
+[92mDescribing Build command[0m
+[32m  [+] Preflight_MissingComponent_NamesComponentAndExitsWithCode2[0m[90m 828ms[0m
+[32m  [+] Build_InvalidConfigurationOrPlatformParameter_IsRejected[0m[90m 2.79s[0m
+[0m
+[92mDescribing Build command with real builds[0m
+[32m  [+] Build_TestSwitch_RunsUnitTestsAndExcludesIntegration[0m[90m 36.37s[0m
+[32m  [+] Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass[0m[90m 36.21s[0m
+[32m  [+] Build_TestSwitchWithFailingTest_ExitsNonZero[0m[90m 14.78s[0m
+[32m  [+] Restore_LockedModeCleanTree_Succeeds[0m[90m 14.79s[0m
+[0m
+[92mDescribing Lock file drift[0m
+[32m  [+] Restore_LockFileDrift_FailsNamingTheOutOfDateLockFile[0m[90m 20ms[0m
+[32m  [+] Restore_NoDrift_ReturnsNoMessage[0m[90m 9ms[0m
+[95m
+[95mRunning tests from 'C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildOutputs.Tests.ps1'[0m
+[92mDescribing Build outputs[0m
+[32m  [+] ManagedAssembliesAndExes_Inspected_AllReportX86MachineType[0m[90m 14.01s[0m
+[0m
+[92mDescribing Binary inspection[0m
+[32m  [+] ReleaseNativeDlls_Inspected_AllReportX86MachineType[0m[90m 15ms[0m
+[32m  [+] ReleaseLauncherAndBridge_Inspected_LauncherRequires32BitAndBridgeIsX86MixedMode[0m[90m 18ms[0m
+[32m  [+] BothConfigurations_Listed_EveryExeAndDllHasPdbExceptHeaderOnlyCommon[0m[90m 9ms[0m
+[32m  [+] ShellDll_ExportTableRead_ReleaseHasNoTestHostDebugHasIt[0m[90m 4ms[0m
+[0m
+[92mDescribing Clean builds[0m
+[32m  [+] Build_DebugClean_ProducesLauncherAndEveryProjectBinaryWithNoManagedWarnings[0m[90m 29.95s[0m
+[32m  [+] Build_ReleaseClean_ProducesLauncherAndEveryProjectBinary[0m[90m 31.95s[0m
+[32m  [+] Build_RepeatedWithoutClean_SucceedsWithSameOutputSet[0m[90m 25.44s[0m
+[32m  [+] Build_Completed_WritesEveryBinaryAndLibToOutConfiguration[0m[90m 12.95s[0m
+[0m
+[92mDescribing Launcher run[0m
+[32m  [+] ReleaseLauncher_Run_ExitsZeroWithEmptyStderr[0m[90m 12.52s[0m
+[95m
+[95mRunning tests from 'C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\Solution.Tests.ps1'[0m
+[92mDescribing Solution structure[0m
+[32m  [+] Solution_Loaded_ContainsExactly16ProjectsWithTheContractReferences[0m[90m 121ms[0m
+[32m  [+] Projects_Inspected_UseV142Net48AndMsBuildOnly[0m[90m 29ms[0m
+[32m  [+] Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged[0m[90m 64ms[0m
+[32m  [+] Solution_Opened_OffersOnlyDebugAndReleaseX86WithWin32AndX86Mappings[0m[90m 10ms[0m
+[0m
+[92mDescribing Shared build properties[0m
+[32m  [+] NativeProjects_Configured_CompileAtWarningLevel4AndManagedTreatWarningsAsErrors[0m[90m 28ms[0m
+[32m  [+] Packages_Referenced_PinnedInVersionsPropsWithOneLockFilePerManagedProject[0m[90m 15ms[0m
+[0m
+[92mDescribing Launcher entry point[0m
+[32m  [+] Launcher_MainMethod_HasStaThreadAttribute[0m[90m 3ms[0m
+[0m
+[92mDescribing CI workflow[0m
+[32m  [+] Workflow_PullRequest_BuildsDebugAndReleaseAndUploadsLauncherAndPdbs[0m[90m 4ms[0m
+[32m  [+] Workflow_MissingComponents_AreInstalledBeforeBuildAndCheckResultIsRecordedInAdr[0m[90m 15ms[0m
+[0m
+[92mDescribing Shell and task resources[0m
+[32m  [+] ResourceScripts_Inspected_PerFeatureRc2FilesExistAreEmptyAndIncludedByTheirRc[0m[90m 14ms[0m
+[32m  [+] MenuAndHandlerSources_Scanned_ContainNoNumericLiteralCommandIds[0m[90m 11ms[0m
+[32m  [+] StubSources_Listed_AllElevenStubFilesExist[0m[90m 6ms[0m
+[0m
+[92mDescribing Documentation[0m
+[32m  [+] Docs_Inspected_ContainProjectMapRequiredComponentsAndMenuIdTable[0m[90m 18ms[0m
+[32m  [+] Docs_Inspected_ContainOwnershipRuleAndEvidenceFiles[0m[90m 6ms[0m
+[97mTests completed in 262.53s[0m
+[32mTests Passed: 32, [0m[90mFailed: 0, [0m[90mSkipped: 0, [0m[90mInconclusive: 0, [0m[90mNotRun: 0[0m

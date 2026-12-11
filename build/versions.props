@@ -1,0 +1,9 @@
+<Project>
+  <!-- Single source of package pins (FR-007). Projects reference $(Name) instead of literal versions. -->
+  <PropertyGroup>
+    <NUnitVersion>3.14.0</NUnitVersion>
+    <NUnit3TestAdapterVersion>4.5.0</NUnit3TestAdapterVersion>
+    <MicrosoftNETTestSdkVersion>17.11.1</MicrosoftNETTestSdkVersion>
+    <FlaUIUIA3Version>4.0.0</FlaUIUIA3Version>
+  </PropertyGroup>
+</Project>

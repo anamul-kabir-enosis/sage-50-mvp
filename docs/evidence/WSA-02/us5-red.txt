@@ -1,0 +1,7 @@
+RED run before implementation (pwsh -File build/tests/Invoke-BuildTests.ps1 -SkipSlow -Tag US5,Polish):
+Tests Passed: 2, Failed: 3 (NotRun: 26)
+  PASS (expected-GREEN guards): MenuAndHandlerSources_Scanned_ContainNoNumericLiteralCommandIds, StubSources_Listed_AllElevenStubFilesExist
+  FAIL on assertion: ResourceScripts_Inspected_PerFeatureRc2FilesExistAreEmptyAndIncludedByTheirRc (rc2 files missing)
+  FAIL on assertion: Docs_Inspected_ContainProjectMapRequiredComponentsAndMenuIdTable (no Project map section in docs/build.md)
+  FAIL on assertion (Polish, GREEN only after T055/T057): Docs_Inspected_ContainOwnershipRuleAndEvidenceFiles
+Native StubCommandTests/SessionCoordinatorTests were RED placeholders from T015 (see red-baseline.md).

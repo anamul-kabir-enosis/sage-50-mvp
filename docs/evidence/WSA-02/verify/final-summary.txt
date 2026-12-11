@@ -1,0 +1,9 @@
+build-debug exit=0
+build-release exit=0
+outputs-debug exit=0
+outputs-release exit=0
+tests-debug-all exit=0
+tests-feature exit=0
+ui exit=0
+pester-full exit=0
+DONE

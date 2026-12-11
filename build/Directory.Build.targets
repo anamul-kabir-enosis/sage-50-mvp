@@ -1,0 +1,3 @@
+<Project>
+  <!-- Shared targets. Package lock files are written by restore (RestorePackagesWithLockFile) and checked in. -->
+</Project>

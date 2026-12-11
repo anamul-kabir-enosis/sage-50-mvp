@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="nunit_schema_2.5.xsd" name="Pester" total="32" errors="0" failures="0" not-run="0" inconclusive="0" ignored="0" skipped="0" invalid="0" date="2026-12-11" time="19:46:44">
+  <environment os-version="10.0.26300" cwd="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution" nunit-version="2.5.8.0" machine-name="ANAMUL" clr-version="11.0.1" user="anamu" platform="Microsoft Windows 11 Pro|C:\WINDOWS|\Device\Harddisk0\Partition3" user-domain="ANAMUL" />
+  <culture-info current-culture="en-US" current-uiculture="en-US" />
+  <test-suite type="TestFixture" name="Pester" executed="True" result="Success" success="True" time="246.1938" asserts="0" description="Pester">
+    <results>
+      <test-suite type="TestFixture" name="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildCommand.Tests.ps1" executed="True" result="Success" success="True" time="99.4953" asserts="0" description="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildCommand.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Build command" executed="True" result="Success" success="True" time="3.8894" asserts="0" description="Build command">
+            <results>
+              <test-case description="Preflight_MissingComponent_NamesComponentAndExitsWithCode2" name="Build command.Preflight_MissingComponent_NamesComponentAndExitsWithCode2" time="0.7922" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_InvalidConfigurationOrPlatformParameter_IsRejected" name="Build command.Build_InvalidConfigurationOrPlatformParameter_IsRejected" time="3.0502" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Build command with real builds" executed="True" result="Success" success="True" time="99.0324" asserts="0" description="Build command with real builds">
+            <results>
+              <test-case description="Build_TestSwitch_RunsUnitTestsAndExcludesIntegration" name="Build command with real builds.Build_TestSwitch_RunsUnitTestsAndExcludesIntegration" time="32.6226" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass" name="Build command with real builds.Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass" time="33.1786" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_TestSwitchWithFailingTest_ExitsNonZero" name="Build command with real builds.Build_TestSwitchWithFailingTest_ExitsNonZero" time="15.3211" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Restore_LockedModeCleanTree_Succeeds" name="Build command with real builds.Restore_LockedModeCleanTree_Succeeds" time="14.0006" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Lock file drift" executed="True" result="Success" success="True" time="99.0794" asserts="0" description="Lock file drift">
+            <results>
+              <test-case description="Restore_LockFileDrift_FailsNamingTheOutOfDateLockFile" name="Lock file drift.Restore_LockFileDrift_FailsNamingTheOutOfDateLockFile" time="0.0187" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Restore_NoDrift_ReturnsNoMessage" name="Lock file drift.Restore_NoDrift_ReturnsNoMessage" time="0.0118" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildOutputs.Tests.ps1" executed="True" result="Success" success="True" time="145.9402" asserts="0" description="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildOutputs.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Build outputs" executed="True" result="Success" success="True" time="13.3476" asserts="0" description="Build outputs">
+            <results>
+              <test-case description="ManagedAssembliesAndExes_Inspected_AllReportX86MachineType" name="Build outputs.ManagedAssembliesAndExes_Inspected_AllReportX86MachineType" time="13.345" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Binary inspection" executed="True" result="Success" success="True" time="36.9066" asserts="0" description="Binary inspection">
+            <results>
+              <test-case description="ReleaseNativeDlls_Inspected_AllReportX86MachineType" name="Binary inspection.ReleaseNativeDlls_Inspected_AllReportX86MachineType" time="0.0191" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="ReleaseLauncherAndBridge_Inspected_LauncherRequires32BitAndBridgeIsX86MixedMode" name="Binary inspection.ReleaseLauncherAndBridge_Inspected_LauncherRequires32BitAndBridgeIsX86MixedMode" time="0.0445" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="BothConfigurations_Listed_EveryExeAndDllHasPdbExceptHeaderOnlyCommon" name="Binary inspection.BothConfigurations_Listed_EveryExeAndDllHasPdbExceptHeaderOnlyCommon" time="0.0128" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="ShellDll_ExportTableRead_ReleaseHasNoTestHostDebugHasIt" name="Binary inspection.ShellDll_ExportTableRead_ReleaseHasNoTestHostDebugHasIt" time="0.009" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Clean builds" executed="True" result="Success" success="True" time="132.1931" asserts="0" description="Clean builds">
+            <results>
+              <test-case description="Build_DebugClean_ProducesLauncherAndEveryProjectBinaryWithNoManagedWarnings" name="Clean builds.Build_DebugClean_ProducesLauncherAndEveryProjectBinaryWithNoManagedWarnings" time="29.2955" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_ReleaseClean_ProducesLauncherAndEveryProjectBinary" name="Clean builds.Build_ReleaseClean_ProducesLauncherAndEveryProjectBinary" time="28.4695" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_RepeatedWithoutClean_SucceedsWithSameOutputSet" name="Clean builds.Build_RepeatedWithoutClean_SucceedsWithSameOutputSet" time="25.1937" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_Completed_WritesEveryBinaryAndLibToOutConfiguration" name="Clean builds.Build_Completed_WritesEveryBinaryAndLibToOutConfiguration" time="12.2932" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Launcher run" executed="True" result="Success" success="True" time="145.8614" asserts="0" description="Launcher run">
+            <results>
+              <test-case description="ReleaseLauncher_Run_ExitsZeroWithEmptyStderr" name="Launcher run.ReleaseLauncher_Run_ExitsZeroWithEmptyStderr" time="13.663" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\Solution.Tests.ps1" executed="True" result="Success" success="True" time="0.7584" asserts="0" description="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\Solution.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Solution structure" executed="True" result="Success" success="True" time="0.3255" asserts="0" description="Solution structure">
+            <results>
+              <test-case description="Solution_Loaded_ContainsExactly16ProjectsWithTheContractReferences" name="Solution structure.Solution_Loaded_ContainsExactly16ProjectsWithTheContractReferences" time="0.1093" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Projects_Inspected_UseV142Net48AndMsBuildOnly" name="Solution structure.Projects_Inspected_UseV142Net48AndMsBuildOnly" time="0.0413" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged" name="Solution structure.Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged" time="0.1222" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Solution_Opened_OffersOnlyDebugAndReleaseX86WithWin32AndX86Mappings" name="Solution structure.Solution_Opened_OffersOnlyDebugAndReleaseX86WithWin32AndX86Mappings" time="0.0433" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Shared build properties" executed="True" result="Success" success="True" time="0.4555" asserts="0" description="Shared build properties">
+            <results>
+              <test-case description="NativeProjects_Configured_CompileAtWarningLevel4AndManagedTreatWarningsAsErrors" name="Shared build properties.NativeProjects_Configured_CompileAtWarningLevel4AndManagedTreatWarningsAsErrors" time="0.0766" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Packages_Referenced_PinnedInVersionsPropsWithOneLockFilePerManagedProject" name="Shared build properties.Packages_Referenced_PinnedInVersionsPropsWithOneLockFilePerManagedProject" time="0.0483" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Launcher entry point" executed="True" result="Success" success="True" time="0.4711" asserts="0" description="Launcher entry point">
+            <results>
+              <test-case description="Launcher_MainMethod_HasStaThreadAttribute" name="Launcher entry point.Launcher_MainMethod_HasStaThreadAttribute" time="0.0118" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="CI workflow" executed="True" result="Success" success="True" time="0.5223" asserts="0" description="CI workflow">
+            <results>
+              <test-case description="Workflow_PullRequest_BuildsDebugAndReleaseAndUploadsLauncherAndPdbs" name="CI workflow.Workflow_PullRequest_BuildsDebugAndReleaseAndUploadsLauncherAndPdbs" time="0.0103" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Workflow_MissingComponents_AreInstalledBeforeBuildAndCheckResultIsRecordedInAdr" name="CI workflow.Workflow_MissingComponents_AreInstalledBeforeBuildAndCheckResultIsRecordedInAdr" time="0.0335" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Shell and task resources" executed="True" result="Success" success="True" time="0.5834" asserts="0" description="Shell and task resources">
+            <results>
+              <test-case description="ResourceScripts_Inspected_PerFeatureRc2FilesExistAreEmptyAndIncludedByTheirRc" name="Shell and task resources.ResourceScripts_Inspected_PerFeatureRc2FilesExistAreEmptyAndIncludedByTheirRc" time="0.025" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="MenuAndHandlerSources_Scanned_ContainNoNumericLiteralCommandIds" name="Shell and task resources.MenuAndHandlerSources_Scanned_ContainNoNumericLiteralCommandIds" time="0.0156" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="StubSources_Listed_AllElevenStubFilesExist" name="Shell and task resources.StubSources_Listed_AllElevenStubFilesExist" time="0.0144" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Documentation" executed="True" result="Success" success="True" time="0.6393" asserts="0" description="Documentation">
+            <results>
+              <test-case description="Docs_Inspected_ContainProjectMapRequiredComponentsAndMenuIdTable" name="Documentation.Docs_Inspected_ContainProjectMapRequiredComponentsAndMenuIdTable" time="0.0406" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Docs_Inspected_ContainOwnershipRuleAndEvidenceFiles" name="Documentation.Docs_Inspected_ContainOwnershipRuleAndEvidenceFiles" time="0.0109" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+    </results>
+  </test-suite>
+</test-results>

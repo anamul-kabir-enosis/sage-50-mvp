@@ -1,0 +1,36 @@
+[95mPester v6.2.0[0m
+[95m
+[95mRunning tests from 3 files.[0m
+[95m
+[95mRunning tests from 'C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildOutputs.Tests.ps1'[0m
+[92mDescribing Build outputs[0m
+[91m  [-] ManagedAssembliesAndExes_Inspected_AllReportX86MachineType[0m[90m 11.64s[0m
+[91m   Expected the actual value to be greater than or equal to 7, because every managed EXE, DLL and the bridge must be inspected, but got 0.
+[91m   at $managed.Count | Should -BeGreaterOrEqual 7 -Because 'every managed EXE, DLL and the bridge must be inspected', C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildOutputs.Tests.ps1:18[0m
+[0m
+[92mDescribing Binary inspection[0m
+[91m  [-] ReleaseNativeDlls_Inspected_AllReportX86MachineType[0m[90m 56ms[0m
+[91m   Expected 'Workshop.Posting.dll' to be found in collection @($null), because Workshop.Posting.dll must be inspected as a native DLL, but it was not found.
+[91m   at $native.Name | Should -Contain $name -Because "$name must be inspected as a native DLL", C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildOutputs.Tests.ps1:36[0m
+[91m  [-] ReleaseLauncherAndBridge_Inspected_LauncherRequires32BitAndBridgeIsX86MixedMode[0m[90m 18ms[0m
+[91m   Expected 1, because the launcher must be inspected, but got 0.
+[91m   at $launcher.Count | Should -Be 1 -Because 'the launcher must be inspected', C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildOutputs.Tests.ps1:43[0m
+[91m  [-] BothConfigurations_Listed_EveryExeAndDllHasPdbExceptHeaderOnlyCommon[0m[90m 17ms[0m
+[91m   Expected the actual value to be greater than 0, because the Debug outputs must be inspected, but got 0.
+[91m   at $set.Items.Count | Should -BeGreaterThan 0 -Because "the $($set.Name) outputs must be inspected", C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildOutputs.Tests.ps1:56[0m
+[95mFilter 'Tag' set to ('US2').[0m
+[95mFilters selected 5 tests to run.[0m
+[95m
+[95mRunning tests from 'C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\Solution.Tests.ps1'[0m
+[92mDescribing Solution structure[0m
+[91m  [-] Solution_Opened_OffersOnlyDebugAndReleaseX86WithWin32AndX86Mappings[0m[90m 33ms[0m
+[91m   Expected strings to be the same, but they were different.
+[91m   Expected length: 21
+[91m   Actual length:   73
+[91m   Strings differ at index 6.
+[91m   Expected: 'Debug|x86;Release|x86'
+[91m   But was:  'Debug|Any CPU;Debug|x64;Debug|x86;Release|Any CPU;Release|x64;Release|x86'
+[91m              ------^
+[91m   at ($solutionConfigs | Sort-Object) -join ';' | Should -Be 'Debug|x86;Release|x86', C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\Solution.Tests.ps1:104[0m
+[97mTests completed in 33.94s[0m
+[97mTests Passed: 0, [0m[91mFailed: 5, [0m[90mSkipped: 0, [0m[90mInconclusive: 0, [0m[37mNotRun: 14[0m

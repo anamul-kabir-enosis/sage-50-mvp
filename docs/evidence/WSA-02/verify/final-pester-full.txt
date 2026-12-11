@@ -1,0 +1,66 @@
+Pester v6.2.0
+
+Running tests from 3 files.
+
+Running tests from 'C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildCommand.Tests.ps1'
+Describing Build command
+  [+] Preflight_MissingComponent_NamesComponentAndExitsWithCode2 775ms
+  [+] Build_InvalidConfigurationOrPlatformParameter_IsRejected 3.05s
+
+Describing Build command with real builds
+  [+] Build_TestSwitch_RunsUnitTestsAndExcludesIntegration 32.62s
+  [+] Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass 33.17s
+  [+] Build_TestSwitchWithFailingTest_ExitsNonZero 15.32s
+  [+] Restore_LockedModeCleanTree_Succeeds 14s
+
+Describing Lock file drift
+  [+] Restore_LockFileDrift_FailsNamingTheOutOfDateLockFile 17ms
+  [+] Restore_NoDrift_ReturnsNoMessage 10ms
+
+Running tests from 'C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\BuildOutputs.Tests.ps1'
+Describing Build outputs
+  [+] ManagedAssembliesAndExes_Inspected_AllReportX86MachineType 13.34s
+
+Describing Binary inspection
+  [+] ReleaseNativeDlls_Inspected_AllReportX86MachineType 17ms
+  [+] ReleaseLauncherAndBridge_Inspected_LauncherRequires32BitAndBridgeIsX86MixedMode 16ms
+  [+] BothConfigurations_Listed_EveryExeAndDllHasPdbExceptHeaderOnlyCommon 11ms
+  [+] ShellDll_ExportTableRead_ReleaseHasNoTestHostDebugHasIt 8ms
+
+Describing Clean builds
+  [+] Build_DebugClean_ProducesLauncherAndEveryProjectBinaryWithNoManagedWarnings 29.29s
+  [+] Build_ReleaseClean_ProducesLauncherAndEveryProjectBinary 28.46s
+  [+] Build_RepeatedWithoutClean_SucceedsWithSameOutputSet 25.19s
+  [+] Build_Completed_WritesEveryBinaryAndLibToOutConfiguration 12.28s
+
+Describing Launcher run
+  [+] ReleaseLauncher_Run_ExitsZeroWithEmptyStderr 13.66s
+
+Running tests from 'C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\build\tests\Solution.Tests.ps1'
+Describing Solution structure
+  [+] Solution_Loaded_ContainsExactly16ProjectsWithTheContractReferences 101ms
+  [+] Projects_Inspected_UseV142Net48AndMsBuildOnly 39ms
+  [+] Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged 120ms
+  [+] Solution_Opened_OffersOnlyDebugAndReleaseX86WithWin32AndX86Mappings 41ms
+
+Describing Shared build properties
+  [+] NativeProjects_Configured_CompileAtWarningLevel4AndManagedTreatWarningsAsErrors 74ms
+  [+] Packages_Referenced_PinnedInVersionsPropsWithOneLockFilePerManagedProject 46ms
+
+Describing Launcher entry point
+  [+] Launcher_MainMethod_HasStaThreadAttribute 10ms
+
+Describing CI workflow
+  [+] Workflow_PullRequest_BuildsDebugAndReleaseAndUploadsLauncherAndPdbs 8ms
+  [+] Workflow_MissingComponents_AreInstalledBeforeBuildAndCheckResultIsRecordedInAdr 31ms
+
+Describing Shell and task resources
+  [+] ResourceScripts_Inspected_PerFeatureRc2FilesExistAreEmptyAndIncludedByTheirRc 22ms
+  [+] MenuAndHandlerSources_Scanned_ContainNoNumericLiteralCommandIds 13ms
+  [+] StubSources_Listed_AllElevenStubFilesExist 13ms
+
+Describing Documentation
+  [+] Docs_Inspected_ContainProjectMapRequiredComponentsAndMenuIdTable 36ms
+  [+] Docs_Inspected_ContainOwnershipRuleAndEvidenceFiles 9ms
+Tests completed in 246.19s
+Tests Passed: 32, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0

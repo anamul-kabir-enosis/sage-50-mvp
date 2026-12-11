@@ -1,0 +1,11 @@
+{
+  "components": [
+    { "id": "Microsoft.VisualStudio.Component.VC.14.29.16.11.x86.x64", "name": "MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.29-16.11)" },
+    { "id": "Microsoft.VisualStudio.Component.VC.14.29.16.11.MFC", "name": "C++ MFC for v142 build tools (x86 and x64)" },
+    { "id": "Microsoft.VisualStudio.Component.VC.14.29.16.11.CLI.Support", "name": "C++/CLI support for v142 build tools (14.29-16.11)", "probe": "VC/Tools/MSVC/14.29.*/lib/x86/msvcmrt.lib" },
+    { "id": "Microsoft.VisualStudio.Component.Windows11SDK.22621", "name": "Windows 11 SDK (10.0.22621.0)" },
+    { "id": "Microsoft.Net.Component.4.8.TargetingPack", "name": ".NET Framework 4.8 targeting pack" },
+    { "id": "Microsoft.NetCore.Component.SDK", "name": ".NET SDK (MSBuild SDK resolver and NuGet restore)" },
+    { "id": "Microsoft.VisualStudio.Component.TestTools.BuildTools", "name": "Test tools (vstest.console.exe)" }
+  ]
+}

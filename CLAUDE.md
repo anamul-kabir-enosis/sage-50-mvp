@@ -72,6 +72,7 @@ On conflict, `.agent/constitution.md` wins.
 - A ticket edits only the paths that its GitHub issue lists as owned (*File ownership* → **Owns**). Every other path is read-only to it. Details: [.agent/rules/file-ownership.md](.agent/rules/file-ownership.md).
 - A ticket that needs a change to a path it does not own does not edit that path. It opens a `contract-change` issue that names the owning ticket, the file and the change, then stubs the change behind an adapter inside its owned paths or stops.
 - WSA-01 owns `CLAUDE.md`. A later ticket appends only under its own `### WSA-nn` heading in *Ticket-specific additions*, and its issue lists `CLAUDE.md` (block `### WSA-nn`) as an append-only owned path.
+- A ticket may add source files to a project it owns; a new project or a project reference needs a `contract-change` issue.
 - The setup line "Edit only the files under `.agent/`" means: edit the convention sources under `.agent/`, never the `.claude/` links into them. It does not forbid a ticket's owned product files.
 
 ## Originality

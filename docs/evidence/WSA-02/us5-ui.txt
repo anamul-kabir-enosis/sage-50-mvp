@@ -1,0 +1,7 @@
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-02-multi-project-x86-solution\out\Debug\Workshop.Acceptance.dll
+  Passed ShellMenu_SessionNotReady_DisablesEveryCommandExceptExit [2 s]
+  Passed ShellMenu_TopLevelMenusOpened_ListEveryMvpCommand [1 s]
+Test Run Successful.
+Total tests: 2
+     Passed: 2
+ Total time: 9.7066 Seconds

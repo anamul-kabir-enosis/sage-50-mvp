@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "dependencies": {
+    ".NETFramework,Version=v4.8": {
+      "workshop.bridge": {
+        "type": "Project",
+        "dependencies": {
+          "Workshop.ComServices": "[1.0.0, )",
+          "Workshop.Common": "[1.0.0, )",
+          "Workshop.Contracts": "[1.0.0, )",
+          "Workshop.Core": "[1.0.0, )",
+          "Workshop.Data": "[1.0.0, )",
+          "Workshop.UI": "[1.0.0, )"
+        }
+      },
+      "workshop.common": {
+        "type": "Project"
+      },
+      "workshop.comservices": {
+        "type": "Project",
+        "dependencies": {
+          "Workshop.Contracts": "[1.0.0, )"
+        }
+      },
+      "workshop.contracts": {
+        "type": "Project"
+      },
+      "workshop.core": {
+        "type": "Project",
+        "dependencies": {
+          "Workshop.Contracts": "[1.0.0, )"
+        }
+      },
+      "workshop.data": {
+        "type": "Project",
+        "dependencies": {
+          "Workshop.Contracts": "[1.0.0, )",
+          "Workshop.Core": "[1.0.0, )"
+        }
+      },
+      "workshop.ui": {
+        "type": "Project",
+        "dependencies": {
+          "Workshop.Contracts": "[1.0.0, )",
+          "Workshop.Core": "[1.0.0, )"
+        }
+      }
+    },
+    ".NETFramework,Version=v4.8/win-x86": {}
+  }
+}
