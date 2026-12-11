@@ -18,4 +18,12 @@
 
 #define ID_LISTS_SALES_INVOICES       140
 
+// Diagnostics menu (Debug only, WSA-03).
+#define ID_DIAG_HELLO                 150
+#define ID_DIAG_INJECT_ERROR          151
+#define ID_DIAG_INJECT_NATIVE_EXCEPTION 152
+#define ID_DIAG_SELFTEST              153
+
 #define IDS_NOT_AVAILABLE_YET         200
+
+// 210-219 reserved for IDS_DIAG_* strings (WSA-03).
