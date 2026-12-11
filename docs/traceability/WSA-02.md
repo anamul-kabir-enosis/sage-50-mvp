@@ -30,9 +30,9 @@ Evidence files are under docs/evidence/WSA-02/.
 | FR-006, SC-003 | US2-AC4 | `build/tests/BuildOutputs.Tests.ps1` `BothConfigurations_Listed_EveryExeAndDllHasPdbExceptHeaderOnlyCommon` | `final-outputs-debug.txt`, `final-outputs-release.txt` |
 | FR-002, SC-002 | US2-AC5 | `build/tests/BuildOutputs.Tests.ps1` `ManagedAssembliesAndExes_Inspected_AllReportX86MachineType` | `final-outputs-debug.txt` |
 | FR-018, SC-006 | US3-AC1 | `build/tests/BuildOutputs.Tests.ps1` `ReleaseLauncher_Run_ExitsZeroWithEmptyStderr`; `Solution.Tests.ps1` `Launcher_MainMethod_HasStaThreadAttribute` | `us3-verify.md`, `final-pester-full.txt` |
-| FR-015, SC-005 | US4-AC1 | `build/tests/Solution.Tests.ps1` `Workflow_PullRequest_BuildsDebugAndReleaseAndUploadsLauncherAndPdbs` (workflow structure only) | `us4-verify.md`, `final-pester-full.txt`; CI run URL pending (T043) |
+| FR-015, SC-005 | US4-AC1 | Dropped by operator decision: local build is the verification | `ci-dropped.md` |
 | FR-007 | US4-AC2 | `build/tests/BuildCommand.Tests.ps1` `Restore_LockFileDrift_FailsNamingTheOutOfDateLockFile`, `Restore_NoDrift_ReturnsNoMessage` | `us4-verify.md`, `final-pester-full.txt` |
-| FR-016 | US4-AC3 | `build/tests/Solution.Tests.ps1` `Workflow_MissingComponents_AreInstalledBeforeBuildAndCheckResultIsRecordedInAdr`; `docs/decisions/ADR-0002-ci-runner.md` | `us4-verify.md`, `final-pester-full.txt` |
+| FR-016 | US4-AC3 | Dropped by operator decision: local build is the verification | `ci-dropped.md` |
 | FR-011 | US5-AC1 | `tests/managed/Workshop.Acceptance/Shell/ShellMenuTests.cs` `ShellMenu_TopLevelMenusOpened_ListEveryMvpCommand` (FlaUI, UI lock) | `final-ui.txt`, `us5-ui.txt`, `ui/ui-20261211-140331/summary.md` |
 | FR-011 | US5-AC2 | `ShellMenuTests.cs` `ShellMenu_SessionNotReady_DisablesEveryCommandExceptExit` (FlaUI, UI lock); `SessionCoordinatorTests` `IsReady_StubSession_ReturnsFalse` | `final-ui.txt`, `final-tests-debug.txt`, `ui/ui-20261211-140331/summary.md` |
 | FR-011, FR-012 | US5-AC3 | `tests/native/Workshop.Native.Tests/Shell/StubCommandTests.cpp` `NotAvailableYet_EveryStubHandlerInvokedDirectly_ShowsMessageOnce`, `StubHandler_Invoked_LeavesSessionStateUnchanged` | `final-tests-debug.txt` |
@@ -50,4 +50,4 @@ Evidence files are under docs/evidence/WSA-02/.
 
 | Requirement | Scenario | Manual evidence |
 | --- | --- | --- |
-| FR-015, FR-019, SC-005 | US4-AC1 CI run on a pull request is green and its artifacts hold the Release launcher and PDBs | Pending: T043 (push and CI run) is not done and nothing has been pushed, so no CI run URL exists. Recorded in `docs/evidence/WSA-02/operator-actions.md`. |
+| FR-015, FR-019, SC-005 | US4-AC1 CI run on a pull request is green and its artifacts hold the Release launcher and PDBs | Dropped by operator decision: local build is the verification (no CI run URL). See `docs/evidence/WSA-02/ci-dropped.md`. |

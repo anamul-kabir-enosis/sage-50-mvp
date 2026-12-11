@@ -4,7 +4,7 @@ Workshop.sln builds for x86 only (`Debug|x86`, `Release|x86`) with MSBuild and t
 
 ## Prerequisites
 
-The single list of required Visual Studio components is `build/required-components.json`. `build/build.ps1` checks every id with `vswhere` before MSBuild runs; the CI workflow reads the same file.
+The single list of required Visual Studio components is `build/required-components.json`. `build/build.ps1` checks every id with `vswhere` before MSBuild runs. There is no hosted CI for WSA-02 (ADR-0002); the build is verified locally.
 
 | Component id | Purpose |
 | --- | --- |
@@ -44,7 +44,7 @@ pwsh -File build/tests/Invoke-BuildTests.ps1                    # everything, in
 | 1 | Build, restore or test failure |
 | 2 | A required component or tool is missing. The message is `Missing Visual Studio component: <id> (<name>). Install it with the Visual Studio Installer, see docs/build.md.` |
 
-Restore uses locked mode when `CI` is set (`RestoreLockedMode`); the nine `packages.lock.json` files are committed. Package versions are pinned in `build/versions.props`. The C++/CLI component is checked by a file probe (`msvcmrt.lib` under the v142 tools) when `vswhere` cannot resolve its id.
+Restore uses locked mode when the `CI` environment variable is set (`RestoreLockedMode`); the nine `packages.lock.json` files are committed. Package versions are pinned in `build/versions.props`. The C++/CLI component is checked by a file probe (`msvcmrt.lib` under the v142 tools) when `vswhere` cannot resolve its id.
 
 ## Project map
 

@@ -212,58 +212,6 @@ Describe 'Launcher entry point' {
     }
 }
 
-Describe 'CI workflow' {
-    BeforeAll {
-        $script:WorkflowText = Get-Content -LiteralPath (Join-Path $script:RepoRoot '.github' 'workflows' 'build.yml') -Raw
-        $script:AdrPath = Join-Path $script:RepoRoot 'docs' 'decisions' 'ADR-0002-ci-runner.md'
-    }
-
-    It 'Workflow_PullRequest_BuildsDebugAndReleaseAndUploadsLauncherAndPdbs' -Tag 'US4', 'US4-AC1', 'FR-015' {
-        $text = $script:WorkflowText
-        $text | Should -Match '(?m)^on:\s*\r?\n\s+pull_request:' -Because 'pull requests trigger the build'
-        $text | Should -Match 'runs-on:\s*windows-' -Because 'the build needs a Windows runner'
-        $text | Should -Match 'configuration:\s*\[\s*Debug\s*,\s*Release\s*\]' -Because 'both configurations build'
-        $text | Should -Match 'RestoreLockedMode:\s*.?true.?' -Because 'CI restores in locked mode (FR-007)'
-        $text | Should -Match 'build/build\.ps1\s+-Configuration\s+\$\{\{\s*matrix\.configuration\s*\}\}.*-Test' -Because 'each job builds and tests through build.ps1'
-        $text | Should -Match 'upload-artifact' -Because 'the run publishes artifacts'
-        $text | Should -Match 'Workshop\.Launcher\.exe' -Because 'the launcher executable is uploaded'
-        $text | Should -Match '\*\.pdb' -Because 'PDBs are uploaded'
-    }
-
-    It 'Workflow_EnvBlocks_HaveNoDuplicateKeys' -Tag 'US4', 'FR-015' {
-        $keys = $null
-        foreach ($line in ($script:WorkflowText -split '\r?\n')) {
-            if ($line -match '^(?<indent>\s*)env:\s*$') {
-                $keys = @{}
-                $envIndent = $Matches['indent'].Length
-            }
-            elseif ($null -ne $keys -and $line -match '^(?<indent>\s+)(?<key>[A-Za-z_][\w-]*):' -and $Matches['indent'].Length -gt $envIndent) {
-                $keys.ContainsKey($Matches['key']) | Should -BeFalse -Because "env key '$($Matches['key'])' must not repeat"
-                $keys[$Matches['key']] = $true
-            }
-            else { $keys = $null }
-        }
-    }
-
-    It 'Workflow_MissingComponents_AreInstalledBeforeBuildAndCheckResultIsRecordedInAdr' -Tag 'US4', 'US4-AC3', 'FR-016' {
-        $text = $script:WorkflowText
-        $check = $text.IndexOf('required-components.json')
-        $install = $text.IndexOf('vs_installer')
-        $build = $text.IndexOf('build/build.ps1')
-        $check | Should -BeGreaterThan -1 -Because 'the workflow checks the component list'
-        $install | Should -BeGreaterThan -1 -Because 'the workflow installs missing components'
-        $check | Should -BeLessThan $build -Because 'the check runs before the build'
-        $install | Should -BeLessThan $build -Because 'the install runs before the build'
-
-        $adr = Get-Content -LiteralPath $script:AdrPath -Raw
-        $adr | Should -Match '(?m)^##\s+Component check result' -Because 'the ADR has a check-result section'
-        $section = [regex]::Match($adr, '(?ms)^##\s+Component check result\s*(?<body>.*?)(?=^##\s|\z)').Groups['body'].Value.Trim()
-        $section.Length | Should -BeGreaterThan 0 -Because 'the section is not empty'
-        $section | Should -Match 'pending first run|https://github\.com/\S+/actions/runs/\d+' -Because 'it holds the marker or the recorded run'
-        $adr | Should -Match 'self-hosted' -Because 'the ADR states the self-hosted fallback'
-    }
-}
-
 Describe 'Shell and task resources' {
     It 'ResourceScripts_Inspected_PerFeatureRc2FilesExistAreEmptyAndIncludedByTheirRc' -Tag 'US5', 'US5-AC5', 'FR-013' {
         $cases = @(
@@ -318,7 +266,7 @@ Describe 'Documentation' {
         }
 
         $adr = Join-Path $script:RepoRoot 'docs' 'decisions' 'ADR-0002-ci-runner.md'
-        Test-Path -LiteralPath $adr | Should -BeTrue -Because 'the CI runner decision is recorded (FR-016)'
+        Test-Path -LiteralPath $adr | Should -BeTrue -Because 'the no-hosted-CI decision is recorded (FR-016)'
 
         $testing = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'docs' 'testing.md') -Raw
         $ids = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'res' 'ids_shell.h')
