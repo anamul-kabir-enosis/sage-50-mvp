@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 
 namespace Workshop.Launcher
 {
     internal static class Program
     {
         [STAThread]
-        internal static int Main()
+        internal static int Main(string[] args)
         {
-            return 0;
+            return Workshop.Bridge.BridgeHost.Run(args);
         }
     }
 }

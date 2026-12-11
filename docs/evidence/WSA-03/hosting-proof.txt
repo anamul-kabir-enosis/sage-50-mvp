@@ -1,0 +1,33 @@
+WSA-03 hosting spike (T004) - Debug|x86, built with build/build.ps1, launched 2026-12-11T18:15:07Z
+Method: temporary instrumentation in ShellApp::OnIdle (removed after the run) walks the stack with StackWalk64 once the main window is visible; Program.Main logs apartment state. Debug CRT/MFC redist x86 dirs were put on PATH for the run (not in repo).
+Result: PASS (primary model, no fallback needed). Process exit code 0 after WM_CLOSE; MFC loop ended via PostQuitMessage in MainFrame::OnDestroy (quitOnClose=true; MFC does not post quit itself in a DLL context).
+
+== managed side ==
+Main apartment=STA managed thread id=1
+
+== native stack at first idle (innermost first); MFC internals have no symbols: #00/#01 are mfc140ud CWinThread::Run/OnIdle path ==
+thread id=11648, MainWnd thread id=11648, process=1572
+#00 mfc140ud!<managed or unresolved> 616F66DB
+#01 mfc140ud!<managed or unresolved> 6154FE37
+#02 Workshop.Shell!WsShell_Run+0x103
+#03 Workshop.Bridge!`anonymous namespace'::RunShellOnCallerThread+0x1ac
+#04 !<managed or unresolved> 09A82148
+#05 !<managed or unresolved> 09A82090
+#06 !<managed or unresolved> 09A82037
+#07 clr!<managed or unresolved> 72742536
+#08 clr!<managed or unresolved> 7274E4D9
+#09 clr!<managed or unresolved> 7274F1A7
+#10 clr!CorExeMain+0xf6a7
+#11 clr!PreBindAssemblyEx+0xfbc1
+#12 clr!PreBindAssemblyEx+0xfa36
+#13 clr!PreBindAssemblyEx+0xfe44
+#14 clr!PreBindAssemblyEx+0xfd8a
+#15 clr!CorExeMain+0x1c
+#16 mscoreei!CorExeMain+0x5e
+#17 MSCOREE!DllUnregisterServer+0x14e
+#18 MSCOREE!CorExeMain+0x8
+#19 KERNEL32!timeGetTime+0x7d4c
+#20 !<managed or unresolved> 02CFF890
+#21 ntdll!fltused+0x7f998
+
+Reading: Main (managed, STA, thread id equal to native id in line 1) -> BridgeHost::Run -> RunShellOnCallerThread (Workshop.Bridge) -> WsShell_Run (Workshop.Shell) -> mfc140ud CWinThread::Run, all on one thread; the main window's owner thread id equals that thread id.
