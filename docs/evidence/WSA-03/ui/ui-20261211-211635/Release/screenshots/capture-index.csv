@@ -1,0 +1,4 @@
+pid,start_utc,last_seen_utc,args,titles,file
+17196,2026-12-11T21:20:49.8664935Z,2026-12-11T21:20:50.5438420Z,"C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Release\Workshop.Launcher.exe","Workshop Accounting — No company | ",launcher-pid17196.png
+5212,2026-12-11T21:20:51.0659454Z,2026-12-11T21:20:53.0793310Z,"C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Release\Workshop.Launcher.exe --diagnostics-selftest","Workshop Accounting — No company | ",launcher-pid5212.png
+3800,2026-12-11T21:20:53.5141817Z,,"C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Release\Workshop.Launcher.exe",,(no window captured)

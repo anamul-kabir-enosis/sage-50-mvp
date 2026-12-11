@@ -87,6 +87,10 @@ Evidence files are under docs/evidence/WSA-03/. Pending spec ids US3-AC6, US2-AC
 | Pending spec ids US3-AC6, US2-AC10, US2-AC11 and deltas D-1..D-7 | Exist only in `plan.md`; the signed-off spec does not carry them. |
 | Ownership | `owned-paths-check.txt`: no violations (operator extended `owned_paths` to the three test folders). Contract changes CC-1..CC-5 (#25-#29) delivered. |
 
+## UI evidence (ui-20261211-211635)
+
+Debug 24 of 24 and Release 3 of 3 UI tests passed under the UI lock. Per scenario: test, result and screenshot are in [summary.md](../evidence/WSA-03/ui/ui-20261211-211635/summary.md). Screenshots: `docs/evidence/WSA-03/ui/ui-20261211-211635/Debug/screenshots/` and `docs/evidence/WSA-03/ui/ui-20261211-211635/Release/screenshots/` (named by test method; for example US1-AC1 `Shell_LaunchWithNoCompany_TitleIsNoCompany.png`, US2-AC1 `Hello_ChooseDiagnosticsHello_OpensModelessOwnedByMainFrame.png`, US2-AC3 `Hello_NativeCallbackControl_ShowsMainFrameOwnedMessageBox.png`, US2-AC5 Release `Release_InspectMenus_NoDiagnosticsCommand.png`). No screenshot for US1-AC3, US1-AC4, US1-AC9, US1-AC10 and Release `Release_WsaFaultsSet_IsIgnored` (reasons in summary.md).
+
 ## Final verification
 
 Final batch run on HEAD b0a303e (polish commit): the Debug feature filter under the UI lock passed (UI 24, managed unit 14, native unit 5; 0 failed; 0 build warnings) and the Release build had 0 warnings with `StartupRelease` 3 of 3 passed. Evidence: `final-verify-debug.txt`, `final-verify-release.txt`, `verify/final-verify-debug.log`, `verify/final-verify-release.log`. These runs cover every test row above, so the `us*-verify.txt` evidence for those rows is corroborated by the final logs (`verify/`). T073 stays not run (#33).
