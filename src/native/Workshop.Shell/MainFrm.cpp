@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "MainFrm.h"
 #include "CommandHandlers.h"
+#include "ShellCallbacks.h"
 #include "resource.h"
 
 namespace
@@ -18,6 +19,7 @@ public:
 }
 
 BEGIN_MESSAGE_MAP(MainFrame, CFrameWnd)
+    ON_WM_CLOSE()
     ON_WM_DESTROY()
     ON_COMMAND(ID_COMPANY_EXIT, &MainFrame::OnCompanyExit)
     ON_COMMAND_RANGE(ID_COMPANY_CREATE, ID_LISTS_SALES_INVOICES, &MainFrame::OnStubCommand)
@@ -32,13 +34,33 @@ MainFrame::MainFrame(bool quitOnClose)
 
 BOOL MainFrame::Open()
 {
-    if (!LoadFrame(IDR_MAINFRAME, WS_OVERLAPPEDWINDOW | FWS_ADDTOTITLE, nullptr, nullptr))
+    if (!LoadFrame(IDR_MAINFRAME, WS_OVERLAPPEDWINDOW, nullptr, nullptr))
     {
         return FALSE;
     }
+    SetWindowText(L"Workshop Accounting \u2014 No company");
+
+    static const UINT indicators[] = { ID_SEPARATOR };
+    if (!m_statusBar.Create(this, WS_CHILD | WS_VISIBLE | CBRS_BOTTOM, AFX_IDW_STATUS_BAR) ||
+        !m_statusBar.SetIndicators(indicators, 1))
+    {
+        return FALSE;
+    }
+    m_statusBar.SetPaneInfo(0, ID_SEPARATOR, SBPS_STRETCH, 0);
+    m_statusBar.SetPaneText(0, L"No company");
+    RecalcLayout();
+
     ShowWindow(SW_SHOW);
     UpdateWindow();
+    wsa::shell::LogLine(0, L"[trace] CP04 MainFrame::Open");
+    wsa::shell::LogLine(0, L"main-window-shown");
     return TRUE;
+}
+
+void MainFrame::OnClose()
+{
+    wsa::shell::LogLine(0, L"[trace] CP11 MainFrame::OnClose");
+    CFrameWnd::OnClose();
 }
 
 void MainFrame::OnDestroy()
@@ -96,4 +118,14 @@ int ShellRunFrame()
         ::DispatchMessage(&msg);
     }
     return static_cast<int>(msg.wParam);
+}
+
+void MainFrame::GetMessageString(UINT nID, CString& rMessage) const
+{
+    if (nID == AFX_IDS_IDLEMESSAGE)
+    {
+        rMessage = L"No company";
+        return;
+    }
+    CFrameWnd::GetMessageString(nID, rMessage);
 }

@@ -11,6 +11,8 @@ public:
 
 protected:
     afx_msg void OnDestroy();
+    afx_msg void OnClose();
+    void GetMessageString(UINT nID, CString& rMessage) const override;
     afx_msg void OnCompanyExit();
     afx_msg void OnStubCommand(UINT id);
     afx_msg void OnUpdateExit(CCmdUI* pCmdUI);
@@ -20,6 +22,7 @@ protected:
 
 private:
     wsa::shell::SessionCoordinator m_session;
+    CStatusBar m_statusBar;
     bool m_quitOnClose;
 };
 

@@ -1,0 +1,177 @@
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+Desktop UI lock busy; waiting...
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.94
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:11.04
+TestCaseFilter: TestCategory=UI&FullyQualifiedName~Startup&FullyQualifiedName!~StartupRelease
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 10 of 10 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Failed Launcher_LogFolderUnavailable_ReportsToDebugOutputAndStarts [1 s]
+  Error Message:
+     RED: wrong main window title
+  Expected string length 32 but was 19. Strings differ at index 19.
+  Expected: "Workshop Accounting — No company"
+  But was:  "Workshop Accounting"
+  ------------------------------^
+
+  Stack Trace:
+     at Workshop.Acceptance.Startup.LauncherFaultTests.Launcher_LogFolderUnavailable_ReportsToDebugOutputAndStarts() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\LauncherFaultTests.cs:line 38
+
+1)    at Workshop.Acceptance.Startup.LauncherFaultTests.Launcher_LogFolderUnavailable_ReportsToDebugOutputAndStarts() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\LauncherFaultTests.cs:line 38
+
+
+  Failed Launcher_ShellStartFailure_ExitsWithShellCode [15 s]
+  Error Message:
+   System.TimeoutException : Workshop.Launcher.exe did not exit within 00:00:15
+  Stack Trace:
+     at Workshop.Acceptance.Startup.LauncherSession.WaitForExitCode(TimeSpan timeout) in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\LauncherSession.cs:line 65
+   at Workshop.Acceptance.Startup.LauncherFaultTests.Launcher_ShellStartFailure_ExitsWithShellCode() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\LauncherFaultTests.cs:line 50
+
+  Failed Launcher_UnhandledErrorFault_LogsExceptionAndExitsNonZero [16 s]
+  Error Message:
+   System.TimeoutException : Workshop.Launcher.exe did not exit within 00:00:15
+  Stack Trace:
+     at Workshop.Acceptance.Startup.LauncherSession.WaitForExitCode(TimeSpan timeout) in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\LauncherSession.cs:line 65
+   at Workshop.Acceptance.Startup.LauncherFaultTests.Launcher_UnhandledErrorFault_LogsExceptionAndExitsNonZero() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\LauncherFaultTests.cs:line 22
+
+  Failed Launcher_Launch_LogsStaBeforeMainWindowShown [15 s]
+  Error Message:
+     RED: no main-window-shown line in the launcher log
+  Expected: True
+  But was:  False
+
+  Stack Trace:
+     at Workshop.Acceptance.Startup.LauncherLogTests.Launcher_Launch_LogsStaBeforeMainWindowShown() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\LauncherLogTests.cs:line 17
+
+1)    at Workshop.Acceptance.Startup.LauncherLogTests.Launcher_Launch_LogsStaBeforeMainWindowShown() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\LauncherLogTests.cs:line 17
+
+
+  Failed Launcher_UnknownArgument_LogsWarningAndKeepsRunning [852 ms]
+  Error Message:
+     RED: wrong main window title
+  Expected string length 32 but was 19. Strings differ at index 19.
+  Expected: "Workshop Accounting — No company"
+  But was:  "Workshop Accounting"
+  ------------------------------^
+
+  Stack Trace:
+     at Workshop.Acceptance.Startup.StartupArgumentsTests.Launcher_UnknownArgument_LogsWarningAndKeepsRunning() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\StartupArgumentsTests.cs:line 30
+
+1)    at Workshop.Acceptance.Startup.StartupArgumentsTests.Launcher_UnknownArgument_LogsWarningAndKeepsRunning() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\StartupArgumentsTests.cs:line 30
+
+
+  Failed Shell_CompanyArgument_TitleStillNoCompany [643 ms]
+  Error Message:
+     RED: wrong main window title
+  Expected string length 32 but was 19. Strings differ at index 19.
+  Expected: "Workshop Accounting — No company"
+  But was:  "Workshop Accounting"
+  ------------------------------^
+
+  Stack Trace:
+     at Workshop.Acceptance.Startup.StartupArgumentsTests.Shell_CompanyArgument_TitleStillNoCompany() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\StartupArgumentsTests.cs:line 18
+
+1)    at Workshop.Acceptance.Startup.StartupArgumentsTests.Shell_CompanyArgument_TitleStillNoCompany() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\StartupArgumentsTests.cs:line 18
+
+
+  Failed Shell_CloseMainWindow_LogsNoFirstChanceExceptions [10 s]
+  Error Message:
+     RED: no main-window-shown line in the launcher log
+  Expected: True
+  But was:  False
+
+  Stack Trace:
+     at Workshop.Acceptance.Startup.StartupShellTests.Shell_CloseMainWindow_LogsNoFirstChanceExceptions() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\StartupShellTests.cs:line 63
+
+1)    at Workshop.Acceptance.Startup.StartupShellTests.Shell_CloseMainWindow_LogsNoFirstChanceExceptions() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\StartupShellTests.cs:line 63
+
+
+  Passed Shell_CloseMainWindow_ProcessExitsWithCodeZero [518 ms]
+  Failed Shell_LaunchWithNoCompany_StatusBarShowsNoCompany [695 ms]
+  Error Message:
+     RED: status bar pane 0 does not show 'No company'
+  Expected: some item equal to "No company"
+  But was:  < "Workshop Accounting", "System", "System", "Minimize", "Maximize", "Close", "Application", "Company", "Maintain", "Tasks"... >
+
+  Stack Trace:
+     at Workshop.Acceptance.Startup.StartupShellTests.Shell_LaunchWithNoCompany_StatusBarShowsNoCompany() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\StartupShellTests.cs:line 38
+
+1)    at Workshop.Acceptance.Startup.StartupShellTests.Shell_LaunchWithNoCompany_StatusBarShowsNoCompany() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\StartupShellTests.cs:line 38
+
+
+NUnit Adapter 4.5.0.0: Test execution complete
+  Failed Shell_LaunchWithNoCompany_TitleIsNoCompany [612 ms]
+  Error Message:
+     RED: wrong main window title
+  Expected string length 32 but was 19. Strings differ at index 19.
+  Expected: "Workshop Accounting — No company"
+  But was:  "Workshop Accounting"
+  ------------------------------^
+
+  Stack Trace:
+     at Workshop.Acceptance.Startup.StartupShellTests.Shell_LaunchWithNoCompany_TitleIsNoCompany() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\StartupShellTests.cs:line 22
+
+1)    at Workshop.Acceptance.Startup.StartupShellTests.Shell_LaunchWithNoCompany_TitleIsNoCompany() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Acceptance\Startup\StartupShellTests.cs:line 22
+
+
+
+Total tests: 10
+Test Run Failed.
+     Passed: 1
+     Failed: 9
+ Total time: 1.1275 Minutes
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory=UI&FullyQualifiedName~Startup&FullyQualifiedName!~StartupRelease` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Core.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...

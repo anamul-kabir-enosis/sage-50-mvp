@@ -1,5 +1,7 @@
 ﻿#include "pch.h"
 #include "BridgeExports.h"
+#include "NativeCallbacks.h"
+#include <msclr/marshal_cppstd.h>
 
 // Kept unmanaged so the export is a plain native entry point, not an IJW thunk.
 #pragma managed(push, off)
@@ -20,12 +22,14 @@ struct ShellRunArgs
 {
     unsigned structSize;
     unsigned flags;
+    const WsStartInfo* startInfo;
 };
 
 typedef long (__cdecl* ShellRunFn)(const ShellRunArgs*);
 
 // Runs on the caller's STA thread; the shell owns the message loop until it returns.
-long RunShellOnCallerThread(int* exitCode)
+// Returns 0 when the shell ran (exitCode holds its code), otherwise the load failure.
+long RunShellOnCallerThread(const WsStartInfo* startInfo, int* exitCode)
 {
     HMODULE self = nullptr;
     if (!::GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
@@ -56,10 +60,9 @@ long RunShellOnCallerThread(int* exitCode)
     {
         return static_cast<long>(HRESULT_FROM_WIN32(::GetLastError()));
     }
-    ShellRunArgs args = { sizeof(ShellRunArgs), 0 };
-    long hr = run(&args);
-    *exitCode = (hr == 0) ? 0 : 1;
-    return hr;
+    ShellRunArgs args = { sizeof(ShellRunArgs), 0, startInfo };
+    *exitCode = static_cast<int>(run(&args));
+    return 0;
 }
 
 }
@@ -70,17 +73,80 @@ namespace Workshop
 namespace Bridge
 {
 
+using namespace System;
+using namespace Workshop::Contracts::Interop;
+
 public ref class BridgeHost abstract sealed
 {
 public:
-    static int Run(cli::array<System::String^>^ args)
+    static int Run(StartInfo^ startInfo, IViewFactory^ viewFactory, IInteropLog^ log, IDiagnostics^ diagnostics)
     {
-        (void)args;
-        int exitCode = 1;
-        long hr = RunShellOnCallerThread(&exitCode);
-        return hr == 0 ? exitCode : 1;
+        (void)viewFactory;
+        (void)diagnostics;
+        s_log = log;
+        LogLine(0, "[trace] CP02 BridgeHost::Run");
+
+        WsStartInfo native = {};
+        native.structSize = sizeof(WsStartInfo);
+        if (startInfo != nullptr)
+        {
+            if (startInfo->SelfTest)
+            {
+                native.flags |= 1u;
+            }
+            if (startInfo->Faults != nullptr && startInfo->Faults->Has("shell.start_failure"))
+            {
+                native.flags |= 2u;
+            }
+            if (startInfo->ReservedCompanyCode != nullptr)
+            {
+                std::wstring company = msclr::interop::marshal_as<std::wstring>(startInfo->ReservedCompanyCode);
+                wcsncpy_s(native.reservedCompany, company.c_str(), _TRUNCATE);
+            }
+        }
+
+        int exitCode = ExitCodes::ShellLoadFailure;
+        long hr = RunShellOnCallerThread(&native, &exitCode);
+        if (hr != 0)
+        {
+            LogLine(2, "shell load failed hr=0x" + static_cast<unsigned>(hr).ToString("X8"));
+            return ExitCodes::ShellLoadFailure;
+        }
+        return exitCode;
     }
+
+internal:
+    static void LogLine(int level, String^ text)
+    {
+        IInteropLog^ log = s_log;
+        if (log == nullptr)
+        {
+            return;
+        }
+        try
+        {
+            if (level == 2) { log->Error(text); }
+            else if (level == 1) { log->Warn(text); }
+            else { log->Info(text); }
+        }
+        catch (Exception^)
+        {
+        }
+    }
+
+private:
+    static IInteropLog^ s_log;
 };
 
 }
+}
+
+extern "C" long WsBridge_Log(int level, const wchar_t* text)
+{
+    if (text == nullptr)
+    {
+        return static_cast<long>(E_POINTER);
+    }
+    Workshop::Bridge::BridgeHost::LogLine(level, gcnew System::String(text));
+    return 0;
 }

@@ -4,6 +4,10 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
+using FlaUI.Core;
+using FlaUI.Core.AutomationElements;
+using FlaUI.UIA3;
 
 namespace Workshop.Acceptance.Startup
 {
@@ -16,6 +20,7 @@ namespace Workshop.Acceptance.Startup
     {
         private readonly Process _process;
         private readonly DateTime _startedUtc;
+        private UIA3Automation _automation;
 
         private LauncherSession(Process process)
         {
@@ -97,6 +102,49 @@ namespace Workshop.Acceptance.Startup
             }
         }
 
+        /// <summary>Waits for the launcher main window; returns null when it does not appear in time.</summary>
+        internal Window TryGetMainWindow(TimeSpan timeout)
+        {
+            if (_automation == null)
+            {
+                _automation = new UIA3Automation();
+            }
+            var deadline = DateTime.UtcNow + timeout;
+            while (DateTime.UtcNow < deadline && !_process.HasExited)
+            {
+                try
+                {
+                    var app = Application.Attach(_process.Id);
+                    var window = app.GetMainWindow(_automation, TimeSpan.FromMilliseconds(500));
+                    if (window != null)
+                    {
+                        return window;
+                    }
+                }
+                catch (Exception)
+                {
+                    // the process is still starting; retry until the deadline
+                }
+                Thread.Sleep(100);
+            }
+            return null;
+        }
+
+        /// <summary>Polls the launcher log until it contains the text; returns false on timeout.</summary>
+        internal bool WaitForLogContains(string text, TimeSpan timeout)
+        {
+            var deadline = DateTime.UtcNow + timeout;
+            while (DateTime.UtcNow < deadline)
+            {
+                if (ReadLog().Contains(text))
+                {
+                    return true;
+                }
+                Thread.Sleep(100);
+            }
+            return false;
+        }
+
         public void Dispose()
         {
             try
@@ -117,6 +165,7 @@ namespace Workshop.Acceptance.Startup
             }
             finally
             {
+                _automation?.Dispose();
                 _process.Dispose();
             }
         }

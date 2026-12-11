@@ -7,7 +7,7 @@ namespace Workshop.Launcher
         [STAThread]
         internal static int Main(string[] args)
         {
-            return Workshop.Bridge.BridgeHost.Run(args);
+            return LauncherRunner.Run(args);
         }
     }
 }

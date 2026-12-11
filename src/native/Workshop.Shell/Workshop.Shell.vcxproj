@@ -92,6 +92,7 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="ShellApp.h" />
     <ClInclude Include="ShellApi.h" />
+    <ClInclude Include="ShellCallbacks.h" />
     <ClInclude Include="MainFrm.h" />
     <ClInclude Include="SessionCoordinator.h" />
     <ClInclude Include="UserMessage.h" />
