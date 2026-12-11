@@ -2,26 +2,17 @@
 #include "MainFrm.h"
 #include "CommandHandlers.h"
 #include "ShellCallbacks.h"
+#include "ShellNotifier.h"
 #include "resource.h"
-
-namespace
-{
-
-class MessageBoxNotifier : public wsa::shell::IUserNotifier
-{
-public:
-    void Show(const wchar_t* text) override
-    {
-        AfxMessageBox(text, MB_OK | MB_ICONINFORMATION);
-    }
-};
-
-}
 
 BEGIN_MESSAGE_MAP(MainFrame, CFrameWnd)
     ON_WM_CLOSE()
     ON_WM_DESTROY()
     ON_COMMAND(ID_COMPANY_EXIT, &MainFrame::OnCompanyExit)
+#ifdef _DEBUG
+    ON_COMMAND(ID_DIAG_HELLO, &MainFrame::OnDiagHello)
+    ON_COMMAND(ID_DIAG_SELFTEST, &MainFrame::OnDiagSelfTest)
+#endif
     ON_COMMAND_RANGE(ID_COMPANY_CREATE, ID_LISTS_SALES_INVOICES, &MainFrame::OnStubCommand)
     ON_UPDATE_COMMAND_UI(ID_COMPANY_EXIT, &MainFrame::OnUpdateExit)
     ON_UPDATE_COMMAND_UI_RANGE(ID_COMPANY_CREATE, ID_LISTS_SALES_INVOICES, &MainFrame::OnUpdateCommand)
@@ -60,6 +51,7 @@ BOOL MainFrame::Open()
 void MainFrame::OnClose()
 {
     wsa::shell::LogLine(0, L"[trace] CP11 MainFrame::OnClose");
+    wsa::shell::CloseAllViews();
     CFrameWnd::OnClose();
 }
 
@@ -85,7 +77,7 @@ void MainFrame::OnStubCommand(UINT id)
     {
         if (table[i].id == id)
         {
-            MessageBoxNotifier notifier;
+            wsa::shell::MessageBoxNotifier notifier;
             table[i].handler(notifier);
             return;
         }

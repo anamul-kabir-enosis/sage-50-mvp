@@ -42,7 +42,12 @@ namespace Workshop.Launcher
                     {
                         throw new InvalidOperationException("Injected launcher failure (launcher.unhandled_error)");
                     }
-                    int code = BridgeHost.Run(startInfo, null, log, null);
+#if DEBUG
+                    IViewFactory viewFactory = new Diagnostics.HelloViewFactory(startInfo.Faults, log);
+#else
+                    IViewFactory viewFactory = null;
+#endif
+                    int code = BridgeHost.Run(startInfo, viewFactory, log, null);
                     log.Info("shell-exit code=" + code);
                     return code;
                 }

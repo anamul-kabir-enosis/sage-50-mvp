@@ -18,3 +18,9 @@ extern "C" WSA_BRIDGE_API long WsBridge_Log(int level, const wchar_t* text);
 
 // Bridge-internal accessor: the registered table, or nullptr before registration.
 const WsNativeCallbacks* WsBridge_GetNativeCallbacks();
+
+// Bridge-internal: self-test mode makes every ShowMessage task request silent.
+void WsBridge_SetSelfTest(bool selfTest);
+
+// Bridge-internal: GCHandle pointer of the INativeTaskInvoker implementation (one per process).
+void* WsBridge_GetTaskInvokerHandle();

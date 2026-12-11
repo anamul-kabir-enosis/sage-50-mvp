@@ -1,0 +1,54 @@
+WSA-03 US2 verify. Debug|x86 UI filter 'TestCategory=UI&(FullyQualifiedName~Startup|FullyQualifiedName~ShellMenuTests)&FullyQualifiedName!~StartupRelease' under Invoke-UiLock; unit-managed 'StartInfoParserTests|FaultPointsTests'; unit-native 'DiagnosticsIdsCollisionTests|StubCommandTests|ResourceIdTests' (the Shell native tests still compile against the extended IUserNotifier); Release build and Release UI filter 'TestCategory=UI&FullyQualifiedName~StartupRelease'.
+
+== ui
+  Passed ShellMenu_SessionNotReady_DisablesEveryCommandExceptExit [4 s]
+  Passed ShellMenu_TopLevelMenusOpened_ListEveryMvpCommand [2 s]
+  Passed Hello_ChooseAgain_BringsExistingFormForward [5 s]
+  Passed Hello_ChooseDiagnosticsHello_OpensModelessOwnedByMainFrame [1 s]
+  Passed Hello_NativeCallbackControl_ShowsMainFrameOwnedMessageBox [2 s]
+  Passed Hello_OpenFailureFault_ShowsErrorBoxLogsAndMainWindowStays [1 s]
+  Passed Hello_PressEnter_ActivatesDefaultControl [2 s]
+  Passed Hello_PressEsc_ClosesFormAndMainWindowStays [1 s]
+  Passed Hello_PressTab_MovesFocusToNextControl [1 s]
+  Passed Hello_ReopenAfterEscClose_OpensNewForm [2 s]
+  Passed Shell_CloseMainWindowWithHelloOpen_ClosesFormAndExitsZero [1 s]
+  Passed Launcher_LogFolderUnavailable_ReportsToDebugOutputAndStarts [1 s]
+  Passed Launcher_ShellStartFailure_ExitsWithShellCode [407 ms]
+  Passed Launcher_UnhandledErrorFault_LogsExceptionAndExitsNonZero [420 ms]
+  Passed Launcher_Launch_LogsStaBeforeMainWindowShown [685 ms]
+  Passed SelfTest_Launch_RoundTripPassesAndExitsZero [836 ms]
+  Passed Launcher_UnknownArgument_LogsWarningAndKeepsRunning [693 ms]
+  Passed Shell_CompanyArgument_TitleStillNoCompany [717 ms]
+  Passed Shell_CloseMainWindow_LogsNoFirstChanceExceptions [1 s]
+  Passed Shell_CloseMainWindow_ProcessExitsWithCodeZero [619 ms]
+  Passed Shell_LaunchWithNoCompany_StatusBarShowsNoCompany [813 ms]
+  Passed Shell_LaunchWithNoCompany_TitleIsNoCompany [724 ms]
+Total tests: 22
+     Passed: 22
+
+== managed
+  Passed Parse_NullOrEmpty_HasNoPoints [56 ms]
+  Passed Parse_WsaFaultsList_ReturnsNamedPointsAndActions [37 ms]
+  Passed Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect [9 ms]
+  Passed Parse_UnknownArgument_ReportsWarningAndContinues [14 ms]
+Total tests: 4
+     Passed: 4
+
+== native
+  Passed NotAvailableYet_EveryStubHandlerInvokedDirectly_ShowsMessageOnce [1 ms]
+  Passed StubHandler_Invoked_LeavesSessionStateUnchanged [< 1 ms]
+  Passed Ids_AllHeadersIncludedTogether_StayInReservedRangesWithInclusiveBoundaries [< 1 ms]
+  Passed Ids_AllHeadersIncludedTogether_ShareNoValue [< 1 ms]
+  Passed DiagnosticsIds_AllHeadersIncluded_StayInShellRangeAndCollideWithNothing [< 1 ms]
+Total tests: 5
+     Passed: 5
+
+== release
+  Passed Release_InspectMenus_NoDiagnosticsCommand [1 s]
+  Passed Release_SelfTestArgument_LogsUnknownArgumentWarningAndRunsNoSelfTest [2 s]
+  Passed Release_WsaFaultsSet_IsIgnored [619 ms]
+Total tests: 3
+     Passed: 3
+
+RED notes: DiagnosticsIdsCollisionTests is a guard (no AC row) and passed in RED; all 10 Hello and self-test tests failed in RED on their RED messages. Release tests are guards that pass against the already Release-clean launcher.
+

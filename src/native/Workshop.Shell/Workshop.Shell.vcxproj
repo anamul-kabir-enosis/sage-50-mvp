@@ -53,6 +53,7 @@
       <Optimization>Disabled</Optimization>
     </ClCompile>
     <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
@@ -77,6 +78,7 @@
       <IntrinsicFunctionsEnabled>true</IntrinsicFunctionsEnabled>
     </ClCompile>
     <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
@@ -96,6 +98,7 @@
     <ClInclude Include="MainFrm.h" />
     <ClInclude Include="SessionCoordinator.h" />
     <ClInclude Include="UserMessage.h" />
+    <ClInclude Include="ShellNotifier.h" />
     <ClInclude Include="CommandHandlers.h" />
     <ClInclude Include="resource.h" />
     <ClCompile Update="SessionCoordinator.cpp;UserMessage.cpp;Cmd*.cpp">

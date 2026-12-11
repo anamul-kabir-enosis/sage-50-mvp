@@ -1,0 +1,72 @@
+#include "pch.h"
+#include "MainFrm.h"
+
+#ifdef _DEBUG
+
+#include "NativeCallbacks.h"
+#include "ShellCallbacks.h"
+#include "ShellApi.h"
+
+namespace
+{
+
+constexpr DWORD kWatchdogMilliseconds = 4000;
+constexpr UINT kSelfTestFailureExitCode = 12;
+
+HANDLE g_selfTestDone = nullptr;
+
+DWORD WINAPI WatchdogThread(LPVOID)
+{
+    if (::WaitForSingleObject(g_selfTestDone, kWatchdogMilliseconds) == WAIT_TIMEOUT)
+    {
+        wsa::shell::LogLine(2, L"selftest round-trip failed: watchdog timeout");
+        ::ExitProcess(kSelfTestFailureExitCode);
+    }
+    return 0;
+}
+
+}
+
+void MainFrame::OnDiagHello()
+{
+    wsa::shell::LogLine(0, L"[trace] CP05 MainFrame::OnDiagHello");
+    WsResult result = {};
+    if (!wsa::shell::OpenView(WsView_Hello, &result))
+    {
+        wsa::shell::ReportError(wsa::interop::kUnexpected, L"The managed views are not available.");
+        return;
+    }
+    if (result.code != 0)
+    {
+        wsa::shell::ReportError(result.code, result.message);
+    }
+}
+
+void MainFrame::OnDiagSelfTest()
+{
+    wsa::shell::LogLine(0, L"selftest started");
+    g_selfTestDone = ::CreateEventW(nullptr, TRUE, FALSE, nullptr);
+    HANDLE watchdog = ::CreateThread(nullptr, 0, &WatchdogThread, nullptr, 0, nullptr);
+    if (watchdog != nullptr)
+    {
+        ::CloseHandle(watchdog);
+    }
+
+    WsResult result = {};
+    bool ok = wsa::shell::OpenView(WsView_Hello, &result) && result.code == 0;
+    if (ok)
+    {
+        result = {};
+        ok = wsa::shell::RunDiagnostic(2, &result) && result.code == 0;
+    }
+    if (!ok)
+    {
+        wsa::shell::LogLine(2, L"selftest round-trip failed");
+        ::ExitProcess(kSelfTestFailureExitCode);
+    }
+    ::SetEvent(g_selfTestDone);
+    wsa::shell::LogLine(0, L"selftest round-trip passed");
+    PostMessage(WM_CLOSE);
+}
+
+#endif

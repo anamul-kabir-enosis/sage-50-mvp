@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "BridgeExports.h"
 #include "NativeCallbacks.h"
+#include "ManagedViews.h"
 #include <msclr/marshal_cppstd.h>
 
 // Kept unmanaged so the export is a plain native entry point, not an IJW thunk.
@@ -81,8 +82,6 @@ public ref class BridgeHost abstract sealed
 public:
     static int Run(StartInfo^ startInfo, IViewFactory^ viewFactory, IInteropLog^ log, IDiagnostics^ diagnostics)
     {
-        (void)viewFactory;
-        (void)diagnostics;
         s_log = log;
         LogLine(0, "[trace] CP02 BridgeHost::Run");
 
@@ -105,8 +104,32 @@ public:
             }
         }
 
+        WsBridge_SetSelfTest(startInfo != nullptr && startInfo->SelfTest);
+        System::Runtime::InteropServices::GCHandle factoryHandle;
+        System::Runtime::InteropServices::GCHandle diagnosticsHandle;
+        if (viewFactory != nullptr)
+        {
+            factoryHandle = System::Runtime::InteropServices::GCHandle::Alloc(viewFactory);
+        }
+        if (diagnostics != nullptr)
+        {
+            diagnosticsHandle = System::Runtime::InteropServices::GCHandle::Alloc(diagnostics);
+        }
+        WsBridge_ConfigureViews(
+            viewFactory != nullptr ? System::Runtime::InteropServices::GCHandle::ToIntPtr(factoryHandle).ToPointer() : nullptr,
+            diagnostics != nullptr ? System::Runtime::InteropServices::GCHandle::ToIntPtr(diagnosticsHandle).ToPointer() : nullptr);
+
         int exitCode = ExitCodes::ShellLoadFailure;
         long hr = RunShellOnCallerThread(&native, &exitCode);
+        WsBridge_ConfigureViews(nullptr, nullptr);
+        if (factoryHandle.IsAllocated)
+        {
+            factoryHandle.Free();
+        }
+        if (diagnosticsHandle.IsAllocated)
+        {
+            diagnosticsHandle.Free();
+        }
         if (hr != 0)
         {
             LogLine(2, "shell load failed hr=0x" + static_cast<unsigned>(hr).ToString("X8"));

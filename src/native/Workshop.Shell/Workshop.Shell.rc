@@ -23,6 +23,15 @@ BEGIN
     BEGIN
         MENUITEM "New sales invoice", ID_TASKS_NEW_SALES_INVOICE
     END
+#ifdef _DEBUG
+    POPUP "Diagnostics"
+    BEGIN
+        MENUITEM "Hello", ID_DIAG_HELLO
+        MENUITEM "Inject native error", ID_DIAG_INJECT_ERROR
+        MENUITEM "Inject native exception", ID_DIAG_INJECT_NATIVE_EXCEPTION
+        MENUITEM "Self-test", ID_DIAG_SELFTEST
+    END
+#endif
     POPUP "Lists"
     BEGIN
         MENUITEM "Sales invoices", ID_LISTS_SALES_INVOICES
@@ -33,6 +42,13 @@ STRINGTABLE
 BEGIN
     IDR_MAINFRAME "Workshop Accounting"
     IDS_NOT_AVAILABLE_YET "Not available yet"
+#ifdef _DEBUG
+    IDS_DIAG_MENU_CAPTION "Diagnostics"
+    IDS_DIAG_HELLO "Hello"
+    IDS_DIAG_INJECT_ERROR "Inject native error"
+    IDS_DIAG_INJECT_NATIVE_EXCEPTION "Inject native exception"
+    IDS_DIAG_SELFTEST "Self-test"
+#endif
 END
 
 #include "res\company.rc2"

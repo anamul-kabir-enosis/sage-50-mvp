@@ -4,6 +4,7 @@
 #include "interop/InteropTypes.h"
 #include "ShellCallbacks.h"
 #include "MainFrm.h"
+#include "resource.h"
 
 ShellApp theApp;
 
@@ -36,7 +37,22 @@ extern "C" long WsShell_Run(const WsShellRunArgs* args)
         return kWsShellStartFailureExitCode;
     }
     theApp.m_pMainWnd = frame;
+#ifdef _DEBUG
+    if (startInfo != nullptr && startInfo->structSize >= sizeof(WsStartInfo) && (startInfo->flags & kWsStartSelfTest) != 0)
+    {
+        frame->PostMessage(WM_COMMAND, ID_DIAG_SELFTEST);
+    }
+#endif
     long code = static_cast<long>(theApp.Run());
     wsa::shell::LogLine(0, L"[trace] CP11 WsShell_Run return");
     return code;
+}
+
+BOOL ShellApp::PreTranslateMessage(MSG* pMsg)
+{
+    if (pMsg->message >= WM_KEYFIRST && pMsg->message <= WM_KEYLAST && wsa::shell::PreTranslate(pMsg))
+    {
+        return TRUE;
+    }
+    return CWinApp::PreTranslateMessage(pMsg);
 }

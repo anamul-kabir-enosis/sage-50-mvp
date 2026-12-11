@@ -17,6 +17,10 @@ protected:
     afx_msg void OnStubCommand(UINT id);
     afx_msg void OnUpdateExit(CCmdUI* pCmdUI);
     afx_msg void OnUpdateCommand(CCmdUI* pCmdUI);
+#ifdef _DEBUG
+    afx_msg void OnDiagHello();
+    afx_msg void OnDiagSelfTest();
+#endif
 
     DECLARE_MESSAGE_MAP()
 
