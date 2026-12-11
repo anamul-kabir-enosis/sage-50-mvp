@@ -48,7 +48,9 @@ if (-not (Test-Path -LiteralPath $resultFolder)) {
     New-Item -ItemType Directory -Path $resultFolder -Force | Out-Null
 }
 
-$excluded = @($ExcludeTag | Where-Object { $_ })
+# pwsh -File passes 'A,B' as one string, so split on commas
+$Tag = @($Tag | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
+$excluded = @($ExcludeTag | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
 if ($SkipSlow -and ($excluded -notcontains 'Slow')) {
     $excluded += 'Slow'
 }

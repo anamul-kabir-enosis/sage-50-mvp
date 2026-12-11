@@ -16,6 +16,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="NUnit" Version="$(NUnitVersion)" />
+    <PackageReference Include="NUnit3TestAdapter" Version="$(NUnit3TestAdapterVersion)" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="$(MicrosoftNETTestSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\..\src\managed\Workshop.Data\Workshop.Data.csproj" />
     <ProjectReference Include="..\..\..\src\managed\Workshop.Core\Workshop.Core.csproj" />
     <ProjectReference Include="..\..\..\src\managed\Workshop.Contracts\Workshop.Contracts.csproj" />

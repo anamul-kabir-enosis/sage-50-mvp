@@ -111,3 +111,41 @@ Describe 'Solution structure' {
         @($mapped | Where-Object { $_.Project -notmatch '\|(Win32|x86)$' }).Count | Should -Be 0 -Because 'vcxproj map to Win32 and csproj to x86'
     }
 }
+
+Describe 'Shared build properties' {
+    It 'NativeProjects_Configured_CompileAtWarningLevel4AndManagedTreatWarningsAsErrors' -Tag 'US1', 'US1-AC6', 'FR-005' {
+        $props = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'build' 'Directory.Build.props') -Raw
+        $props | Should -Match '<WarningLevel>Level4</WarningLevel>' -Because 'the shared props set /W4 for native projects'
+        $props | Should -Match '<TreatWarningsAsErrors>true</TreatWarningsAsErrors>' -Because 'the shared props treat managed warnings as errors'
+
+        foreach ($project in @(Get-SolutionProjects)) {
+            $text = Get-Content -LiteralPath $project.Path -Raw
+            switch ([System.IO.Path]::GetExtension($project.Path)) {
+                '.vcxproj' {
+                    $levels = [regex]::Matches($text, '<WarningLevel>([^<]+)</WarningLevel>') | ForEach-Object { $_.Groups[1].Value }
+                    @($levels | Where-Object { $_ -ne 'Level4' }).Count | Should -Be 0 -Because "$($project.Name) must not lower the warning level"
+                }
+                '.csproj' {
+                    $text | Should -Not -Match '<TreatWarningsAsErrors>false' -Because "$($project.Name) must not disable warnings-as-errors"
+                    $text | Should -Not -Match '<NoWarn>' -Because "$($project.Name) must not suppress warnings"
+                }
+            }
+        }
+    }
+
+    It 'Packages_Referenced_PinnedInVersionsPropsWithOneLockFilePerManagedProject' -Tag 'US1', 'FR-007' {
+        $versions = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'build' 'versions.props') -Raw
+        $versions | Should -Match 'NUnit3TestAdapterVersion'
+
+        $managed = @(Get-SolutionProjects | Where-Object { $_.Path -like '*.csproj' })
+        $managed.Count | Should -Be 9
+        foreach ($project in $managed) {
+            $text = Get-Content -LiteralPath $project.Path -Raw
+            foreach ($m in [regex]::Matches($text, '<PackageReference\s+Include="[^"]+"\s+Version="([^"]+)"')) {
+                $m.Groups[1].Value | Should -Match '^\$\(\w+\)$' -Because "$($project.Name) must take package versions from build/versions.props"
+            }
+            Test-Path -LiteralPath (Join-Path (Split-Path -Parent $project.Path) 'packages.lock.json') | Should -BeTrue -Because "$($project.Name) needs a committed lock file"
+        }
+        (Get-Content -LiteralPath (Join-Path $script:RepoRoot 'build' 'Directory.Build.props') -Raw) | Should -Match 'RestoreLockedMode'
+    }
+}

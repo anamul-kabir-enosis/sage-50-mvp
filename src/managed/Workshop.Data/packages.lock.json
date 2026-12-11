@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dependencies": {
+    ".NETFramework,Version=v4.8": {
+      "workshop.contracts": {
+        "type": "Project"
+      },
+      "workshop.core": {
+        "type": "Project",
+        "dependencies": {
+          "Workshop.Contracts": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}

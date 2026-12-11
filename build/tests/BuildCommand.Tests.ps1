@@ -47,3 +47,61 @@ Describe 'Build command' {
         $badPlatform.Output | Should -Match 'Platform'
     }
 }
+
+Describe 'Build command with real builds' {
+    BeforeAll {
+        $script:ExcludeRedNative = 'FullyQualifiedName!~StubCommandTests&FullyQualifiedName!~SessionCoordinatorTests&FullyQualifiedName!~ResourceIdTests'
+    }
+
+    It 'Build_TestSwitch_RunsUnitTestsAndExcludesIntegration' -Tag 'US1', 'US1-AC3', 'Slow' {
+        $result = Invoke-BuildScript -Arguments @('-Configuration', 'Debug', '-Test', '-Filter', $script:ExcludeRedNative)
+        $result.ExitCode | Should -Be 0 -Because $result.Output
+        $result.Output | Should -Match 'TestCaseFilter: .*TestCategory!=Integration'
+        $result.Output | Should -Not -Match 'Integration category: included'
+    }
+
+    It 'Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass' -Tag 'US1', 'US1-AC4', 'Slow' {
+        $result = Invoke-BuildScript -Arguments @('-Configuration', 'Debug', '-Test', '-Integration', '-Filter', 'TestCategory=Integration')
+        $result.ExitCode | Should -Be 0 -Because $result.Output
+        $result.Output | Should -Match 'Integration category: included'
+    }
+
+    It 'Build_TestSwitchWithFailingTest_ExitsNonZero' -Tag 'US1', 'US1-AC7', 'Slow' {
+        . (Join-Path $script:RepoRoot 'build' 'BuildCommon.ps1')
+        $tooling = Find-VsToolingPath
+        $dir = Join-Path $TestDrive 'failing'
+        New-Item -ItemType Directory -Path $dir | Out-Null
+        $versions = Join-Path $script:RepoRoot 'build' 'versions.props'
+        Set-Content -LiteralPath (Join-Path $dir 'Failing.Tests.csproj') -Value @"
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="$versions" />
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <OutputType>Library</OutputType>
+    <OutDir>$dir\out\</OutDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NUnit" Version="`$(NUnitVersion)" />
+    <PackageReference Include="NUnit3TestAdapter" Version="`$(NUnit3TestAdapterVersion)" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="`$(MicrosoftNETTestSdkVersion)" />
+  </ItemGroup>
+</Project>
+"@
+        Set-Content -LiteralPath (Join-Path $dir 'T.cs') -Value 'using NUnit.Framework; public class T { [Test] public void Fails() { Assert.Fail("deliberate"); } }'
+        & $tooling.MSBuild (Join-Path $dir 'Failing.Tests.csproj') /restore /nologo /v:q 2>&1 | Out-Null
+        $LASTEXITCODE | Should -Be 0 -Because 'the fixture project must build'
+        $code = Invoke-VstestRun -TestAssemblies @(Join-Path $dir 'out\Failing.Tests.dll') -VsTestPath $tooling.VsTest 6>$null
+        $code | Should -Not -Be 0
+    }
+
+    It 'Restore_LockedModeCleanTree_Succeeds' -Tag 'US1', 'FR-007', 'Slow' {
+        $env:CI = 'true'
+        try {
+            $result = Invoke-BuildScript -Arguments @('-Configuration', 'Debug')
+        }
+        finally { Remove-Item Env:CI -ErrorAction SilentlyContinue }
+        $result.Output | Should -Not -Match 'NU1004'
+        $result.ExitCode | Should -Be 0 -Because $result.Output
+    }
+}

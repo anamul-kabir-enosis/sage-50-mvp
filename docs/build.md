@@ -44,4 +44,4 @@ pwsh -File build/tests/Invoke-BuildTests.ps1                    # everything, in
 | 1 | Build, restore or test failure |
 | 2 | A required component or tool is missing. The message is `Missing Visual Studio component: <id> (<name>). Install it with the Visual Studio Installer, see docs/build.md.` |
 
-Status: the behaviour above is the target contract. Until WSA-02 task T025 lands, `build/build.ps1` is a skeleton that exits 1; build single projects with `msbuild <project> /p:Configuration=<c> /p:Platform=<Win32|x86>`.
+Restore uses locked mode when `CI` is set (`RestoreLockedMode`); the nine `packages.lock.json` files are committed. Package versions are pinned in `build/versions.props`. The C++/CLI component is checked by a file probe (`msvcmrt.lib` under the v142 tools) when `vswhere` cannot resolve its id.
