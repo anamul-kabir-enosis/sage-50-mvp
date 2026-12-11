@@ -149,3 +149,10 @@ Describe 'Shared build properties' {
         (Get-Content -LiteralPath (Join-Path $script:RepoRoot 'build' 'Directory.Build.props') -Raw) | Should -Match 'RestoreLockedMode'
     }
 }
+
+Describe 'Launcher entry point' {
+    It 'Launcher_MainMethod_HasStaThreadAttribute' -Tag 'US3', 'US3-AC1', 'FR-018' {
+        $source = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'src' 'managed' 'Workshop.Launcher' 'Program.cs') -Raw
+        $source | Should -Match '\[STAThread\]\s*(?:internal|public|private)?\s*static\s+int\s+Main\s*\(' -Because 'the launcher Main must carry [STAThread] (FR-018)'
+    }
+}

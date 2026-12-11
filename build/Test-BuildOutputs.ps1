@@ -13,7 +13,8 @@ or a binary has no PDB. Workshop.Common is header-only and produces no binary, s
 Debug or Release.
 
 .PARAMETER RunLauncher
-Reserved for the launcher run check (WSA-02 US3). Parsed and ignored.
+After the inspection, runs Workshop.Launcher.exe from the output folder and emits one object with ExitCode and StdErr.
+Throws when the exit code is not 0 or stderr is not empty.
 
 .EXAMPLE
 pwsh -NoProfile -File build/Test-BuildOutputs.ps1 -Configuration Release
@@ -118,3 +119,24 @@ foreach ($file in $files) {
 
 if (@($files).Count -eq 0) { $problems.Add("No Workshop binaries found in $outDir") }
 if ($problems.Count -gt 0) { throw ("Output check failed:`n" + ($problems -join "`n")) }
+
+if ($RunLauncher) {
+    $launcher = Join-Path $outDir 'Workshop.Launcher.exe'
+    if (-not (Test-Path -LiteralPath $launcher)) { throw "Launcher not found: $launcher" }
+    $psi = [System.Diagnostics.ProcessStartInfo]::new($launcher)
+    $psi.WorkingDirectory = $outDir
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $proc = [System.Diagnostics.Process]::Start($psi)
+    $errTask = $proc.StandardError.ReadToEndAsync()
+    $outTask = $proc.StandardOutput.ReadToEndAsync()
+    if (-not $proc.WaitForExit(30000)) {
+        $proc.Kill()
+        throw 'Workshop.Launcher.exe did not exit within 30 seconds.'
+    }
+    $result = [pscustomobject]@{ Name = 'Workshop.Launcher.exe'; ExitCode = $proc.ExitCode; StdErr = $errTask.Result; StdOut = $outTask.Result }
+    $result
+    if ($result.ExitCode -ne 0 -or $result.StdErr) { throw "Launcher run failed: exit code $($result.ExitCode), stderr: $($result.StdErr)" }
+}

@@ -4,9 +4,10 @@ namespace Workshop.Launcher
 {
     internal static class Program
     {
+        [STAThread]
         internal static int Main()
         {
-            throw new NotImplementedException();
+            return 0;
         }
     }
 }

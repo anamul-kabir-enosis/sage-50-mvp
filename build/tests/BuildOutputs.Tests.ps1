@@ -106,3 +106,15 @@ Describe 'Clean builds' {
             Where-Object { $_.FullName -notmatch '\\(obj|packages)\\' } | Should -BeNullOrEmpty -Because 'no binary lands beside the sources'
     }
 }
+
+Describe 'Launcher run' {
+    It 'ReleaseLauncher_Run_ExitsZeroWithEmptyStderr' -Tag 'US3', 'US3-AC1', 'FR-018', 'Slow' {
+        & pwsh -NoProfile -File $script:BuildScript -Configuration Release *> $null
+        $LASTEXITCODE | Should -Be 0 -Because 'the Release build command must succeed before the launcher is run'
+
+        $result = @(& $script:OutputScript -Configuration Release -RunLauncher 3>$null | Where-Object { $_.PSObject.Properties.Name -contains 'ExitCode' })
+        $result.Count | Should -Be 1 -Because '-RunLauncher emits one run result'
+        $result[0].ExitCode | Should -Be 0 -Because 'the launcher exits 0'
+        $result[0].StdErr | Should -BeNullOrEmpty -Because 'the launcher writes nothing to stderr'
+    }
+}
