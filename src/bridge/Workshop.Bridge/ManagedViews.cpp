@@ -2,22 +2,9 @@
 #include "ManagedViews.h"
 #include "NativeCallbacks.h"
 #include <vcclr.h>
+#include "interop/ResultTranslation.h"
 
-#pragma managed(push, off)
-// Skeleton (T105): returns the code without converting the message; replaced by T100.
-extern "C" long WsBridge_RoundTripResult(long code, const wchar_t* messageOrNull, WsResult* out)
-{
-    (void)messageOrNull;
-    if (out == nullptr)
-    {
-        return static_cast<long>(E_POINTER);
-    }
-    out->structSize = sizeof(WsResult);
-    out->code = code;
-    out->message[0] = L'\0';
-    return 0;
-}
-#pragma managed(pop)
+
 
 #using <System.dll>
 #using <System.Windows.Forms.dll>
@@ -55,30 +42,15 @@ public:
 
     static void Fill(WsResult* out, int code, String^ message)
     {
-        out->structSize = sizeof(WsResult);
-        out->code = code;
-        if (message == nullptr)
-        {
-            out->message[0] = L'\0';
-            return;
-        }
-        pin_ptr<const wchar_t> chars = PtrToStringChars(message);
-        wcsncpy_s(out->message, chars, _TRUNCATE);
+        pin_ptr<const wchar_t> chars = message != nullptr ? PtrToStringChars(message) : nullptr;
+        wsa::interop::MakeResult(out, code, chars);
     }
 
-    static void FillFrom(WsResult* out, Exception^ e, int fallbackCode, String^ fallbackMessage)
+    static void FillFromException(WsResult* out, Exception^ e)
     {
-        InteropException^ interop = dynamic_cast<InteropException^>(e);
-        if (interop != nullptr)
-        {
-            Fill(out, interop->Code, interop->Message);
-        }
-        else
-        {
-            Fill(out, fallbackCode, fallbackMessage);
-        }
+        ErrorResult translated = ErrorTranslator::FromException(e);
+        Fill(out, translated.Code, translated.Message);
     }
-
     static Guid ToGuid(const GUID& value)
     {
         array<Byte>^ bytes = gcnew array<Byte>(16);
@@ -173,7 +145,7 @@ extern "C" long WsBridge_OpenView(const WsViewRequest* request, WsResult* out)
     catch (Exception^ e)
     {
         ViewHost::Table()->Remove(id);
-        ViewHost::FillFrom(out, e, ErrorCodes::ViewOpenFailed, "The view could not be opened.");
+        ViewHost::FillFromException(out, e);
         ViewHost::Log(2, "open view failed: " + e->GetType()->Name + ": " + e->Message);
     }
     return 0;
@@ -210,7 +182,7 @@ extern "C" long WsBridge_CloseAllViews(WsResult* out)
     {
         if (out != nullptr)
         {
-            ViewHost::FillFrom(out, e, ErrorCodes::Unexpected, ErrorCodes::UnexpectedMessage);
+            ViewHost::FillFromException(out, e);
         }
     }
     return 0;
@@ -253,7 +225,7 @@ extern "C" long WsBridge_PreTranslateMessage(const MSG* msg, int* handled, WsRes
         *handled = 0;
         if (out != nullptr)
         {
-            ViewHost::FillFrom(out, e, ErrorCodes::Unexpected, ErrorCodes::UnexpectedMessage);
+            ViewHost::FillFromException(out, e);
         }
     }
     return 0;
@@ -272,15 +244,77 @@ extern "C" long WsBridge_RunDiagnostic(int which, WsResult* out)
     ViewHost::Fill(out, 0, nullptr);
     try
     {
-        if (which != 2)
+        if (which != 1 && which != 2)
         {
             throw gcnew InteropException(ErrorCodes::Unexpected, ErrorCodes::UnexpectedMessage);
         }
-        ViewHost::Invoker()->Run(gcnew TaskRequest(TaskId::ShowMessage, Guid::Empty, Nullable<Guid>()));
+        TaskId task = which == 1 ? TaskId::DiagThrowNative : TaskId::ShowMessage;
+        ViewHost::Invoker()->Run(gcnew TaskRequest(task, Guid::Empty, Nullable<Guid>()));
     }
     catch (Exception^ e)
     {
-        ViewHost::FillFrom(out, e, ErrorCodes::Unexpected, ErrorCodes::UnexpectedMessage);
+        ViewHost::FillFromException(out, e);
+        InteropException^ interop = dynamic_cast<InteropException^>(e);
+        if (which == 1 && interop != nullptr && ViewHost::Diagnostics != nullptr)
+        {
+            try
+            {
+                ViewHost::Diagnostics->OnNativeError(interop);
+            }
+            catch (Exception^)
+            {
+            }
+        }
+    }
+    return 0;
+}
+
+extern "C" long WsBridge_DeliverNativeResult(const WsResult* result, WsResult* out)
+{
+    using namespace System;
+    using namespace Workshop::Bridge;
+    using namespace Workshop::Contracts::Interop;
+
+    if (result == nullptr || out == nullptr)
+    {
+        return static_cast<long>(E_POINTER);
+    }
+    ViewHost::Fill(out, 0, nullptr);
+    try
+    {
+        ErrorResult translated = ErrorTranslator::FromNative(result->code, gcnew String(result->message));
+        InteropException^ exception = ErrorTranslator::ToException(translated);
+        if (exception != nullptr && ViewHost::Diagnostics != nullptr)
+        {
+            ViewHost::Diagnostics->OnNativeError(exception);
+        }
+    }
+    catch (Exception^ e)
+    {
+        ViewHost::FillFromException(out, e);
+    }
+    return 0;
+}
+
+extern "C" long WsBridge_RoundTripResult(long code, const wchar_t* messageOrNull, WsResult* out)
+{
+    using namespace System;
+    using namespace Workshop::Bridge;
+    using namespace Workshop::Contracts::Interop;
+
+    if (out == nullptr)
+    {
+        return static_cast<long>(E_POINTER);
+    }
+    try
+    {
+        String^ message = messageOrNull != nullptr ? gcnew String(messageOrNull) : nullptr;
+        ErrorResult translated = ErrorTranslator::FromNative(code, message);
+        ViewHost::Fill(out, translated.Code, translated.Message);
+    }
+    catch (Exception^ e)
+    {
+        ViewHost::FillFromException(out, e);
     }
     return 0;
 }

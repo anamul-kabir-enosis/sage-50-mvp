@@ -20,6 +20,9 @@ void CloseAllViews();
 bool PreTranslate(const MSG* msg);
 bool RunDiagnostic(int which, WsResult* out);
 
+// Hands a native error result to managed diagnostics through the bridge; returns false when the bridge is not loaded.
+bool DeliverNativeResult(const WsResult* result, WsResult* out);
+
 // Shows the error box owned by the main frame and logs the error.
 void ReportError(long code, const wchar_t* message);
 

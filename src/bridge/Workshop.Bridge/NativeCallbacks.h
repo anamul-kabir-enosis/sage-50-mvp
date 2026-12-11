@@ -24,3 +24,9 @@ void WsBridge_SetSelfTest(bool selfTest);
 
 // Bridge-internal: GCHandle pointer of the INativeTaskInvoker implementation (one per process).
 void* WsBridge_GetTaskInvokerHandle();
+
+// Bridge-internal: hands a translated result to the shell's ReportError callback; an escape from the callback is contained.
+void WsBridge_ReportError(const WsResult* error);
+
+// Bridge-internal: calls the shell's RunTask callback under GuardCall so no native exception reaches managed code.
+void WsBridge_RunTaskGuarded(const WsNativeCallbacks* callbacks, const WsTaskRequest* request, WsResult* out);

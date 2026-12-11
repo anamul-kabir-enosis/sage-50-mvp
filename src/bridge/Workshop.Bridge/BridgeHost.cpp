@@ -3,6 +3,8 @@
 #include "NativeCallbacks.h"
 #include "ManagedViews.h"
 #include <msclr/marshal_cppstd.h>
+#include <vcclr.h>
+#include "interop/ResultTranslation.h"
 
 // Kept unmanaged so the export is a plain native entry point, not an IJW thunk.
 #pragma managed(push, off)
@@ -136,6 +138,22 @@ public:
             return ExitCodes::ShellLoadFailure;
         }
         return exitCode;
+    }
+
+    // Hands a managed error to the shell's ReportError callback (error box and log); never throws.
+    static void ReportError(ErrorResult error)
+    {
+        try
+        {
+            pin_ptr<const wchar_t> chars = error.Message != nullptr ? PtrToStringChars(error.Message) : nullptr;
+            WsResult native = {};
+            wsa::interop::MakeResult(&native, error.Code, chars);
+            WsBridge_ReportError(&native);
+        }
+        catch (Exception^ e)
+        {
+            LogLine(2, "report error failed: " + e->GetType()->Name);
+        }
     }
 
 internal:

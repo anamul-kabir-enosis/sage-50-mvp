@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using System.Windows.Forms;
 using Workshop.Bridge;
 using Workshop.Contracts.Interop;
 
@@ -44,10 +45,15 @@ namespace Workshop.Launcher
                     }
 #if DEBUG
                     IViewFactory viewFactory = new Diagnostics.HelloViewFactory(startInfo.Faults, log);
+                    IDiagnostics diagnostics = new Diagnostics.LauncherDiagnostics(log);
 #else
                     IViewFactory viewFactory = null;
+                    IDiagnostics diagnostics = null;
 #endif
-                    int code = BridgeHost.Run(startInfo, viewFactory, log, null);
+                    GuardedHandler.Log = log;
+                    Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+                    Application.ThreadException += (sender, threadArgs) => GuardedHandler.Report(threadArgs.Exception);
+                    int code = BridgeHost.Run(startInfo, viewFactory, log, diagnostics);
                     log.Info("shell-exit code=" + code);
                     return code;
                 }

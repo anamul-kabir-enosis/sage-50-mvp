@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "NativeCallbacks.h"
+#include "interop/ErrorGuard.h"
 
 #pragma managed(push, off)
 namespace
@@ -33,6 +34,22 @@ void WsBridge_SetSelfTest(bool selfTest)
 bool WsBridge_IsSelfTest()
 {
     return g_selfTest;
+}
+void WsBridge_ReportError(const WsResult* error)
+{
+    if (!g_registered || g_callbacks.ReportError == nullptr || error == nullptr)
+    {
+        return;
+    }
+    WsResult guarded = {};
+    std::wstring detail;
+    wsa::interop::GuardCall([error] { g_callbacks.ReportError(g_callbacks.context, error); }, &guarded, &detail);
+}
+
+void WsBridge_RunTaskGuarded(const WsNativeCallbacks* callbacks, const WsTaskRequest* request, WsResult* out)
+{
+    std::wstring detail;
+    wsa::interop::GuardCall([callbacks, request, out] { callbacks->RunTask(callbacks->context, request, out); }, out, &detail);
 }
 #pragma managed(pop)
 
@@ -72,7 +89,7 @@ public:
 
         WsResult result = {};
         result.structSize = sizeof(WsResult);
-        callbacks->RunTask(callbacks->context, &native, &result);
+        WsBridge_RunTaskGuarded(callbacks, &native, &result);
         if (result.code != 0)
         {
             throw gcnew InteropException(result.code, gcnew String(result.message));

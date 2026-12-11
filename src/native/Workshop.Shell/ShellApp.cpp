@@ -2,6 +2,7 @@
 #include "ShellApp.h"
 #include "ShellApi.h"
 #include "interop/InteropTypes.h"
+#include "interop/ErrorGuard.h"
 #include "ShellCallbacks.h"
 #include "MainFrm.h"
 #include "resource.h"
@@ -13,9 +14,8 @@ BOOL ShellApp::InitInstance()
     return CWinApp::InitInstance();
 }
 
-extern "C" long WsShell_Run(const WsShellRunArgs* args)
+static long RunShell(const WsShellRunArgs* args)
 {
-    AFX_MANAGE_STATE(AfxGetStaticModuleState());
     if (args == nullptr)
     {
         return static_cast<long>(E_POINTER);
@@ -48,9 +48,35 @@ extern "C" long WsShell_Run(const WsShellRunArgs* args)
     return code;
 }
 
+extern "C" long WsShell_Run(const WsShellRunArgs* args)
+{
+    AFX_MANAGE_STATE(AfxGetStaticModuleState());
+    long code = kWsShellStartFailureExitCode;
+    WsResult guarded = {};
+    std::wstring detail;
+    wsa::interop::GuardCall([args, &code] { code = RunShell(args); }, &guarded, &detail);
+    if (guarded.code != 0)
+    {
+        wsa::shell::LogLine(2, (L"native exception: " + detail).c_str());
+        return kWsShellStartFailureExitCode;
+    }
+    return code;
+}
+
 BOOL ShellApp::PreTranslateMessage(MSG* pMsg)
 {
-    if (pMsg->message >= WM_KEYFIRST && pMsg->message <= WM_KEYLAST && wsa::shell::PreTranslate(pMsg))
+    bool handled = false;
+    WsResult guarded = {};
+    std::wstring detail;
+    wsa::interop::GuardCall([pMsg, &handled]
+    {
+        handled = pMsg->message >= WM_KEYFIRST && pMsg->message <= WM_KEYLAST && wsa::shell::PreTranslate(pMsg);
+    }, &guarded, &detail);
+    if (guarded.code != 0)
+    {
+        wsa::shell::LogLine(2, (L"native exception: " + detail).c_str());
+    }
+    if (handled)
     {
         return TRUE;
     }

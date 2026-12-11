@@ -7,17 +7,35 @@ namespace Workshop.Contracts.Interop
     {
         public static ErrorResult FromNative(int code, string message)
         {
-            throw new NotImplementedException();
+            return new ErrorResult { Code = code, Message = Normalize(message) };
         }
 
         public static InteropException ToException(ErrorResult r)
         {
-            throw new NotImplementedException();
+            if (r.Code == ErrorCodes.Success)
+            {
+                return null;
+            }
+            return new InteropException(r.Code, Normalize(r.Message));
         }
 
         public static ErrorResult FromException(Exception e)
         {
-            throw new NotImplementedException();
+            InteropException interop = e as InteropException;
+            if (interop != null)
+            {
+                return new ErrorResult { Code = interop.Code, Message = Normalize(interop.Message) };
+            }
+            return new ErrorResult { Code = ErrorCodes.Unexpected, Message = ErrorCodes.UnexpectedMessage };
+        }
+
+        private static string Normalize(string message)
+        {
+            if (string.IsNullOrEmpty(message))
+            {
+                return string.Empty;
+            }
+            return message.Length > ErrorCodes.MaxMessageLength ? message.Substring(0, ErrorCodes.MaxMessageLength) : message;
         }
     }
 }

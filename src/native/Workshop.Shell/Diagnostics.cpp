@@ -6,6 +6,7 @@
 #include "NativeCallbacks.h"
 #include "ShellCallbacks.h"
 #include "ShellApi.h"
+#include "interop/ResultTranslation.h"
 
 namespace
 {
@@ -32,6 +33,33 @@ void MainFrame::OnDiagHello()
     wsa::shell::LogLine(0, L"[trace] CP05 MainFrame::OnDiagHello");
     WsResult result = {};
     if (!wsa::shell::OpenView(WsView_Hello, &result))
+    {
+        wsa::shell::ReportError(wsa::interop::kUnexpected, L"The managed views are not available.");
+        return;
+    }
+    if (result.code != 0)
+    {
+        wsa::shell::ReportError(result.code, result.message);
+    }
+}
+
+void MainFrame::OnDiagInjectError()
+{
+    WsResult injected = {};
+    wsa::interop::MakeResult(&injected, 1001, L"Injected native failure");
+    WsResult result = {};
+    if (!wsa::shell::DeliverNativeResult(&injected, &result))
+    {
+        wsa::shell::ReportError(wsa::interop::kUnexpected, L"The managed views are not available.");
+        return;
+    }
+    wsa::shell::ReportError(injected.code, injected.message);
+}
+
+void MainFrame::OnDiagInjectNativeException()
+{
+    WsResult result = {};
+    if (!wsa::shell::RunDiagnostic(1, &result))
     {
         wsa::shell::ReportError(wsa::interop::kUnexpected, L"The managed views are not available.");
         return;

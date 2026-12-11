@@ -19,6 +19,8 @@ protected:
     afx_msg void OnUpdateCommand(CCmdUI* pCmdUI);
 #ifdef _DEBUG
     afx_msg void OnDiagHello();
+    afx_msg void OnDiagInjectError();
+    afx_msg void OnDiagInjectNativeException();
     afx_msg void OnDiagSelfTest();
 #endif
 

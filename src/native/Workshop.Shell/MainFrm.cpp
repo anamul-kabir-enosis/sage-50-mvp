@@ -11,6 +11,8 @@ BEGIN_MESSAGE_MAP(MainFrame, CFrameWnd)
     ON_COMMAND(ID_COMPANY_EXIT, &MainFrame::OnCompanyExit)
 #ifdef _DEBUG
     ON_COMMAND(ID_DIAG_HELLO, &MainFrame::OnDiagHello)
+    ON_COMMAND(ID_DIAG_INJECT_ERROR, &MainFrame::OnDiagInjectError)
+    ON_COMMAND(ID_DIAG_INJECT_NATIVE_EXCEPTION, &MainFrame::OnDiagInjectNativeException)
     ON_COMMAND(ID_DIAG_SELFTEST, &MainFrame::OnDiagSelfTest)
 #endif
     ON_COMMAND_RANGE(ID_COMPANY_CREATE, ID_LISTS_SALES_INVOICES, &MainFrame::OnStubCommand)
