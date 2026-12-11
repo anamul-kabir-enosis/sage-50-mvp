@@ -58,6 +58,15 @@ Describe 'Binary inspection' {
             $set.Items.Name | Should -Not -Contain 'Workshop.Common.dll' -Because 'Workshop.Common is header-only and produces no binary'
         }
     }
+
+    It 'ShellDll_ExportTableRead_ReleaseHasNoTestHostDebugHasIt' -Tag 'US5', 'FR-018', 'Slow' {
+        $release = @($script:ReleaseBinaries | Where-Object { $_.Name -eq 'Workshop.Shell.dll' })
+        $debug = @($script:DebugBinaries | Where-Object { $_.Name -eq 'Workshop.Shell.dll' })
+        $release.Count | Should -Be 1 -Because 'the Release shell must be inspected'
+        $debug.Count | Should -Be 1 -Because 'the Debug shell must be inspected'
+        $release[0].Exports | Should -Not -Contain 'WsShell_TestHost' -Because 'the test host entry is Debug-only (contracts/shell-test-host.md)'
+        $debug[0].Exports | Should -Contain 'WsShell_TestHost' -Because 'the Debug shell exports the FlaUI test host entry'
+    }
 }
 
 Describe 'Clean builds' {

@@ -9,22 +9,22 @@ namespace cmd
 
 void CompanyCreate(IUserNotifier& notifier)
 {
-    (void)notifier;
+    NotAvailableYet(notifier);
 }
 
 void CompanyOpen(IUserNotifier& notifier)
 {
-    (void)notifier;
+    NotAvailableYet(notifier);
 }
 
 void CompanyClose(IUserNotifier& notifier)
 {
-    (void)notifier;
+    NotAvailableYet(notifier);
 }
 
 void CompanySwitch(IUserNotifier& notifier)
 {
-    (void)notifier;
+    NotAvailableYet(notifier);
 }
 
 }

@@ -45,3 +45,26 @@ pwsh -File build/tests/Invoke-BuildTests.ps1                    # everything, in
 | 2 | A required component or tool is missing. The message is `Missing Visual Studio component: <id> (<name>). Install it with the Visual Studio Installer, see docs/build.md.` |
 
 Restore uses locked mode when `CI` is set (`RestoreLockedMode`); the nine `packages.lock.json` files are committed. Package versions are pinned in `build/versions.props`. The C++/CLI component is checked by a file probe (`msvcmrt.lib` under the v142 tools) when `vswhere` cannot resolve its id.
+
+## Project map
+
+Sixteen projects, one layer each. The reference lists below are frozen by the WSA-02 project graph; a ticket may add source files to a project it owns, but a new project or a project reference needs a `contract-change` issue.
+
+| Project | Layer | References |
+| --- | --- | --- |
+| `Workshop.Launcher` | C# .NET Framework 4.8 STA entry | `Workshop.Bridge` |
+| `Workshop.Contracts` | managed interfaces and DTOs | none |
+| `Workshop.Core` | managed domain rules | `Workshop.Contracts` |
+| `Workshop.Data` | managed data access (Npgsql) | `Workshop.Contracts`, `Workshop.Core` |
+| `Workshop.ComServices` | COM session-status service | `Workshop.Contracts` |
+| `Workshop.UI` | WinForms (customers, vendors, invoice list, accounting view) | `Workshop.Contracts`, `Workshop.Core` |
+| `Workshop.Bridge` | C++/CLI mixed-mode bridge | `Workshop.Contracts`, `Workshop.Core`, `Workshop.Data`, `Workshop.ComServices`, `Workshop.UI`, `Workshop.Common` |
+| `Workshop.Common` | native shared headers (header-only) | none |
+| `Workshop.NativeData` | native COM ADO data access (static library) | `Workshop.Common` |
+| `Workshop.Posting` | native posting DLL | `Workshop.Common`, `Workshop.NativeData` |
+| `Workshop.Shell` | MFC shell, menu and command stubs | `Workshop.Common`, `Workshop.NativeData`, `Workshop.Tasks`, `Workshop.Bridge` |
+| `Workshop.Tasks` | MFC extension DLL for item and invoice windows | `Workshop.Common`, `Workshop.NativeData`, `Workshop.Posting` |
+| `Workshop.Core.Tests` | managed unit tests | `Workshop.Core`, `Workshop.Contracts` |
+| `Workshop.Data.Tests` | managed integration tests | `Workshop.Data`, `Workshop.Core`, `Workshop.Contracts` |
+| `Workshop.Acceptance` | FlaUI UI and acceptance tests | `Workshop.Shell`, `Workshop.Launcher` |
+| `Workshop.Native.Tests` | native unit and integration tests | `Workshop.Common`, `Workshop.NativeData`, `Workshop.Posting`, `Workshop.Shell`, `Workshop.Tasks`, `Workshop.Bridge` |

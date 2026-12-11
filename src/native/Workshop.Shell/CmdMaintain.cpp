@@ -9,17 +9,17 @@ namespace cmd
 
 void MaintainCustomers(IUserNotifier& notifier)
 {
-    (void)notifier;
+    NotAvailableYet(notifier);
 }
 
 void MaintainVendors(IUserNotifier& notifier)
 {
-    (void)notifier;
+    NotAvailableYet(notifier);
 }
 
 void MaintainStockItems(IUserNotifier& notifier)
 {
-    (void)notifier;
+    NotAvailableYet(notifier);
 }
 
 }

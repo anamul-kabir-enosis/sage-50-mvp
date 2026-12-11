@@ -1,0 +1,38 @@
+#include "afxres.h"
+#include "resource.h"
+
+IDR_MAINFRAME MENU
+BEGIN
+    POPUP "Company"
+    BEGIN
+        MENUITEM "Create", ID_COMPANY_CREATE
+        MENUITEM "Open", ID_COMPANY_OPEN
+        MENUITEM "Close", ID_COMPANY_CLOSE
+        MENUITEM "Switch", ID_COMPANY_SWITCH
+        MENUITEM "Session status", ID_COMPANY_SESSION_STATUS
+        MENUITEM SEPARATOR
+        MENUITEM "Exit", ID_COMPANY_EXIT
+    END
+    POPUP "Maintain"
+    BEGIN
+        MENUITEM "Customers", ID_MAINTAIN_CUSTOMERS
+        MENUITEM "Vendors", ID_MAINTAIN_VENDORS
+        MENUITEM "Stock items", ID_MAINTAIN_STOCK_ITEMS
+    END
+    POPUP "Tasks"
+    BEGIN
+        MENUITEM "New sales invoice", ID_TASKS_NEW_SALES_INVOICE
+    END
+    POPUP "Lists"
+    BEGIN
+        MENUITEM "Sales invoices", ID_LISTS_SALES_INVOICES
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDR_MAINFRAME "Workshop Accounting"
+    IDS_NOT_AVAILABLE_YET "Not available yet"
+END
+
+#include "res\company.rc2"

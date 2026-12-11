@@ -25,9 +25,11 @@ pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-02 -Command 'pws
 
 ## Control-ID, menu and Name conventions
 
-- MFC controls and menu commands are found by their resource ID (`res/ids_*.h`); no numeric literal appears in menu, handler or test code.
+- MFC controls keep their resource ID (`res/ids_*.h`) as the control ID; menu commands are found by caption (see below). No numeric literal appears in menu, handler or test code.
 - WinForms controls are named `<form>_<field>`.
-- The shell test host starts the shell through `%WINDIR%\SysWOW64\rundll32.exe out\Debug\Workshop.Shell.dll,WsShell_TestHost` (Debug only). Until the UIA spike is confirmed against the real shell (WSA-02 T054), the menu tests find items by caption.
+- The shell test host starts the shell through `%WINDIR%\SysWOW64\rundll32.exe out\Debug\Workshop.Shell.dll,WsShell_TestHost` (Debug only). The Debug shell links the debug MFC and CRT DLLs (`mfc140ud.dll`, `vcruntime140d.dll`); `ShellTestHost.cs` adds the Visual Studio `debug_nonredist\x86\Microsoft.VC142.Debug*` folders to the host's `PATH`, so the tests need no machine setup.
+- Menu lookup (confirmed against the real shell frame at WSA-02 T054): UIA3 exposes the frame's menu bar and its four top-level items with an empty `AutomationId`; the popup items were found by caption and no id was observed on them. Menu commands are therefore found by caption (`ByName`), and the resource ID table below is the reference for the command ids and the `WM_COMMAND` values. Open a top-level menu with `Click()` (`Invoke()` throws `InvalidOperationException` on a classic menu item), read `IsEnabled` on the items, and close with Escape.
+- Dialog and window controls (later tickets) are different: keep their resource ID as the control ID and find them with `ByAutomationId` only after a test confirms it for that control type.
 - The menu structure and the text "Not available yet" are taken from issue #3 and are the authoritative wording for later tickets. They live in the shell string table (`IDS_NOT_AVAILABLE_YET`).
 
 ## Menu command IDs

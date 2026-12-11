@@ -7,7 +7,7 @@ namespace shell
 
 bool SessionCoordinator::IsReady() const
 {
-    return true;
+    return false;
 }
 
 }

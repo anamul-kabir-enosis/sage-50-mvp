@@ -193,3 +193,77 @@ Describe 'CI workflow' {
         $adr | Should -Match 'self-hosted' -Because 'the ADR states the self-hosted fallback'
     }
 }
+
+Describe 'Shell and task resources' {
+    It 'ResourceScripts_Inspected_PerFeatureRc2FilesExistAreEmptyAndIncludedByTheirRc' -Tag 'US5', 'US5-AC5', 'FR-013' {
+        $cases = @(
+            @{ Rc = 'src/native/Workshop.Shell/Workshop.Shell.rc'; Rc2 = 'src/native/Workshop.Shell/res/company.rc2'; Include = 'company.rc2' },
+            @{ Rc = 'src/native/Workshop.Tasks/Workshop.Tasks.rc'; Rc2 = 'src/native/Workshop.Tasks/res/item.rc2'; Include = 'item.rc2' },
+            @{ Rc = 'src/native/Workshop.Tasks/Workshop.Tasks.rc'; Rc2 = 'src/native/Workshop.Tasks/res/invoice.rc2'; Include = 'invoice.rc2' }
+        )
+        foreach ($case in $cases) {
+            $rc2 = Join-Path $script:RepoRoot $case.Rc2
+            $rc = Join-Path $script:RepoRoot $case.Rc
+            Test-Path -LiteralPath $rc2 | Should -BeTrue -Because "$($case.Rc2) must exist"
+            Test-Path -LiteralPath $rc | Should -BeTrue -Because "$($case.Rc) must exist"
+            ([System.IO.File]::ReadAllText($rc2)).Trim([char]0xFEFF, "`r", "`n", ' ', "`t").Length | Should -Be 0 -Because "$($case.Rc2) is empty in this ticket"
+            (Get-Content -LiteralPath $rc -Raw) | Should -Match ('#include\s+"res[\\/]' + [regex]::Escape($case.Include) + '"') -Because "$($case.Rc) includes $($case.Include)"
+        }
+    }
+
+    It 'MenuAndHandlerSources_Scanned_ContainNoNumericLiteralCommandIds' -Tag 'US5', 'FR-011' {
+        $shell = Join-Path $script:RepoRoot 'src' 'native' 'Workshop.Shell'
+        $files = @(Get-ChildItem -LiteralPath $shell -File | Where-Object { $_.Name -match '^(Cmd.*\.cpp|MainFrm\.(cpp|h)|CommandHandlers\.h|.*\.rc)$' })
+        $files.Count | Should -BeGreaterOrEqual 6 -Because 'the handler sources must be scanned'
+        $literal = '(ON_COMMAND|ON_UPDATE_COMMAND_UI|ON_COMMAND_RANGE)\s*\(\s*\d|MENUITEM\s+"[^"]*"\s*,\s*\d|\{\s*\d+\s*,\s*&'
+        foreach ($file in $files) {
+            (Get-Content -LiteralPath $file.FullName -Raw) | Should -Not -Match $literal -Because "$($file.Name) must use symbolic ids from res/ids_*.h"
+        }
+    }
+
+    It 'StubSources_Listed_AllElevenStubFilesExist' -Tag 'US5', 'FR-014' {
+        $expected = @(
+            'src/native/Workshop.Shell/CmdCompany.cpp', 'src/native/Workshop.Shell/CmdMaintain.cpp', 'src/native/Workshop.Shell/CmdTasks.cpp',
+            'src/native/Workshop.Shell/CmdLists.cpp', 'src/native/Workshop.Shell/CmdSession.cpp',
+            'src/bridge/Workshop.Bridge/BridgeHost.cpp', 'src/bridge/Workshop.Bridge/BridgeMasters.cpp', 'src/bridge/Workshop.Bridge/BridgeProvisioning.cpp',
+            'src/bridge/Workshop.Bridge/BridgeInvoiceList.cpp', 'src/bridge/Workshop.Bridge/BridgeAccountingView.cpp', 'src/bridge/Workshop.Bridge/BridgeSession.cpp'
+        )
+        $expected.Count | Should -Be 11
+        foreach ($path in $expected) {
+            Test-Path -LiteralPath (Join-Path $script:RepoRoot $path) | Should -BeTrue -Because "$path is one of the eleven stub files"
+        }
+    }
+}
+
+Describe 'Documentation' {
+    It 'Docs_Inspected_ContainProjectMapRequiredComponentsAndMenuIdTable' -Tag 'US5', 'FR-016', 'FR-017', 'FR-020' {
+        $build = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'docs' 'build.md') -Raw
+        $build | Should -Match '(?m)^##\s+Project map' -Because 'docs/build.md has the project map (SUC003)'
+        foreach ($name in $script:ContractGraph.Keys) {
+            $build | Should -Match ([regex]::Escape($name)) -Because "the project map lists $name"
+        }
+        $components = (Get-Content -LiteralPath (Join-Path $script:RepoRoot 'build' 'required-components.json') -Raw | ConvertFrom-Json).components
+        foreach ($component in $components) {
+            $build | Should -Match ([regex]::Escape($component.id)) -Because 'docs/build.md lists every required component'
+        }
+
+        $adr = Join-Path $script:RepoRoot 'docs' 'decisions' 'ADR-0002-ci-runner.md'
+        Test-Path -LiteralPath $adr | Should -BeTrue -Because 'the CI runner decision is recorded (FR-016)'
+
+        $testing = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'docs' 'testing.md') -Raw
+        $ids = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'res' 'ids_shell.h')
+        $commands = @($ids | Where-Object { $_ -match '^#define\s+(?<n>ID_[A-Z_]+)\s+(?<v>\d+)' } | ForEach-Object { [pscustomobject]@{ Name = $Matches['n']; Value = $Matches['v'] } })
+        $commands.Count | Should -Be 11 -Because 'ids_shell.h defines eleven menu commands'
+        foreach ($command in $commands) {
+            $testing | Should -Match ('`' + $command.Name + '`\s*\|\s*' + $command.Value + '\s*\|') -Because "docs/testing.md lists $($command.Name) with its value"
+        }
+    }
+
+    It 'Docs_Inspected_ContainOwnershipRuleAndEvidenceFiles' -Tag 'Polish', 'FR-019', 'FR-021' {
+        $claude = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'CLAUDE.md') -Raw
+        $claude | Should -Match 'may add source files to a project it owns' -Because 'CLAUDE.md carries the ownership rule (FR-021)'
+        $claude | Should -Match 'contract-change' -Because 'the rule names the contract-change issue'
+        $evidence = Join-Path $script:RepoRoot 'docs' 'evidence' 'WSA-02'
+        (Get-ChildItem -LiteralPath $evidence -Filter '*.md' -File).Count | Should -BeGreaterThan 0 -Because 'evidence files exist (FR-019)'
+    }
+}

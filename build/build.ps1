@@ -72,7 +72,7 @@ if ($LASTEXITCODE -ne 0) { [Console]::Error.WriteLine('Output check failed.'); e
 
 if ($Test) {
     $outDir = Join-Path $repoRoot "out/$Configuration"
-    $assemblies = @(Get-ChildItem -Path $outDir -Filter '*.Tests.dll' -File | ForEach-Object FullName)
+    $assemblies = @(Get-ChildItem -Path $outDir -File | Where-Object { $_.Name -like '*.Tests.dll' -or $_.Name -eq 'Workshop.Acceptance.dll' } | ForEach-Object FullName)
     $code = Invoke-VstestRun -TestAssemblies $assemblies -Filter $Filter -Integration:$Integration -VsTestPath $tooling.VsTest
     if ($code -ne 0) { [Console]::Error.WriteLine("Tests failed (vstest exit code $code)."); exit 1 }
 }

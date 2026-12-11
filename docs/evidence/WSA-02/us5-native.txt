@@ -1,0 +1,9 @@
+  Passed IsReady_StubSession_ReturnsFalse [< 1 ms]
+  Passed NotAvailableYet_EveryStubHandlerInvokedDirectly_ShowsMessageOnce [24 ms]
+  Passed StubHandler_Invoked_LeavesSessionStateUnchanged [2 ms]
+  Passed Ids_AllHeadersIncludedTogether_StayInReservedRangesWithInclusiveBoundaries [1 ms]
+  Passed Ids_AllHeadersIncludedTogether_ShareNoValue [5 ms]
+Test Run Successful.
+Total tests: 5
+     Passed: 5
+ Total time: 3.4146 Seconds

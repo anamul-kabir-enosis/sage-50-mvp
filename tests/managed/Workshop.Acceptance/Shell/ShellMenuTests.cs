@@ -30,14 +30,14 @@ namespace Workshop.Acceptance.Shell
                 {
                     var top = window.FindFirstDescendant(cf => cf.ByName(menu[0]));
                     Assert.That(top, Is.Not.Null, "top-level menu " + menu[0]);
-                    top.AsMenuItem().Invoke();
+                    top.Click();
 
                     foreach (var command in menu.Skip(1))
                     {
                         var item = window.Automation.GetDesktop().FindFirstDescendant(cf => cf.ByName(command));
                         Assert.That(item, Is.Not.Null, menu[0] + " > " + command);
                     }
-                    top.AsMenuItem().Invoke();
+                    FlaUI.Core.Input.Keyboard.Type(FlaUI.Core.WindowsAPI.VirtualKeyShort.ESCAPE);
                 }
             }
         }
@@ -55,7 +55,7 @@ namespace Workshop.Acceptance.Shell
                 {
                     var top = window.FindFirstDescendant(cf => cf.ByName(menu[0]));
                     Assert.That(top, Is.Not.Null, "top-level menu " + menu[0]);
-                    top.AsMenuItem().Invoke();
+                    top.Click();
 
                     foreach (var command in menu.Skip(1))
                     {
@@ -64,7 +64,7 @@ namespace Workshop.Acceptance.Shell
                         bool expected = command == "Exit";
                         Assert.That(item.IsEnabled, Is.EqualTo(expected), menu[0] + " > " + command + " enabled state");
                     }
-                    top.AsMenuItem().Invoke();
+                    FlaUI.Core.Input.Keyboard.Type(FlaUI.Core.WindowsAPI.VirtualKeyShort.ESCAPE);
                 }
             }
         }

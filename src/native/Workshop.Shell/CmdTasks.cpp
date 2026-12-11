@@ -9,7 +9,7 @@ namespace cmd
 
 void TasksNewSalesInvoice(IUserNotifier& notifier)
 {
-    (void)notifier;
+    NotAvailableYet(notifier);
 }
 
 }

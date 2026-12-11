@@ -1,0 +1,44 @@
+Describing Build command
+  [+] Preflight_MissingComponent_NamesComponentAndExitsWithCode2 691ms
+  [+] Build_InvalidConfigurationOrPlatformParameter_IsRejected 2.3s
+Describing Build command with real builds
+  [+] Build_TestSwitch_RunsUnitTestsAndExcludesIntegration 27.21s
+  [+] Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass 25.27s
+  [+] Build_TestSwitchWithFailingTest_ExitsNonZero 12.59s
+  [+] Restore_LockedModeCleanTree_Succeeds 13.88s
+Describing Lock file drift
+  [+] Restore_LockFileDrift_FailsNamingTheOutOfDateLockFile 14ms
+  [+] Restore_NoDrift_ReturnsNoMessage 8ms
+Describing Build outputs
+  [+] ManagedAssembliesAndExes_Inspected_AllReportX86MachineType 18.81s
+Describing Binary inspection
+  [+] ReleaseNativeDlls_Inspected_AllReportX86MachineType 13ms
+  [+] ReleaseLauncherAndBridge_Inspected_LauncherRequires32BitAndBridgeIsX86MixedMode 16ms
+  [+] BothConfigurations_Listed_EveryExeAndDllHasPdbExceptHeaderOnlyCommon 19ms
+  [+] ShellDll_ExportTableRead_ReleaseHasNoTestHostDebugHasIt 36ms
+Describing Clean builds
+  [+] Build_DebugClean_ProducesLauncherAndEveryProjectBinaryWithNoManagedWarnings 31.37s
+  [+] Build_ReleaseClean_ProducesLauncherAndEveryProjectBinary 26.38s
+  [+] Build_RepeatedWithoutClean_SucceedsWithSameOutputSet 30.1s
+  [+] Build_Completed_WritesEveryBinaryAndLibToOutConfiguration 12.42s
+Describing Launcher run
+  [+] ReleaseLauncher_Run_ExitsZeroWithEmptyStderr 12.5s
+Describing Solution structure
+  [+] Solution_Loaded_ContainsExactly16ProjectsWithTheContractReferences 109ms
+  [+] Projects_Inspected_UseV142Net48AndMsBuildOnly 38ms
+  [+] Solution_Opened_OffersOnlyDebugAndReleaseX86WithWin32AndX86Mappings 13ms
+Describing Shared build properties
+  [+] NativeProjects_Configured_CompileAtWarningLevel4AndManagedTreatWarningsAsErrors 33ms
+  [+] Packages_Referenced_PinnedInVersionsPropsWithOneLockFilePerManagedProject 23ms
+Describing Launcher entry point
+  [+] Launcher_MainMethod_HasStaThreadAttribute 3ms
+Describing CI workflow
+  [+] Workflow_PullRequest_BuildsDebugAndReleaseAndUploadsLauncherAndPdbs 9ms
+  [+] Workflow_MissingComponents_AreInstalledBeforeBuildAndCheckResultIsRecordedInAdr 20ms
+Describing Shell and task resources
+  [+] ResourceScripts_Inspected_PerFeatureRc2FilesExistAreEmptyAndIncludedByTheirRc 18ms
+  [+] MenuAndHandlerSources_Scanned_ContainNoNumericLiteralCommandIds 11ms
+  [+] StubSources_Listed_AllElevenStubFilesExist 6ms
+Describing Documentation
+  [+] Docs_Inspected_ContainProjectMapRequiredComponentsAndMenuIdTable 43ms
+Tests Passed: 30, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 1
