@@ -53,7 +53,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;WSA_SHELL_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Shell;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common\interop;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Shell;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>Disabled</Optimization>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
     </ClCompile>
@@ -72,7 +72,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;WSA_SHELL_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Shell;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common\interop;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Shell;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>MaxSpeed</Optimization>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <FunctionLevelLinking>true</FunctionLevelLinking>
@@ -93,6 +93,7 @@
     </ClCompile>
     <ClCompile Include="Shell\*Tests.cpp" />
     <ClCompile Include="Ids\*Tests.cpp" />
+    <ClCompile Include="Interop\*Tests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\src\native\Workshop.Shell\SessionCoordinator.h" />
