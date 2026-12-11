@@ -86,8 +86,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="*.cpp" />
     <ClInclude Include="pch.h" />
-    <ClCompile Include="pch.cpp">
+    <ClCompile Update="pch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="Shell\*Tests.cpp" />

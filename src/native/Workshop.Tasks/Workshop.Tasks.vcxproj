@@ -86,14 +86,14 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="*.cpp" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="TasksApi.h" />
     <ClInclude Include="resource.h" />
-    <ClCompile Include="TasksModule.cpp" />
     <ResourceCompile Include="Workshop.Tasks.rc" />
     <None Include="res\item.rc2" />
     <None Include="res\invoice.rc2" />
-    <ClCompile Include="pch.cpp">
+    <ClCompile Update="pch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
   </ItemGroup>

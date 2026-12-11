@@ -1,0 +1,106 @@
+
+[32;1mName          : [0mWorkshop.Acceptance.dll
+[32;1mKind          : [0mManaged
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mTrue
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{}
+
+[32;1mName          : [0mWorkshop.Bridge.dll
+[32;1mKind          : [0mMixed
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mFalse
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{WsBridge_GetVersion}
+
+[32;1mName          : [0mWorkshop.ComServices.dll
+[32;1mKind          : [0mManaged
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mTrue
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{}
+
+[32;1mName          : [0mWorkshop.Contracts.dll
+[32;1mKind          : [0mManaged
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mTrue
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{}
+
+[32;1mName          : [0mWorkshop.Core.dll
+[32;1mKind          : [0mManaged
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mTrue
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{}
+
+[32;1mName          : [0mWorkshop.Core.Tests.dll
+[32;1mKind          : [0mManaged
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mTrue
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{}
+
+[32;1mName          : [0mWorkshop.Data.dll
+[32;1mKind          : [0mManaged
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mTrue
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{}
+
+[32;1mName          : [0mWorkshop.Data.Tests.dll
+[32;1mKind          : [0mManaged
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mTrue
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{}
+
+[32;1mName          : [0mWorkshop.Launcher.exe
+[32;1mKind          : [0mManaged
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mTrue
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{}
+
+[32;1mName          : [0mWorkshop.Native.Tests.dll
+[32;1mKind          : [0mNative
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mFalse
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{??4SessionCoordinator@shell@wsa@@QAEAAV012@$$QAV012@@Z, 
+                ??4SessionCoordinator@shell@wsa@@QAEAAV012@ABV012@@Z, 
+                ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, 
+                ?CompanyCreate@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z.}
+
+[32;1mName          : [0mWorkshop.Posting.dll
+[32;1mKind          : [0mNative
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mFalse
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{WsPosting_GetVersion}
+
+[32;1mName          : [0mWorkshop.Shell.dll
+[32;1mKind          : [0mNative
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mFalse
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{??4SessionCoordinator@shell@wsa@@QAEAAV012@$$QAV012@@Z, 
+                ??4SessionCoordinator@shell@wsa@@QAEAAV012@ABV012@@Z, 
+                ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, 
+                ?CompanyCreate@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z.}
+
+[32;1mName          : [0mWorkshop.Tasks.dll
+[32;1mKind          : [0mNative
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mFalse
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{WsTasks_GetVersion}
+
+[32;1mName          : [0mWorkshop.UI.dll
+[32;1mKind          : [0mManaged
+[32;1mMachine       : [0mx86
+[32;1mRequires32Bit : [0mTrue
+[32;1mHasPdb        : [0mTrue
+[32;1mExports       : [0m{}
+
+

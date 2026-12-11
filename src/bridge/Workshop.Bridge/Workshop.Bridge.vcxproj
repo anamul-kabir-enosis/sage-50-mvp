@@ -87,15 +87,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="*.cpp" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="BridgeExports.h" />
-    <ClCompile Include="BridgeHost.cpp" />
-    <ClCompile Include="BridgeMasters.cpp" />
-    <ClCompile Include="BridgeProvisioning.cpp" />
-    <ClCompile Include="BridgeInvoiceList.cpp" />
-    <ClCompile Include="BridgeAccountingView.cpp" />
-    <ClCompile Include="BridgeSession.cpp" />
-    <ClCompile Include="pch.cpp">
+    <ClCompile Update="pch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
   </ItemGroup>

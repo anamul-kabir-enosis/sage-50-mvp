@@ -37,6 +37,21 @@ BeforeAll {
         }
     }
 
+    # Per-file source items of a project: Compile/ClCompile Include values without a wildcard that point into the
+    # project's own directory. Sources linked from another project (path leaves the directory) are intentional and skipped.
+    function Get-PerFileSourceItems {
+        param([string]$ProjectText, [string]$ProjectDir)
+        $xml = [xml]$ProjectText
+        $items = foreach ($node in $xml.SelectNodes("//*[(local-name()='Compile' or local-name()='ClCompile') and @Include]")) {
+            $include = $node.GetAttribute('Include')
+            if ($include -notmatch '[*?]') {
+                $full = [System.IO.Path]::GetFullPath((Join-Path $ProjectDir ($include -replace '\\', '/')))
+                if ($full.StartsWith($ProjectDir.TrimEnd('\', '/') + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) { $include }
+            }
+        }
+        @($items)
+    }
+
     function Get-ProjectReferenceNames {
         param([string]$ProjectPath)
         $xml = [xml](Get-Content -LiteralPath $ProjectPath -Raw)
@@ -89,6 +104,46 @@ Describe 'Solution structure' {
                     $text | Should -Match 'Project Sdk="Microsoft.NET.Sdk"' -Because "$($project.Name) is an SDK-style project built by MSBuild"
                 }
             }
+        }
+    }
+
+    It 'Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged' -Tag 'Guard', 'FR-001', 'SC-007' {
+        # fixture first: a hard-coded per-file Compile item must be detected, a wildcard item must not
+        $fixtureDir = Join-Path $TestDrive 'Fixture'
+        $hardCoded = '<Project><ItemGroup><ClCompile Include="One.cpp" /></ItemGroup></Project>'
+        $wildcard = '<Project><ItemGroup><ClCompile Include="*.cpp" /><ClCompile Update="pch.cpp" /></ItemGroup></Project>'
+        @(Get-PerFileSourceItems -ProjectText $hardCoded -ProjectDir $fixtureDir) | Should -Be @('One.cpp') -Because 'the guard must flag a per-file Compile item'
+        @(Get-PerFileSourceItems -ProjectText $wildcard -ProjectDir $fixtureDir).Count | Should -Be 0 -Because 'the guard must accept wildcard items'
+
+        $projects = @(Get-SolutionProjects)
+        $projects.Count | Should -Be 16
+        foreach ($project in $projects) {
+            $perFile = @(Get-PerFileSourceItems -ProjectText (Get-Content -LiteralPath $project.Path -Raw) -ProjectDir (Split-Path -Parent $project.Path))
+            ($perFile -join ',') | Should -Be '' -Because "$($project.Name) must select its own sources by wildcard so a later ticket adds files without editing the project"
+        }
+
+        # ID header ranges frozen in contracts/resource-ids.md
+        $ranges = [ordered]@{ 'ids_shell.h' = @(100, 1999); 'ids_company.h' = @(2000, 2999); 'ids_session.h' = @(3000, 3499); 'ids_item.h' = @(5000, 5999); 'ids_invoice.h' = @(6000, 6999) }
+        $seen = @{}
+        foreach ($name in $ranges.Keys) {
+            $text = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'res' $name) -Raw
+            $text | Should -Match ('range ' + $ranges[$name][0] + '-' + $ranges[$name][1]) -Because "$name states its frozen range"
+            foreach ($m in [regex]::Matches($text, '(?m)^#define\s+(?<n>\w+)\s+(?<v>\d+)')) {
+                $value = [int]$m.Groups['v'].Value
+                $value | Should -BeGreaterOrEqual $ranges[$name][0] -Because "$($m.Groups['n'].Value) lies in the $name range"
+                $value | Should -BeLessOrEqual $ranges[$name][1] -Because "$($m.Groups['n'].Value) lies in the $name range"
+                $seen.ContainsKey($value) | Should -BeFalse -Because "ID value $value is unique across the headers"
+                $seen[$value] = $m.Groups['n'].Value
+            }
+        }
+        @((Get-Content -LiteralPath (Join-Path $script:RepoRoot 'res' 'ids_shell.h') | Where-Object { $_ -match '^#define' })).Count | Should -Be 13 -Because 'contracts/resource-ids.md freezes 13 symbols in ids_shell.h'
+        @(Get-ChildItem -LiteralPath (Join-Path $script:RepoRoot 'res') -Filter 'ids_*.h').Count | Should -Be 5
+
+        # the solution project list and reference lists equal the frozen contract (also asserted in the FR-001 test)
+        @((Get-SolutionProjects).Name | Sort-Object) | Should -Be @($script:ContractGraph.Keys | Sort-Object)
+        foreach ($project in $projects) {
+            $actual = @(Get-ProjectReferenceNames -ProjectPath $project.Path | Sort-Object)
+            ($actual -join ',') | Should -Be (@($script:ContractGraph[$project.Name] | Sort-Object) -join ',')
         }
     }
 

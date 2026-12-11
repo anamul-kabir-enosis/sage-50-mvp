@@ -78,10 +78,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="*.cpp" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="PostingApi.h" />
-    <ClCompile Include="Posting.cpp" />
-    <ClCompile Include="pch.cpp">
+    <ClCompile Update="pch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
   </ItemGroup>

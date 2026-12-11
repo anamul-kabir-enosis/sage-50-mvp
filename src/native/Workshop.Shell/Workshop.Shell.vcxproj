@@ -57,6 +57,7 @@
     </ResourceCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>mfcs140ud.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
@@ -80,12 +81,14 @@
     </ResourceCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>mfcs140u.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="*.cpp" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="ShellApp.h" />
     <ClInclude Include="ShellApi.h" />
@@ -94,21 +97,12 @@
     <ClInclude Include="UserMessage.h" />
     <ClInclude Include="CommandHandlers.h" />
     <ClInclude Include="resource.h" />
-    <ClCompile Include="ShellApp.cpp" />
-    <ClCompile Include="MainFrm.cpp" />
-    <ClCompile Include="ShellTestHost.cpp" />
-    <ClCompile Include="SessionCoordinator.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="UserMessage.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="Cmd*.cpp">
+    <ClCompile Update="SessionCoordinator.cpp;UserMessage.cpp;Cmd*.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
     <ResourceCompile Include="Workshop.Shell.rc" />
     <None Include="res\company.rc2" />
-    <ClCompile Include="pch.cpp">
+    <ClCompile Update="pch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
   </ItemGroup>
