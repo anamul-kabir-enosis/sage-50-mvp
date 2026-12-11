@@ -53,12 +53,14 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;WSA_SHELL_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common\interop;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Shell;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common\interop;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Shell;$(MSBuildThisFileDirectory)..;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>Disabled</Optimization>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
+      <AdditionalLibraryDirectories>$(OutDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Workshop.NativeData.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
@@ -72,7 +74,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;WSA_SHELL_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common\interop;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Shell;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common\interop;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Shell;$(MSBuildThisFileDirectory)..;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>MaxSpeed</Optimization>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <FunctionLevelLinking>true</FunctionLevelLinking>
@@ -80,6 +82,8 @@
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
+      <AdditionalLibraryDirectories>$(OutDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Workshop.NativeData.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
@@ -94,6 +98,7 @@
     <ClCompile Include="Shell\*Tests.cpp" />
     <ClCompile Include="Ids\*Tests.cpp" />
     <ClCompile Include="Interop\*Tests.cpp" />
+    <ClCompile Include="Data\*Tests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\src\native\Workshop.Shell\SessionCoordinator.h" />
