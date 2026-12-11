@@ -20,6 +20,46 @@ Describe 'Build outputs' {
     }
 }
 
+Describe 'Binary inspection' {
+    BeforeAll {
+        foreach ($config in 'Debug', 'Release') {
+            & pwsh -NoProfile -File $script:BuildScript -Configuration $config *> $null
+            if ($LASTEXITCODE -ne 0) { throw "The $config build command failed before inspection." }
+        }
+        $script:ReleaseBinaries = @(& $script:OutputScript -Configuration Release 3>$null)
+        $script:DebugBinaries = @(& $script:OutputScript -Configuration Debug 3>$null)
+    }
+
+    It 'ReleaseNativeDlls_Inspected_AllReportX86MachineType' -Tag 'US2', 'US2-AC2', 'Slow' {
+        $native = @($script:ReleaseBinaries | Where-Object { $_.Kind -eq 'Native' })
+        foreach ($name in 'Workshop.Posting.dll', 'Workshop.Shell.dll', 'Workshop.Tasks.dll') {
+            $native.Name | Should -Contain $name -Because "$name must be inspected as a native DLL"
+        }
+        @($native | Where-Object { $_.Machine -ne 'x86' }).Count | Should -Be 0 -Because 'every native DLL must report the x86 machine type (0x14C)'
+    }
+
+    It 'ReleaseLauncherAndBridge_Inspected_LauncherRequires32BitAndBridgeIsX86MixedMode' -Tag 'US2', 'US2-AC3', 'Slow' {
+        $launcher = @($script:ReleaseBinaries | Where-Object { $_.Name -eq 'Workshop.Launcher.exe' })
+        $launcher.Count | Should -Be 1 -Because 'the launcher must be inspected'
+        $launcher[0].Kind | Should -Be 'Managed'
+        $launcher[0].Machine | Should -Be 'x86'
+        $launcher[0].Requires32Bit | Should -BeTrue -Because 'the launcher carries the CLR 32-bit-required flag'
+
+        $bridge = @($script:ReleaseBinaries | Where-Object { $_.Name -eq 'Workshop.Bridge.dll' })
+        $bridge.Count | Should -Be 1 -Because 'the bridge must be inspected'
+        $bridge[0].Kind | Should -Be 'Mixed' -Because 'the bridge is a mixed-mode C++/CLI DLL'
+        $bridge[0].Machine | Should -Be 'x86'
+    }
+
+    It 'BothConfigurations_Listed_EveryExeAndDllHasPdbExceptHeaderOnlyCommon' -Tag 'US2', 'US2-AC4', 'Slow' {
+        foreach ($set in @{ Name = 'Debug'; Items = $script:DebugBinaries }, @{ Name = 'Release'; Items = $script:ReleaseBinaries }) {
+            $set.Items.Count | Should -BeGreaterThan 0 -Because "the $($set.Name) outputs must be inspected"
+            @($set.Items | Where-Object { -not $_.HasPdb } | ForEach-Object Name) | Should -BeNullOrEmpty -Because "every $($set.Name) EXE and DLL has a PDB"
+            $set.Items.Name | Should -Not -Contain 'Workshop.Common.dll' -Because 'Workshop.Common is header-only and produces no binary'
+        }
+    }
+}
+
 Describe 'Clean builds' {
     BeforeAll {
         function Get-OutputSet {
