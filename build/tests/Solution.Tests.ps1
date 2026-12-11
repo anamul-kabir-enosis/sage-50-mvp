@@ -230,6 +230,21 @@ Describe 'CI workflow' {
         $text | Should -Match '\*\.pdb' -Because 'PDBs are uploaded'
     }
 
+    It 'Workflow_EnvBlocks_HaveNoDuplicateKeys' -Tag 'US4', 'FR-015' {
+        $keys = $null
+        foreach ($line in ($script:WorkflowText -split '\r?\n')) {
+            if ($line -match '^(?<indent>\s*)env:\s*$') {
+                $keys = @{}
+                $envIndent = $Matches['indent'].Length
+            }
+            elseif ($null -ne $keys -and $line -match '^(?<indent>\s+)(?<key>[A-Za-z_][\w-]*):' -and $Matches['indent'].Length -gt $envIndent) {
+                $keys.ContainsKey($Matches['key']) | Should -BeFalse -Because "env key '$($Matches['key'])' must not repeat"
+                $keys[$Matches['key']] = $true
+            }
+            else { $keys = $null }
+        }
+    }
+
     It 'Workflow_MissingComponents_AreInstalledBeforeBuildAndCheckResultIsRecordedInAdr' -Tag 'US4', 'US4-AC3', 'FR-016' {
         $text = $script:WorkflowText
         $check = $text.IndexOf('required-components.json')
