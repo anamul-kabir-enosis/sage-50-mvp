@@ -1,0 +1,9 @@
+WSA-03 final verify, Debug|x86, HEAD b0a303e (final batch). Full output: verify/final-verify-debug.log
+Command: pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-03 -Command 'pwsh -File build/build.ps1 -Configuration Debug -Test -Integration -Filter "(FullyQualifiedName~Interop|FullyQualifiedName~Startup|FullyQualifiedName~ErrorGuard|FullyQualifiedName~BridgeMarshaling|FullyQualifiedName~DiagnosticsIdsCollision)&FullyQualifiedName!~StartupRelease"'
+Build: 0 warnings, 0 errors. Exit 0.
+Workshop.Acceptance (UI, Startup, under the UI lock): 24 passed, 0 failed.
+Workshop.Core.Tests (unit-managed, Interop): 14 passed, 0 failed (CheckpointOrderTests, ErrorTranslatorTests, FaultPointsTests, StartInfoParserTests).
+Workshop.Data.Tests: no matching tests (not used by this ticket).
+Workshop.Native.Tests (unit-native): 5 passed, 0 failed (InteropResultTests, BridgeMarshalingTests, ErrorGuardTests, DiagnosticsIdsCollisionTests).
+Not run: ErrorGuardManagedIncludeTests (T073) deferred, contract-change issue #33 open.
+Environment: x86 debug CRT/MFC redist directories (14.29.30133 debug_nonredist\x86) on PATH.

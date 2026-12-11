@@ -29,7 +29,7 @@ Evidence files are under docs/evidence/WSA-03/. Pending spec ids US3-AC6, US2-AC
 | FR-006 | US2-AC9 | UI `DiagnosticsHelloTests.Hello_PressEsc_ClosesFormAndMainWindowStays` | `us2-verify.txt` |
 | FR-007, FR-008 | US2-AC3 | UI `DiagnosticsHelloTests.Hello_NativeCallbackControl_ShowsMainFrameOwnedMessageBox` | `us2-verify.txt`, `screenshots/cp10-message-box.png` |
 | FR-006, SC-003 | US2-AC4 | UI `DiagnosticsHelloTests.Shell_CloseMainWindowWithHelloOpen_ClosesFormAndExitsZero` | `us2-verify.txt` |
-| FR-008 | US2-AC5 | UI (Release) `StartupReleaseTests.Release_InspectMenus_NoDiagnosticsCommand` | `us3-verify.txt` (Release StartupRelease run), `final-verify-release.txt` |
+| FR-008 | US2-AC5 | UI (Release) `StartupReleaseTests.Release_InspectMenus_NoDiagnosticsCommand` | `us3-verify.txt` (Release StartupRelease run), `final-verify-release.txt`, `verify/final-verify-release.log` |
 | FR-009, SC-005 | US2-AC6 | UI `SelfTestTests.SelfTest_Launch_RoundTripPassesAndExitsZero` (asserts under 5 s) | `us2-verify.txt`, `selftest.log` |
 | FR-006 | US2-AC7 | UI `DiagnosticsHelloTests.Hello_ChooseAgain_BringsExistingFormForward` | `us2-verify.txt` |
 | FR-006, FR-015 | US2-AC10 (pending spec id, D-2) | UI `DiagnosticsHelloTests.Hello_OpenFailureFault_ShowsErrorBoxLogsAndMainWindowStays` | `us2-verify.txt` |
@@ -55,7 +55,7 @@ Evidence files are under docs/evidence/WSA-03/. Pending spec ids US3-AC6, US2-AC
 | FR-005 | US3-AC2..AC5 | `ErrorTranslatorTests`, `InteropResultTests`, `BridgeMarshalingTests` | `us3-verify.txt` |
 | FR-006 | US2-AC1, AC2, AC4, AC7..AC11 | `DiagnosticsHelloTests` | `us2-verify.txt` |
 | FR-007 | US2-AC3 | `DiagnosticsHelloTests.Hello_NativeCallbackControl_ShowsMainFrameOwnedMessageBox` | `us2-verify.txt` |
-| FR-008 | US2-AC1, US2-AC5 | `DiagnosticsHelloTests` (Debug), `StartupReleaseTests.Release_InspectMenus_NoDiagnosticsCommand` (Release) | `us2-verify.txt`, `us3-verify.txt` |
+| FR-008 | US2-AC1, US2-AC5 | `DiagnosticsHelloTests` (Debug), `StartupReleaseTests.Release_InspectMenus_NoDiagnosticsCommand` (Release) | `us2-verify.txt`, `us3-verify.txt`, `final-verify-debug.txt`, `final-verify-release.txt` |
 | FR-009 | US2-AC6, US4-AC3 | `SelfTestTests.SelfTest_Launch_RoundTripPassesAndExitsZero`; Release absence `StartupReleaseTests.Release_SelfTestArgument_LogsUnknownArgumentWarningAndRunsNoSelfTest` | `us2-verify.txt`, `selftest.log`, `us3-verify.txt` |
 | FR-010 | US3-AC1 | `ErrorBoundaryTests.Boundary_InjectedNativeError_ArrivesInManagedWithCodeAndMessage` | `us3-verify.txt` |
 | FR-011 | review | Contract headers and `contracts/` reviewed; machine-checkable part is the header-compile and `ErrorTranslatorTests`, `InteropResultTests`, `DiagnosticsIdsCollisionTests` | `us1-verify.txt`, `us3-verify.txt` |
@@ -86,3 +86,7 @@ Evidence files are under docs/evidence/WSA-03/. Pending spec ids US3-AC6, US2-AC
 | T073 `ErrorGuardManagedIncludeTests` (/clr TU, US3-AC6) | Deferred. It needs per-file /clr settings in the non-owned `Workshop.Native.Tests.vcxproj`; contract-change issue #33 is open. Partial cover: `ErrorGuard.h` compiles in the /clr Bridge and `ErrorGuardTests` runs the C++ and SEH legs natively. |
 | Pending spec ids US3-AC6, US2-AC10, US2-AC11 and deltas D-1..D-7 | Exist only in `plan.md`; the signed-off spec does not carry them. |
 | Ownership | `owned-paths-check.txt`: no violations (operator extended `owned_paths` to the three test folders). Contract changes CC-1..CC-5 (#25-#29) delivered. |
+
+## Final verification
+
+Final batch run on HEAD b0a303e (polish commit): the Debug feature filter under the UI lock passed (UI 24, managed unit 14, native unit 5; 0 failed; 0 build warnings) and the Release build had 0 warnings with `StartupRelease` 3 of 3 passed. Evidence: `final-verify-debug.txt`, `final-verify-release.txt`, `verify/final-verify-debug.log`, `verify/final-verify-release.log`. These runs cover every test row above, so the `us*-verify.txt` evidence for those rows is corroborated by the final logs (`verify/`). T073 stays not run (#33).
