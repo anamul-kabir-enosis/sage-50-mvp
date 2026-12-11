@@ -15,6 +15,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Npgsql" Version="$(NpgsqlVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Workshop.Contracts\Workshop.Contracts.csproj" />
     <ProjectReference Include="..\Workshop.Core\Workshop.Core.csproj" />
   </ItemGroup>
