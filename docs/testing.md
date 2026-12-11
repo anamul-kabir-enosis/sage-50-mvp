@@ -49,3 +49,25 @@ pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-02 -Command 'pws
 | Lists | Sales invoices | `ID_LISTS_SALES_INVOICES` | 140 |
 
 ID ranges: shell 100-1999, company 2000-2999, session 3000-3499, item 5000-5999, invoice 6000-6999 (inclusive). The ID-overlap test is a contract check, not a trainee-visible behaviour.
+
+## Automation identifiers (startup chain)
+
+Menu items are found by caption; WinForms `Name` is the AutomationId (`<form>_<field>`).
+
+| Element | Kind | Locator | Value |
+| --- | --- | --- | --- |
+| Main window | MFC frame | window title | `Workshop Accounting — No company` (U+2014) |
+| Status bar | MFC `CStatusBar` | control id `AFX_IDW_STATUS_BAR`, pane 0 text | `No company` |
+| Diagnostics menu | top-level popup, Debug only | caption | `Diagnostics` |
+| Hello | menu item `ID_DIAG_HELLO` (150) | caption | `Hello` |
+| Inject native error | menu item `ID_DIAG_INJECT_ERROR` (151) | caption | `Inject native error` (code 1001, "Injected native failure") |
+| Inject native exception | menu item `ID_DIAG_INJECT_NATIVE_EXCEPTION` (152) | caption | `Inject native exception` |
+| Hello form | WinForms form | AutomationId / title | `HelloForm` / `Hello` |
+| Native-callback button | default (`AcceptButton`) | AutomationId | `HelloForm_NativeCallbackButton` |
+| Raise error button (code 2002) | Debug | AutomationId | `HelloForm_RaiseErrorButton` |
+| Raise unexpected exception button | Debug | AutomationId | `HelloForm_RaiseUnexpectedButton` |
+| Close button | `CancelButton` | AutomationId | `HelloForm_CloseButton` |
+| Native information box | `#32770` dialog | caption, OK button by name | `Workshop Accounting`; text `Native callback received from the Hello form.` |
+| Native error box | `#32770` dialog | caption | `Workshop Accounting — Error`; text `Error <code>: <message>` |
+
+Tab order in the Hello form: native-callback, raise-error, raise-unexpected, close.
