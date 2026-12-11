@@ -44,6 +44,7 @@ Evidence files are under docs/evidence/WSA-02/.
 | FR-018 | US3 (test host) | `build/tests/BuildOutputs.Tests.ps1` `ShellDll_ExportTableRead_ReleaseHasNoTestHostDebugHasIt` | `final-pester-full.txt` |
 | FR-019, FR-021 | Polish | `build/tests/Solution.Tests.ps1` `Docs_Inspected_ContainOwnershipRuleAndEvidenceFiles` | `final-pester-full.txt`, `operator-actions.md`, `final-verify.md` |
 | FR-019, SC-001 | Evidence | Build logs, machine-type and 32-bit flag output, test output, UI-lock logs | `final-build-debug.txt`, `final-build-release.txt`, `final-outputs-debug.txt`, `final-outputs-release.txt`, `final-tests-debug.txt`, `final-ui.txt`, `final-verify.md` |
+| FR-001..FR-021, SC-001..SC-008 | Final verify (HEAD 5c95b72) | Debug and Release builds, `Test-BuildOutputs.ps1` both configs, native tests (5 pass, unfiltered and feature filter), FlaUI `ShellMenuTests` under the UI lock (2 pass), full Pester `Invoke-BuildTests.ps1` (32 pass) | `verify/final-build-debug.txt`, `verify/final-build-release.txt`, `verify/final-outputs-debug.txt`, `verify/final-outputs-release.txt`, `verify/final-tests-debug-all.txt`, `verify/final-tests-feature.txt`, `verify/final-ui.txt`, `verify/final-pester-full.txt`, `verify/final-pester-build.xml`, `verify/final-summary.txt` |
 
 ## Not automated
 

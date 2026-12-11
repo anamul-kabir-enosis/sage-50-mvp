@@ -1,0 +1,105 @@
+
+Name          : Workshop.Acceptance.dll
+Kind          : Managed
+Machine       : x86
+Requires32Bit : True
+HasPdb        : True
+Exports       : {}
+
+Name          : Workshop.Bridge.dll
+Kind          : Mixed
+Machine       : x86
+Requires32Bit : False
+HasPdb        : True
+Exports       : {WsBridge_GetVersion}
+
+Name          : Workshop.ComServices.dll
+Kind          : Managed
+Machine       : x86
+Requires32Bit : True
+HasPdb        : True
+Exports       : {}
+
+Name          : Workshop.Contracts.dll
+Kind          : Managed
+Machine       : x86
+Requires32Bit : True
+HasPdb        : True
+Exports       : {}
+
+Name          : Workshop.Core.dll
+Kind          : Managed
+Machine       : x86
+Requires32Bit : True
+HasPdb        : True
+Exports       : {}
+
+Name          : Workshop.Core.Tests.dll
+Kind          : Managed
+Machine       : x86
+Requires32Bit : True
+HasPdb        : True
+Exports       : {}
+
+Name          : Workshop.Data.dll
+Kind          : Managed
+Machine       : x86
+Requires32Bit : True
+HasPdb        : True
+Exports       : {}
+
+Name          : Workshop.Data.Tests.dll
+Kind          : Managed
+Machine       : x86
+Requires32Bit : True
+HasPdb        : True
+Exports       : {}
+
+Name          : Workshop.Launcher.exe
+Kind          : Managed
+Machine       : x86
+Requires32Bit : True
+HasPdb        : True
+Exports       : {}
+
+Name          : Workshop.Native.Tests.dll
+Kind          : Native
+Machine       : x86
+Requires32Bit : False
+HasPdb        : True
+Exports       : {??4SessionCoordinator@shell@wsa@@QAEAAV012@$$QAV012@@Z, 
+                ??4SessionCoordinator@shell@wsa@@QAEAAV012@ABV012@@Z, 
+                ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, 
+                ?CompanyCreate@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z.}
+
+Name          : Workshop.Posting.dll
+Kind          : Native
+Machine       : x86
+Requires32Bit : False
+HasPdb        : True
+Exports       : {WsPosting_GetVersion}
+
+Name          : Workshop.Shell.dll
+Kind          : Native
+Machine       : x86
+Requires32Bit : False
+HasPdb        : True
+Exports       : {??4SessionCoordinator@shell@wsa@@QAEAAV012@$$QAV012@@Z, 
+                ??4SessionCoordinator@shell@wsa@@QAEAAV012@ABV012@@Z, 
+                ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, 
+                ?CompanyCreate@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z.}
+
+Name          : Workshop.Tasks.dll
+Kind          : Native
+Machine       : x86
+Requires32Bit : False
+HasPdb        : True
+Exports       : {WsTasks_GetVersion}
+
+Name          : Workshop.UI.dll
+Kind          : Managed
+Machine       : x86
+Requires32Bit : True
+HasPdb        : True
+Exports       : {}
+
