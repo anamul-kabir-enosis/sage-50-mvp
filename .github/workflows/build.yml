@@ -1,0 +1,59 @@
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/packages.lock.json') }}
+
+      - name: Check required Visual Studio components
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $components = (Get-Content build/required-components.json -Raw | ConvertFrom-Json).components
+          $instance = & $vswhere -latest -products * -property installationPath
+          $installer = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vs_installer.exe'
+          foreach ($c in $components) {
+            if (-not (& $vswhere -products * -requires $c.id -property installationPath)) {
+              Write-Host "Missing component $($c.id); installing"
+              Start-Process -FilePath $installer -ArgumentList @('modify', '--installPath', "`"$instance`"", '--add', $c.id, '--quiet', '--norestart', '--force') -Wait
+            }
+          }
+          $stillMissing = $components | Where-Object { -not (& $vswhere -products * -requires $_.id -property installationPath) }
+          if ($stillMissing) {
+            $stillMissing | ForEach-Object { Write-Error "Missing Visual Studio component: $($_.id) ($($_.name)). See docs/decisions/ADR-0002-ci-runner.md." }
+            exit 2
+          }
+
+      - name: Build tests
+        shell: pwsh
+        run: pwsh -File build/tests/Invoke-BuildTests.ps1 -SkipSlow
+
+      - name: Build and test
+        shell: pwsh
+        run: pwsh -File build/build.ps1 -Configuration ${{ matrix.configuration }} -Clean -Test
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workshop-${{ matrix.configuration }}
+          path: |
+            out/${{ matrix.configuration }}/**/*.exe
+            out/${{ matrix.configuration }}/**/*.dll
+            out/${{ matrix.configuration }}/**/*.pdb
+          if-no-files-found: error
