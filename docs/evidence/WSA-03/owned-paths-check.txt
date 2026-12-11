@@ -1,0 +1,26 @@
+T097 Test-OwnedPaths.ps1 -FeatureDir specs/wsa-03-startup-chain-c-launcher (HEAD 26214a5, before polish commit)
+Note: owned_paths was extended by the operator with the three test folders (tests/native/.../Interop/**, tests/managed/Workshop.Core.Tests/Interop/**, tests/managed/Workshop.Acceptance/Startup/**) and BridgeHost.h; the tests/** violations anticipated in T097 therefore do not occur. Contract-change #33 (T073) stays open.
+exit code: 0
+{
+  "ok": true,
+  "base_commit": "fc0868fea283d56a77c4430a016dd588d08190d7",
+  "checked": 86,
+  "violations": [],
+  "patterns": [
+    "src/managed/Workshop.Launcher/**",
+    "src/bridge/Workshop.Bridge/BridgeHost.cpp",
+    "src/bridge/Workshop.Bridge/ManagedViews.*",
+    "src/bridge/Workshop.Bridge/NativeCallbacks.*",
+    "src/native/Workshop.Shell/",
+    "src/native/Workshop.Common/interop/*.h",
+    "src/managed/Workshop.Contracts/Interop/**",
+    "docs/decisions/ADR-0001-*",
+    "docs/debugger-guide.md",
+    "tests/native/Workshop.Native.Tests/Interop/**",
+    "tests/managed/Workshop.Core.Tests/Interop/**",
+    "tests/managed/Workshop.Acceptance/Startup/**",
+    "docs/evidence/WSA-03/**",
+    "docs/traceability/WSA-03.md",
+    "src/bridge/Workshop.Bridge/BridgeHost.h"
+  ]
+}
