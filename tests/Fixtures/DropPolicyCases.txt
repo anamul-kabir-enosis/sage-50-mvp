@@ -1,0 +1,21 @@
+# name<TAB>droppable (true|false); shared by the C# and native DropPolicy tests
+postgres	false
+wsa_catalog_wsa05	false
+wsa_proof	false
+template0	false
+template1	false
+mydb	false
+customer_data	false
+WSA_TEST_X	false
+wsa_test_bad name	false
+wsa_test_wsa05_ab12cd34	true
+wsa_test_wsa04_ff00ff00	true
+wsa_c_alder_test1	true
+wsa_catalog	false
+	false
+wsa_test	false
+xwsa_test_a	false
+wsa_test_x"y	false
+wsa_c_x;drop	false
+wsa_test_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	false
+wsa_test_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	true
