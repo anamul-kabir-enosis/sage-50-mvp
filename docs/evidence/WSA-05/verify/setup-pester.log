@@ -4,30 +4,70 @@ Running tests from 4 files.
 
 Running tests from '{repo}\tests\Fixtures\setup\Dependencies.Tests.ps1'
 Describing Dependencies
-  [+] DependenciesDoc_Read_EveryRowHasExactVersionLicenceSourceAndAdoIsInBox 242ms
-  [+] PinSource_NpgsqlVersionChanged_OnlyVersionsPropsNeedsEditing 1.27s
+  [+] DependenciesDoc_Read_EveryRowHasExactVersionLicenceSourceAndAdoIsInBox
+ 143ms
+  [+] PinSource_NpgsqlVersionChanged_OnlyVersionsPropsNeedsEditing
+ 399ms
 
 Running tests from '{repo}\tests\Fixtures\setup\DevSetup.Tests.ps1'
 Describing DevSetup
-  [+] Setup_CleanMachineState_ReadiesServerDriverAndRoles 1.9s
-  [+] Setup_Completed_WritesConfigWithoutPasswords 1.3s
-  [+] Setup_RunTwice_ChangesNothingAndReportsPresent 2.89s
-  [+] Setup_NoPasswordSupplied_StopsNamingVariableAndCreatesNoRole 687ms
-  [+] Setup_NoAdminPassword_StopsNamingWsaPgAdminPasswordAndCreatesNoRole 548ms
-  [+] Setup_PlaceholderPassword_StopsNamingVariableAsMissing 629ms
-  [+] Setup_RoleNameWithUpperCase_IsRefused 440ms
-  [+] Setup_FailedCreateRole_KeepsPasswordOutOfServerLog 913ms
-  [+] Setup_Only64BitDriverRegistered_ReportsMissingAndNotSuccess 597ms
-  [+] Setup_AdminPasswordWrong_ExitsAuthFailedWithoutLeakingAndCreatesNoRole 839ms
-  [+] Setup_PortClosed_ExitsServiceOrPortUnavailable 6.82s
-  [+] Setup_ConfigPathUnwritable_ExitsOtherFailureRedacted 1.49s
+  [+] Setup_CleanMachineState_ReadiesServerDriverAndRoles
+ 2.08s
+  [+] Setup_Completed_WritesConfigWithoutPasswords
+ 1.54s
+  [+] Setup_RunTwice_ChangesNothingAndReportsPresent
+ 3.76s
+  [+] Setup_NoPasswordSupplied_StopsNamingVariableAndCreatesNoRole
+ 785ms
+  [+] Setup_NoAdminPassword_StopsNamingWsaPgAdminPasswordAndCreatesNoRole
+ 554ms
+  [+] Setup_PlaceholderPassword_StopsNamingVariableAsMissing
+ 619ms
+  [+] Setup_RoleNameWithUpperCase_IsRefused
+ 596ms
+  [+] Setup_NonAsciiPassword_CreatesRoleThatLogsInAndRunsAgain
+ 3.77s
+  [+] Setup_ExistingRoleWithOtherPassword_StopsWithoutChangingTheRole
+ 2.83s
+  [+] Setup_WindowsPowerShell_StopsNamingRequiredVersion
+ 389ms
+  [+] Setup_CatalogNameNotADatabaseName_StopsBeforeAnyRole
+ 606ms
+  [+] Setup_HostWithSeparator_StopsBeforeAnyRole
+ 641ms
+  [+] Setup_DefaultProofScript_IsTheRepositoryInitializer
+ 4ms
+  [+] Setup_RolesReady_RunsProofInitializerForThoseRolesAndDefaultDatabase
+ 1.63s
+  [+] Setup_ProofInitializerFails_ExitsNonZeroRedactedWithoutConfig
+ 1.54s
+  [+] Setup_RunTwiceWithRealInitializer_LeavesProofDatabaseReadyAndReportsPresent
+ 5.56s
+  [+] Setup_FailedCreateRole_KeepsPasswordOutOfServerLog
+ 768ms
+  [+] Setup_Only64BitDriverRegistered_ReportsMissingAndNotSuccess
+ 521ms
+  [+] Setup_AdminPasswordWrong_ExitsAuthFailedWithoutLeakingAndCreatesNoRole
+ 737ms
+  [+] Setup_PortClosed_ExitsServiceOrPortUnavailable
+ 6.68s
+  [+] Setup_ConfigPathUnwritable_ExitsOtherFailureRedacted
+ 1.53s
 
 Running tests from '{repo}\tests\Fixtures\setup\EnvExample.Tests.ps1'
 Describing EnvExample
-  [+] EnvExample_Read_ListsEveryVariableNameWithPlaceholderAndLocalEnvIsIgnored 211ms
+  [+] EnvExample_Read_ListsEveryVariableNameWithPlaceholderAndLocalEnvIsIgnored
+ 134ms
 
 Running tests from '{repo}\tests\Fixtures\setup\Secrets.Tests.ps1'
 Describing Secrets
-  [+] FullRun_SentinelPassword_AppearsInNoConfigLogEvidenceOrTrackedFile 4.17s
-Tests completed in 30.11s
-Tests Passed: 16, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
+  [+] FullRun_SentinelPassword_AppearsInNoConfigLogEvidenceOrTrackedFile
+ 3.2s
+Tests completed in 47.11s
+Tests Passed: 25, 
+Failed: 0, 
+Skipped: 0, 
+Inconclusive: 0, 
+NotRun: 0
+pester total=25 passed=25 failed=0 skipped=0 notrun=0 failedContainers=0 failedBlocks=0
+exit code: 0

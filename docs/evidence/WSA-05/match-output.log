@@ -1,4 +1,4 @@
-# pwsh -File db/proof/Invoke-SelfTest.ps1 -OutputPath docs/evidence/WSA-05/match-output.log (2026-12-13, HEAD a1a407b)
+# pwsh -File db/proof/Invoke-SelfTest.ps1 -OutputPath docs/evidence/WSA-05/match-output.log (2026-12-13, before the branch history was squashed)
 VSTest version 17.14.0 (x64)
 vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
 

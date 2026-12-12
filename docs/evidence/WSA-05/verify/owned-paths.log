@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "base_commit": "8515bd9d5b2d6c6609c608f93100165b03c5faf5",
+  "checked": 78,
+  "violations": [],
+  "patterns": [
+    "tools/dev-setup.ps1",
+    "**/.env.example",
+    "db/proof/**",
+    "src/native/Workshop.NativeData/AdoConnectionFactory.*",
+    "src/native/Workshop.NativeData/AdoError.*",
+    "src/managed/Workshop.Data/Connections/**",
+    "tests/Fixtures/**",
+    "tests/native/TestDb.h",
+    "docs/dependencies.md",
+    "docs/decisions/ADR-0004-*",
+    "build/versions.props",
+    ".github/workflows/build.yml",
+    "tests/native/Workshop.Native.Tests/Data/**",
+    "docs/evidence/WSA-05/**",
+    "docs/traceability/WSA-05.md"
+  ]
+}
+exit code: 0

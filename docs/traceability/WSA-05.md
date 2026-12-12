@@ -6,7 +6,7 @@ Evidence files are under docs/evidence/WSA-05/. Managed test classes are in test
 Workshop.Data.Tests; native classes are in tests/native/Workshop.Native.Tests/Data/; Pester files are in tests/Fixtures/setup/.
 -->
 
-**Issue**: #6 | **Branch**: `wsa-05-postgresql-18-dev-environment` | **Candidate**: the implement verify ran on `9931063` (result files in `docs/evidence/WSA-05/verify/`); the fixes after tech lead review round 1 were verified on `a239b15`, and the proof database step of setup on `e3887b5` (2026-12-13, `fix-round-1-verify.log`)
+**Issue**: #6 | **Branch**: `wsa-05-postgresql-18-dev-environment` | **Candidate**: the merged branch `f8ab72e` (merge of `developemnt` `8515bd9`, with WSA-03), verified on 2026-12-13; result files in `docs/evidence/WSA-05/verify/`. The logs outside `verify/` are from earlier runs made before the branch history was squashed
 
 | Requirement | Scenario | Test | Evidence |
 | --- | --- | --- | --- |
@@ -44,14 +44,14 @@ Workshop.Data.Tests; native classes are in tests/native/Workshop.Native.Tests/Da
 | FR-006 | US7-AC3 (partial) | `Dependencies.Tests.ps1` `PinSource_NpgsqlVersionChanged_OnlyVersionsPropsNeedsEditing`; MSBuild evaluation with an overridden `NpgsqlVersion` | `final-verify.log`, `pin-rebuild.md`, `verify/setup-pester.xml` |
 | FR-019 (partial: screenshot pending operator) | US1-AC1, US2-AC1 | Setup log, `MATCH` output, hosted-CI drop note | `setup.log`, `match-output.log`, `ci-dropped.md`, `clean-vm-run.md` |
 | T10; SC-001 (not proved on a clean machine) | US1-AC1 | Manual clean-VM run, deferred by the operator on 2026-12-13 | `clean-vm-run.md` |
-| Tests (Definition of Done 2) | all | `build/build.ps1 -Configuration Debug -Test` with no password variables exits 0; the eight server-backed native tests log `skipped` and return | `fix-round-1-verify.log` |
-| Build (Definition of Done 1) | all | `build/build.ps1 -Configuration Release -Clean` and `-Configuration Debug -Clean`: 0 warnings, 0 errors | `release-build.log`, `final-verify.log`, `baseline.md`, `verify/debug-build.log`, `verify/release-build.log`, `fix-round-1-verify.log` |
+| Tests (Definition of Done 2) | all | `build/build.ps1 -Configuration Debug -Test` with no password variables: exit 1 with an unchanged `PATH` (85 passed, 1 failed: the WSA-03 bridge test, debug C++ runtime not found); exit 0 with the documented x86 debug redist folders on `PATH` (86 passed). The eight server-backed native tests log `skipped` and return | `verify/unit-no-password.log`, `verify/unit-no-password-debugcrt.log`, `verify/run-summary.log` |
+| Build (Definition of Done 1) | all | `build/build.ps1 -Configuration Release -Clean` and `-Configuration Debug -Clean`: 0 warnings, 0 errors | `verify/debug-build.log`, `verify/release-build.log`, `baseline.md` |
 
-Final verify, 2026-12-13, on `9931063`: native 28 of 28, managed 54 of 54 and setup (Pester) 16 of 16 passed; clean Debug and Release builds with 0 warnings and 0 errors (`verify/run-summary.log`). The two `Initialize-ProofDb.ps1` refusal steps were not run again.
+Verify of the merged branch, 2026-12-13: `-Test -Integration` without UI and acceptance tests 107 passed; TRX runs native 39 of 39, `Workshop.Data.Tests` 54 of 54, `Workshop.Core.Tests` 14 of 14; setup (Pester) 25 of 25; `Invoke-SelfTest.ps1` printed `MATCH`; `Test-OwnedPaths.ps1` 0 violations; clean Debug and Release builds with 0 warnings and 0 errors (`verify/run-summary.log`). The integration and TRX runs had the debug redist folders on `PATH`. UI tests were not run. The two `Initialize-ProofDb.ps1` refusal steps were not run again.
 
-Verify after the review fixes, 2026-12-13, on `a239b15`: counts in `fix-round-1-verify.log`. The files in `verify/` belong to the earlier run.
+Verify after the review fixes, 2026-12-13, before the branch history was squashed: counts in `fix-round-1-verify.log`.
 
-Proof database step of setup, 2026-12-13, on `e3887b5`: setup tests 25 of 25 and the Debug integration run passed (`fix-round-1-verify.log`). The setup step was not run against the real roles.
+Proof database step of setup, 2026-12-13, before the squash: setup tests 25 of 25 and the Debug integration run passed (`fix-round-1-verify.log`). The setup step was not run against the real roles.
 
 Debugger checkpoint locations (no session run): `debugger-checkpoints.md`.
 
@@ -77,4 +77,5 @@ Debugger checkpoint locations (no session run): `debugger-checkpoints.md`.
 - FR-016: the session log settings need an admin role that may set them (a superuser, as ADR-0004 states); with another `WSA_PG_ADMIN_ROLE` setup fails at `CREATE ROLE`. Log extensions and statement or transaction sampling switched on by an operator are not covered. `Initialize-ProofDb.ps1` still compares its role names without case.
 - US5: the contract method is `DropPolicy.IsDroppable`; fixtures drop without `WITH (FORCE)` (contract and research amended). The AC3 and AC5 test names differ from the scenario names for safety. The native create and drop in `TestDb.h` had no task of its own.
 - Issue #6 differences: no `--diagnostics-selftest --db` launcher flag or bridge call (the native row is read through a child `vstest.console` process); the local secret file is `.env`, not `.env.local`; no CI `integration` job; a closed port stands in for a stopped service.
+- Debug unit run: `BridgeMarshalingTests` (WSA-03) needs `MSVCP140D.dll` and `VCRUNTIME140D.dll`. On a machine without them on `PATH` the plain `-Configuration Debug -Test` run fails that one test (`docs/debugger-guide.md` states the `PATH` requirement). The test and the bridge belong to WSA-03 and were not changed.
 - Temporary stubs: CC-5b (#35, `build/versions.props`) and #36 (native link).

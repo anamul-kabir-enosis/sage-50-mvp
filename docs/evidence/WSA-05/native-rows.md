@@ -1,6 +1,6 @@
 # WSA-05 native test rows (T080, T090)
 
-Run of 2026-12-13, Debug|x86, tree committed as `4581eeb` and `041e564`, `vstest.console /Platform:x86` on `Workshop.Native.Tests.dll` (`final-verify.log`, "per-test listing: native Data classes"): **28 passed, 0 failed, 0 skipped**. The ten tests of `AdoConnectionFactoryTests`, `TestDbTests` and `NativeProofExportTests` (nine `Integration`, one `Unit`) also passed through `build.ps1 -Test -Integration`.
+Run of 2026-12-13, Debug|x86, working tree committed next (before the branch history was squashed), `vstest.console /Platform:x86` on `Workshop.Native.Tests.dll` (`final-verify.log`, "per-test listing: native Data classes"): **28 passed, 0 failed, 0 skipped**. The ten tests of `AdoConnectionFactoryTests`, `TestDbTests` and `NativeProofExportTests` (nine `Integration`, one `Unit`) also passed through `build.ps1 -Test -Integration`.
 
 | Class | Method | Category | Scenario | Result |
 | --- | --- | --- | --- | --- |

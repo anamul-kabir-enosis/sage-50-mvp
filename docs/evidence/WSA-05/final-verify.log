@@ -1,5 +1,5 @@
 # WSA-05 final verify (T090), 2026-12-13
-# Run on the working tree then committed, without further source change, as 4581eeb and 041e564.
+# Run on the working tree that was committed next, without further source change, before the branch history was squashed.
 
 =================== RED before the implementation (tests added, product code unchanged apart from two throwing stubs)
 and one behaviour-preserving extraction of the CREATE ROLE text into Get-CreateRoleSql

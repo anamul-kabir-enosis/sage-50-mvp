@@ -1,4 +1,4 @@
-# WSA-05 verify after the tech lead review round 1 fixes, 2026-12-13, sources of commit a239b15, identifiers omitted
+# WSA-05 verify after the tech lead review round 1 fixes, 2026-12-13, sources with those fixes, before the branch history was squashed, identifiers omitted
 
 ## Failing before the fix
 default unit run, no password variables        exit 1  native 28/33 (5 server-backed tests failed)
@@ -23,7 +23,7 @@ wrong password    08001     101           the server message text only
 missing database  08001     101           the server message text only
 closed port       08001     101           the client message text only
 
-## Proof database step of setup, sources of commit e3887b5
+## Proof database step of setup, sources with that step, before the branch history was squashed
 Before the step was added, 3 of its new tests failed (initializer not called; a failing initializer gave exit 0).
 # exit code  step
 0  setup tests (Pester): 25/25, including setup run twice with the real initializer on a throw-away wsa_proof_t<id> database

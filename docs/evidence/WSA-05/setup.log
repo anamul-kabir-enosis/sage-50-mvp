@@ -1,4 +1,4 @@
-# pwsh -File tools/dev-setup.ps1, run with feature-env.ps1 loaded (2026-12-13, HEAD a1a407b)
+# pwsh -File tools/dev-setup.ps1, run with feature-env.ps1 loaded (2026-12-13, before the branch history was squashed)
 WSA-SETUP-OK: driver 'PostgreSQL Unicode(x86)' 18.00.0009 (32-bit view): already present
 WSA-SETUP-OK: PostgreSQL 18 on localhost:5432: already present
 WSA-SETUP-OK: role 'workshop_app': already present

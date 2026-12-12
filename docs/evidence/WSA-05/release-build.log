@@ -1,4 +1,4 @@
-# pwsh -File build/build.ps1 -Configuration Release -Clean (2026-12-13, tree committed as 4581eeb and 041e564)
+# pwsh -File build/build.ps1 -Configuration Release -Clean (2026-12-13, working tree committed next, before the branch history was squashed)
 
 
     0 Warning(s)
