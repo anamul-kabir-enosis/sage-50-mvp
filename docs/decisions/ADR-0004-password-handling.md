@@ -23,7 +23,7 @@ Windows user-protected storage (DPAPI, `ProtectedData` with the current-user sco
 - Setup stops with a message naming the missing variable before any role is created (exit code 10).
 - Error messages on both data paths are redacted.
 - The error kinds are amended by `Other`, the catch-all for failures outside the three defined kinds (plan D2); `DriverMissing` is native only.
-- Process hop removal: when WSA-03 (#4, CC-4) delivers the bridge and `--diagnostics-selftest`, the test-time `NativeProofRowProcessReader` and the `NativeProofExport` hop are deleted and the bridge is called.
+- Process hop: WSA-03 (#4) is merged. It delivered the bridge and a Debug `--diagnostics-selftest` round trip, but not the database proof path (`--diagnostics-selftest --db`, contract change CC-4, recorded and not opened as an issue). The test-time `NativeProofRowProcessReader` and the `NativeProofExport` hop therefore remain. They are to be deleted, and the bridge called instead, when that path exists.
 
 ## Ticket
 

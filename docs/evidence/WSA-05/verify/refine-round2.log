@@ -1,0 +1,19 @@
+# WSA-05 refine after the second tech lead review (TLD015, TLD016), 2026-12-13, on top of f5a8036
+# x86 debug redist folders on PATH; UI and acceptance tests excluded; no password values are recorded
+
+RED, before the fix: build.ps1 -Configuration Debug -Test -Filter "AdoConnectionFactoryTests", no password variables
+  Failed Open_DefaultDatabaseName_IsRejectedBeforeConnecting
+   Assert failed. RED: a name that was never validated must be rejected
+  Total tests: 8, Passed: 7, Failed: 1
+
+GREEN, after the fix
+exit 0  build.ps1 -Configuration Debug -Test, no password variables: 87 passed (Core 14, Data 33, native 40), 0 warnings
+        Passed Open_DefaultDatabaseName_IsRejectedBeforeConnecting
+        The eight server-backed native tests logged `skipped` and returned.
+exit 0  build.ps1 -Configuration Debug -Test -Integration, non-UI filter, passwords from the ignored .env:
+        108 passed (Core 14, Data 54, native 40), 0 warnings
+        Passed Open_DefaultDatabaseName_IsRejectedBeforeConnecting
+exit 0  build.ps1 -Configuration Release: 0 warnings, 0 errors (incremental)
+
+Server objects after the runs: db:postgres, db:wsa_catalog_wsa05, db:wsa_proof, role:workshop_app, role:workshop_provisioner
+The setup tests (Pester) and db/proof/Invoke-SelfTest.ps1 were not run again.

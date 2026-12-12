@@ -220,6 +220,14 @@ std::wstring AdoConnectionFactory::BuildRedactedConnectionString(const Connectio
 AdoOpenResult AdoConnectionFactory::Open(const ConnectionSettings& settings, const DatabaseName& database)
 {
     AdoOpenResult result;
+    // A default-constructed name never passed TryCreate; psqlODBC would open the role's default database.
+    if (database.Value().empty())
+    {
+        DatabaseName unused;
+        DatabaseName::TryCreate(database.Value(), unused, result.error.message);
+        result.error.kind = ErrorKind::Other;
+        return result;
+    }
     _ConnectionPtr connection;
     try
     {

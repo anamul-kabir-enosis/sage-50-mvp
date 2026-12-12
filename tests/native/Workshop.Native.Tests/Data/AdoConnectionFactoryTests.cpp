@@ -69,6 +69,31 @@ public:
         Assert::IsTrue(redacted.find(L"Server={a;Database=other};") != std::wstring::npos, L"RED: the redacted form must quote the host too");
     }
 
+    BEGIN_TEST_METHOD_ATTRIBUTE(Open_DefaultDatabaseName_IsRejectedBeforeConnecting)
+        TEST_METHOD_ATTRIBUTE(L"TestCategory", L"Unit")
+        TEST_METHOD_ATTRIBUTE(L"Scenario", L"US4-AC3")
+    END_TEST_METHOD_ATTRIBUTE()
+    TEST_METHOD(Open_DefaultDatabaseName_IsRejectedBeforeConnecting)
+    {
+        ConnectionSettings settings;
+        settings.role = L"workshop_app";
+        settings.password = L"x";
+        // An unregistered driver: no server is reached even if the name is not checked.
+        settings.driverName = L"WSA Missing Driver (x86)";
+        const HRESULT init = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+
+        const auto result = AdoConnectionFactory::Open(settings, DatabaseName());
+
+        if (SUCCEEDED(init))
+        {
+            CoUninitialize();
+        }
+        Assert::IsFalse(result.ok);
+        Assert::IsTrue(result.error.kind == wsa::nativedata::ErrorKind::Other, L"RED: a name that was never validated must be rejected");
+        Assert::IsTrue(result.error.message.find(L"Database name is empty") != std::wstring::npos, L"RED: the message must say the name is empty");
+        Assert::IsTrue(result.error.message.find(L"a-z") != std::wstring::npos, L"RED: the message must state the allowed form");
+    }
+
     // Throw-away values only: the wrong password is random, the closed port is TCP 1.
     static ConnectionSettings Throwaway()
     {
