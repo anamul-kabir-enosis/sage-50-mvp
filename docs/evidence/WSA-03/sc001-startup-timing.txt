@@ -1,0 +1,15 @@
+SC-001 startup timing (T094)
+Method: 5 consecutive Debug|x86 launches of out\Debug\Workshop.Launcher.exe (HEAD 26214a5) under Invoke-UiLock.ps1.
+Each launch waited for the main window, then CloseMainWindow (exit code 0 each time). Time = launcher log
+"process-start" to "main-window-shown" (both from the same launcher-*.log, UTC timestamps, ms resolution).
+Run 1 launcher-20261211-210519-15228.log 142 ms
+Run 2 launcher-20261211-210521-16092.log  93 ms
+Run 3 launcher-20261211-210522-11248.log  87 ms
+Run 4 launcher-20261211-210523-2460.log   89 ms
+Run 5 launcher-20261211-210525-1700.log  104 ms
+Sorted: 87, 89, 93, 104, 142 ms
+Median: 93 ms
+Target: 2000 ms (a chosen target, plan D-5, not a spec-mandated figure).
+Result: PASS against the target (median 93 ms, max 142 ms).
+Caveat: "process-start" is logged by LauncherRunner.Run, so CLR start-up and assembly load before it are not
+included; the span covers launcher to bridge to shell to main window shown. Warm file cache; machine in reference-machine.txt.

@@ -1,0 +1,74 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.56
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.55
+--- StartupRelease
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.37
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.01
+TestCaseFilter: FullyQualifiedName~StartupRelease
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Release\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 3 of 3 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Release_InspectMenus_NoDiagnosticsCommand [1 s]
+  Passed Release_SelfTestArgument_LogsUnknownArgumentWarningAndRunsNoSelfTest [2 s]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Release_WsaFaultsSet_IsIgnored [679 ms]
+
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 8.2249 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Release\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `FullyQualifiedName~StartupRelease` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Release\Workshop.Core.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Release\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `FullyQualifiedName~StartupRelease` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Release\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+No test matches the given testcase filter `FullyQualifiedName~StartupRelease` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Release\Workshop.Native.Tests.dll
+
+EXIT=0

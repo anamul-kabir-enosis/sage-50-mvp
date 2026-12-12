@@ -1,0 +1,119 @@
+WSA-03 US3 verify. Debug|x86. unit-native/unit-managed filter 'Interop|ErrorGuard|BridgeMarshaling|ErrorTranslatorTests|StubCommandTests|ResourceIdTests|StartInfoParserTests|FaultPointsTests'; UI filter 'TestCategory=UI&(Startup|ShellMenuTests)&!StartupRelease' under Invoke-UiLock; Release build and 'StartupRelease' filter.
+
+NOT RUN: ErrorGuardManagedIncludeTests (T073). It needs a /clr translation unit in Workshop.Native.Tests, which needs per-file /clr settings in the non-owned Workshop.Native.Tests.vcxproj (issue #33 open). Deferred. Partial cover: ErrorGuard.h is compiled from the /clr Bridge (NativeCallbacks.cpp, WsBridge_RunTaskGuarded and WsBridge_ReportError), proven by the Debug and Release builds; the C++ and SEH legs are run natively by ErrorGuardTests.
+T071 deviation: BridgeMarshalingTests is a native TU that binds Workshop.Bridge.dll at run time (LoadLibrary next to the test DLL) and calls WsBridge_RoundTripResult, so no Bridge include dir or /clr TU is needed.
+
+== RED (before implementation)
+verify-US3-red-unit.log:  Failed FromException_UnexpectedException_Is9000WithGenericMessage [95 ms]
+verify-US3-red-unit.log:  Error Message:
+verify-US3-red-unit.log:  Failed FromNative_NullMessageAndOverlongMessage_EmptyAndCutAt1024 [8 ms]
+verify-US3-red-unit.log:  Error Message:
+verify-US3-red-unit.log:  Failed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [8 ms]
+verify-US3-red-unit.log:  Error Message:
+verify-US3-red-unit.log:  Failed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(3003,"Unknown but valid") [2 ms]
+verify-US3-red-unit.log:  Error Message:
+verify-US3-red-unit.log:  Failed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(1001,"") [3 ms]
+verify-US3-red-unit.log:  Error Message:
+verify-US3-red-unit.log:  Failed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"Zahlung — fällig") [1 ms]
+verify-US3-red-unit.log:  Error Message:
+verify-US3-red-unit.log:  Failed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"line one\r\nline \"two\"") [1 ms]
+verify-US3-red-unit.log:  Error Message:
+verify-US3-red-unit.log:  Failed ToException_CodeZero_NeverRaises [4 ms]
+verify-US3-red-unit.log:  Error Message:
+verify-US3-red-unit.log:Test Run Failed.
+verify-US3-red-unit.log:Total tests: 8
+verify-US3-red-unit.log:     Failed: 8
+verify-US3-red-unit.log:  Failed WsResultToString_NonAsciiCrLfQuotes1024And1025Chars_RoundTrips [226 ms]
+verify-US3-red-unit.log:  Error Message:
+verify-US3-red-unit.log:   Assert failed. Expected:<Zahlung — fällig 日本語> Actual:<> - RED: non-ASCII message changed
+verify-US3-red-unit.log:  Failed GuardCall_CppAndSehEscape_Returns9000WithGenericMessage [5 ms]
+verify-US3-red-unit.log:  Error Message:
+verify-US3-red-unit.log:   Assert failed. Expected:<9000> Actual:<0> - RED: a C++ exception did not become code 9000
+verify-US3-red-unit.log:  Failed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [6 ms]
+verify-US3-red-unit.log:  Error Message:
+verify-US3-red-unit.log:   Assert failed. Expected:<0> Actual:<9000> - RED: code 0 changed by MakeResult
+verify-US3-red-unit.log:  Failed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged [4 ms]
+verify-US3-red-unit.log:  Error Message:
+verify-US3-red-unit.log:   Assert failed. Expected:<3003> Actual:<9000> - RED: code 3003 or its message changed
+verify-US3-red-unit.log:Test Run Failed.
+verify-US3-red-unit.log:Total tests: 4
+verify-US3-red-unit.log:     Failed: 4
+verify-US3-red-ui.log:  Failed Boundary_HelloRaiseError2002_NativeReceivesCodeAndShellStaysRunning [2 s]
+verify-US3-red-ui.log:  Error Message:
+verify-US3-red-ui.log:     RED: the Hello form has no raise-error control
+verify-US3-red-ui.log:  Failed Boundary_HelloRaiseUnexpected_GenericFailureAndShellStaysRunning [1 s]
+verify-US3-red-ui.log:  Error Message:
+verify-US3-red-ui.log:     RED: the Hello form has no raise-unexpected control
+verify-US3-red-ui.log:  Failed Boundary_InjectedNativeError_ArrivesInManagedWithCodeAndMessage [11 s]
+verify-US3-red-ui.log:  Error Message:
+verify-US3-red-ui.log:     RED: no native error box appeared
+verify-US3-red-ui.log:  Failed Boundary_InjectedNativeException_ManagedReceivesGenericErrorAndShellStaysRunning [11 s]
+verify-US3-red-ui.log:  Error Message:
+verify-US3-red-ui.log:     RED: no native error box appeared
+verify-US3-red-ui.log:Total tests: 4
+verify-US3-red-ui.log:Test Run Failed.
+verify-US3-red-ui.log:     Failed: 4
+
+== GREEN unit (managed then native)
+  Passed FromException_UnexpectedException_Is9000WithGenericMessage [73 ms]
+  Passed FromNative_NullMessageAndOverlongMessage_EmptyAndCutAt1024 [19 ms]
+  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [4 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(3003,"Unknown but valid") [2 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(1001,"") [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"Zahlung — fällig") [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"line one\r\nline \"two\"") [< 1 ms]
+  Passed ToException_CodeZero_NeverRaises [2 ms]
+  Passed Parse_NullOrEmpty_HasNoPoints [3 ms]
+  Passed Parse_WsaFaultsList_ReturnsNamedPointsAndActions [6 ms]
+  Passed Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect [9 ms]
+  Passed Parse_UnknownArgument_ReportsWarningAndContinues [13 ms]
+Total tests: 12
+     Passed: 12
+  Passed NotAvailableYet_EveryStubHandlerInvokedDirectly_ShowsMessageOnce [26 ms]
+  Passed StubHandler_Invoked_LeavesSessionStateUnchanged [1 ms]
+  Passed Ids_AllHeadersIncludedTogether_StayInReservedRangesWithInclusiveBoundaries [1 ms]
+  Passed Ids_AllHeadersIncludedTogether_ShareNoValue [4 ms]
+  Passed WsResultToString_NonAsciiCrLfQuotes1024And1025Chars_RoundTrips [87 ms]
+  Passed DiagnosticsIds_AllHeadersIncluded_StayInShellRangeAndCollideWithNothing [< 1 ms]
+  Passed GuardCall_CppAndSehEscape_Returns9000WithGenericMessage [6 ms]
+  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [2 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged [1 ms]
+Total tests: 9
+     Passed: 9
+
+== GREEN ui
+  Passed ShellMenu_SessionNotReady_DisablesEveryCommandExceptExit [3 s]
+  Passed ShellMenu_TopLevelMenusOpened_ListEveryMvpCommand [2 s]
+  Passed Hello_ChooseAgain_BringsExistingFormForward [5 s]
+  Passed Hello_ChooseDiagnosticsHello_OpensModelessOwnedByMainFrame [1 s]
+  Passed Hello_NativeCallbackControl_ShowsMainFrameOwnedMessageBox [2 s]
+  Passed Hello_OpenFailureFault_ShowsErrorBoxLogsAndMainWindowStays [2 s]
+  Passed Hello_PressEnter_ActivatesDefaultControl [2 s]
+  Passed Hello_PressEsc_ClosesFormAndMainWindowStays [1 s]
+  Passed Hello_PressTab_MovesFocusToNextControl [2 s]
+  Passed Hello_ReopenAfterEscClose_OpensNewForm [2 s]
+  Passed Shell_CloseMainWindowWithHelloOpen_ClosesFormAndExitsZero [1 s]
+  Passed Boundary_HelloRaiseError2002_NativeReceivesCodeAndShellStaysRunning [2 s]
+  Passed Boundary_HelloRaiseUnexpected_GenericFailureAndShellStaysRunning [2 s]
+  Passed Boundary_InjectedNativeError_ArrivesInManagedWithCodeAndMessage [1 s]
+  Passed Boundary_InjectedNativeException_ManagedReceivesGenericErrorAndShellStaysRunning [1 s]
+  Passed Launcher_LogFolderUnavailable_ReportsToDebugOutputAndStarts [1 s]
+  Passed Launcher_ShellStartFailure_ExitsWithShellCode [426 ms]
+  Passed Launcher_UnhandledErrorFault_LogsExceptionAndExitsNonZero [456 ms]
+  Passed Launcher_Launch_LogsStaBeforeMainWindowShown [1 s]
+  Passed SelfTest_Launch_RoundTripPassesAndExitsZero [860 ms]
+  Passed Launcher_UnknownArgument_LogsWarningAndKeepsRunning [742 ms]
+  Passed Shell_CompanyArgument_TitleStillNoCompany [936 ms]
+  Passed Shell_CloseMainWindow_LogsNoFirstChanceExceptions [668 ms]
+  Passed Shell_CloseMainWindow_ProcessExitsWithCodeZero [603 ms]
+  Passed Shell_LaunchWithNoCompany_StatusBarShowsNoCompany [1 s]
+  Passed Shell_LaunchWithNoCompany_TitleIsNoCompany [871 ms]
+Total tests: 26
+     Passed: 26
+
+== GREEN release
+  Passed Release_InspectMenus_NoDiagnosticsCommand [1 s]
+  Passed Release_SelfTestArgument_LogsUnknownArgumentWarningAndRunsNoSelfTest [2 s]
+  Passed Release_WsaFaultsSet_IsIgnored [634 ms]
+Total tests: 3
+     Passed: 3

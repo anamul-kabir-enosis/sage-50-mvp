@@ -1,0 +1,17 @@
+2026-12-11T21:00:38.015Z INFO process-start
+2026-12-11T21:00:38.017Z INFO [trace] CP01 Program.Main
+2026-12-11T21:00:38.019Z INFO apartment STA
+2026-12-11T21:00:38.027Z INFO [trace] CP02 BridgeHost::Run
+2026-12-11T21:00:38.049Z INFO [trace] CP03 WsShell_Run
+2026-12-11T21:00:38.178Z INFO [trace] CP04 MainFrame::Open
+2026-12-11T21:00:38.178Z INFO main-window-shown
+2026-12-11T21:00:39.676Z INFO [trace] CP05 MainFrame::OnDiagHello
+2026-12-11T21:00:39.676Z INFO [trace] CP06 WsBridge_OpenView
+2026-12-11T21:00:39.690Z INFO [trace] CP07 HelloViewFactory.Create
+2026-12-11T21:00:41.107Z INFO [trace] CP08 HelloForm native-callback click
+2026-12-11T21:00:41.124Z INFO [trace] CP09 NativeTaskInvoker::Run
+2026-12-11T21:00:41.124Z INFO [trace] CP10 RunTask
+2026-12-11T21:00:43.527Z INFO native callback received
+2026-12-11T21:00:44.236Z INFO [trace] CP11 MainFrame::OnClose
+2026-12-11T21:00:44.297Z INFO [trace] CP11 WsShell_Run return
+2026-12-11T21:00:44.299Z INFO shell-exit code=0

@@ -1,0 +1,4 @@
+WSA-03 final verify, Release|x86, HEAD b0a303e. Full output: verify/final-verify-release.log
+Build: build/build.ps1 -Configuration Release: 0 warnings, 0 errors (no new warnings).
+Command: pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-03 -Command 'pwsh -File build/build.ps1 -Configuration Release -Test -Integration -Filter "FullyQualifiedName~StartupRelease"'
+StartupReleaseTests: 3 passed, 0 failed (Release_InspectMenus_NoDiagnosticsCommand, Release_SelfTestArgument_LogsUnknownArgumentWarningAndRunsNoSelfTest, Release_WsaFaultsSet_IsIgnored). Exit 0.

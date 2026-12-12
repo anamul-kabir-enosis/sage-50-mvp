@@ -1,0 +1,85 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.67
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.53
+TestCaseFilter: (TestCategory=Unit&(FullyQualifiedName~StartInfoParserTests|FullyQualifiedName~FaultPointsTests))&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `(TestCategory=Unit&(FullyQualifiedName~StartInfoParserTests|FullyQualifiedName~FaultPointsTests))&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Acceptance.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 4 of 4 NUnit test cases using Current Discovery mode, Non-Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+  Failed Parse_NullOrEmpty_HasNoPoints [143 ms]
+  Error Message:
+   System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at Workshop.Contracts.Interop.FaultPoints.Parse(String wsaFaults) in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\src\managed\Workshop.Contracts\Interop\FaultPoints.cs:line 10
+   at Workshop.Core.Tests.Interop.FaultPointsTests.Parse_NullOrEmpty_HasNoPoints() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Core.Tests\Interop\FaultPointsTests.cs:line 31
+
+  Failed Parse_WsaFaultsList_ReturnsNamedPointsAndActions [10 ms]
+  Error Message:
+   System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at Workshop.Contracts.Interop.FaultPoints.Parse(String wsaFaults) in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\src\managed\Workshop.Contracts\Interop\FaultPoints.cs:line 10
+   at Workshop.Core.Tests.Interop.FaultPointsTests.Parse_WsaFaultsList_ReturnsNamedPointsAndActions() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Core.Tests\Interop\FaultPointsTests.cs:line 14
+
+  Failed Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect [7 ms]
+  Error Message:
+   System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at Workshop.Contracts.Interop.StartInfoParser.Parse(String[] args, Boolean isDebugBuild, String faultsEnv, IList`1 warnings) in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\src\managed\Workshop.Contracts\Interop\StartInfoParser.cs:line 11
+   at Workshop.Core.Tests.Interop.StartInfoParserTests.Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Core.Tests\Interop\StartInfoParserTests.cs:line 17
+
+  Failed Parse_UnknownArgument_ReportsWarningAndContinues [5 ms]
+  Error Message:
+   System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at Workshop.Contracts.Interop.StartInfoParser.Parse(String[] args, Boolean isDebugBuild, String faultsEnv, IList`1 warnings) in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\src\managed\Workshop.Contracts\Interop\StartInfoParser.cs:line 11
+   at Workshop.Core.Tests.Interop.StartInfoParserTests.Parse_UnknownArgument_ReportsWarningAndContinues() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Core.Tests\Interop\StartInfoParserTests.cs:line 31
+
+
+Test Run Failed.
+Total tests: 4
+     Failed: 4
+ Total time: 4.5117 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `(TestCategory=Unit&(FullyQualifiedName~StartInfoParserTests|FullyQualifiedName~FaultPointsTests))&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+No test matches the given testcase filter `(TestCategory=Unit&(FullyQualifiedName~StartInfoParserTests|FullyQualifiedName~FaultPointsTests))&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Native.Tests.dll
+
+Tests failed (vstest exit code 1).

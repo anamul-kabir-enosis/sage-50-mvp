@@ -1,0 +1,5 @@
+Reference machine for SC-001 timing (WSA-03, T094/T095)
+Machine: Apple silicon; 1 logical processors; 16 GB RAM; Microsoft Windows 11 Pro 10.0.26300
+Build: Debug|x86, out\Debug\Workshop.Launcher.exe, HEAD 26214a5
+Toolset: MSBuild v142 (VS 2022 Build Tools), .NET Framework 4.8
+Note: developer workstation, not a controlled benchmark machine.

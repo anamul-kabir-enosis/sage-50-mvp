@@ -1,0 +1,28 @@
+WSA-03 US1 verify (Debug|x86). Commands: unit-managed filter 'TestCategory=Unit&(FullyQualifiedName~StartInfoParserTests|FullyQualifiedName~FaultPointsTests)'; ui-automation under Invoke-UiLock 'TestCategory=UI&(FullyQualifiedName~Startup|FullyQualifiedName~ShellMenuTests)&FullyQualifiedName!~StartupRelease'. Release build: succeeded.
+
+== unit-managed ==
+  Passed Parse_NullOrEmpty_HasNoPoints [60 ms]
+  Passed Parse_WsaFaultsList_ReturnsNamedPointsAndActions [56 ms]
+  Passed Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect [13 ms]
+  Passed Parse_UnknownArgument_ReportsWarningAndContinues [24 ms]
+Total tests: 4
+     Passed: 4
+
+== ui-automation ==
+  Passed ShellMenu_SessionNotReady_DisablesEveryCommandExceptExit [4 s]
+  Passed ShellMenu_TopLevelMenusOpened_ListEveryMvpCommand [2 s]
+  Passed Launcher_LogFolderUnavailable_ReportsToDebugOutputAndStarts [1 s]
+  Passed Launcher_ShellStartFailure_ExitsWithShellCode [514 ms]
+  Passed Launcher_UnhandledErrorFault_LogsExceptionAndExitsNonZero [469 ms]
+  Passed Launcher_Launch_LogsStaBeforeMainWindowShown [914 ms]
+  Passed Launcher_UnknownArgument_LogsWarningAndKeepsRunning [946 ms]
+  Passed Shell_CompanyArgument_TitleStillNoCompany [796 ms]
+  Passed Shell_CloseMainWindow_LogsNoFirstChanceExceptions [675 ms]
+  Passed Shell_CloseMainWindow_ProcessExitsWithCodeZero [689 ms]
+  Passed Shell_LaunchWithNoCompany_StatusBarShowsNoCompany [782 ms]
+  Passed Shell_LaunchWithNoCompany_TitleIsNoCompany [790 ms]
+Total tests: 12
+     Passed: 12
+
+RED notes: Shell_CloseMainWindow_ProcessExitsWithCodeZero already passed in RED (spike behaviour, no new code needed).
+Status bar note: MFC resets pane 0 to the idle message, so MainFrame overrides GetMessageString(AFX_IDS_IDLEMESSAGE).

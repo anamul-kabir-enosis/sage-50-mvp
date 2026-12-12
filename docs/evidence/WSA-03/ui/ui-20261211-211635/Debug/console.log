@@ -1,0 +1,81 @@
+2026-12-11T21:18:47.7401788Z 
+2026-12-11T21:18:47.7428429Z 
+2026-12-11T21:18:47.7430981Z     0 Warning(s)
+2026-12-11T21:18:47.7433349Z     0 Error(s)
+2026-12-11T21:18:47.7436157Z 
+2026-12-11T21:18:47.7437796Z Time Elapsed 00:00:03.50
+2026-12-11T21:18:53.1779608Z 
+2026-12-11T21:18:53.1807071Z Build succeeded.
+2026-12-11T21:18:53.1814004Z     0 Warning(s)
+2026-12-11T21:18:53.1838582Z     0 Error(s)
+2026-12-11T21:18:53.1841065Z 
+2026-12-11T21:18:53.1842226Z Time Elapsed 00:00:04.78
+2026-12-11T21:18:53.8090740Z TestCaseFilter: TestCategory=UI&FullyQualifiedName~Startup&FullyQualifiedName!~StartupRelease
+2026-12-11T21:18:53.8094794Z Integration category: included
+2026-12-11T21:18:54.2169777Z VSTest version 17.14.0 (x64)
+2026-12-11T21:18:54.2204166Z vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+2026-12-11T21:18:54.2217831Z 
+2026-12-11T21:18:55.0787760Z Starting test execution, please wait...
+2026-12-11T21:18:55.2792220Z A total of 1 test files matched the specified pattern.
+2026-12-11T21:18:57.3356527Z NUnit Adapter 4.5.0.0: Test execution started
+2026-12-11T21:18:57.4509844Z Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Acceptance.dll
+2026-12-11T21:18:58.2745521Z    NUnit3TestExecutor discovered 24 of 24 NUnit test cases using Current Discovery mode, Non-Explicit run
+2026-12-11T21:19:05.6575045Z   Passed Hello_ChooseAgain_BringsExistingFormForward [6 s]
+2026-12-11T21:19:07.2198617Z   Passed Hello_ChooseDiagnosticsHello_OpensModelessOwnedByMainFrame [2 s]
+2026-12-11T21:19:09.3198201Z   Passed Hello_NativeCallbackControl_ShowsMainFrameOwnedMessageBox [2 s]
+2026-12-11T21:19:11.6303944Z   Passed Hello_OpenFailureFault_ShowsErrorBoxLogsAndMainWindowStays [2 s]
+2026-12-11T21:19:14.1756404Z   Passed Hello_PressEnter_ActivatesDefaultControl [2 s]
+2026-12-11T21:19:16.3192162Z   Passed Hello_PressEsc_ClosesFormAndMainWindowStays [2 s]
+2026-12-11T21:19:18.5032733Z   Passed Hello_PressTab_MovesFocusToNextControl [2 s]
+2026-12-11T21:19:21.1891592Z   Passed Hello_ReopenAfterEscClose_OpensNewForm [2 s]
+2026-12-11T21:19:22.7850830Z   Passed Shell_CloseMainWindowWithHelloOpen_ClosesFormAndExitsZero [1 s]
+2026-12-11T21:19:25.0835058Z   Passed Boundary_HelloRaiseError2002_NativeReceivesCodeAndShellStaysRunning [2 s]
+2026-12-11T21:19:27.2867934Z   Passed Boundary_HelloRaiseUnexpected_GenericFailureAndShellStaysRunning [2 s]
+2026-12-11T21:19:29.4660639Z   Passed Boundary_InjectedNativeError_ArrivesInManagedWithCodeAndMessage [2 s]
+2026-12-11T21:19:33.0663601Z   Passed Boundary_InjectedNativeException_ManagedReceivesGenericErrorAndShellStaysRunning [3 s]
+2026-12-11T21:19:34.6414393Z   Passed Launcher_LogFolderUnavailable_ReportsToDebugOutputAndStarts [1 s]
+2026-12-11T21:19:36.1530452Z   Passed Launcher_ShellStartFailure_ExitsWithShellCode [497 ms]
+2026-12-11T21:19:36.1535743Z   Passed Launcher_UnhandledErrorFault_LogsExceptionAndExitsNonZero [453 ms]
+2026-12-11T21:19:37.6637988Z   Passed Launcher_Launch_LogsStaBeforeMainWindowShown [735 ms]
+2026-12-11T21:19:37.6652119Z   Passed SelfTest_Launch_RoundTripPassesAndExitsZero [829 ms]
+2026-12-11T21:19:39.1709543Z   Passed Launcher_UnknownArgument_LogsWarningAndKeepsRunning [769 ms]
+2026-12-11T21:19:39.1714902Z   Passed Shell_CompanyArgument_TitleStillNoCompany [814 ms]
+2026-12-11T21:19:40.6965748Z   Passed Shell_CloseMainWindow_LogsNoFirstChanceExceptions [627 ms]
+2026-12-11T21:19:40.8442653Z   Passed Shell_CloseMainWindow_ProcessExitsWithCodeZero [548 ms]
+2026-12-11T21:19:41.6761608Z NUnit Adapter 4.5.0.0: Test execution complete
+2026-12-11T21:19:42.2412551Z   Passed Shell_LaunchWithNoCompany_StatusBarShowsNoCompany [721 ms]
+2026-12-11T21:19:42.2466044Z   Passed Shell_LaunchWithNoCompany_TitleIsNoCompany [799 ms]
+2026-12-11T21:19:43.0275160Z 
+2026-12-11T21:19:43.0415591Z Test Run Successful.
+2026-12-11T21:19:43.0417294Z Total tests: 24
+2026-12-11T21:19:43.0432186Z      Passed: 24
+2026-12-11T21:19:43.0463404Z  Total time: 47.7420 Seconds
+2026-12-11T21:19:43.6605948Z VSTest version 17.14.0 (x64)
+2026-12-11T21:19:43.6657594Z vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+2026-12-11T21:19:43.6660976Z 
+2026-12-11T21:19:44.6125888Z Starting test execution, please wait...
+2026-12-11T21:19:44.8357842Z A total of 1 test files matched the specified pattern.
+2026-12-11T21:19:47.0869290Z NUnit Adapter 4.5.0.0: Test execution started
+2026-12-11T21:19:47.1849668Z Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Core.Tests.dll
+2026-12-11T21:19:47.7883769Z    NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+2026-12-11T21:19:47.9940930Z NUnit Adapter 4.5.0.0: Test execution complete
+2026-12-11T21:19:48.7253573Z No test matches the given testcase filter `TestCategory=UI&FullyQualifiedName~Startup&FullyQualifiedName!~StartupRelease` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Core.Tests.dll
+2026-12-11T21:19:49.0460415Z 
+2026-12-11T21:19:49.5011296Z VSTest version 17.14.0 (x64)
+2026-12-11T21:19:49.5058535Z vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+2026-12-11T21:19:49.5066332Z 
+2026-12-11T21:19:50.3570270Z Starting test execution, please wait...
+2026-12-11T21:19:50.5495981Z A total of 1 test files matched the specified pattern.
+2026-12-11T21:19:52.5613980Z NUnit Adapter 4.5.0.0: Test execution started
+2026-12-11T21:19:52.6431669Z Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Data.Tests.dll
+2026-12-11T21:19:52.8914824Z    NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+2026-12-11T21:19:52.9443818Z NUnit Adapter 4.5.0.0: Test execution complete
+2026-12-11T21:19:53.6663501Z No test matches the given testcase filter `TestCategory=UI&FullyQualifiedName~Startup&FullyQualifiedName!~StartupRelease` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Data.Tests.dll
+2026-12-11T21:19:53.9561582Z 
+2026-12-11T21:19:54.3880293Z VSTest version 17.14.0 (x64)
+2026-12-11T21:19:54.3924788Z vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+2026-12-11T21:19:54.3930148Z 
+2026-12-11T21:19:55.2143580Z Starting test execution, please wait...
+2026-12-11T21:19:55.4214128Z A total of 1 test files matched the specified pattern.
+2026-12-11T21:19:58.6618160Z No test matches the given testcase filter `TestCategory=UI&FullyQualifiedName~Startup&FullyQualifiedName!~StartupRelease` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Native.Tests.dll
+2026-12-11T21:19:59.0764106Z 
