@@ -6,7 +6,7 @@ Evidence files are under docs/evidence/WSA-05/. Managed test classes are in test
 Workshop.Data.Tests; native classes are in tests/native/Workshop.Native.Tests/Data/; Pester files are in tests/Fixtures/setup/.
 -->
 
-**Issue**: #6 | **Branch**: `wsa-05-postgresql-18-dev-environment` | **Candidate**: the merged branch `f8ab72e` (merge of `developemnt` `8515bd9`, with WSA-03), verified on 2026-12-13; result files in `docs/evidence/WSA-05/verify/`. The logs outside `verify/` are from earlier runs made before the branch history was squashed
+**Issue**: #6 | **Branch**: `wsa-05-postgresql-18-dev-environment` | **Candidate**: the merged branch `f8ab72e` (merge of `developemnt` `8515bd9`, with WSA-03), verified on 2026-12-13; result files in `docs/evidence/WSA-05/verify/`; `verify/refine-round2.log` covers the later native fix for a default database name (`a903e55`). The logs outside `verify/` are from earlier runs made before the branch history was squashed
 
 | Requirement | Scenario | Test | Evidence |
 | --- | --- | --- | --- |
