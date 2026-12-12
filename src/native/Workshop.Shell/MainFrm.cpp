@@ -1,25 +1,20 @@
 ﻿#include "pch.h"
 #include "MainFrm.h"
 #include "CommandHandlers.h"
+#include "ShellCallbacks.h"
+#include "ShellNotifier.h"
 #include "resource.h"
 
-namespace
-{
-
-class MessageBoxNotifier : public wsa::shell::IUserNotifier
-{
-public:
-    void Show(const wchar_t* text) override
-    {
-        AfxMessageBox(text, MB_OK | MB_ICONINFORMATION);
-    }
-};
-
-}
-
 BEGIN_MESSAGE_MAP(MainFrame, CFrameWnd)
+    ON_WM_CLOSE()
     ON_WM_DESTROY()
     ON_COMMAND(ID_COMPANY_EXIT, &MainFrame::OnCompanyExit)
+#ifdef _DEBUG
+    ON_COMMAND(ID_DIAG_HELLO, &MainFrame::OnDiagHello)
+    ON_COMMAND(ID_DIAG_INJECT_ERROR, &MainFrame::OnDiagInjectError)
+    ON_COMMAND(ID_DIAG_INJECT_NATIVE_EXCEPTION, &MainFrame::OnDiagInjectNativeException)
+    ON_COMMAND(ID_DIAG_SELFTEST, &MainFrame::OnDiagSelfTest)
+#endif
     ON_COMMAND_RANGE(ID_COMPANY_CREATE, ID_LISTS_SALES_INVOICES, &MainFrame::OnStubCommand)
     ON_UPDATE_COMMAND_UI(ID_COMPANY_EXIT, &MainFrame::OnUpdateExit)
     ON_UPDATE_COMMAND_UI_RANGE(ID_COMPANY_CREATE, ID_LISTS_SALES_INVOICES, &MainFrame::OnUpdateCommand)
@@ -32,13 +27,34 @@ MainFrame::MainFrame(bool quitOnClose)
 
 BOOL MainFrame::Open()
 {
-    if (!LoadFrame(IDR_MAINFRAME, WS_OVERLAPPEDWINDOW | FWS_ADDTOTITLE, nullptr, nullptr))
+    if (!LoadFrame(IDR_MAINFRAME, WS_OVERLAPPEDWINDOW, nullptr, nullptr))
     {
         return FALSE;
     }
+    SetWindowText(L"Workshop Accounting \u2014 No company");
+
+    static const UINT indicators[] = { ID_SEPARATOR };
+    if (!m_statusBar.Create(this, WS_CHILD | WS_VISIBLE | CBRS_BOTTOM, AFX_IDW_STATUS_BAR) ||
+        !m_statusBar.SetIndicators(indicators, 1))
+    {
+        return FALSE;
+    }
+    m_statusBar.SetPaneInfo(0, ID_SEPARATOR, SBPS_STRETCH, 0);
+    m_statusBar.SetPaneText(0, L"No company");
+    RecalcLayout();
+
     ShowWindow(SW_SHOW);
     UpdateWindow();
+    wsa::shell::LogLine(0, L"[trace] CP04 MainFrame::Open");
+    wsa::shell::LogLine(0, L"main-window-shown");
     return TRUE;
+}
+
+void MainFrame::OnClose()
+{
+    wsa::shell::LogLine(0, L"[trace] CP11 MainFrame::OnClose");
+    wsa::shell::CloseAllViews();
+    CFrameWnd::OnClose();
 }
 
 void MainFrame::OnDestroy()
@@ -63,7 +79,7 @@ void MainFrame::OnStubCommand(UINT id)
     {
         if (table[i].id == id)
         {
-            MessageBoxNotifier notifier;
+            wsa::shell::MessageBoxNotifier notifier;
             table[i].handler(notifier);
             return;
         }
@@ -96,4 +112,14 @@ int ShellRunFrame()
         ::DispatchMessage(&msg);
     }
     return static_cast<int>(msg.wParam);
+}
+
+void MainFrame::GetMessageString(UINT nID, CString& rMessage) const
+{
+    if (nID == AFX_IDS_IDLEMESSAGE)
+    {
+        rMessage = L"No company";
+        return;
+    }
+    CFrameWnd::GetMessageString(nID, rMessage);
 }

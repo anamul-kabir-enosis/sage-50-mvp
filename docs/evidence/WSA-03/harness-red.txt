@@ -1,0 +1,64 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.56
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.61
+TestCaseFilter: (TestCategory=Unit&FullyQualifiedName~Interop)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `(TestCategory=Unit&FullyQualifiedName~Interop)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Acceptance.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+  Failed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [101 ms]
+  Error Message:
+   System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at Workshop.Contracts.Interop.ErrorTranslator.FromNative(Int32 code, String message) in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\src\managed\Workshop.Contracts\Interop\ErrorTranslator.cs:line 10
+   at Workshop.Core.Tests.Interop.ErrorTranslatorTests.RoundTrip_Codes0_1001_2002_KeepCodeAndMessage() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\tests\managed\Workshop.Core.Tests\Interop\ErrorTranslatorTests.cs:line 23
+
+
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+ Total time: 4.1949 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `(TestCategory=Unit&FullyQualifiedName~Interop)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+No test matches the given testcase filter `(TestCategory=Unit&FullyQualifiedName~Interop)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Native.Tests.dll
+
+Tests failed (vstest exit code 1).

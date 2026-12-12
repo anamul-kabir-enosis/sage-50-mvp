@@ -1,0 +1,10 @@
+2026-12-11T21:00:45.921Z INFO process-start
+2026-12-11T21:00:45.922Z INFO [trace] CP01 Program.Main
+2026-12-11T21:00:45.924Z INFO apartment STA
+2026-12-11T21:00:45.931Z INFO [trace] CP02 BridgeHost::Run
+2026-12-11T21:00:45.950Z INFO [trace] CP03 WsShell_Run
+2026-12-11T21:00:46.003Z INFO [trace] CP04 MainFrame::Open
+2026-12-11T21:00:46.005Z INFO main-window-shown
+2026-12-11T21:00:47.352Z INFO [trace] CP11 MainFrame::OnClose
+2026-12-11T21:00:47.388Z INFO [trace] CP11 WsShell_Run return
+2026-12-11T21:00:47.388Z INFO shell-exit code=0

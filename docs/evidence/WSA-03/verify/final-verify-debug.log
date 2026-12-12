@@ -1,0 +1,107 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.51
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.50
+TestCaseFilter: (FullyQualifiedName~Interop|FullyQualifiedName~Startup|FullyQualifiedName~ErrorGuard|FullyQualifiedName~BridgeMarshaling|FullyQualifiedName~DiagnosticsIdsCollision)&FullyQualifiedName!~StartupRelease
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 24 of 24 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Hello_ChooseAgain_BringsExistingFormForward [6 s]
+  Passed Hello_ChooseDiagnosticsHello_OpensModelessOwnedByMainFrame [1 s]
+  Passed Hello_NativeCallbackControl_ShowsMainFrameOwnedMessageBox [1 s]
+  Passed Hello_OpenFailureFault_ShowsErrorBoxLogsAndMainWindowStays [2 s]
+  Passed Hello_PressEnter_ActivatesDefaultControl [2 s]
+  Passed Hello_PressEsc_ClosesFormAndMainWindowStays [1 s]
+  Passed Hello_PressTab_MovesFocusToNextControl [2 s]
+  Passed Hello_ReopenAfterEscClose_OpensNewForm [2 s]
+  Passed Shell_CloseMainWindowWithHelloOpen_ClosesFormAndExitsZero [2 s]
+  Passed Boundary_HelloRaiseError2002_NativeReceivesCodeAndShellStaysRunning [2 s]
+  Passed Boundary_HelloRaiseUnexpected_GenericFailureAndShellStaysRunning [1 s]
+  Passed Boundary_InjectedNativeError_ArrivesInManagedWithCodeAndMessage [1 s]
+  Passed Boundary_InjectedNativeException_ManagedReceivesGenericErrorAndShellStaysRunning [1 s]
+  Passed Launcher_LogFolderUnavailable_ReportsToDebugOutputAndStarts [1 s]
+  Passed Launcher_ShellStartFailure_ExitsWithShellCode [447 ms]
+  Passed Launcher_UnhandledErrorFault_LogsExceptionAndExitsNonZero [455 ms]
+  Passed Launcher_Launch_LogsStaBeforeMainWindowShown [810 ms]
+  Passed SelfTest_Launch_RoundTripPassesAndExitsZero [853 ms]
+  Passed Launcher_UnknownArgument_LogsWarningAndKeepsRunning [754 ms]
+  Passed Shell_CompanyArgument_TitleStillNoCompany [763 ms]
+  Passed Shell_CloseMainWindow_LogsNoFirstChanceExceptions [676 ms]
+  Passed Shell_CloseMainWindow_ProcessExitsWithCodeZero [587 ms]
+  Passed Shell_LaunchWithNoCompany_StatusBarShowsNoCompany [717 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Shell_LaunchWithNoCompany_TitleIsNoCompany [746 ms]
+
+Test Run Successful.
+Total tests: 24
+     Passed: 24
+ Total time: 44.6909 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 14 of 14 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Parse_RecordedDebugLog_CheckpointsCP01ToCP11AscendInDocumentedOrder [60 ms]
+  Passed Parse_UnorderedLines_AreReportedByTheHelper [16 ms]
+  Passed FromException_UnexpectedException_Is9000WithGenericMessage [5 ms]
+  Passed FromNative_NullMessageAndOverlongMessage_EmptyAndCutAt1024 [8 ms]
+  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [4 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(3003,"Unknown but valid") [1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(1001,"") [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"Zahlung — fällig") [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"line one\r\nline \"two\"") [< 1 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed ToException_CodeZero_NeverRaises [1 ms]
+  Passed Parse_NullOrEmpty_HasNoPoints [4 ms]
+  Passed Parse_WsaFaultsList_ReturnsNamedPointsAndActions [3 ms]
+  Passed Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect [8 ms]
+  Passed Parse_UnknownArgument_ReportsWarningAndContinues [12 ms]
+
+Test Run Successful.
+Total tests: 14
+     Passed: 14
+ Total time: 4.0559 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `(FullyQualifiedName~Interop|FullyQualifiedName~Startup|FullyQualifiedName~ErrorGuard|FullyQualifiedName~BridgeMarshaling|FullyQualifiedName~DiagnosticsIdsCollision)&FullyQualifiedName!~StartupRelease` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-03-startup-chain-c-launcher\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Passed WsResultToString_NonAsciiCrLfQuotes1024And1025Chars_RoundTrips [70 ms]
+  Passed DiagnosticsIds_AllHeadersIncluded_StayInShellRangeAndCollideWithNothing [< 1 ms]
+  Passed GuardCall_CppAndSehEscape_Returns9000WithGenericMessage [< 1 ms]
+  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged [< 1 ms]
+
+Test Run Successful.
+Total tests: 5
+     Passed: 5
+ Total time: 3.0562 Seconds
+EXIT=0

@@ -49,10 +49,11 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;WSA_SHELL_EXPORTS;WSA_TEST_HOOKS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\Workshop.Common;$(MSBuildThisFileDirectory)..\..\..\res;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\Workshop.Common;$(MSBuildThisFileDirectory)..\..\bridge\Workshop.Bridge;$(MSBuildThisFileDirectory)..\..\..\res;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>Disabled</Optimization>
     </ClCompile>
     <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
@@ -71,12 +72,13 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;WSA_SHELL_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\Workshop.Common;$(MSBuildThisFileDirectory)..\..\..\res;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\Workshop.Common;$(MSBuildThisFileDirectory)..\..\bridge\Workshop.Bridge;$(MSBuildThisFileDirectory)..\..\..\res;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>MaxSpeed</Optimization>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctionsEnabled>true</IntrinsicFunctionsEnabled>
     </ClCompile>
     <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
@@ -92,9 +94,11 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="ShellApp.h" />
     <ClInclude Include="ShellApi.h" />
+    <ClInclude Include="ShellCallbacks.h" />
     <ClInclude Include="MainFrm.h" />
     <ClInclude Include="SessionCoordinator.h" />
     <ClInclude Include="UserMessage.h" />
+    <ClInclude Include="ShellNotifier.h" />
     <ClInclude Include="CommandHandlers.h" />
     <ClInclude Include="resource.h" />
     <ClCompile Update="SessionCoordinator.cpp;UserMessage.cpp;Cmd*.cpp">
