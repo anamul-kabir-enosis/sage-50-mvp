@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4478abdd-a65d-4621-8025-2f7a4667166c" name="{user}@{machine} 2026-12-13 01:07:39" runUser="{machine}\{user}" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T01:07:39.1516818+06:00" queuing="2026-12-13T01:07:39.1516818+06:00" start="2026-12-13T01:07:35.7737675+06:00" finish="2026-12-13T01:08:16.1804320+06:00" />
+  <TestSettings name="default" id="371a1452-d31f-4ae7-a023-84e9e6d1e957">
+    <Deployment runDeploymentRoot="{user}_{machine}_2026-12-13_01_07_39" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="1cf067f1-70dc-4339-bcc0-7818b934d2c5" testId="cc2fd154-4bae-fc2a-0055-4e416c270dd0" testName="Format_BoundaryDates_AreDateOnlyInvariant(1,1,1,&quot;0001-01-01&quot;)" computerName="{machine}" duration="00:00:00.0030000" startTime="2026-12-13T01:07:48.4871268+06:00" endTime="2026-12-13T01:07:48.4911307+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1cf067f1-70dc-4339-bcc0-7818b934d2c5" />
+    <UnitTestResult executionId="67440f83-2939-45a1-98e0-9b9142d4d268" testId="ddc29128-f500-fe40-6496-3ee860bed0ba" testName="Quote_WsaCAlder_IsDoubleQuotedAndStatementsHaveNoOtherSplicedText" computerName="{machine}" duration="00:00:00.0010000" startTime="2026-12-13T01:07:50.2061396+06:00" endTime="2026-12-13T01:07:50.2071394+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="67440f83-2939-45a1-98e0-9b9142d4d268" />
+    <UnitTestResult executionId="29be9c93-dfd3-40fd-8a6c-dcfed98ebd78" testId="54a206c2-6c42-4642-1985-c9effef3d7f0" testName="Drop_PostgresAndWsaCatalogWsa05_IsRefusedAndBothStillExist" computerName="{machine}" duration="00:00:00.0150000" startTime="2026-12-13T01:07:49.9841400+06:00" endTime="2026-12-13T01:07:49.9982935+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="29be9c93-dfd3-40fd-8a6c-dcfed98ebd78" />
+    <UnitTestResult executionId="3362a149-9e43-4d8e-82a3-5d507853a138" testId="ad8ad510-fbb2-f9a7-d2bf-f62a924d6422" testName="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_proof_&quot;,False)" computerName="{machine}" duration="00:00:00.5980000" startTime="2026-12-13T01:08:01.6435456+06:00" endTime="2026-12-13T01:08:02.2415838+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3362a149-9e43-4d8e-82a3-5d507853a138" />
+    <UnitTestResult executionId="27a5c73a-c337-4210-9874-9b53e0b26bf5" testId="dab9f52d-68f2-5466-2970-ff785c29c2e7" testName="Create_EmptyName_IsRejectedStatingFormAndLength" computerName="{machine}" duration="00:00:00.0040000" startTime="2026-12-13T01:07:38.9299191+06:00" endTime="2026-12-13T01:07:38.9344463+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="27a5c73a-c337-4210-9874-9b53e0b26bf5" />
+    <UnitTestResult executionId="ded0cf13-5051-4643-ae5f-e8c1005539cc" testId="c9fc71e8-7108-cc33-6ef8-737b8c4c3e7a" testName="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;postgres&quot;,False)" computerName="{machine}" duration="00:00:00.4000000" startTime="2026-12-13T01:08:00.8321528+06:00" endTime="2026-12-13T01:08:01.2321925+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ded0cf13-5051-4643-ae5f-e8c1005539cc" />
+    <UnitTestResult executionId="96eab991-8eb5-4610-acc2-b80d398bfc25" testId="5d002c3f-4397-61c5-ab5a-c91f13693f2c" testName="Open_ClosedPort_IsDbUnavailableNamingHostAndPort" computerName="{machine}" duration="00:00:04.5400000" startTime="2026-12-13T01:07:39.0439774+06:00" endTime="2026-12-13T01:07:43.5835678+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="96eab991-8eb5-4610-acc2-b80d398bfc25" />
+    <UnitTestResult executionId="9e904750-577b-4975-9c41-47499f42893e" testId="851bd050-1ef5-da91-3ad7-7acaf8858a34" testName="Proof_AmountChangedTo1251_NamesFieldAndBothValuesAndRestoresRow" computerName="{machine}" duration="00:00:05.0620000" startTime="2026-12-13T01:07:50.4943710+06:00" endTime="2026-12-13T01:07:55.5563078+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e904750-577b-4975-9c41-47499f42893e" />
+    <UnitTestResult executionId="85bbf9e0-0c6b-4c17-ba7d-8c3575452d80" testId="2eec0248-1ecd-2abd-3506-116a97097d8e" testName="Expected_PinItems_MatchLockFileResolvedVersions" computerName="{machine}" duration="00:00:00.0960000" startTime="2026-12-13T01:07:48.0226747+06:00" endTime="2026-12-13T01:07:48.1187419+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="85bbf9e0-0c6b-4c17-ba7d-8c3575452d80" />
+    <UnitTestResult executionId="8506a60b-a98e-4ba5-9493-0731c9fb8430" testId="24630e57-3c59-d580-dfab-c033dde1c696" testName="Run_FaultedPackageVersion_StopsBeforeAnyConnection" computerName="{machine}" duration="00:00:00.0040000" startTime="2026-12-13T01:07:48.1287487+06:00" endTime="2026-12-13T01:07:48.1330807+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8506a60b-a98e-4ba5-9493-0731c9fb8430" />
+    <UnitTestResult executionId="d2816bc5-ed34-4232-a459-8547ef28e2bf" testId="64b1827e-8016-5376-6917-ae72430441c4" testName="Map_InvalidPasswordSqlState_IsAuthFailedAndRedactsPassword" computerName="{machine}" duration="00:00:00.0090000" startTime="2026-12-13T01:07:38.8845264+06:00" endTime="2026-12-13T01:07:38.8937440+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d2816bc5-ed34-4232-a459-8547ef28e2bf" />
+    <UnitTestResult executionId="e8fcae9c-a87b-4906-8ba9-d349bd718d0f" testId="46addf75-f576-e904-dbec-48dc5f4375f6" testName="Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter" computerName="{machine}" duration="00:00:00.0040000" startTime="2026-12-13T01:07:38.9344463+06:00" endTime="2026-12-13T01:07:38.9382397+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e8fcae9c-a87b-4906-8ba9-d349bd718d0f" />
+    <UnitTestResult executionId="f6a7e4cd-45db-4ae5-a415-383efa075aba" testId="befbcee9-b25a-d32e-6c2c-8dd1074691eb" testName="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|2|ALDER|12.50|2026-01-01&quot;,&quot;MISMATCH field=id expected=1 npgsql=1 ado=2&quot;)" computerName="{machine}" duration="00:00:00.0030000" startTime="2026-12-13T01:07:38.9485483+06:00" endTime="2026-12-13T01:07:38.9515507+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f6a7e4cd-45db-4ae5-a415-383efa075aba" />
+    <UnitTestResult executionId="1993f033-8d68-4cee-8068-fc9c4d7fff90" testId="ec742f93-4a50-8d78-39ad-72b5aa4a7097" testName="Compare_AllThreeAgree_ReportsMatch" computerName="{machine}" duration="00:00:00.0080000" startTime="2026-12-13T01:07:38.9402392+06:00" endTime="2026-12-13T01:07:38.9475598+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1993f033-8d68-4cee-8068-fc9c4d7fff90" />
+    <UnitTestResult executionId="685fd15b-e511-4f37-86d8-33946183cd19" testId="8be89841-b4b6-bf89-caf6-4bbc90da92ef" testName="Open_WrongPassword_IsAuthFailedNamingRoleWithoutPassword" computerName="{machine}" duration="00:00:00.2290000" startTime="2026-12-13T01:07:43.5853434+06:00" endTime="2026-12-13T01:07:43.8150287+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="685fd15b-e511-4f37-86d8-33946183cd19" />
+    <UnitTestResult executionId="d9b17f45-3d9f-4554-a8df-048ba604d6e0" testId="a6262f50-6e87-2318-0945-2dcee85b5a8f" testName="Start_PinnedPackages_LoadAtPinnedVersionsAndRedirectsMatch" computerName="{machine}" duration="00:00:00.3220000" startTime="2026-12-13T01:07:48.1330807+06:00" endTime="2026-12-13T01:07:48.4544800+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d9b17f45-3d9f-4554-a8df-048ba604d6e0" />
+    <UnitTestResult executionId="80f73045-23b0-49ef-af94-0585bdd1312b" testId="a8134207-6ed7-f101-b3bf-76e392ffe725" testName="Format_AmountScaleNotTwo_IsRejected(&quot;12&quot;)" computerName="{machine}" duration="00:00:00.0010000" startTime="2026-12-13T01:07:48.4851266+06:00" endTime="2026-12-13T01:07:48.4851266+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80f73045-23b0-49ef-af94-0585bdd1312b" />
+    <UnitTestResult executionId="a1c6e239-020a-481f-898e-cf1972f831ce" testId="9ae68bb5-8159-9495-91fb-395a65e604e2" testName="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|1|ALDER|12.50|2025-12-31&quot;,&quot;MISMATCH field=created expected=2026-01-01 npgsql=2026-01-01 ado=2025-12-31&quot;)" computerName="{machine}" duration="00:00:00.0000001" startTime="2026-12-13T01:07:38.9525520+06:00" endTime="2026-12-13T01:07:38.9525520+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a1c6e239-020a-481f-898e-cf1972f831ce" />
+    <UnitTestResult executionId="3ef39454-c825-4b6d-8263-2f381de8e622" testId="0b01bbba-34cc-fbd0-794d-0a64acfdb64b" testName="Proof_Amount1250_IsExactlyTwoDecimalsOnNpgsqlPath" computerName="{machine}" duration="00:00:00.0100000" startTime="2026-12-13T01:07:50.4841309+06:00" endTime="2026-12-13T01:07:50.4943710+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3ef39454-c825-4b6d-8263-2f381de8e622" />
+    <UnitTestResult executionId="18663bec-3b55-4565-a0c0-fbe14d42e534" testId="4bd79006-b016-71c3-cc4d-f2de29f0a313" testName="Format_BoundaryDates_AreDateOnlyInvariant(2026,12,31,&quot;2026-12-31&quot;)" computerName="{machine}" duration="00:00:00.0000001" startTime="2026-12-13T01:07:48.4926663+06:00" endTime="2026-12-13T01:07:48.4933269+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="18663bec-3b55-4565-a0c0-fbe14d42e534" />
+    <UnitTestResult executionId="94f84330-f39a-450c-be94-64ff804005aa" testId="82965b7e-2eff-4554-0395-bd24655db7e5" testName="Format_AmountScaleNotTwo_IsRejected(&quot;12.500&quot;)" computerName="{machine}" duration="00:00:00.0010000" startTime="2026-12-13T01:07:48.4833375+06:00" endTime="2026-12-13T01:07:48.4851266+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="94f84330-f39a-450c-be94-64ff804005aa" />
+    <UnitTestResult executionId="49a172e5-31f7-4980-8486-91003934cbaa" testId="601c0c38-e8c4-0f14-4f09-0b4dcf385f40" testName="Format_AmountScaleNotTwo_IsRejected(&quot;12.5&quot;)" computerName="{machine}" duration="00:00:00.0160000" startTime="2026-12-13T01:07:48.4676973+06:00" endTime="2026-12-13T01:07:48.4833375+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="49a172e5-31f7-4980-8486-91003934cbaa" />
+    <UnitTestResult executionId="3bb47417-1251-491e-8bfd-e4086ce8dc50" testId="4c83bac4-dc66-c3aa-e30d-1702d938e692" testName="Verify_LoadedVersionDiffersFromPin_ThrowsNamingPackage" computerName="{machine}" duration="00:00:00.0090000" startTime="2026-12-13T01:07:48.4554775+06:00" endTime="2026-12-13T01:07:48.4646966+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3bb47417-1251-491e-8bfd-e4086ce8dc50" />
+    <UnitTestResult executionId="ff5ce7f9-1fab-4b74-bbf5-f449b5a20a2a" testId="df90fedb-6347-18ec-d017-44cb4dd00b01" testName="LoadedVersion_PackageOrUnknownName_ReturnsAssemblyVersionOrNull" computerName="{machine}" duration="00:00:00.0090000" startTime="2026-12-13T01:07:48.1198729+06:00" endTime="2026-12-13T01:07:48.1287487+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ff5ce7f9-1fab-4b74-bbf5-f449b5a20a2a" />
+    <UnitTestResult executionId="0cff58d5-f8c4-4829-b6ff-4abea8d67d53" testId="e2c5397e-25e9-986f-cd07-b18be1d481e8" testName="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|1|ALDER|12.5|2026-01-01&quot;,&quot;MISMATCH field=amount expected=12.50 npgsql=12.50 ado=12.5&quot;)" computerName="{machine}" duration="00:00:00.0000001" startTime="2026-12-13T01:07:38.9525520+06:00" endTime="2026-12-13T01:07:38.9525520+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0cff58d5-f8c4-4829-b6ff-4abea8d67d53" />
+    <UnitTestResult executionId="078e061e-c34b-404c-a883-5a5400457d21" testId="82472d00-b501-6f38-3153-1c8059cf4158" testName="Create_ThenDispose_DatabaseExistsWithGuidNameThenIsGone" computerName="{machine}" duration="00:00:00.7360000" startTime="2026-12-13T01:07:48.5292264+06:00" endTime="2026-12-13T01:07:49.2647787+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="078e061e-c34b-404c-a883-5a5400457d21" />
+    <UnitTestResult executionId="b12868a3-a6b4-4bd1-8b78-d55c7ed6b39f" testId="c74c497b-f376-e648-a0ca-a4f061d93978" testName="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_proof&quot;,True)" computerName="{machine}" duration="00:00:05.5950000" startTime="2026-12-13T01:08:02.2415838+06:00" endTime="2026-12-13T01:08:07.8371693+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b12868a3-a6b4-4bd1-8b78-d55c7ed6b39f" />
+    <UnitTestResult executionId="da28efb1-8909-4778-b72f-965681c6753e" testId="91067920-7e2c-d63a-c542-77a33eed7644" testName="Redact_PasswordKeyValues_AreStrippedWithoutSecretList" computerName="{machine}" duration="00:00:00.0010000" startTime="2026-12-13T01:07:38.8988771+06:00" endTime="2026-12-13T01:07:38.8999000+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da28efb1-8909-4778-b72f-965681c6753e" />
+    <UnitTestResult executionId="d6198b46-51b3-43c1-b92f-1f9b56544ab2" testId="9e410e18-3418-bb07-7b3c-86f7f575c8f2" testName="Map_AnyNpgsqlFailure_IsNeverDriverMissing" computerName="{machine}" duration="00:00:00.0690000" startTime="2026-12-13T01:07:38.8154456+06:00" endTime="2026-12-13T01:07:38.8839879+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d6198b46-51b3-43c1-b92f-1f9b56544ab2" />
+    <UnitTestResult executionId="8157a63c-a76e-4708-9ad2-5b41285d4308" testId="59457db6-dd3a-064d-046e-572599ff8e40" testName="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_proof_alder&quot;,True)" computerName="{machine}" duration="00:00:05.0970000" startTime="2026-12-13T01:08:07.8526966+06:00" endTime="2026-12-13T01:08:12.9497785+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8157a63c-a76e-4708-9ad2-5b41285d4308" />
+    <UnitTestResult executionId="3bc6e142-80eb-48df-9368-7960b47c13e4" testId="797ccd10-244d-6540-7dd8-a02dd2b71845" testName="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|1|ALDER|12.51|2026-01-01&quot;,&quot;MISMATCH field=amount expected=12.50 npgsql=12.50 ado=12.51&quot;)" computerName="{machine}" duration="00:00:00.0000001" startTime="2026-12-13T01:07:38.9525520+06:00" endTime="2026-12-13T01:07:38.9525520+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3bc6e142-80eb-48df-9368-7960b47c13e4" />
+    <UnitTestResult executionId="5164ddad-cfbe-4b36-bd6e-4ba7b8f2b196" testId="01115e7e-acf9-c666-6252-cb0b5505e23b" testName="IsDroppable_PostgresAndCatalogNames_IsFalseNamingAllowedPrefixes" computerName="{machine}" duration="00:00:00.0020000" startTime="2026-12-13T01:07:48.5198051+06:00" endTime="2026-12-13T01:07:48.5218472+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5164ddad-cfbe-4b36-bd6e-4ba7b8f2b196" />
+    <UnitTestResult executionId="a1fffd6c-035a-48b5-b63a-2485ed306d0a" testId="8862626f-5f88-7e4e-c473-327f11610f7d" testName="Map_SocketFailure_IsDbUnavailable" computerName="{machine}" duration="00:00:00.0020000" startTime="2026-12-13T01:07:38.8945337+06:00" endTime="2026-12-13T01:07:38.8965478+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a1fffd6c-035a-48b5-b63a-2485ed306d0a" />
+    <UnitTestResult executionId="cf5c3c1d-75d8-4766-8764-bcc0b8d9bafd" testId="545d9905-5c6b-9b63-a32f-dee97046b35c" testName="Format_BoundaryDates_AreDateOnlyInvariant(2026,1,1,&quot;2026-01-01&quot;)" computerName="{machine}" duration="00:00:00.0020000" startTime="2026-12-13T01:07:48.4911307+06:00" endTime="2026-12-13T01:07:48.4926663+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cf5c3c1d-75d8-4766-8764-bcc0b8d9bafd" />
+    <UnitTestResult executionId="645fd808-b74a-459a-a88c-1c4329fbf140" testId="93429443-b2e5-94a1-38ce-da03f450767a" testName="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_catalog&quot;,False)" computerName="{machine}" duration="00:00:00.4200000" startTime="2026-12-13T01:08:00.4121936+06:00" endTime="2026-12-13T01:08:00.8321528+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="645fd808-b74a-459a-a88c-1c4329fbf140" />
+    <UnitTestResult executionId="809d682c-4df9-4bc8-a2c9-3eb6f5279245" testId="4c863d03-3245-0448-7fde-0780a9982497" testName="Format_BoundaryDates_AreDateOnlyInvariant(9999,12,31,&quot;9999-12-31&quot;)" computerName="{machine}" duration="00:00:00.0000001" startTime="2026-12-13T01:07:48.4933269+06:00" endTime="2026-12-13T01:07:48.4933269+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="809d682c-4df9-4bc8-a2c9-3eb6f5279245" />
+    <UnitTestResult executionId="7f97f1c8-b85a-4596-a423-358bebdc8271" testId="17844964-ec39-1620-9d06-c4f3a2ded46f" testName="Drop_WsaCAlderTest1_DropsDatabase" computerName="{machine}" duration="00:00:00.2060000" startTime="2026-12-13T01:07:49.9982935+06:00" endTime="2026-12-13T01:07:50.2051912+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f97f1c8-b85a-4596-a423-358bebdc8271" />
+    <UnitTestResult executionId="58c525d7-ff64-4670-b289-0958859756a0" testId="59ed636c-4a90-0600-3bb5-a2986bd1083b" testName="Create_WsaCatalog_ReturnsValue" computerName="{machine}" duration="00:00:00.0010000" startTime="2026-12-13T01:07:38.9382397+06:00" endTime="2026-12-13T01:07:38.9392408+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="58c525d7-ff64-4670-b289-0958859756a0" />
+    <UnitTestResult executionId="2aba1ba9-ddbc-4f87-81d8-f69aab4bac28" testId="aaf23fe7-1a0c-b5a2-53ac-f6abe458b27b" testName="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_catalog_wsa05&quot;,False)" computerName="{machine}" duration="00:00:00.5910000" startTime="2026-12-13T01:07:59.8213485+06:00" endTime="2026-12-13T01:08:00.4112585+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2aba1ba9-ddbc-4f87-81d8-f69aab4bac28" />
+    <UnitTestResult executionId="2080a96d-0bd8-4844-9183-f953d94dbe41" testId="499691e7-22ab-1fcb-5ae6-74ab136a4ada" testName="Create_64Characters_IsRejectedAnd63Accepted" computerName="{machine}" duration="00:00:00.0200000" startTime="2026-12-13T01:07:38.9089004+06:00" endTime="2026-12-13T01:07:38.9289187+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2080a96d-0bd8-4844-9183-f953d94dbe41" />
+    <UnitTestResult executionId="c7a936e0-3f9a-4f34-a8c2-8d0bdac6ce98" testId="7d5bbbbb-d096-7df6-c1be-654acdf853e4" testName="Compare_TwoFieldsDiffer_ListsBoth" computerName="{machine}" duration="00:00:00.0010000" startTime="2026-12-13T01:07:38.9525520+06:00" endTime="2026-12-13T01:07:38.9535481+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c7a936e0-3f9a-4f34-a8c2-8d0bdac6ce98" />
+    <UnitTestResult executionId="1765bce1-3eca-4b41-8a48-ca210613c3f5" testId="464e7767-e3ba-d227-d02d-6826976983b0" testName="Create_TwoFeaturePrefixesConcurrently_EachDropsOnlyOwnDatabases" computerName="{machine}" duration="00:00:00.7180000" startTime="2026-12-13T01:07:49.2647787+06:00" endTime="2026-12-13T01:07:49.9833324+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1765bce1-3eca-4b41-8a48-ca210613c3f5" />
+    <UnitTestResult executionId="c0510fbe-31a7-4e49-9a6d-216d25c7f6f2" testId="a1155346-4a9b-f2f6-6a03-d6c706901490" testName="IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse" computerName="{machine}" duration="00:00:00.0040000" startTime="2026-12-13T01:07:48.5218472+06:00" endTime="2026-12-13T01:07:48.5264495+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c0510fbe-31a7-4e49-9a6d-216d25c7f6f2" />
+    <UnitTestResult executionId="c4a31a6b-3ea6-4c33-a720-1eb6fb1c3cc5" testId="4ac82298-9549-8c23-7aea-13998e44f370" testName="Proof_BothPathsReadSameRow_PrintsMatch" computerName="{machine}" duration="00:00:04.2630000" startTime="2026-12-13T01:07:55.5572694+06:00" endTime="2026-12-13T01:07:59.8208116+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c4a31a6b-3ea6-4c33-a720-1eb6fb1c3cc5" />
+    <UnitTestResult executionId="5c53ac86-3f41-4997-ac71-6428a4129432" testId="3113a008-519a-b56b-11b8-6f41899a7131" testName="Map_MissingDatabaseAndUnknownFailures_AreOther" computerName="{machine}" duration="00:00:00.0010000" startTime="2026-12-13T01:07:38.8937440+06:00" endTime="2026-12-13T01:07:38.8945337+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c53ac86-3f41-4997-ac71-6428a4129432" />
+    <UnitTestResult executionId="0e795c16-a5fb-41fc-82c0-60bf3c72f19b" testId="24b3c631-1648-7a62-8333-d252fc560126" testName="BuildConnectionString_WsaCatalog_TargetsWsaCatalog" computerName="{machine}" duration="00:00:00.0900000" startTime="2026-12-13T01:07:38.9535481+06:00" endTime="2026-12-13T01:07:39.0439774+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0e795c16-a5fb-41fc-82c0-60bf3c72f19b" />
+    <UnitTestResult executionId="5f55a099-f83c-4a68-8fef-d948d432fe75" testId="285d0ad5-c947-6bf9-bde0-62e7cc517dae" testName="ProofScript_RunTwice_LeavesOneOriginalRow" computerName="{machine}" duration="00:00:01.9520000" startTime="2026-12-13T01:08:12.9547699+06:00" endTime="2026-12-13T01:08:14.9063679+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5f55a099-f83c-4a68-8fef-d948d432fe75" />
+    <UnitTestResult executionId="48047894-4ecd-440d-b371-603a37743a59" testId="7d6d104a-8c57-a60b-94d2-22386e9b5bc6" testName="Proof_TimeZoneUtcMinus12AndPlus14_NpgsqlDateUnchanged(&quot;Etc/GMT-14&quot;)" computerName="{machine}" duration="00:00:00.1170000" startTime="2026-12-13T01:07:50.3661236+06:00" endTime="2026-12-13T01:07:50.4831318+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="48047894-4ecd-440d-b371-603a37743a59" />
+    <UnitTestResult executionId="d018b046-f298-45c8-bc33-244823e19c60" testId="ff4f5249-f3fc-80a0-171a-e6bb0c2c844e" testName="FactoryRedact_ContractSignature_StripsPassword" computerName="{machine}" duration="00:00:00.0810000" startTime="2026-12-13T01:07:38.7300735+06:00" endTime="2026-12-13T01:07:38.8096480+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d018b046-f298-45c8-bc33-244823e19c60" />
+    <UnitTestResult executionId="0a515568-3f2f-458f-a8eb-a5d5fdc553eb" testId="5763ea46-f0d1-1f02-3eee-3019bd6d1be9" testName="IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer" computerName="{machine}" duration="00:00:00.0250000" startTime="2026-12-13T01:07:48.4953341+06:00" endTime="2026-12-13T01:07:48.5198051+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0a515568-3f2f-458f-a8eb-a5d5fdc553eb" />
+    <UnitTestResult executionId="d04604e0-c4a2-42d2-84b9-eef21dfb1987" testId="c4c40d6b-885e-6bb8-e479-75989305e801" testName="Open_WrongPasswordThenClosedPort_AreAuthFailedThenDbUnavailableNeverDriverMissing" computerName="{machine}" duration="00:00:04.1910000" startTime="2026-12-13T01:07:43.8150287+06:00" endTime="2026-12-13T01:07:48.0056407+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d04604e0-c4a2-42d2-84b9-eef21dfb1987" />
+    <UnitTestResult executionId="e474a9cf-80cf-446d-ae87-c9ff7f3f9462" testId="6c014e37-937f-a792-b68e-af588e79f0de" testName="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|1|BIRCH|12.50|2026-01-01&quot;,&quot;MISMATCH field=label expected=ALDER npgsql=ALDER ado=BIRCH&quot;)" computerName="{machine}" duration="00:00:00.0000001" startTime="2026-12-13T01:07:38.9525520+06:00" endTime="2026-12-13T01:07:38.9525520+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e474a9cf-80cf-446d-ae87-c9ff7f3f9462" />
+    <UnitTestResult executionId="8d07c5b8-f7d9-41b6-bda0-7f5f1523d99d" testId="62cdcad4-7ee7-2ab1-2adc-cf6d69255f0e" testName="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_proofx&quot;,False)" computerName="{machine}" duration="00:00:00.4110000" startTime="2026-12-13T01:08:01.2331924+06:00" endTime="2026-12-13T01:08:01.6435456+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8d07c5b8-f7d9-41b6-bda0-7f5f1523d99d" />
+    <UnitTestResult executionId="0ce6e11b-f536-4b5e-94df-8e86d6a61a53" testId="a1544531-8919-7fb6-e65c-5862ca994c53" testName="Proof_TimeZoneUtcMinus12AndPlus14_NpgsqlDateUnchanged(&quot;Etc/GMT+12&quot;)" computerName="{machine}" duration="00:00:00.1580000" startTime="2026-12-13T01:07:50.2081629+06:00" endTime="2026-12-13T01:07:50.3661236+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0ce6e11b-f536-4b5e-94df-8e86d6a61a53" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Open_ClosedPort_IsDbUnavailableNamingHostAndPort" storage="{repo}\out\debug\workshop.data.tests.dll" id="5d002c3f-4397-61c5-ab5a-c91f13693f2c">
+      <Execution id="96eab991-8eb5-4610-acc2-b80d398bfc25" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.NpgsqlConnectionFactoryTests" name="Open_ClosedPort_IsDbUnavailableNamingHostAndPort" />
+    </UnitTest>
+    <UnitTest name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_catalog&quot;,False)" storage="{repo}\out\debug\workshop.data.tests.dll" id="93429443-b2e5-94a1-38ce-da03f450767a">
+      <Execution id="645fd808-b74a-459a-a88c-1c4329fbf140" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DualPathProofTests" name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_catalog&quot;,False)" />
+    </UnitTest>
+    <UnitTest name="Compare_TwoFieldsDiffer_ListsBoth" storage="{repo}\out\debug\workshop.data.tests.dll" id="7d5bbbbb-d096-7df6-c1be-654acdf853e4">
+      <Execution id="c7a936e0-3f9a-4f34-a8c2-8d0bdac6ce98" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.DiagnosticsSelfTestCompareTests" name="Compare_TwoFieldsDiffer_ListsBoth" />
+    </UnitTest>
+    <UnitTest name="Create_WsaCatalog_ReturnsValue" storage="{repo}\out\debug\workshop.data.tests.dll" id="59ed636c-4a90-0600-3bb5-a2986bd1083b">
+      <Execution id="58c525d7-ff64-4670-b289-0958859756a0" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.DatabaseNameTests" name="Create_WsaCatalog_ReturnsValue" />
+    </UnitTest>
+    <UnitTest name="Create_ThenDispose_DatabaseExistsWithGuidNameThenIsGone" storage="{repo}\out\debug\workshop.data.tests.dll" id="82472d00-b501-6f38-3153-1c8059cf4158">
+      <Execution id="078e061e-c34b-404c-a883-5a5400457d21" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Fixtures.PgTestDatabaseTests" name="Create_ThenDispose_DatabaseExistsWithGuidNameThenIsGone" />
+    </UnitTest>
+    <UnitTest name="BuildConnectionString_WsaCatalog_TargetsWsaCatalog" storage="{repo}\out\debug\workshop.data.tests.dll" id="24b3c631-1648-7a62-8333-d252fc560126">
+      <Execution id="0e795c16-a5fb-41fc-82c0-60bf3c72f19b" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.NpgsqlConnectionFactoryTests" name="BuildConnectionString_WsaCatalog_TargetsWsaCatalog" />
+    </UnitTest>
+    <UnitTest name="Proof_AmountChangedTo1251_NamesFieldAndBothValuesAndRestoresRow" storage="{repo}\out\debug\workshop.data.tests.dll" id="851bd050-1ef5-da91-3ad7-7acaf8858a34">
+      <Execution id="9e904750-577b-4975-9c41-47499f42893e" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DualPathProofTests" name="Proof_AmountChangedTo1251_NamesFieldAndBothValuesAndRestoresRow" />
+    </UnitTest>
+    <UnitTest name="Start_PinnedPackages_LoadAtPinnedVersionsAndRedirectsMatch" storage="{repo}\out\debug\workshop.data.tests.dll" id="a6262f50-6e87-2318-0945-2dcee85b5a8f">
+      <Execution id="d9b17f45-3d9f-4554-a8df-048ba604d6e0" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.PackagePinsTests" name="Start_PinnedPackages_LoadAtPinnedVersionsAndRedirectsMatch" />
+    </UnitTest>
+    <UnitTest name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_catalog_wsa05&quot;,False)" storage="{repo}\out\debug\workshop.data.tests.dll" id="aaf23fe7-1a0c-b5a2-53ac-f6abe458b27b">
+      <Execution id="2aba1ba9-ddbc-4f87-81d8-f69aab4bac28" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DualPathProofTests" name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_catalog_wsa05&quot;,False)" />
+    </UnitTest>
+    <UnitTest name="IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse" storage="{repo}\out\debug\workshop.data.tests.dll" id="a1155346-4a9b-f2f6-6a03-d6c706901490">
+      <Execution id="c0510fbe-31a7-4e49-9a6d-216d25c7f6f2" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Fixtures.DropPolicyTests" name="IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse" />
+    </UnitTest>
+    <UnitTest name="Format_AmountScaleNotTwo_IsRejected(&quot;12.500&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="82965b7e-2eff-4554-0395-bd24655db7e5">
+      <Execution id="94f84330-f39a-450c-be94-64ff804005aa" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ProofRowFormatTests" name="Format_AmountScaleNotTwo_IsRejected(&quot;12.500&quot;)" />
+    </UnitTest>
+    <UnitTest name="Quote_WsaCAlder_IsDoubleQuotedAndStatementsHaveNoOtherSplicedText" storage="{repo}\out\debug\workshop.data.tests.dll" id="ddc29128-f500-fe40-6496-3ee860bed0ba">
+      <Execution id="67440f83-2939-45a1-98e0-9b9142d4d268" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Fixtures.QuotedIdentifierTests" name="Quote_WsaCAlder_IsDoubleQuotedAndStatementsHaveNoOtherSplicedText" />
+    </UnitTest>
+    <UnitTest name="Proof_TimeZoneUtcMinus12AndPlus14_NpgsqlDateUnchanged(&quot;Etc/GMT+12&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="a1544531-8919-7fb6-e65c-5862ca994c53">
+      <Execution id="0ce6e11b-f536-4b5e-94df-8e86d6a61a53" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DateFormatTests" name="Proof_TimeZoneUtcMinus12AndPlus14_NpgsqlDateUnchanged(&quot;Etc/GMT+12&quot;)" />
+    </UnitTest>
+    <UnitTest name="Create_TwoFeaturePrefixesConcurrently_EachDropsOnlyOwnDatabases" storage="{repo}\out\debug\workshop.data.tests.dll" id="464e7767-e3ba-d227-d02d-6826976983b0">
+      <Execution id="1765bce1-3eca-4b41-8a48-ca210613c3f5" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Fixtures.PgTestDatabaseTests" name="Create_TwoFeaturePrefixesConcurrently_EachDropsOnlyOwnDatabases" />
+    </UnitTest>
+    <UnitTest name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_proof_alder&quot;,True)" storage="{repo}\out\debug\workshop.data.tests.dll" id="59457db6-dd3a-064d-046e-572599ff8e40">
+      <Execution id="8157a63c-a76e-4708-9ad2-5b41285d4308" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DualPathProofTests" name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_proof_alder&quot;,True)" />
+    </UnitTest>
+    <UnitTest name="Map_MissingDatabaseAndUnknownFailures_AreOther" storage="{repo}\out\debug\workshop.data.tests.dll" id="3113a008-519a-b56b-11b8-6f41899a7131">
+      <Execution id="5c53ac86-3f41-4997-ac71-6428a4129432" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ConnectionErrorMappingTests" name="Map_MissingDatabaseAndUnknownFailures_AreOther" />
+    </UnitTest>
+    <UnitTest name="Format_BoundaryDates_AreDateOnlyInvariant(2026,12,31,&quot;2026-12-31&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="4bd79006-b016-71c3-cc4d-f2de29f0a313">
+      <Execution id="18663bec-3b55-4565-a0c0-fbe14d42e534" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ProofRowFormatTests" name="Format_BoundaryDates_AreDateOnlyInvariant(2026,12,31,&quot;2026-12-31&quot;)" />
+    </UnitTest>
+    <UnitTest name="LoadedVersion_PackageOrUnknownName_ReturnsAssemblyVersionOrNull" storage="{repo}\out\debug\workshop.data.tests.dll" id="df90fedb-6347-18ec-d017-44cb4dd00b01">
+      <Execution id="ff5ce7f9-1fab-4b74-bbf5-f449b5a20a2a" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.PackagePinsTests" name="LoadedVersion_PackageOrUnknownName_ReturnsAssemblyVersionOrNull" />
+    </UnitTest>
+    <UnitTest name="Redact_PasswordKeyValues_AreStrippedWithoutSecretList" storage="{repo}\out\debug\workshop.data.tests.dll" id="91067920-7e2c-d63a-c542-77a33eed7644">
+      <Execution id="da28efb1-8909-4778-b72f-965681c6753e" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ConnectionErrorMappingTests" name="Redact_PasswordKeyValues_AreStrippedWithoutSecretList" />
+    </UnitTest>
+    <UnitTest name="Map_AnyNpgsqlFailure_IsNeverDriverMissing" storage="{repo}\out\debug\workshop.data.tests.dll" id="9e410e18-3418-bb07-7b3c-86f7f575c8f2">
+      <Execution id="d6198b46-51b3-43c1-b92f-1f9b56544ab2" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ConnectionErrorMappingTests" name="Map_AnyNpgsqlFailure_IsNeverDriverMissing" />
+    </UnitTest>
+    <UnitTest name="Format_BoundaryDates_AreDateOnlyInvariant(9999,12,31,&quot;9999-12-31&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="4c863d03-3245-0448-7fde-0780a9982497">
+      <Execution id="809d682c-4df9-4bc8-a2c9-3eb6f5279245" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ProofRowFormatTests" name="Format_BoundaryDates_AreDateOnlyInvariant(9999,12,31,&quot;9999-12-31&quot;)" />
+    </UnitTest>
+    <UnitTest name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_proofx&quot;,False)" storage="{repo}\out\debug\workshop.data.tests.dll" id="62cdcad4-7ee7-2ab1-2adc-cf6d69255f0e">
+      <Execution id="8d07c5b8-f7d9-41b6-bda0-7f5f1523d99d" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DualPathProofTests" name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_proofx&quot;,False)" />
+    </UnitTest>
+    <UnitTest name="Open_WrongPassword_IsAuthFailedNamingRoleWithoutPassword" storage="{repo}\out\debug\workshop.data.tests.dll" id="8be89841-b4b6-bf89-caf6-4bbc90da92ef">
+      <Execution id="685fd15b-e511-4f37-86d8-33946183cd19" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.NpgsqlConnectionFactoryTests" name="Open_WrongPassword_IsAuthFailedNamingRoleWithoutPassword" />
+    </UnitTest>
+    <UnitTest name="Proof_BothPathsReadSameRow_PrintsMatch" storage="{repo}\out\debug\workshop.data.tests.dll" id="4ac82298-9549-8c23-7aea-13998e44f370">
+      <Execution id="c4a31a6b-3ea6-4c33-a720-1eb6fb1c3cc5" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DualPathProofTests" name="Proof_BothPathsReadSameRow_PrintsMatch" />
+    </UnitTest>
+    <UnitTest name="Proof_Amount1250_IsExactlyTwoDecimalsOnNpgsqlPath" storage="{repo}\out\debug\workshop.data.tests.dll" id="0b01bbba-34cc-fbd0-794d-0a64acfdb64b">
+      <Execution id="3ef39454-c825-4b6d-8263-2f381de8e622" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DualPathProofTests" name="Proof_Amount1250_IsExactlyTwoDecimalsOnNpgsqlPath" />
+    </UnitTest>
+    <UnitTest name="Format_AmountScaleNotTwo_IsRejected(&quot;12.5&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="601c0c38-e8c4-0f14-4f09-0b4dcf385f40">
+      <Execution id="49a172e5-31f7-4980-8486-91003934cbaa" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ProofRowFormatTests" name="Format_AmountScaleNotTwo_IsRejected(&quot;12.5&quot;)" />
+    </UnitTest>
+    <UnitTest name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_proof_&quot;,False)" storage="{repo}\out\debug\workshop.data.tests.dll" id="ad8ad510-fbb2-f9a7-d2bf-f62a924d6422">
+      <Execution id="3362a149-9e43-4d8e-82a3-5d507853a138" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DualPathProofTests" name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_proof_&quot;,False)" />
+    </UnitTest>
+    <UnitTest name="Verify_LoadedVersionDiffersFromPin_ThrowsNamingPackage" storage="{repo}\out\debug\workshop.data.tests.dll" id="4c83bac4-dc66-c3aa-e30d-1702d938e692">
+      <Execution id="3bb47417-1251-491e-8bfd-e4086ce8dc50" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.PackagePinsTests" name="Verify_LoadedVersionDiffersFromPin_ThrowsNamingPackage" />
+    </UnitTest>
+    <UnitTest name="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|1|ALDER|12.5|2026-01-01&quot;,&quot;MISMATCH field=amount expected=12.50 npgsql=12.50 ado=12.5&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="e2c5397e-25e9-986f-cd07-b18be1d481e8">
+      <Execution id="0cff58d5-f8c4-4829-b6ff-4abea8d67d53" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.DiagnosticsSelfTestCompareTests" name="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|1|ALDER|12.5|2026-01-01&quot;,&quot;MISMATCH field=amount expected=12.50 npgsql=12.50 ado=12.5&quot;)" />
+    </UnitTest>
+    <UnitTest name="FactoryRedact_ContractSignature_StripsPassword" storage="{repo}\out\debug\workshop.data.tests.dll" id="ff4f5249-f3fc-80a0-171a-e6bb0c2c844e">
+      <Execution id="d018b046-f298-45c8-bc33-244823e19c60" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ConnectionErrorMappingTests" name="FactoryRedact_ContractSignature_StripsPassword" />
+    </UnitTest>
+    <UnitTest name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_proof&quot;,True)" storage="{repo}\out\debug\workshop.data.tests.dll" id="c74c497b-f376-e648-a0ca-a4f061d93978">
+      <Execution id="b12868a3-a6b4-4bd1-8b78-d55c7ed6b39f" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DualPathProofTests" name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;wsa_proof&quot;,True)" />
+    </UnitTest>
+    <UnitTest name="Create_EmptyName_IsRejectedStatingFormAndLength" storage="{repo}\out\debug\workshop.data.tests.dll" id="dab9f52d-68f2-5466-2970-ff785c29c2e7">
+      <Execution id="27a5c73a-c337-4210-9874-9b53e0b26bf5" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.DatabaseNameTests" name="Create_EmptyName_IsRejectedStatingFormAndLength" />
+    </UnitTest>
+    <UnitTest name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;postgres&quot;,False)" storage="{repo}\out\debug\workshop.data.tests.dll" id="c9fc71e8-7108-cc33-6ef8-737b8c4c3e7a">
+      <Execution id="ded0cf13-5051-4643-ae5f-e8c1005539cc" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DualPathProofTests" name="ProofScript_DatabaseName_OnlyProofNamesPassTheCheck(&quot;postgres&quot;,False)" />
+    </UnitTest>
+    <UnitTest name="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|1|ALDER|12.50|2025-12-31&quot;,&quot;MISMATCH field=created expected=2026-01-01 npgsql=2026-01-01 ado=2025-12-31&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="9ae68bb5-8159-9495-91fb-395a65e604e2">
+      <Execution id="a1c6e239-020a-481f-898e-cf1972f831ce" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.DiagnosticsSelfTestCompareTests" name="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|1|ALDER|12.50|2025-12-31&quot;,&quot;MISMATCH field=created expected=2026-01-01 npgsql=2026-01-01 ado=2025-12-31&quot;)" />
+    </UnitTest>
+    <UnitTest name="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|2|ALDER|12.50|2026-01-01&quot;,&quot;MISMATCH field=id expected=1 npgsql=1 ado=2&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="befbcee9-b25a-d32e-6c2c-8dd1074691eb">
+      <Execution id="f6a7e4cd-45db-4ae5-a415-383efa075aba" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.DiagnosticsSelfTestCompareTests" name="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|2|ALDER|12.50|2026-01-01&quot;,&quot;MISMATCH field=id expected=1 npgsql=1 ado=2&quot;)" />
+    </UnitTest>
+    <UnitTest name="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|1|BIRCH|12.50|2026-01-01&quot;,&quot;MISMATCH field=label expected=ALDER npgsql=ALDER ado=BIRCH&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="6c014e37-937f-a792-b68e-af588e79f0de">
+      <Execution id="e474a9cf-80cf-446d-ae87-c9ff7f3f9462" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.DiagnosticsSelfTestCompareTests" name="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|1|BIRCH|12.50|2026-01-01&quot;,&quot;MISMATCH field=label expected=ALDER npgsql=ALDER ado=BIRCH&quot;)" />
+    </UnitTest>
+    <UnitTest name="Create_64Characters_IsRejectedAnd63Accepted" storage="{repo}\out\debug\workshop.data.tests.dll" id="499691e7-22ab-1fcb-5ae6-74ab136a4ada">
+      <Execution id="2080a96d-0bd8-4844-9183-f953d94dbe41" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.DatabaseNameTests" name="Create_64Characters_IsRejectedAnd63Accepted" />
+    </UnitTest>
+    <UnitTest name="Run_FaultedPackageVersion_StopsBeforeAnyConnection" storage="{repo}\out\debug\workshop.data.tests.dll" id="24630e57-3c59-d580-dfab-c033dde1c696">
+      <Execution id="8506a60b-a98e-4ba5-9493-0731c9fb8430" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.PackagePinsTests" name="Run_FaultedPackageVersion_StopsBeforeAnyConnection" />
+    </UnitTest>
+    <UnitTest name="Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter" storage="{repo}\out\debug\workshop.data.tests.dll" id="46addf75-f576-e904-dbec-48dc5f4375f6">
+      <Execution id="e8fcae9c-a87b-4906-8ba9-d349bd718d0f" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.DatabaseNameTests" name="Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter" />
+    </UnitTest>
+    <UnitTest name="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|1|ALDER|12.51|2026-01-01&quot;,&quot;MISMATCH field=amount expected=12.50 npgsql=12.50 ado=12.51&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="797ccd10-244d-6540-7dd8-a02dd2b71845">
+      <Execution id="3bc6e142-80eb-48df-9368-7960b47c13e4" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.DiagnosticsSelfTestCompareTests" name="Compare_OneFieldDiffers_NamesThatFieldAndTheValues(&quot;WSA-PROOF|1|ALDER|12.51|2026-01-01&quot;,&quot;MISMATCH field=amount expected=12.50 npgsql=12.50 ado=12.51&quot;)" />
+    </UnitTest>
+    <UnitTest name="Drop_PostgresAndWsaCatalogWsa05_IsRefusedAndBothStillExist" storage="{repo}\out\debug\workshop.data.tests.dll" id="54a206c2-6c42-4642-1985-c9effef3d7f0">
+      <Execution id="29be9c93-dfd3-40fd-8a6c-dcfed98ebd78" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Fixtures.PgTestDatabaseTests" name="Drop_PostgresAndWsaCatalogWsa05_IsRefusedAndBothStillExist" />
+    </UnitTest>
+    <UnitTest name="Map_InvalidPasswordSqlState_IsAuthFailedAndRedactsPassword" storage="{repo}\out\debug\workshop.data.tests.dll" id="64b1827e-8016-5376-6917-ae72430441c4">
+      <Execution id="d2816bc5-ed34-4232-a459-8547ef28e2bf" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ConnectionErrorMappingTests" name="Map_InvalidPasswordSqlState_IsAuthFailedAndRedactsPassword" />
+    </UnitTest>
+    <UnitTest name="Format_BoundaryDates_AreDateOnlyInvariant(1,1,1,&quot;0001-01-01&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="cc2fd154-4bae-fc2a-0055-4e416c270dd0">
+      <Execution id="1cf067f1-70dc-4339-bcc0-7818b934d2c5" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ProofRowFormatTests" name="Format_BoundaryDates_AreDateOnlyInvariant(1,1,1,&quot;0001-01-01&quot;)" />
+    </UnitTest>
+    <UnitTest name="IsDroppable_PostgresAndCatalogNames_IsFalseNamingAllowedPrefixes" storage="{repo}\out\debug\workshop.data.tests.dll" id="01115e7e-acf9-c666-6252-cb0b5505e23b">
+      <Execution id="5164ddad-cfbe-4b36-bd6e-4ba7b8f2b196" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Fixtures.DropPolicyTests" name="IsDroppable_PostgresAndCatalogNames_IsFalseNamingAllowedPrefixes" />
+    </UnitTest>
+    <UnitTest name="Open_WrongPasswordThenClosedPort_AreAuthFailedThenDbUnavailableNeverDriverMissing" storage="{repo}\out\debug\workshop.data.tests.dll" id="c4c40d6b-885e-6bb8-e479-75989305e801">
+      <Execution id="d04604e0-c4a2-42d2-84b9-eef21dfb1987" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.NpgsqlConnectionFactoryTests" name="Open_WrongPasswordThenClosedPort_AreAuthFailedThenDbUnavailableNeverDriverMissing" />
+    </UnitTest>
+    <UnitTest name="Map_SocketFailure_IsDbUnavailable" storage="{repo}\out\debug\workshop.data.tests.dll" id="8862626f-5f88-7e4e-c473-327f11610f7d">
+      <Execution id="a1fffd6c-035a-48b5-b63a-2485ed306d0a" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ConnectionErrorMappingTests" name="Map_SocketFailure_IsDbUnavailable" />
+    </UnitTest>
+    <UnitTest name="Expected_PinItems_MatchLockFileResolvedVersions" storage="{repo}\out\debug\workshop.data.tests.dll" id="2eec0248-1ecd-2abd-3506-116a97097d8e">
+      <Execution id="85bbf9e0-0c6b-4c17-ba7d-8c3575452d80" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.PackagePinsTests" name="Expected_PinItems_MatchLockFileResolvedVersions" />
+    </UnitTest>
+    <UnitTest name="Format_BoundaryDates_AreDateOnlyInvariant(2026,1,1,&quot;2026-01-01&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="545d9905-5c6b-9b63-a32f-dee97046b35c">
+      <Execution id="cf5c3c1d-75d8-4766-8764-bcc0b8d9bafd" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ProofRowFormatTests" name="Format_BoundaryDates_AreDateOnlyInvariant(2026,1,1,&quot;2026-01-01&quot;)" />
+    </UnitTest>
+    <UnitTest name="Compare_AllThreeAgree_ReportsMatch" storage="{repo}\out\debug\workshop.data.tests.dll" id="ec742f93-4a50-8d78-39ad-72b5aa4a7097">
+      <Execution id="1993f033-8d68-4cee-8068-fc9c4d7fff90" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.DiagnosticsSelfTestCompareTests" name="Compare_AllThreeAgree_ReportsMatch" />
+    </UnitTest>
+    <UnitTest name="Drop_WsaCAlderTest1_DropsDatabase" storage="{repo}\out\debug\workshop.data.tests.dll" id="17844964-ec39-1620-9d06-c4f3a2ded46f">
+      <Execution id="7f97f1c8-b85a-4596-a423-358bebdc8271" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Fixtures.PgTestDatabaseTests" name="Drop_WsaCAlderTest1_DropsDatabase" />
+    </UnitTest>
+    <UnitTest name="IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer" storage="{repo}\out\debug\workshop.data.tests.dll" id="5763ea46-f0d1-1f02-3eee-3019bd6d1be9">
+      <Execution id="0a515568-3f2f-458f-a8eb-a5d5fdc553eb" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Fixtures.DropPolicyTests" name="IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer" />
+    </UnitTest>
+    <UnitTest name="Format_AmountScaleNotTwo_IsRejected(&quot;12&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="a8134207-6ed7-f101-b3bf-76e392ffe725">
+      <Execution id="80f73045-23b0-49ef-af94-0585bdd1312b" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Connections.ProofRowFormatTests" name="Format_AmountScaleNotTwo_IsRejected(&quot;12&quot;)" />
+    </UnitTest>
+    <UnitTest name="ProofScript_RunTwice_LeavesOneOriginalRow" storage="{repo}\out\debug\workshop.data.tests.dll" id="285d0ad5-c947-6bf9-bde0-62e7cc517dae">
+      <Execution id="5f55a099-f83c-4a68-8fef-d948d432fe75" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DualPathProofTests" name="ProofScript_RunTwice_LeavesOneOriginalRow" />
+    </UnitTest>
+    <UnitTest name="Proof_TimeZoneUtcMinus12AndPlus14_NpgsqlDateUnchanged(&quot;Etc/GMT-14&quot;)" storage="{repo}\out\debug\workshop.data.tests.dll" id="7d6d104a-8c57-a60b-94d2-22386e9b5bc6">
+      <Execution id="48047894-4ecd-440d-b371-603a37743a59" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Data.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Data.Tests.Proof.DateFormatTests" name="Proof_TimeZoneUtcMinus12AndPlus14_NpgsqlDateUnchanged(&quot;Etc/GMT-14&quot;)" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="cc2fd154-4bae-fc2a-0055-4e416c270dd0" executionId="1cf067f1-70dc-4339-bcc0-7818b934d2c5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ddc29128-f500-fe40-6496-3ee860bed0ba" executionId="67440f83-2939-45a1-98e0-9b9142d4d268" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="54a206c2-6c42-4642-1985-c9effef3d7f0" executionId="29be9c93-dfd3-40fd-8a6c-dcfed98ebd78" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ad8ad510-fbb2-f9a7-d2bf-f62a924d6422" executionId="3362a149-9e43-4d8e-82a3-5d507853a138" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dab9f52d-68f2-5466-2970-ff785c29c2e7" executionId="27a5c73a-c337-4210-9874-9b53e0b26bf5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c9fc71e8-7108-cc33-6ef8-737b8c4c3e7a" executionId="ded0cf13-5051-4643-ae5f-e8c1005539cc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d002c3f-4397-61c5-ab5a-c91f13693f2c" executionId="96eab991-8eb5-4610-acc2-b80d398bfc25" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="851bd050-1ef5-da91-3ad7-7acaf8858a34" executionId="9e904750-577b-4975-9c41-47499f42893e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2eec0248-1ecd-2abd-3506-116a97097d8e" executionId="85bbf9e0-0c6b-4c17-ba7d-8c3575452d80" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="24630e57-3c59-d580-dfab-c033dde1c696" executionId="8506a60b-a98e-4ba5-9493-0731c9fb8430" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="64b1827e-8016-5376-6917-ae72430441c4" executionId="d2816bc5-ed34-4232-a459-8547ef28e2bf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="46addf75-f576-e904-dbec-48dc5f4375f6" executionId="e8fcae9c-a87b-4906-8ba9-d349bd718d0f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="befbcee9-b25a-d32e-6c2c-8dd1074691eb" executionId="f6a7e4cd-45db-4ae5-a415-383efa075aba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ec742f93-4a50-8d78-39ad-72b5aa4a7097" executionId="1993f033-8d68-4cee-8068-fc9c4d7fff90" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8be89841-b4b6-bf89-caf6-4bbc90da92ef" executionId="685fd15b-e511-4f37-86d8-33946183cd19" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a6262f50-6e87-2318-0945-2dcee85b5a8f" executionId="d9b17f45-3d9f-4554-a8df-048ba604d6e0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a8134207-6ed7-f101-b3bf-76e392ffe725" executionId="80f73045-23b0-49ef-af94-0585bdd1312b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9ae68bb5-8159-9495-91fb-395a65e604e2" executionId="a1c6e239-020a-481f-898e-cf1972f831ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b01bbba-34cc-fbd0-794d-0a64acfdb64b" executionId="3ef39454-c825-4b6d-8263-2f381de8e622" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4bd79006-b016-71c3-cc4d-f2de29f0a313" executionId="18663bec-3b55-4565-a0c0-fbe14d42e534" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="82965b7e-2eff-4554-0395-bd24655db7e5" executionId="94f84330-f39a-450c-be94-64ff804005aa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="601c0c38-e8c4-0f14-4f09-0b4dcf385f40" executionId="49a172e5-31f7-4980-8486-91003934cbaa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4c83bac4-dc66-c3aa-e30d-1702d938e692" executionId="3bb47417-1251-491e-8bfd-e4086ce8dc50" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="df90fedb-6347-18ec-d017-44cb4dd00b01" executionId="ff5ce7f9-1fab-4b74-bbf5-f449b5a20a2a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2c5397e-25e9-986f-cd07-b18be1d481e8" executionId="0cff58d5-f8c4-4829-b6ff-4abea8d67d53" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="82472d00-b501-6f38-3153-1c8059cf4158" executionId="078e061e-c34b-404c-a883-5a5400457d21" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c74c497b-f376-e648-a0ca-a4f061d93978" executionId="b12868a3-a6b4-4bd1-8b78-d55c7ed6b39f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91067920-7e2c-d63a-c542-77a33eed7644" executionId="da28efb1-8909-4778-b72f-965681c6753e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9e410e18-3418-bb07-7b3c-86f7f575c8f2" executionId="d6198b46-51b3-43c1-b92f-1f9b56544ab2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="59457db6-dd3a-064d-046e-572599ff8e40" executionId="8157a63c-a76e-4708-9ad2-5b41285d4308" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="797ccd10-244d-6540-7dd8-a02dd2b71845" executionId="3bc6e142-80eb-48df-9368-7960b47c13e4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01115e7e-acf9-c666-6252-cb0b5505e23b" executionId="5164ddad-cfbe-4b36-bd6e-4ba7b8f2b196" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8862626f-5f88-7e4e-c473-327f11610f7d" executionId="a1fffd6c-035a-48b5-b63a-2485ed306d0a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="545d9905-5c6b-9b63-a32f-dee97046b35c" executionId="cf5c3c1d-75d8-4766-8764-bcc0b8d9bafd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="93429443-b2e5-94a1-38ce-da03f450767a" executionId="645fd808-b74a-459a-a88c-1c4329fbf140" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4c863d03-3245-0448-7fde-0780a9982497" executionId="809d682c-4df9-4bc8-a2c9-3eb6f5279245" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17844964-ec39-1620-9d06-c4f3a2ded46f" executionId="7f97f1c8-b85a-4596-a423-358bebdc8271" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="59ed636c-4a90-0600-3bb5-a2986bd1083b" executionId="58c525d7-ff64-4670-b289-0958859756a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aaf23fe7-1a0c-b5a2-53ac-f6abe458b27b" executionId="2aba1ba9-ddbc-4f87-81d8-f69aab4bac28" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="499691e7-22ab-1fcb-5ae6-74ab136a4ada" executionId="2080a96d-0bd8-4844-9183-f953d94dbe41" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7d5bbbbb-d096-7df6-c1be-654acdf853e4" executionId="c7a936e0-3f9a-4f34-a8c2-8d0bdac6ce98" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="464e7767-e3ba-d227-d02d-6826976983b0" executionId="1765bce1-3eca-4b41-8a48-ca210613c3f5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a1155346-4a9b-f2f6-6a03-d6c706901490" executionId="c0510fbe-31a7-4e49-9a6d-216d25c7f6f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4ac82298-9549-8c23-7aea-13998e44f370" executionId="c4a31a6b-3ea6-4c33-a720-1eb6fb1c3cc5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3113a008-519a-b56b-11b8-6f41899a7131" executionId="5c53ac86-3f41-4997-ac71-6428a4129432" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="24b3c631-1648-7a62-8333-d252fc560126" executionId="0e795c16-a5fb-41fc-82c0-60bf3c72f19b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="285d0ad5-c947-6bf9-bde0-62e7cc517dae" executionId="5f55a099-f83c-4a68-8fef-d948d432fe75" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7d6d104a-8c57-a60b-94d2-22386e9b5bc6" executionId="48047894-4ecd-440d-b371-603a37743a59" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ff4f5249-f3fc-80a0-171a-e6bb0c2c844e" executionId="d018b046-f298-45c8-bc33-244823e19c60" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5763ea46-f0d1-1f02-3eee-3019bd6d1be9" executionId="0a515568-3f2f-458f-a8eb-a5d5fdc553eb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c4c40d6b-885e-6bb8-e479-75989305e801" executionId="d04604e0-c4a2-42d2-84b9-eef21dfb1987" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c014e37-937f-a792-b68e-af588e79f0de" executionId="e474a9cf-80cf-446d-ae87-c9ff7f3f9462" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="62cdcad4-7ee7-2ab1-2adc-cf6d69255f0e" executionId="8d07c5b8-f7d9-41b6-bda0-7f5f1523d99d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a1544531-8919-7fb6-e65c-5862ca994c53" executionId="0ce6e11b-f536-4b5e-94df-8e86d6a61a53" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="54" executed="54" passed="54" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.5.0.0: Test execution started&#xD;
+Running selected tests in {repo}\out\Debug\Workshop.Data.Tests.dll&#xD;
+   NUnit3TestExecutor discovered 54 of 54 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+MISMATCH field=amount expected=12.50 npgsql=12.51 ado=12.51&#xD;
+MATCH&#xD;
+NUnit Adapter 4.5.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

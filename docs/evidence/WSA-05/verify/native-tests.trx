@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="75c8bc6a-37fd-4ff4-9b41-1437f485678a" name="{user}@{machine} 2026-12-13 01:07:24" runUser="{machine}\{user}" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T01:07:24.7402498+06:00" queuing="2026-12-13T01:07:24.7402498+06:00" start="2026-12-13T01:07:21.4903956+06:00" finish="2026-12-13T01:07:34.0517428+06:00" />
+  <TestSettings name="default" id="367c48be-5a92-4b0c-babe-d804b6aaca47">
+    <Deployment runDeploymentRoot="{user}_{machine}_2026-12-13_01_07_24" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b9f63845-19c8-4e73-8c7a-294d402c31be" testId="27f81d31-3cdf-1ae4-7d76-9d349d285301" testName="ReadProofRowCanonical_TimeZoneUtcMinus12AndPlus14_DateUnchanged" computerName="{machine}" duration="00:00:00.1614141" startTime="2026-12-13T01:07:32.7530839+06:00" endTime="2026-12-13T01:07:32.9144980+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b9f63845-19c8-4e73-8c7a-294d402c31be" />
+    <UnitTestResult executionId="e4e7e91c-e49d-491c-b7ca-5254ebe4bca1" testId="c2a78b6e-3432-a0db-8f70-02e57f3f7ab9" testName="BuildConnectionString_WsaCatalog_TargetsWsaCatalog" computerName="{machine}" duration="00:00:00.0004514" startTime="2026-12-13T01:07:23.8455550+06:00" endTime="2026-12-13T01:07:23.8460064+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e4e7e91c-e49d-491c-b7ca-5254ebe4bca1" />
+    <UnitTestResult executionId="c5c59cb0-6675-4d58-b7ed-b20c8d1de95e" testId="cad5017f-f2de-ab70-77c1-cfa9c905c44f" testName="Open_MissingDatabase_IsOther" computerName="{machine}" duration="00:00:00.0835612" startTime="2026-12-13T01:07:28.0799815+06:00" endTime="2026-12-13T01:07:28.1635427+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5c59cb0-6675-4d58-b7ed-b20c8d1de95e" />
+    <UnitTestResult executionId="0ecb34c1-e4da-4e7c-9116-d92f42fd2e8b" testId="50e8fd82-5880-f8f4-1c4c-ea8acbe8e39c" testName="Map_ConnectionRefusedDiagnostic_IsDbUnavailable" computerName="{machine}" duration="00:00:00.0003145" startTime="2026-12-13T01:07:32.4263094+06:00" endTime="2026-12-13T01:07:32.4266239+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0ecb34c1-e4da-4e7c-9116-d92f42fd2e8b" />
+    <UnitTestResult executionId="b3653408-d0c2-487b-92e6-7fdbb0e49e59" testId="9a5569d2-c191-18c7-bdb0-84d765fa1e7a" testName="Map_AuthDiagnostic_IsAuthFailedAndRedactsPassword" computerName="{machine}" duration="00:00:00.0003143" startTime="2026-12-13T01:07:32.4253108+06:00" endTime="2026-12-13T01:07:32.4256251+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b3653408-d0c2-487b-92e6-7fdbb0e49e59" />
+    <UnitTestResult executionId="47e1bfbe-8397-4714-b6d9-149678113afd" testId="746d0176-f106-130a-ee2f-6b881ff2af1c" testName="NativeProofExport" computerName="{machine}" duration="00:00:00.2178728" startTime="2026-12-13T01:07:32.4505207+06:00" endTime="2026-12-13T01:07:32.6683935+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="47e1bfbe-8397-4714-b6d9-149678113afd" />
+    <UnitTestResult executionId="563c72d2-c5ae-4bca-accf-2e2f70ff6f66" testId="58a68370-645a-3a92-cd0d-be5b80a28ed5" testName="FormatCanonicalProofRow_BoundaryDates_AreDateOnly" computerName="{machine}" duration="00:00:00.0010447" startTime="2026-12-13T01:07:32.4459676+06:00" endTime="2026-12-13T01:07:32.4470123+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="563c72d2-c5ae-4bca-accf-2e2f70ff6f66" />
+    <UnitTestResult executionId="79d4b86c-d468-4a88-ab50-bf1fa764e01f" testId="435d5750-207d-cffe-7e2f-5c4ea02ec8f1" testName="Quote_WsaCAlder_IsDoubleQuotedInTestDbStatements" computerName="{machine}" duration="00:00:00.0000866" startTime="2026-12-13T01:07:32.9149657+06:00" endTime="2026-12-13T01:07:32.9150523+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="79d4b86c-d468-4a88-ab50-bf1fa764e01f" />
+    <UnitTestResult executionId="af50521d-37b4-4d3a-bde2-c06fd37e083f" testId="8eb0e3d1-6572-0d7b-f829-eec0969834a7" testName="Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter" computerName="{machine}" duration="00:00:00.0000788" startTime="2026-12-13T01:07:32.4441720+06:00" endTime="2026-12-13T01:07:32.4442508+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af50521d-37b4-4d3a-bde2-c06fd37e083f" />
+    <UnitTestResult executionId="bcbed0c1-3695-416e-91b0-0382def5adee" testId="75fa4046-b287-e998-1a96-185013194f87" testName="IsDroppable_PostgresAndCatalogNames_IsFalse" computerName="{machine}" duration="00:00:00.0003455" startTime="2026-12-13T01:07:32.4476303+06:00" endTime="2026-12-13T01:07:32.4479758+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bcbed0c1-3695-416e-91b0-0382def5adee" />
+    <UnitTestResult executionId="3e270644-f711-4cef-aff0-01fc057b0603" testId="87f0056d-bddf-00f6-97e8-009c4b6d40a7" testName="Open_ThreeProvokedFailures_HaveDistinctKindsAndMessages" computerName="{machine}" duration="00:00:04.2540696" startTime="2026-12-13T01:07:28.1631410+06:00" endTime="2026-12-13T01:07:32.4172106+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e270644-f711-4cef-aff0-01fc057b0603" />
+    <UnitTestResult executionId="ac368e47-0e45-4e2b-8e76-21da231e4a28" testId="5e2118d5-b4bf-fa3b-06e6-1ea57f2244ad" testName="Map_DriverNotFoundDiagnostic_IsDriverMissing" computerName="{machine}" duration="00:00:00.0003417" startTime="2026-12-13T01:07:32.4233094+06:00" endTime="2026-12-13T01:07:32.4236511+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac368e47-0e45-4e2b-8e76-21da231e4a28" />
+    <UnitTestResult executionId="bf00334b-9676-4e3a-8f43-3e78ee17eb2f" testId="6bf40034-b180-5602-853b-02b4186ca7cd" testName="Map_ThreeFailureKinds_AreDistinct" computerName="{machine}" duration="00:00:00.0003062" startTime="2026-12-13T01:07:32.4273835+06:00" endTime="2026-12-13T01:07:32.4276897+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf00334b-9676-4e3a-8f43-3e78ee17eb2f" />
+    <UnitTestResult executionId="6fdb7f28-fe9e-4b39-bd36-4645eadeaf44" testId="e540a3b9-7777-fb3e-bf14-fc74bf90e301" testName="Map_MissingDatabaseReportedAs08001_IsOther" computerName="{machine}" duration="00:00:00.0001998" startTime="2026-12-13T01:07:32.4293079+06:00" endTime="2026-12-13T01:07:32.4295077+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6fdb7f28-fe9e-4b39-bd36-4645eadeaf44" />
+    <UnitTestResult executionId="b19a712b-fd9f-4bcc-9a98-8ec95ea6acb1" testId="a7bad5d2-bd49-7188-68c0-55b959606fac" testName="Create_64Characters_IsRejectedAnd63Accepted" computerName="{machine}" duration="00:00:00.0000542" startTime="2026-12-13T01:07:32.4449697+06:00" endTime="2026-12-13T01:07:32.4450239+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b19a712b-fd9f-4bcc-9a98-8ec95ea6acb1" />
+    <UnitTestResult executionId="7155e675-4788-487f-badd-5b47e89045b5" testId="c621ac2f-a592-46d5-71ec-b15bd0477201" testName="Open_UnregisteredDriver_IsDriverMissingNamingDriver" computerName="{machine}" duration="00:00:00.0311607" startTime="2026-12-13T01:07:23.8598549+06:00" endTime="2026-12-13T01:07:23.8910156+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7155e675-4788-487f-badd-5b47e89045b5" />
+    <UnitTestResult executionId="0f427ace-ce06-41fd-b145-7b14ecf6b107" testId="645c33e2-fe0a-e0ca-c32e-6a6b8dc889b4" testName="BuildRedactedConnectionString_MasksPassword" computerName="{machine}" duration="00:00:00.0001165" startTime="2026-12-13T01:07:32.4381743+06:00" endTime="2026-12-13T01:07:32.4382908+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0f427ace-ce06-41fd-b145-7b14ecf6b107" />
+    <UnitTestResult executionId="51f38b15-b1ed-4904-b496-ad05177caaa7" testId="b54ed7b3-4cb7-d296-3f40-1fea02145d0f" testName="Create_EmptyName_IsRejectedStatingFormAndLength" computerName="{machine}" duration="00:00:00.0000600" startTime="2026-12-13T01:07:32.4449697+06:00" endTime="2026-12-13T01:07:32.4450297+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="51f38b15-b1ed-4904-b496-ad05177caaa7" />
+    <UnitTestResult executionId="1203e425-9ed3-4c34-9684-42515fff5e49" testId="5f1a877d-be7d-f596-6fc1-a887d80c6404" testName="Map_MissingDatabase3D000_IsOtherNamingStateAndRedacted" computerName="{machine}" duration="00:00:00.0007180" startTime="2026-12-13T01:07:32.4273835+06:00" endTime="2026-12-13T01:07:32.4281015+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1203e425-9ed3-4c34-9684-42515fff5e49" />
+    <UnitTestResult executionId="87e97a71-270e-4bbe-98ec-10b875eff6b4" testId="a9664050-9834-336e-b1e7-cbb32661fc6c" testName="FormatCanonicalProofRow_AmountSignAndScale_AreExact" computerName="{machine}" duration="00:00:00.0001631" startTime="2026-12-13T01:07:32.4463363+06:00" endTime="2026-12-13T01:07:32.4464994+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="87e97a71-270e-4bbe-98ec-10b875eff6b4" />
+    <UnitTestResult executionId="df79675e-dbe4-478c-b576-d1babe3961d9" testId="a10de5db-8d1e-a590-6b27-dd1d9a4902c9" testName="Open_ClosedPort_IsDbUnavailableNamingHostAndPort" computerName="{machine}" duration="00:00:04.0606962" startTime="2026-12-13T01:07:23.9992920+06:00" endTime="2026-12-13T01:07:28.0599882+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="df79675e-dbe4-478c-b576-d1babe3961d9" />
+    <UnitTestResult executionId="46ff708d-ec23-495b-8fdd-ccd2f3948e63" testId="67a266e3-8a5f-85e6-6210-096d7fc1075d" testName="Create_ThenDestroy_DatabaseExistsWithGuidNameThenIsGone" computerName="{machine}" duration="00:00:00.7590022" startTime="2026-12-13T01:07:32.9149657+06:00" endTime="2026-12-13T01:07:33.6739679+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="46ff708d-ec23-495b-8fdd-ccd2f3948e63" />
+    <UnitTestResult executionId="b18d62ef-2656-4a18-9129-951a6b84830e" testId="1f40126e-d636-b13b-f43c-8e694a90490c" testName="IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse" computerName="{machine}" duration="00:00:00.0001802" startTime="2026-12-13T01:07:32.4505207+06:00" endTime="2026-12-13T01:07:32.4507009+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b18d62ef-2656-4a18-9129-951a6b84830e" />
+    <UnitTestResult executionId="5f69e41c-386d-4147-9835-b1b298e539a3" testId="314134e2-0827-81aa-9c47-3502a38efcfb" testName="ReadProofRowCanonical_Amount1250_IsExactlyTwoDecimals" computerName="{machine}" duration="00:00:00.0815144" startTime="2026-12-13T01:07:32.6712395+06:00" endTime="2026-12-13T01:07:32.7527539+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5f69e41c-386d-4147-9835-b1b298e539a3" />
+    <UnitTestResult executionId="fa5a2600-b328-48a6-8f12-c66617862b3a" testId="bcb76da3-a3ea-e0f6-e96f-0b289838ae32" testName="Create_WsaCatalog_ReturnsValue" computerName="{machine}" duration="00:00:00.0001178" startTime="2026-12-13T01:07:32.4391739+06:00" endTime="2026-12-13T01:07:32.4392917+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa5a2600-b328-48a6-8f12-c66617862b3a" />
+    <UnitTestResult executionId="99086797-0279-4190-ae82-c144fbecf8c2" testId="efd03968-d82a-e50e-00d0-bd5536e2574b" testName="Redact_PasswordLiteralAndPwdValues_AreMasked" computerName="{machine}" duration="00:00:00.0007752" startTime="2026-12-13T01:07:32.4371792+06:00" endTime="2026-12-13T01:07:32.4379544+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="99086797-0279-4190-ae82-c144fbecf8c2" />
+    <UnitTestResult executionId="99b70e7d-d960-4b7f-ad51-8588bba5f0fa" testId="3a5ab754-ddb4-8e1e-1beb-38a4da007b59" testName="IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer" computerName="{machine}" duration="00:00:00.0020704" startTime="2026-12-13T01:07:32.4476303+06:00" endTime="2026-12-13T01:07:32.4497007+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="99b70e7d-d960-4b7f-ad51-8588bba5f0fa" />
+    <UnitTestResult executionId="c47f57a1-c3f2-450c-a23b-e2bb9960b02b" testId="f3af79b5-af16-1391-63e9-c12f7bf00bfc" testName="Open_WrongPassword_IsAuthFailedNamingRoleWithoutPassword" computerName="{machine}" duration="00:00:00.1065537" startTime="2026-12-13T01:07:23.8916265+06:00" endTime="2026-12-13T01:07:23.9981802+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c47f57a1-c3f2-450c-a23b-e2bb9960b02b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Open_MissingDatabase_IsOther" storage="{repo}\out\debug\workshop.native.tests.dll" id="cad5017f-f2de-ab70-77c1-cfa9c905c44f">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC4" />
+        <Property Key="TestCategory" Value="Integration" />
+      </Properties>
+      <Execution id="c5c59cb0-6675-4d58-b7ed-b20c8d1de95e" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoConnectionFactoryTests" name="Workshop::Native::Data::AdoConnectionFactoryTests::Open_MissingDatabase_IsOther" />
+    </UnitTest>
+    <UnitTest name="Map_ThreeFailureKinds_AreDistinct" storage="{repo}\out\debug\workshop.native.tests.dll" id="6bf40034-b180-5602-853b-02b4186ca7cd">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC4" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="bf00334b-9676-4e3a-8f43-3e78ee17eb2f" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoErrorMappingTests" name="Workshop::Native::Data::AdoErrorMappingTests::Map_ThreeFailureKinds_AreDistinct" />
+    </UnitTest>
+    <UnitTest name="Create_64Characters_IsRejectedAnd63Accepted" storage="{repo}\out\debug\workshop.native.tests.dll" id="a7bad5d2-bd49-7188-68c0-55b959606fac">
+      <Properties>
+        <Property Key="Scenario" Value="US4-AC5" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="b19a712b-fd9f-4bcc-9a98-8ec95ea6acb1" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.DatabaseNameTests" name="Workshop::Native::Data::DatabaseNameTests::Create_64Characters_IsRejectedAnd63Accepted" />
+    </UnitTest>
+    <UnitTest name="Quote_WsaCAlder_IsDoubleQuotedInTestDbStatements" storage="{repo}\out\debug\workshop.native.tests.dll" id="435d5750-207d-cffe-7e2f-5c4ea02ec8f1">
+      <Properties>
+        <Property Key="Scenario" Value="US4-AC4" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="79d4b86c-d468-4a88-ab50-bf1fa764e01f" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.QuotedIdentifierTests" name="Workshop::Native::Data::QuotedIdentifierTests::Quote_WsaCAlder_IsDoubleQuotedInTestDbStatements" />
+    </UnitTest>
+    <UnitTest name="Open_ThreeProvokedFailures_HaveDistinctKindsAndMessages" storage="{repo}\out\debug\workshop.native.tests.dll" id="87f0056d-bddf-00f6-97e8-009c4b6d40a7">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC4" />
+        <Property Key="TestCategory" Value="Integration" />
+      </Properties>
+      <Execution id="3e270644-f711-4cef-aff0-01fc057b0603" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoConnectionFactoryTests" name="Workshop::Native::Data::AdoConnectionFactoryTests::Open_ThreeProvokedFailures_HaveDistinctKindsAndMessages" />
+    </UnitTest>
+    <UnitTest name="NativeProofExport" storage="{repo}\out\debug\workshop.native.tests.dll" id="746d0176-f106-130a-ee2f-6b881ff2af1c">
+      <Properties>
+        <Property Key="Scenario" Value="US2-AC1" />
+        <Property Key="TestCategory" Value="Integration" />
+      </Properties>
+      <Execution id="47e1bfbe-8397-4714-b6d9-149678113afd" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.NativeProofExportTests" name="Workshop::Native::Data::NativeProofExportTests::NativeProofExport" />
+    </UnitTest>
+    <UnitTest name="Create_EmptyName_IsRejectedStatingFormAndLength" storage="{repo}\out\debug\workshop.native.tests.dll" id="b54ed7b3-4cb7-d296-3f40-1fea02145d0f">
+      <Properties>
+        <Property Key="Scenario" Value="US4-AC3" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="51f38b15-b1ed-4904-b496-ad05177caaa7" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.DatabaseNameTests" name="Workshop::Native::Data::DatabaseNameTests::Create_EmptyName_IsRejectedStatingFormAndLength" />
+    </UnitTest>
+    <UnitTest name="Create_ThenDestroy_DatabaseExistsWithGuidNameThenIsGone" storage="{repo}\out\debug\workshop.native.tests.dll" id="67a266e3-8a5f-85e6-6210-096d7fc1075d">
+      <Properties>
+        <Property Key="Scenario" Value="US5-AC1" />
+        <Property Key="TestCategory" Value="Integration" />
+      </Properties>
+      <Execution id="46ff708d-ec23-495b-8fdd-ccd2f3948e63" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.TestDbTests" name="Workshop::Native::Data::TestDbTests::Create_ThenDestroy_DatabaseExistsWithGuidNameThenIsGone" />
+    </UnitTest>
+    <UnitTest name="Map_DriverNotFoundDiagnostic_IsDriverMissing" storage="{repo}\out\debug\workshop.native.tests.dll" id="5e2118d5-b4bf-fa3b-06e6-1ea57f2244ad">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC1" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="ac368e47-0e45-4e2b-8e76-21da231e4a28" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoErrorMappingTests" name="Workshop::Native::Data::AdoErrorMappingTests::Map_DriverNotFoundDiagnostic_IsDriverMissing" />
+    </UnitTest>
+    <UnitTest name="Create_WsaCatalog_ReturnsValue" storage="{repo}\out\debug\workshop.native.tests.dll" id="bcb76da3-a3ea-e0f6-e96f-0b289838ae32">
+      <Properties>
+        <Property Key="Scenario" Value="US4-AC1" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="fa5a2600-b328-48a6-8f12-c66617862b3a" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.DatabaseNameTests" name="Workshop::Native::Data::DatabaseNameTests::Create_WsaCatalog_ReturnsValue" />
+    </UnitTest>
+    <UnitTest name="FormatCanonicalProofRow_AmountSignAndScale_AreExact" storage="{repo}\out\debug\workshop.native.tests.dll" id="a9664050-9834-336e-b1e7-cbb32661fc6c">
+      <Properties>
+        <Property Key="Scenario" Value="US2-AC3" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="87e97a71-270e-4bbe-98ec-10b875eff6b4" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.DateFormatTests" name="Workshop::Native::Data::DateFormatTests::FormatCanonicalProofRow_AmountSignAndScale_AreExact" />
+    </UnitTest>
+    <UnitTest name="Map_MissingDatabaseReportedAs08001_IsOther" storage="{repo}\out\debug\workshop.native.tests.dll" id="e540a3b9-7777-fb3e-bf14-fc74bf90e301">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC4" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="6fdb7f28-fe9e-4b39-bd36-4645eadeaf44" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoErrorMappingTests" name="Workshop::Native::Data::AdoErrorMappingTests::Map_MissingDatabaseReportedAs08001_IsOther" />
+    </UnitTest>
+    <UnitTest name="IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer" storage="{repo}\out\debug\workshop.native.tests.dll" id="3a5ab754-ddb4-8e1e-1beb-38a4da007b59">
+      <Properties>
+        <Property Key="Scenario" Value="US5-AC4" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="99b70e7d-d960-4b7f-ad51-8588bba5f0fa" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.DropPolicyTests" name="Workshop::Native::Data::DropPolicyTests::IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer" />
+    </UnitTest>
+    <UnitTest name="Map_AuthDiagnostic_IsAuthFailedAndRedactsPassword" storage="{repo}\out\debug\workshop.native.tests.dll" id="9a5569d2-c191-18c7-bdb0-84d765fa1e7a">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC2" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="b3653408-d0c2-487b-92e6-7fdbb0e49e59" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoErrorMappingTests" name="Workshop::Native::Data::AdoErrorMappingTests::Map_AuthDiagnostic_IsAuthFailedAndRedactsPassword" />
+    </UnitTest>
+    <UnitTest name="IsDroppable_PostgresAndCatalogNames_IsFalse" storage="{repo}\out\debug\workshop.native.tests.dll" id="75fa4046-b287-e998-1a96-185013194f87">
+      <Properties>
+        <Property Key="Scenario" Value="US5-AC2" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="bcbed0c1-3695-416e-91b0-0382def5adee" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.DropPolicyTests" name="Workshop::Native::Data::DropPolicyTests::IsDroppable_PostgresAndCatalogNames_IsFalse" />
+    </UnitTest>
+    <UnitTest name="Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter" storage="{repo}\out\debug\workshop.native.tests.dll" id="8eb0e3d1-6572-0d7b-f829-eec0969834a7">
+      <Properties>
+        <Property Key="Scenario" Value="US4-AC2" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="af50521d-37b4-4d3a-bde2-c06fd37e083f" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.DatabaseNameTests" name="Workshop::Native::Data::DatabaseNameTests::Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter" />
+    </UnitTest>
+    <UnitTest name="IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse" storage="{repo}\out\debug\workshop.native.tests.dll" id="1f40126e-d636-b13b-f43c-8e694a90490c">
+      <Properties>
+        <Property Key="Scenario" Value="US5-AC2" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="b18d62ef-2656-4a18-9129-951a6b84830e" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.DropPolicyTests" name="Workshop::Native::Data::DropPolicyTests::IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse" />
+    </UnitTest>
+    <UnitTest name="Map_ConnectionRefusedDiagnostic_IsDbUnavailable" storage="{repo}\out\debug\workshop.native.tests.dll" id="50e8fd82-5880-f8f4-1c4c-ea8acbe8e39c">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC3" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="0ecb34c1-e4da-4e7c-9116-d92f42fd2e8b" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoErrorMappingTests" name="Workshop::Native::Data::AdoErrorMappingTests::Map_ConnectionRefusedDiagnostic_IsDbUnavailable" />
+    </UnitTest>
+    <UnitTest name="Redact_PasswordLiteralAndPwdValues_AreMasked" storage="{repo}\out\debug\workshop.native.tests.dll" id="efd03968-d82a-e50e-00d0-bd5536e2574b">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC2" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="99086797-0279-4190-ae82-c144fbecf8c2" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoErrorMappingTests" name="Workshop::Native::Data::AdoErrorMappingTests::Redact_PasswordLiteralAndPwdValues_AreMasked" />
+    </UnitTest>
+    <UnitTest name="Open_UnregisteredDriver_IsDriverMissingNamingDriver" storage="{repo}\out\debug\workshop.native.tests.dll" id="c621ac2f-a592-46d5-71ec-b15bd0477201">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC1" />
+        <Property Key="TestCategory" Value="Integration" />
+      </Properties>
+      <Execution id="7155e675-4788-487f-badd-5b47e89045b5" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoConnectionFactoryTests" name="Workshop::Native::Data::AdoConnectionFactoryTests::Open_UnregisteredDriver_IsDriverMissingNamingDriver" />
+    </UnitTest>
+    <UnitTest name="FormatCanonicalProofRow_BoundaryDates_AreDateOnly" storage="{repo}\out\debug\workshop.native.tests.dll" id="58a68370-645a-3a92-cd0d-be5b80a28ed5">
+      <Properties>
+        <Property Key="Scenario" Value="US2-AC5" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="563c72d2-c5ae-4bca-accf-2e2f70ff6f66" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.DateFormatTests" name="Workshop::Native::Data::DateFormatTests::FormatCanonicalProofRow_BoundaryDates_AreDateOnly" />
+    </UnitTest>
+    <UnitTest name="BuildRedactedConnectionString_MasksPassword" storage="{repo}\out\debug\workshop.native.tests.dll" id="645c33e2-fe0a-e0ca-c32e-6a6b8dc889b4">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC2" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="0f427ace-ce06-41fd-b145-7b14ecf6b107" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoErrorMappingTests" name="Workshop::Native::Data::AdoErrorMappingTests::BuildRedactedConnectionString_MasksPassword" />
+    </UnitTest>
+    <UnitTest name="Map_MissingDatabase3D000_IsOtherNamingStateAndRedacted" storage="{repo}\out\debug\workshop.native.tests.dll" id="5f1a877d-be7d-f596-6fc1-a887d80c6404">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC4" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="1203e425-9ed3-4c34-9684-42515fff5e49" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoErrorMappingTests" name="Workshop::Native::Data::AdoErrorMappingTests::Map_MissingDatabase3D000_IsOtherNamingStateAndRedacted" />
+    </UnitTest>
+    <UnitTest name="Open_WrongPassword_IsAuthFailedNamingRoleWithoutPassword" storage="{repo}\out\debug\workshop.native.tests.dll" id="f3af79b5-af16-1391-63e9-c12f7bf00bfc">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC2" />
+        <Property Key="TestCategory" Value="Integration" />
+      </Properties>
+      <Execution id="c47f57a1-c3f2-450c-a23b-e2bb9960b02b" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoConnectionFactoryTests" name="Workshop::Native::Data::AdoConnectionFactoryTests::Open_WrongPassword_IsAuthFailedNamingRoleWithoutPassword" />
+    </UnitTest>
+    <UnitTest name="Open_ClosedPort_IsDbUnavailableNamingHostAndPort" storage="{repo}\out\debug\workshop.native.tests.dll" id="a10de5db-8d1e-a590-6b27-dd1d9a4902c9">
+      <Properties>
+        <Property Key="Scenario" Value="US3-AC3" />
+        <Property Key="TestCategory" Value="Integration" />
+      </Properties>
+      <Execution id="df79675e-dbe4-478c-b576-d1babe3961d9" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoConnectionFactoryTests" name="Workshop::Native::Data::AdoConnectionFactoryTests::Open_ClosedPort_IsDbUnavailableNamingHostAndPort" />
+    </UnitTest>
+    <UnitTest name="BuildConnectionString_WsaCatalog_TargetsWsaCatalog" storage="{repo}\out\debug\workshop.native.tests.dll" id="c2a78b6e-3432-a0db-8f70-02e57f3f7ab9">
+      <Properties>
+        <Property Key="Scenario" Value="US4-AC1" />
+        <Property Key="TestCategory" Value="Unit" />
+      </Properties>
+      <Execution id="e4e7e91c-e49d-491c-b7ca-5254ebe4bca1" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.AdoConnectionFactoryTests" name="Workshop::Native::Data::AdoConnectionFactoryTests::BuildConnectionString_WsaCatalog_TargetsWsaCatalog" />
+    </UnitTest>
+    <UnitTest name="ReadProofRowCanonical_TimeZoneUtcMinus12AndPlus14_DateUnchanged" storage="{repo}\out\debug\workshop.native.tests.dll" id="27f81d31-3cdf-1ae4-7d76-9d349d285301">
+      <Properties>
+        <Property Key="Scenario" Value="US2-AC5" />
+        <Property Key="TestCategory" Value="Integration" />
+      </Properties>
+      <Execution id="b9f63845-19c8-4e73-8c7a-294d402c31be" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.NativeProofExportTests" name="Workshop::Native::Data::NativeProofExportTests::ReadProofRowCanonical_TimeZoneUtcMinus12AndPlus14_DateUnchanged" />
+    </UnitTest>
+    <UnitTest name="ReadProofRowCanonical_Amount1250_IsExactlyTwoDecimals" storage="{repo}\out\debug\workshop.native.tests.dll" id="314134e2-0827-81aa-9c47-3502a38efcfb">
+      <Properties>
+        <Property Key="Scenario" Value="US2-AC3" />
+        <Property Key="TestCategory" Value="Integration" />
+      </Properties>
+      <Execution id="5f69e41c-386d-4147-9835-b1b298e539a3" />
+      <TestMethod codeBase="{repo}\out\Debug\Workshop.Native.Tests.dll" adapterTypeName="executor://cppunittestexecutor/v1" className="Workshop.Native.Data.NativeProofExportTests" name="Workshop::Native::Data::NativeProofExportTests::ReadProofRowCanonical_Amount1250_IsExactlyTwoDecimals" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="27f81d31-3cdf-1ae4-7d76-9d349d285301" executionId="b9f63845-19c8-4e73-8c7a-294d402c31be" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c2a78b6e-3432-a0db-8f70-02e57f3f7ab9" executionId="e4e7e91c-e49d-491c-b7ca-5254ebe4bca1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cad5017f-f2de-ab70-77c1-cfa9c905c44f" executionId="c5c59cb0-6675-4d58-b7ed-b20c8d1de95e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="50e8fd82-5880-f8f4-1c4c-ea8acbe8e39c" executionId="0ecb34c1-e4da-4e7c-9116-d92f42fd2e8b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9a5569d2-c191-18c7-bdb0-84d765fa1e7a" executionId="b3653408-d0c2-487b-92e6-7fdbb0e49e59" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="746d0176-f106-130a-ee2f-6b881ff2af1c" executionId="47e1bfbe-8397-4714-b6d9-149678113afd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="58a68370-645a-3a92-cd0d-be5b80a28ed5" executionId="563c72d2-c5ae-4bca-accf-2e2f70ff6f66" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="435d5750-207d-cffe-7e2f-5c4ea02ec8f1" executionId="79d4b86c-d468-4a88-ab50-bf1fa764e01f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8eb0e3d1-6572-0d7b-f829-eec0969834a7" executionId="af50521d-37b4-4d3a-bde2-c06fd37e083f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="75fa4046-b287-e998-1a96-185013194f87" executionId="bcbed0c1-3695-416e-91b0-0382def5adee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="87f0056d-bddf-00f6-97e8-009c4b6d40a7" executionId="3e270644-f711-4cef-aff0-01fc057b0603" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5e2118d5-b4bf-fa3b-06e6-1ea57f2244ad" executionId="ac368e47-0e45-4e2b-8e76-21da231e4a28" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6bf40034-b180-5602-853b-02b4186ca7cd" executionId="bf00334b-9676-4e3a-8f43-3e78ee17eb2f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e540a3b9-7777-fb3e-bf14-fc74bf90e301" executionId="6fdb7f28-fe9e-4b39-bd36-4645eadeaf44" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a7bad5d2-bd49-7188-68c0-55b959606fac" executionId="b19a712b-fd9f-4bcc-9a98-8ec95ea6acb1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c621ac2f-a592-46d5-71ec-b15bd0477201" executionId="7155e675-4788-487f-badd-5b47e89045b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="645c33e2-fe0a-e0ca-c32e-6a6b8dc889b4" executionId="0f427ace-ce06-41fd-b145-7b14ecf6b107" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b54ed7b3-4cb7-d296-3f40-1fea02145d0f" executionId="51f38b15-b1ed-4904-b496-ad05177caaa7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5f1a877d-be7d-f596-6fc1-a887d80c6404" executionId="1203e425-9ed3-4c34-9684-42515fff5e49" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9664050-9834-336e-b1e7-cbb32661fc6c" executionId="87e97a71-270e-4bbe-98ec-10b875eff6b4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a10de5db-8d1e-a590-6b27-dd1d9a4902c9" executionId="df79675e-dbe4-478c-b576-d1babe3961d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="67a266e3-8a5f-85e6-6210-096d7fc1075d" executionId="46ff708d-ec23-495b-8fdd-ccd2f3948e63" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f40126e-d636-b13b-f43c-8e694a90490c" executionId="b18d62ef-2656-4a18-9129-951a6b84830e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="314134e2-0827-81aa-9c47-3502a38efcfb" executionId="5f69e41c-386d-4147-9835-b1b298e539a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bcb76da3-a3ea-e0f6-e96f-0b289838ae32" executionId="fa5a2600-b328-48a6-8f12-c66617862b3a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="efd03968-d82a-e50e-00d0-bd5536e2574b" executionId="99086797-0279-4190-ae82-c144fbecf8c2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a5ab754-ddb4-8e1e-1beb-38a4da007b59" executionId="99b70e7d-d960-4b7f-ad51-8588bba5f0fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f3af79b5-af16-1391-63e9-c12f7bf00bfc" executionId="c47f57a1-c3f2-450c-a23b-e2bb9960b02b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="28" executed="28" passed="28" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>

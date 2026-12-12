@@ -1,0 +1,34 @@
+# WSA-05 verify after the tech lead review round 1 fixes, 2026-12-13, sources of commit a239b15, identifiers omitted
+
+## Failing before the fix
+default unit run, no password variables        exit 1  native 28/33 (5 server-backed tests failed)
+AdoConnectionFactoryTests                      exit 1  BuildConnectionString_HostWithSeparator_IsQuoted failed
+DevSetup.Tests.ps1                             5 new tests failed, 12 passed
+
+## After the fixes
+# exit code  step
+0  build.ps1 Debug -Clean -Test, no password variables set: managed 33/33, native 34/34
+0  native run, no password variables: 34/34, of which 8 logged "skipped: <variable> is not set" and returned
+0  build.ps1 Debug -Test -Integration, password variables set: 2/2, managed 54/54, native 34/34
+0  native run, password variables set: 34/34, no skipped message
+1  native proof and fixture tests, password variables set, closed port: 4 of 4 failed (expected)
+0  build.ps1 Release -Clean: 0 warnings, 0 errors
+0  setup tests (Pester): 21/21
+
+Debug build: 0 warnings, 0 errors.
+
+## Native open failures as the client reports them (throw-away role, dropped afterwards)
+case              SQLSTATE  native error  what differs
+wrong password    08001     101           the server message text only
+missing database  08001     101           the server message text only
+closed port       08001     101           the client message text only
+
+## Proof database step of setup, sources of commit e3887b5
+Before the step was added, 3 of its new tests failed (initializer not called; a failing initializer gave exit 0).
+# exit code  step
+0  setup tests (Pester): 25/25, including setup run twice with the real initializer on a throw-away wsa_proof_t<id> database
+0  build.ps1 Debug -Test -Integration, password variables set: 2/2, managed 54/54, native 34/34, 0 warnings
+The first run before the step was added was cut off with its session; its 17 throw-away roles and temporary files were removed.
+The real wsa_proof row and grants were the same before and after; the setup tests did not rewrite the row.
+
+Not run again: db/proof/Invoke-SelfTest.ps1 and the two Initialize-ProofDb.ps1 refusal steps.

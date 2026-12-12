@@ -1,0 +1,98 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.89
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.63
+TestCaseFilter: DatabaseNameTests|QuotedIdentifierTests|AdoErrorMappingTests|DropPolicyTests|AdoConnectionFactoryTests|TestDbTests|NativeProofExportTests|DateFormatTests
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `DatabaseNameTests|QuotedIdentifierTests|AdoErrorMappingTests|DropPolicyTests|AdoConnectionFactoryTests|TestDbTests|NativeProofExportTests|DateFormatTests` in {repo}\out\Debug\Workshop.Acceptance.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `DatabaseNameTests|QuotedIdentifierTests|AdoErrorMappingTests|DropPolicyTests|AdoConnectionFactoryTests|TestDbTests|NativeProofExportTests|DateFormatTests` in {repo}\out\Debug\Workshop.Core.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 10 of 10 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Create_64Characters_IsRejectedAnd63Accepted [122 ms]
+  Passed Create_EmptyName_IsRejectedStatingFormAndLength [21 ms]
+  Passed Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter [3 ms]
+  Passed Create_WsaCatalog_ReturnsValue [3 ms]
+  Passed IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer [22 ms]
+  Passed IsDroppable_PostgresAndCatalogNames_IsFalseNamingAllowedPrefixes [4 ms]
+  Passed IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse [3 ms]
+  Passed Quote_WsaCAlder_IsDoubleQuotedAndStatementsHaveNoOtherSplicedText [2 ms]
+  Passed Proof_TimeZoneUtcMinus12AndPlus14_NpgsqlDateUnchanged("Etc/GMT+12") [1 s]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Proof_TimeZoneUtcMinus12AndPlus14_NpgsqlDateUnchanged("Etc/GMT-14") [140 ms]
+
+Test Run Successful.
+Total tests: 10
+     Passed: 10
+ Total time: 5.9217 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Passed BuildConnectionString_WsaCatalog_TargetsWsaCatalog [8 ms]
+  Passed Open_UnregisteredDriver_IsDriverMissingNamingDriver [51 ms]
+  Passed Open_WrongPassword_IsAuthFailedNamingRoleWithoutPassword [106 ms]
+  Passed Open_ClosedPort_IsDbUnavailableNamingHostAndPort [4 s]
+  Passed Open_MissingDatabase_IsOther [89 ms]
+  Passed Open_ThreeProvokedFailures_HaveDistinctKindsAndMessages [4 s]
+  Passed Map_DriverNotFoundDiagnostic_IsDriverMissing [< 1 ms]
+  Passed Map_AuthDiagnostic_IsAuthFailedAndRedactsPassword [< 1 ms]
+  Passed Map_ConnectionRefusedDiagnostic_IsDbUnavailable [< 1 ms]
+  Passed Map_ThreeFailureKinds_AreDistinct [< 1 ms]
+  Passed Map_MissingDatabase3D000_IsOtherNamingStateAndRedacted [4 ms]
+  Passed Map_MissingDatabaseReportedAs08001_IsOther [< 1 ms]
+  Passed Redact_PasswordLiteralAndPwdValues_AreMasked [1 ms]
+  Passed BuildRedactedConnectionString_MasksPassword [< 1 ms]
+  Passed Create_WsaCatalog_ReturnsValue [< 1 ms]
+  Passed Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter [< 1 ms]
+  Passed Create_EmptyName_IsRejectedStatingFormAndLength [< 1 ms]
+  Passed Create_64Characters_IsRejectedAnd63Accepted [< 1 ms]
+  Passed FormatCanonicalProofRow_BoundaryDates_AreDateOnly [12 ms]
+  Passed FormatCanonicalProofRow_AmountSignAndScale_AreExact [< 1 ms]
+  Passed IsDroppable_PostgresAndCatalogNames_IsFalse [1 ms]
+  Passed IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer [21 ms]
+  Passed IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse [< 1 ms]
+  Passed NativeProofExport [111 ms]
+  Passed ReadProofRowCanonical_Amount1250_IsExactlyTwoDecimals [100 ms]
+  Passed ReadProofRowCanonical_TimeZoneUtcMinus12AndPlus14_DateUnchanged [187 ms]
+  Passed Quote_WsaCAlder_IsDoubleQuotedInTestDbStatements [< 1 ms]
+  Passed Create_ThenDestroy_DatabaseExistsWithGuidNameThenIsGone [867 ms]
+
+Test Run Successful.
+Total tests: 28
+     Passed: 28
+ Total time: 12.8021 Seconds

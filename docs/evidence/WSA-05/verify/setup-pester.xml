@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="nunit_schema_2.5.xsd" name="Pester" total="16" errors="0" failures="0" not-run="0" inconclusive="0" ignored="0" skipped="0" invalid="0" date="2026-12-13" time="01:08:18">
+  <environment platform="Microsoft Windows 11 Pro|C:\WINDOWS|\Device\Harddisk0\Partition3" user="{user}" os-version="10.0.26300" clr-version="11.0.1" nunit-version="2.5.8.0" machine-name="{machine}" cwd="{repo}" user-domain="{machine}" />
+  <culture-info current-culture="en-US" current-uiculture="en-US" />
+  <test-suite type="TestFixture" name="Pester" executed="True" result="Success" success="True" time="30.1095" asserts="0" description="Pester">
+    <results>
+      <test-suite type="TestFixture" name="{repo}\tests\Fixtures\setup\Dependencies.Tests.ps1" executed="True" result="Success" success="True" time="2.4793" asserts="0" description="{repo}\tests\Fixtures\setup\Dependencies.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Dependencies" executed="True" result="Success" success="True" time="1.7374" asserts="0" description="Dependencies">
+            <results>
+              <test-case description="DependenciesDoc_Read_EveryRowHasExactVersionLicenceSourceAndAdoIsInBox" name="Dependencies.DependenciesDoc_Read_EveryRowHasExactVersionLicenceSourceAndAdoIsInBox" time="0.2773" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="PinSource_NpgsqlVersionChanged_OnlyVersionsPropsNeedsEditing" name="Dependencies.PinSource_NpgsqlVersionChanged_OnlyVersionsPropsNeedsEditing" time="1.2742" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="{repo}\tests\Fixtures\setup\DevSetup.Tests.ps1" executed="True" result="Success" success="True" time="22.6641" asserts="0" description="{repo}\tests\Fixtures\setup\DevSetup.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="DevSetup" executed="True" result="Success" success="True" time="22.5703" asserts="0" description="DevSetup">
+            <results>
+              <test-case description="Setup_CleanMachineState_ReadiesServerDriverAndRoles" name="DevSetup.Setup_CleanMachineState_ReadiesServerDriverAndRoles" time="1.9036" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Setup_Completed_WritesConfigWithoutPasswords" name="DevSetup.Setup_Completed_WritesConfigWithoutPasswords" time="1.2967" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Setup_RunTwice_ChangesNothingAndReportsPresent" name="DevSetup.Setup_RunTwice_ChangesNothingAndReportsPresent" time="2.8958" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Setup_NoPasswordSupplied_StopsNamingVariableAndCreatesNoRole" name="DevSetup.Setup_NoPasswordSupplied_StopsNamingVariableAndCreatesNoRole" time="0.6881" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Setup_NoAdminPassword_StopsNamingWsaPgAdminPasswordAndCreatesNoRole" name="DevSetup.Setup_NoAdminPassword_StopsNamingWsaPgAdminPasswordAndCreatesNoRole" time="0.5489" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Setup_PlaceholderPassword_StopsNamingVariableAsMissing" name="DevSetup.Setup_PlaceholderPassword_StopsNamingVariableAsMissing" time="0.6314" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Setup_RoleNameWithUpperCase_IsRefused" name="DevSetup.Setup_RoleNameWithUpperCase_IsRefused" time="0.4419" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Setup_FailedCreateRole_KeepsPasswordOutOfServerLog" name="DevSetup.Setup_FailedCreateRole_KeepsPasswordOutOfServerLog" time="0.9141" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Setup_Only64BitDriverRegistered_ReportsMissingAndNotSuccess" name="DevSetup.Setup_Only64BitDriverRegistered_ReportsMissingAndNotSuccess" time="0.5978" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Setup_AdminPasswordWrong_ExitsAuthFailedWithoutLeakingAndCreatesNoRole" name="DevSetup.Setup_AdminPasswordWrong_ExitsAuthFailedWithoutLeakingAndCreatesNoRole" time="0.8403" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Setup_PortClosed_ExitsServiceOrPortUnavailable" name="DevSetup.Setup_PortClosed_ExitsServiceOrPortUnavailable" time="6.8229" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Setup_ConfigPathUnwritable_ExitsOtherFailureRedacted" name="DevSetup.Setup_ConfigPathUnwritable_ExitsOtherFailureRedacted" time="1.4931" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="{repo}\tests\Fixtures\setup\EnvExample.Tests.ps1" executed="True" result="Success" success="True" time="0.3144" asserts="0" description="{repo}\tests\Fixtures\setup\EnvExample.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="EnvExample" executed="True" result="Success" success="True" time="0.2246" asserts="0" description="EnvExample">
+            <results>
+              <test-case description="EnvExample_Read_ListsEveryVariableNameWithPlaceholderAndLocalEnvIsIgnored" name="EnvExample.EnvExample_Read_ListsEveryVariableNameWithPlaceholderAndLocalEnvIsIgnored" time="0.2134" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="{repo}\tests\Fixtures\setup\Secrets.Tests.ps1" executed="True" result="Success" success="True" time="4.6517" asserts="0" description="{repo}\tests\Fixtures\setup\Secrets.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Secrets" executed="True" result="Success" success="True" time="4.5741" asserts="0" description="Secrets">
+            <results>
+              <test-case description="FullRun_SentinelPassword_AppearsInNoConfigLogEvidenceOrTrackedFile" name="Secrets.FullRun_SentinelPassword_AppearsInNoConfigLogEvidenceOrTrackedFile" time="4.1725" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+    </results>
+  </test-suite>
+</test-results>

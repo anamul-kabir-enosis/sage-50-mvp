@@ -1,0 +1,19 @@
+# pwsh -File db/proof/Invoke-SelfTest.ps1 -OutputPath docs/evidence/WSA-05/match-output.log (2026-12-13, HEAD a1a407b)
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+{repo}\out\Debug\Workshop.Data.Tests.dll
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run
+MATCH
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Proof_BothPathsReadSameRow_PrintsMatch [6 s]
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 10.5724 Seconds
+exit code: 0

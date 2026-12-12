@@ -1,0 +1,3 @@
+WSA-PROOF-OK: database 'wsa_proof': created
+WSA-PROOF-OK: proof.sql applied; role 'workshop_app' may connect and select
+WSA-PROOF-OK: proof_row content: 1|ALDER|12.50|2026-01-01
