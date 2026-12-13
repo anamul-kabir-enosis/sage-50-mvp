@@ -40,6 +40,9 @@
 
   <ItemGroup>
     <ClInclude Include="WorkshopCommon.h" />
+    <ClInclude Include="interop\InteropTypes.h" />
+    <ClInclude Include="interop\ResultTranslation.h" />
+    <ClInclude Include="interop\ErrorGuard.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

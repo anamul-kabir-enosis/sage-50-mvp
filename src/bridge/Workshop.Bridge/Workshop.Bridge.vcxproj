@@ -90,6 +90,8 @@
     <ClCompile Include="*.cpp" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="BridgeExports.h" />
+    <ClInclude Include="ManagedViews.h" />
+    <ClInclude Include="NativeCallbacks.h" />
     <ClCompile Update="pch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>

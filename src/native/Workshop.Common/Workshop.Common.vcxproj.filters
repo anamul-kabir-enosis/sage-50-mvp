@@ -14,6 +14,15 @@
     <ClInclude Include="WorkshopCommon.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="interop\InteropTypes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="interop\ResultTranslation.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="interop\ErrorGuard.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
   </ItemGroup>

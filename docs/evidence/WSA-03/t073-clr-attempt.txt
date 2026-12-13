@@ -1,0 +1,13 @@
+T073 ErrorGuardManagedIncludeTests: /clr translation unit inside Workshop.Native.Tests (contract-change #33)
+Base: developemnt 470fee1. Debug|x86. Command: pwsh -File build/build.ps1 -Configuration Debug -Test -Filter "FullyQualifiedName~Native"
+x86 debug CRT/MFC redist directories (14.29.30133 debug_nonredist\x86) on PATH.
+
+Before the change: Workshop.Native.Tests.dll ran 40 tests, 40 passed.
+
+Tried: per-file CompileAsManaged for the new test file, project RuntimeLibrary /MTd -> /MDd (/clr cannot use the static runtime),
+TargetFrameworkVersion v4.8 and the .NET Framework 4.8 reference path.
+
+Result: build succeeded with warning C4835 on the test method metadata; vstest treated the mixed-mode DLL as a managed
+assembly and ran no test from Workshop.Native.Tests.dll (NUnit adapter discovered 0; no native test ran). Exit code 0.
+
+Outcome: the change was reverted. A /clr translation unit cannot live in the native test DLL.

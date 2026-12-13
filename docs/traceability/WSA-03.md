@@ -83,7 +83,7 @@ Evidence files are under docs/evidence/WSA-03/. Pending spec ids US3-AC6, US2-AC
 
 | Item | State |
 | --- | --- |
-| T073 `ErrorGuardManagedIncludeTests` (/clr TU, US3-AC6) | Deferred. It needs per-file /clr settings in the non-owned `Workshop.Native.Tests.vcxproj`; contract-change issue #33 is open. Partial cover: `ErrorGuard.h` compiles in the /clr Bridge and `ErrorGuardTests` runs the C++ and SEH legs natively. |
+| T073 `ErrorGuardManagedIncludeTests` (/clr TU, US3-AC6) | Not written. A /clr file makes `Workshop.Native.Tests.dll` mixed-mode, and vstest then runs none of its native tests (`t073-clr-attempt.txt`, contract-change #33). Partial cover: `ErrorGuard.h` compiles in the /clr Bridge and `ErrorGuardTests` runs the C++ and SEH legs natively. |
 | Pending spec ids US3-AC6, US2-AC10, US2-AC11 and deltas D-1..D-7 | Exist only in `plan.md`; the signed-off spec does not carry them. |
 | Ownership | `owned-paths-check.txt`: no violations (operator extended `owned_paths` to the three test folders). Contract changes CC-1..CC-5 (#25-#29) delivered. |
 
