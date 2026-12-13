@@ -6,7 +6,7 @@ BeforeAll {
 
     # contracts/project-graph.md: project name -> referenced project names
     $script:ContractGraph = [ordered]@{
-        'Workshop.Launcher'      = @('Workshop.Bridge')
+        'Workshop.Launcher'      = @('Workshop.Contracts', 'Workshop.Bridge')
         'Workshop.Contracts'     = @()
         'Workshop.Core'          = @('Workshop.Contracts')
         'Workshop.Data'          = @('Workshop.Contracts', 'Workshop.Core')
@@ -136,7 +136,7 @@ Describe 'Solution structure' {
                 $seen[$value] = $m.Groups['n'].Value
             }
         }
-        @((Get-Content -LiteralPath (Join-Path $script:RepoRoot 'res' 'ids_shell.h') | Where-Object { $_ -match '^#define' })).Count | Should -Be 13 -Because 'contracts/resource-ids.md freezes 13 symbols in ids_shell.h'
+        @((Get-Content -LiteralPath (Join-Path $script:RepoRoot 'res' 'ids_shell.h') | Where-Object { $_ -match '^#define' })).Count | Should -Be 17 -Because 'ids_shell.h holds the 13 symbols of contracts/resource-ids.md and the 4 Diagnostics IDs of contract-change #27'
         @(Get-ChildItem -LiteralPath (Join-Path $script:RepoRoot 'res') -Filter 'ids_*.h').Count | Should -Be 5
 
         # the solution project list and reference lists equal the frozen contract (also asserted in the FR-001 test)
@@ -271,7 +271,7 @@ Describe 'Documentation' {
         $testing = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'docs' 'testing.md') -Raw
         $ids = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'res' 'ids_shell.h')
         $commands = @($ids | Where-Object { $_ -match '^#define\s+(?<n>ID_[A-Z_]+)\s+(?<v>\d+)' } | ForEach-Object { [pscustomobject]@{ Name = $Matches['n']; Value = $Matches['v'] } })
-        $commands.Count | Should -Be 11 -Because 'ids_shell.h defines eleven menu commands'
+        $commands.Count | Should -Be 15 -Because 'ids_shell.h defines eleven menu commands and four Diagnostics commands'
         foreach ($command in $commands) {
             $testing | Should -Match ('`' + $command.Name + '`\s*\|\s*' + $command.Value + '\s*\|') -Because "docs/testing.md lists $($command.Name) with its value"
         }

@@ -52,7 +52,7 @@ Sixteen projects, one layer each. The reference lists below are frozen by the WS
 
 | Project | Layer | References |
 | --- | --- | --- |
-| `Workshop.Launcher` | C# .NET Framework 4.8 STA entry | `Workshop.Bridge` |
+| `Workshop.Launcher` | C# .NET Framework 4.8 STA entry | `Workshop.Contracts`, `Workshop.Bridge` |
 | `Workshop.Contracts` | managed interfaces and DTOs | none |
 | `Workshop.Core` | managed domain rules | `Workshop.Contracts` |
 | `Workshop.Data` | managed data access (Npgsql) | `Workshop.Contracts`, `Workshop.Core` |
