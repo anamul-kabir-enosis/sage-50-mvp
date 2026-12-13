@@ -64,12 +64,12 @@ namespace Workshop.Data.Tests.Migrations.Support
             return Track(OpenAs(ProofEnvironment.App()));
         }
 
-        public void Execute(string sql, params NpgsqlParameter[] parameters)
+        public int Execute(string sql, params NpgsqlParameter[] parameters)
         {
             using (var command = new NpgsqlCommand(sql, Connection))
             {
                 command.Parameters.AddRange(parameters);
-                command.ExecuteNonQuery();
+                return command.ExecuteNonQuery();
             }
         }
 
@@ -168,6 +168,27 @@ INSERT INTO journal_line (journal_id, account_id, debit, credit)
             Assert.That(Rejected(sql, sqlState).ConstraintName, Is.EqualTo(constraint));
         }
 
+        /// <summary>For a row that several foreign keys refer to; the server reports whichever it checks first.</summary>
+        public void RejectedByAnyConstraint(string sql, string sqlState, params string[] constraints)
+        {
+            Assert.That(constraints, Does.Contain(Rejected(sql, sqlState).ConstraintName));
+        }
+
+        /// <summary>Every statement is accepted and the commit is refused, leaving nothing.</summary>
+        public void RejectedAtCommit(string sql, string sqlState, string rule)
+        {
+            var before = Snapshot();
+            using (var transaction = Connection.BeginTransaction(IsolationLevel.ReadCommitted))
+            {
+                Execute(sql);
+                var failure = Assert.Throws<PostgresException>(() => transaction.Commit());
+                Assert.That(failure.SqlState, Is.EqualTo(sqlState), failure.MessageText);
+                Assert.That(failure.MessageText, Does.Contain(rule));
+            }
+
+            Assert.That(Snapshot(), Is.EqualTo(before));
+        }
+
         public void RejectedByColumn(string sql, string sqlState, string column)
         {
             Assert.That(Rejected(sql, sqlState).ColumnName, Is.EqualTo(column));
@@ -220,8 +241,10 @@ INSERT INTO journal_line (journal_id, account_id, debit, credit)
 
         private PostgresException Rejected(string sql, string sqlState)
         {
+            var before = Snapshot();
             var failure = Assert.Throws<PostgresException>(() => Execute(sql));
             Assert.That(failure.SqlState, Is.EqualTo(sqlState), failure.MessageText);
+            Assert.That(Snapshot(), Is.EqualTo(before));
             return failure;
         }
     }
