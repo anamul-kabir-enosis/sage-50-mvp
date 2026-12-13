@@ -75,8 +75,20 @@ function Get-TestCaseFilter {
     return $default
 }
 
+function Get-DebugRuntimeDirectories {
+    <# Returns the x86 v142 debug CRT and MFC folders of the Visual Studio redist. Debug binaries link these DLLs and
+       they are not on PATH. #>
+    [CmdletBinding()]
+    param([string]$VsWherePath)
+    foreach ($root in @(Get-VsInstallPaths -VsWherePath $VsWherePath)) {
+        $pattern = Join-Path $root 'VC\Redist\MSVC\14.29*\debug_nonredist\x86\Microsoft.VC142.Debug*'
+        Get-ChildItem -Path $pattern -Directory -ErrorAction SilentlyContinue | ForEach-Object FullName
+    }
+}
+
 function Invoke-VstestRun {
-    <# Runs vstest.console.exe per assembly. Zero matching tests is a warning, not a failure. Returns the worst exit code. #>
+    <# Runs vstest.console.exe per assembly. Zero matching tests is a warning, not a failure. Returns the worst exit code.
+       RuntimeDirectories are prepended to PATH for the run only. #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)][string[]]$TestAssemblies,
@@ -84,7 +96,8 @@ function Invoke-VstestRun {
         [switch]$Integration,
         [string]$VsTestPath,
         [string]$VsWherePath,
-        [string]$ResultsDirectory
+        [string]$ResultsDirectory,
+        [string[]]$RuntimeDirectories
     )
     if (-not $VsTestPath) { $VsTestPath = (Find-VsToolingPath -VsWherePath $VsWherePath).VsTest }
     if (-not $VsTestPath) { throw 'vstest.console.exe not found' }
@@ -92,20 +105,25 @@ function Invoke-VstestRun {
     Write-Host "TestCaseFilter: $expression"
     if ($Integration) { Write-Host 'Integration category: included' }
     $worst = 0
-    foreach ($assembly in $TestAssemblies) {
-        $vsArgs = @($assembly, '/Platform:x86')
-        if ($expression) { $vsArgs += "/TestCaseFilter:$expression" }
-        if ($ResultsDirectory) { $vsArgs += "/ResultsDirectory:$ResultsDirectory"; $vsArgs += '/logger:trx' }
-        $adapterDir = Split-Path -Parent $assembly
-        if (Get-ChildItem -Path $adapterDir -Filter 'NUnit3.TestAdapter.dll' -ErrorAction SilentlyContinue) { $vsArgs += "/TestAdapterPath:$adapterDir" }
-        $lines = New-Object System.Collections.Generic.List[string]
-        & $VsTestPath @vsArgs 2>&1 | ForEach-Object { $t = "$_"; $lines.Add($t); Write-Host $t }
-        $code = $LASTEXITCODE
-        # vstest exits 1 when the filter matches no test in the assembly; zero tests passes
-        $text = $lines -join "`n"
-        if ($code -ne 0 -and $text -match 'No test matches the given testcase filter' -and $text -notmatch '(?m)^\s*Failed ') { $code = 0 }
-        if ($code -gt $worst) { $worst = $code }
+    $originalPath = $env:PATH
+    try {
+        if ($RuntimeDirectories) { $env:PATH = (@($RuntimeDirectories) + $originalPath) -join [IO.Path]::PathSeparator }
+        foreach ($assembly in $TestAssemblies) {
+            $vsArgs = @($assembly, '/Platform:x86')
+            if ($expression) { $vsArgs += "/TestCaseFilter:$expression" }
+            if ($ResultsDirectory) { $vsArgs += "/ResultsDirectory:$ResultsDirectory"; $vsArgs += '/logger:trx' }
+            $adapterDir = Split-Path -Parent $assembly
+            if (Get-ChildItem -Path $adapterDir -Filter 'NUnit3.TestAdapter.dll' -ErrorAction SilentlyContinue) { $vsArgs += "/TestAdapterPath:$adapterDir" }
+            $lines = New-Object System.Collections.Generic.List[string]
+            & $VsTestPath @vsArgs 2>&1 | ForEach-Object { $t = "$_"; $lines.Add($t); Write-Host $t }
+            $code = $LASTEXITCODE
+            # vstest exits 1 when the filter matches no test in the assembly; zero tests passes
+            $text = $lines -join "`n"
+            if ($code -ne 0 -and $text -match 'No test matches the given testcase filter' -and $text -notmatch '(?m)^\s*Failed ') { $code = 0 }
+            if ($code -gt $worst) { $worst = $code }
+        }
     }
+    finally { $env:PATH = $originalPath }
     return $worst
 }
 

@@ -128,3 +128,44 @@ Describe 'Lock file drift' {
         ConvertTo-LockFileDriftMessage -RestoreOutput 'Restored C:\work\x.csproj (in 1 sec).' | Should -BeNullOrEmpty
     }
 }
+
+Describe 'Debug runtime for test runs' {
+    BeforeAll {
+        . (Join-Path $script:RepoRoot 'build' 'BuildCommon.ps1')
+    }
+
+    It 'DebugRuntime_RedistFolders_AreOnlyTheX86V142DebugCrtAndMfc' -Tag 'Guard' {
+        $vs = Join-Path $TestDrive 'vs'
+        $msvc = Join-Path $vs 'VC\Redist\MSVC'
+        $wanted = @(
+            Join-Path $msvc '14.29.30133\debug_nonredist\x86\Microsoft.VC142.DebugCRT'
+            Join-Path $msvc '14.29.30133\debug_nonredist\x86\Microsoft.VC142.DebugMFC'
+        )
+        $others = @(
+            Join-Path $msvc '14.29.30133\debug_nonredist\x64\Microsoft.VC142.DebugCRT'
+            Join-Path $msvc '14.29.30133\onecore\debug_nonredist\x86\Microsoft.VC142.DebugCRT'
+            Join-Path $msvc '14.40.33807\debug_nonredist\x86\Microsoft.VC143.DebugCRT'
+        )
+        New-Item -ItemType Directory -Path ($wanted + $others) -Force | Out-Null
+        $fake = Join-Path $TestDrive 'redist-vswhere.cmd'
+        Set-Content -LiteralPath $fake -Value "@echo $vs" -Encoding ascii
+
+        $found = @(Get-DebugRuntimeDirectories -VsWherePath $fake)
+
+        @($found | Sort-Object) | Should -Be @($wanted | Sort-Object)
+    }
+
+    It 'TestRun_RuntimeDirectories_AreOnPathForVstestAndRemovedAfterwards' -Tag 'Guard' {
+        $seen = Join-Path $TestDrive 'seen-path.txt'
+        $fake = Join-Path $TestDrive 'fake-vstest.ps1'
+        Set-Content -LiteralPath $fake -Value "Set-Content -LiteralPath '$seen' -Value `$env:PATH; exit 0"
+        $runtime = Join-Path $TestDrive 'runtime'
+        $before = $env:PATH
+
+        $code = Invoke-VstestRun -TestAssemblies (Join-Path $TestDrive 'a.Tests.dll') -VsTestPath $fake -RuntimeDirectories $runtime 6>$null
+
+        $code | Should -Be 0
+        (Get-Content -LiteralPath $seen -Raw).Trim() | Should -Be "$runtime;$before"
+        $env:PATH | Should -BeExactly $before -Because 'the run must not leave PATH changed'
+    }
+}
