@@ -1,0 +1,23 @@
+import "oaidl.idl";
+import "ocidl.idl";
+
+[object, uuid(5A2EF551-AA01-4CCF-BEB4-A2A2A3F9EEC9), pointer_default(unique)]
+interface IWorkshopSessionStatus : IUnknown
+{
+    HRESULT GetState([out] long* state);
+    HRESULT GetActiveCompany([out] BSTR* code, [out] BSTR* displayName);
+    HRESULT GetSessionId([out] BSTR* token);
+    HRESULT ListCompanies([out] SAFEARRAY(BSTR)* codes);
+};
+
+[uuid(0BB793ED-E7AB-4CC6-A492-E51ADA67EA56), version(1.0)]
+library WorkshopSessionLib
+{
+    interface IWorkshopSessionStatus;
+
+    [uuid(80637872-10A1-4E96-97C4-40B6B91BCB8D)]
+    coclass WorkshopSessionStatus
+    {
+        [default] interface IWorkshopSessionStatus;
+    };
+};
