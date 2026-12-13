@@ -17,6 +17,12 @@
     <ClInclude Include="BridgeExports.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ManagedViews.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="NativeCallbacks.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="BridgeHost.cpp">
