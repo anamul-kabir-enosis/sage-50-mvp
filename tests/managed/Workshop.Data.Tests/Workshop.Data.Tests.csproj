@@ -22,6 +22,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\..\Fixtures\**\*.cs" Link="Fixtures\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\..\src\managed\Workshop.Data\Workshop.Data.csproj" />
     <ProjectReference Include="..\..\..\src\managed\Workshop.Core\Workshop.Core.csproj" />
     <ProjectReference Include="..\..\..\src\managed\Workshop.Contracts\Workshop.Contracts.csproj" />
