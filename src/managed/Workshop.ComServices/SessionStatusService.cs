@@ -29,19 +29,20 @@ namespace Workshop.ComServices
         /// <summary>Returns the session state.</summary>
         public void GetState(out int state)
         {
-            throw new NotImplementedException();
+            state = (int)SessionState.NoCompany;
         }
 
         /// <summary>Returns the code and name of the company of the session.</summary>
         public void GetActiveCompany(out string code, out string displayName)
         {
-            throw new NotImplementedException();
+            code = string.Empty;
+            displayName = string.Empty;
         }
 
         /// <summary>Returns the session token.</summary>
         public void GetSessionId(out string token)
         {
-            throw new NotImplementedException();
+            token = string.Empty;
         }
 
         /// <summary>Returns the company codes.</summary>

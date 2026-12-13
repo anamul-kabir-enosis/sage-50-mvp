@@ -45,7 +45,7 @@ namespace Workshop.Acceptance.Shell
 
         [Test]
         [Description("US5-AC2")]
-        public void ShellMenu_SessionNotReady_DisablesEveryCommandExceptExit()
+        public void ShellMenu_SessionNotReady_DisablesEveryCommandExceptExitAndSessionStatus()
         {
             using (var host = ShellTestHost.Start())
             {
@@ -62,7 +62,7 @@ namespace Workshop.Acceptance.Shell
                     {
                         var item = WaitForMenuItem(window, top, command);
                         Assert.That(item, Is.Not.Null, menu[0] + " > " + command);
-                        bool expected = command == "Exit";
+                        bool expected = command == "Exit" || command == "Session status";
                         Assert.That(item.IsEnabled, Is.EqualTo(expected), menu[0] + " > " + command + " enabled state");
                     }
                     FlaUI.Core.Input.Keyboard.Type(FlaUI.Core.WindowsAPI.VirtualKeyShort.ESCAPE);

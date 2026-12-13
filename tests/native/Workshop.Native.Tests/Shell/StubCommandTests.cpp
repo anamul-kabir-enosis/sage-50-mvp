@@ -37,7 +37,6 @@ const NamedHandler kStubHandlers[] = {
     { L"CompanyOpen", &wsa::shell::cmd::CompanyOpen },
     { L"CompanyClose", &wsa::shell::cmd::CompanyClose },
     { L"CompanySwitch", &wsa::shell::cmd::CompanySwitch },
-    { L"CompanySessionStatus", &wsa::shell::cmd::CompanySessionStatus },
     { L"MaintainCustomers", &wsa::shell::cmd::MaintainCustomers },
     { L"MaintainVendors", &wsa::shell::cmd::MaintainVendors },
     { L"MaintainStockItems", &wsa::shell::cmd::MaintainStockItems },

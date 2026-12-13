@@ -11,7 +11,7 @@ namespace Workshop.Launcher
         internal static string[] TakeOptions(string[] args)
         {
 #if DEBUG
-            return Array.FindAll(args, arg => arg != "--com");
+            return Array.FindAll(args, arg => arg != "--com" && arg != "--no-com-register");
 #else
             return args;
 #endif
@@ -20,7 +20,11 @@ namespace Workshop.Launcher
         /// <summary>Registers the service, runs the shell and revokes the service.</summary>
         internal static int Run(string[] args, IInteropLog log, Func<int> runShell)
         {
-            SessionStatusBridge.Start(log, true);
+            bool registerService = true;
+#if DEBUG
+            registerService = Array.IndexOf(args, "--no-com-register") < 0;
+#endif
+            SessionStatusBridge.Start(log, registerService);
             try
             {
 #if DEBUG

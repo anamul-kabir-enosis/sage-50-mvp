@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using Workshop.Contracts.Interop;
 
@@ -29,10 +30,23 @@ namespace Workshop.ComServices
         internal static void Start(IInteropLog log, bool registerService, Func<int> register, Action<int> revoke = null)
         {
             Log = log;
-            if (registerService)
+            if (!registerService)
+            {
+                log?.Warn("com not registered: --no-com-register");
+                return;
+            }
+
+            try
             {
                 _cookie = register();
                 _revoke = revoke ?? Revoke;
+                log?.Info("com registered clsid=" + typeof(SessionStatusService).GUID.ToString("B")
+                    + " context=InProcessServer flags=MultipleUse");
+            }
+            catch (Exception e)
+            {
+                // Startup continues without the service; the status command then reports it as not available.
+                log?.Error(string.Format(CultureInfo.InvariantCulture, "com registration failed hr=0x{0:X8}", e.HResult));
             }
         }
 

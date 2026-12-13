@@ -2,11 +2,43 @@
 #include "com/SessionStatusCommand.h"
 #include "ids_shell.h"
 
+#include <atlbase.h>
+#include <cwchar>
+
+namespace
+{
+
+HRESULT ActivateInProcess(IWorkshopSessionStatus** status)
+{
+    return ::CoCreateInstance(__uuidof(WorkshopSessionStatus), nullptr, CLSCTX_INPROC_SERVER,
+        __uuidof(IWorkshopSessionStatus), reinterpret_cast<void**>(status));
+}
+
+}
+
 namespace CmdSession
 {
 
-void OnSessionStatus(wsa::shell::IUserNotifier&, ActivateSessionStatus)
+void OnSessionStatus(wsa::shell::IUserNotifier& notifier, ActivateSessionStatus activate)
 {
+    CComPtr<IWorkshopSessionStatus> status;
+    HRESULT hr = activate(&status);
+    if (FAILED(hr))
+    {
+        wchar_t text[192] = {};
+        swprintf_s(text, L"The session-status service is not available (error 0x%08lX).%ls",
+            static_cast<unsigned long>(hr),
+            hr == REGDB_E_CLASSNOTREG ? L"\nRestart the application with the service registered." : L"");
+        notifier.Show(text);
+        return;
+    }
+
+    long state = 0;
+    hr = status->GetState(&state);
+    if (SUCCEEDED(hr) && state == 0)
+    {
+        notifier.Show(L"Session status: No company");
+    }
 }
 
 void DumpCounters()
@@ -24,7 +56,7 @@ namespace cmd
 
 void CompanySessionStatus(IUserNotifier& notifier)
 {
-    NotAvailableYet(notifier);
+    CmdSession::OnSessionStatus(notifier, &ActivateInProcess);
 }
 
 const StubCommand* StubCommandTable(std::size_t* count)
