@@ -1,0 +1,52 @@
+debug redist folders added to PATH: 4
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Passed IsReady_StubSession_ReturnsFalse [< 1 ms]
+  Passed NotAvailableYet_EveryStubHandlerInvokedDirectly_ShowsMessageOnce [1 ms]
+  Passed StubHandler_Invoked_LeavesSessionStateUnchanged [< 1 ms]
+  Passed Ids_AllHeadersIncludedTogether_StayInReservedRangesWithInclusiveBoundaries [< 1 ms]
+  Passed Ids_AllHeadersIncludedTogether_ShareNoValue [< 1 ms]
+  Passed WsResultToString_NonAsciiCrLfQuotes1024And1025Chars_RoundTrips [86 ms]
+  Passed DiagnosticsIds_AllHeadersIncluded_StayInShellRangeAndCollideWithNothing [< 1 ms]
+  Passed GuardCall_CppAndSehEscape_Returns9000WithGenericMessage [< 1 ms]
+  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged [< 1 ms]
+  Passed BuildConnectionString_WsaCatalog_TargetsWsaCatalog [< 1 ms]
+  Passed BuildConnectionString_HostWithSeparator_IsQuoted [< 1 ms]
+  Passed Open_UnregisteredDriver_IsDriverMissingNamingDriver [32 ms]
+  Passed Open_WrongPassword_IsAuthFailedNamingRoleWithoutPassword [108 ms]
+  Passed Open_ClosedPort_IsDbUnavailableNamingHostAndPort [4 s]
+  Passed Open_MissingDatabase_IsOther [189 ms]
+  Passed Open_ThreeProvokedFailures_HaveDistinctKindsAndMessages [4 s]
+  Passed Map_DriverNotFoundDiagnostic_IsDriverMissing [< 1 ms]
+  Passed Map_AuthDiagnostic_IsAuthFailedAndRedactsPassword [< 1 ms]
+  Passed Map_ConnectionRefusedDiagnostic_IsDbUnavailable [< 1 ms]
+  Passed Map_ThreeFailureKinds_AreDistinct [1 ms]
+  Passed Map_MissingDatabase3D000_IsOtherNamingStateAndRedacted [< 1 ms]
+  Passed Map_MissingDatabaseReportedAs08001_IsOther [< 1 ms]
+  Passed Redact_PasswordLiteralAndPwdValues_AreMasked [< 1 ms]
+  Passed BuildRedactedConnectionString_MasksPassword [< 1 ms]
+  Passed Create_WsaCatalog_ReturnsValue [< 1 ms]
+  Passed Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter [< 1 ms]
+  Passed Create_EmptyName_IsRejectedStatingFormAndLength [< 1 ms]
+  Passed Create_64Characters_IsRejectedAnd63Accepted [< 1 ms]
+  Passed FormatCanonicalProofRow_BoundaryDates_AreDateOnly [1 ms]
+  Passed FormatCanonicalProofRow_AmountSignAndScale_AreExact [< 1 ms]
+  Passed IsDroppable_PostgresAndCatalogNames_IsFalse [1 ms]
+  Passed IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer [2 ms]
+  Passed IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse [< 1 ms]
+  Passed NativeProofExport [103 ms]
+  Passed ReadProofRowCanonical_Amount1250_IsExactlyTwoDecimals [74 ms]
+  Passed ReadProofRowCanonical_TimeZoneUtcMinus12AndPlus14_DateUnchanged [145 ms]
+  Passed Quote_WsaCAlder_IsDoubleQuotedInTestDbStatements [< 1 ms]
+  Passed Create_ThenDestroy_DatabaseExistsWithGuidNameThenIsGone [491 ms]
+Results File: {home}\AppData\Local\Temp\claude\s\445047019837\scratchpad/trx\Workshop.Native.Tests.trx
+
+Test Run Successful.
+Total tests: 39
+     Passed: 39
+ Total time: 13.4169 Seconds
+exit code: 0

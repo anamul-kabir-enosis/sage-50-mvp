@@ -1,0 +1,23 @@
+# WSA-05 verify of the merged branch (implement.verify), HEAD f8ab72e (merge of developemnt 8515bd9), 2026-12-13
+# identifiers replaced by {repo}, {root}, {home}, {user}, {machine}
+# exit code  step (result file)
+0  Debug -Clean build, 0 warnings, 0 errors (debug-build.log)
+0  Release -Clean build, 0 warnings, 0 errors (release-build.log)
+1  build.ps1 -Debug -Test, no password variables, shell PATH unchanged: 85 passed, 1 failed (unit-no-password.log)
+0  build.ps1 -Debug -Test, no password variables, x86 debug redist folders on PATH: 86 passed (unit-no-password-debugcrt.log)
+0  build.ps1 -Debug -Test -Integration, non-UI filter, redist on PATH: 107 passed (integration.log)
+0  native TRX run, redist on PATH: 39 passed (native-tests.log, native-tests.trx)
+0  managed TRX run, redist on PATH: Data 54 passed, Core 14 passed (managed-tests.log, managed-tests.trx, core-tests.trx)
+0  setup tests (Pester): 25 of 25 (setup-pester.log, setup-pester.xml)
+0  db/proof/Invoke-SelfTest.ps1: MATCH (selftest.log)
+0  Test-OwnedPaths.ps1: ok, violations 0 (owned-paths.log)
+
+The one failure in the unchanged-PATH run is BridgeMarshalingTests.WsResultToString_NonAsciiCrLfQuotes1024And1025Chars_RoundTrips (WSA-03):
+"Workshop.Bridge.dll did not load". The Debug bridge imports MSVCP140D.dll and VCRUNTIME140D.dll, which are not on this
+machine's PATH (a 32-bit LoadLibrary probe returned error 126). docs/debugger-guide.md states that Debug runs need the
+redist debug_nonredist\x86 folders on PATH. No source of the bridge or of that test differs from developemnt 8515bd9.
+
+UI-category and acceptance tests were not run; every fixture in Workshop.Acceptance is excluded by the filters.
+
+server objects before and after: db:postgres, db:wsa_catalog_wsa05, db:wsa_proof, role:workshop_app, role:workshop_provisioner
+added or removed: 0

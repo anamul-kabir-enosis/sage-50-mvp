@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="7eebd5b9-1318-46e0-a715-accec46cc8d2" name="{user}@{machine} 2026-12-13 02:21:48" runUser="{machine}\{user}" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T02:21:48.0642856+06:00" queuing="2026-12-13T02:21:48.0642856+06:00" start="2026-12-13T02:21:45.0043071+06:00" finish="2026-12-13T02:21:48.9467625+06:00" />
+  <TestSettings name="default" id="34350020-dd6d-4517-ace7-e674c97a4c95">
+    <Deployment runDeploymentRoot="{user}_{machine}_2026-12-13_02_21_48" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5b23ca4f-66de-495c-8de1-858baa48d212" testId="85a0ce4a-aecf-3905-4b45-1f074f153914" testName="ToException_CodeZero_NeverRaises" computerName="{machine}" duration="00:00:00.0010000" startTime="2026-12-13T02:21:47.8781620+06:00" endTime="2026-12-13T02:21:47.8781620+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b23ca4f-66de-495c-8de1-858baa48d212" />
+    <UnitTestResult executionId="497f3c3a-8ebf-476b-9259-57835690b684" testId="b954f496-074a-42fc-9133-3f1da3a94a54" testName="RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,&quot;line one\r\nline \&quot;two\&quot;&quot;)" computerName="{machine}" duration="00:00:00.0000001" startTime="2026-12-13T02:21:47.8781620+06:00" endTime="2026-12-13T02:21:47.8781620+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="497f3c3a-8ebf-476b-9259-57835690b684" />
+    <UnitTestResult executionId="0efec25f-7b2d-4732-b1ba-3f53704eeaec" testId="26b311b5-7ff5-d91e-ee61-c8d276a6cd74" testName="RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,&quot;Zahlung — fällig&quot;)" computerName="{machine}" duration="00:00:00.0000001" startTime="2026-12-13T02:21:47.8761531+06:00" endTime="2026-12-13T02:21:47.8781620+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0efec25f-7b2d-4732-b1ba-3f53704eeaec" />
+    <UnitTestResult executionId="90de6ea5-336c-4bdf-88ca-756f3e20b746" testId="8bfbc303-26df-1fd3-906c-3c9de7514816" testName="Parse_WsaFaultsList_ReturnsNamedPointsAndActions" computerName="{machine}" duration="00:00:00.0030000" startTime="2026-12-13T02:21:47.8858743+06:00" endTime="2026-12-13T02:21:47.8858743+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="90de6ea5-336c-4bdf-88ca-756f3e20b746" />
+    <UnitTestResult executionId="550a06ce-ca85-4496-bc48-008daf3935db" testId="b3f6e78c-e41d-ac30-99eb-d5018f034413" testName="RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(1001,&quot;&quot;)" computerName="{machine}" duration="00:00:00.0010000" startTime="2026-12-13T02:21:47.8761531+06:00" endTime="2026-12-13T02:21:47.8761531+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="550a06ce-ca85-4496-bc48-008daf3935db" />
+    <UnitTestResult executionId="8e687e9d-4bff-43d3-a670-228f630a7055" testId="1b0064c2-0ca8-ee80-50ea-f5d82540605d" testName="RoundTrip_Codes0_1001_2002_KeepCodeAndMessage" computerName="{machine}" duration="00:00:00.0040000" startTime="2026-12-13T02:21:47.8700769+06:00" endTime="2026-12-13T02:21:47.8720848+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8e687e9d-4bff-43d3-a670-228f630a7055" />
+    <UnitTestResult executionId="ed0c050d-4dc2-4d5b-89e2-49810ef7ddb1" testId="c0486db9-5d0d-404b-9192-1e9f5d9cfbde" testName="FromException_UnexpectedException_Is9000WithGenericMessage" computerName="{machine}" duration="00:00:00.0050000" startTime="2026-12-13T02:21:47.8560994+06:00" endTime="2026-12-13T02:21:47.8625187+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ed0c050d-4dc2-4d5b-89e2-49810ef7ddb1" />
+    <UnitTestResult executionId="3983696d-e4a3-48ef-8b37-ac471540c9f2" testId="051fe885-8a30-bee2-194d-802b19ab6ef7" testName="Parse_RecordedDebugLog_CheckpointsCP01ToCP11AscendInDocumentedOrder" computerName="{machine}" duration="00:00:00.0660000" startTime="2026-12-13T02:21:47.7590014+06:00" endTime="2026-12-13T02:21:47.8128667+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3983696d-e4a3-48ef-8b37-ac471540c9f2" />
+    <UnitTestResult executionId="efd0ffb8-04cd-471c-8033-53b865ac0061" testId="e430a5a2-4e7a-1e05-c2b4-d76f47f73d31" testName="RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(3003,&quot;Unknown but valid&quot;)" computerName="{machine}" duration="00:00:00.0020000" startTime="2026-12-13T02:21:47.8720848+06:00" endTime="2026-12-13T02:21:47.8761531+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="efd0ffb8-04cd-471c-8033-53b865ac0061" />
+    <UnitTestResult executionId="50dc0f63-3be1-43ae-b9c5-31b322351a5e" testId="f8fbdd86-f8aa-f698-e28c-64fb12ea4bc6" testName="Parse_UnknownArgument_ReportsWarningAndContinues" computerName="{machine}" duration="00:00:00.0070000" startTime="2026-12-13T02:21:47.8950619+06:00" endTime="2026-12-13T02:21:47.9031504+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="50dc0f63-3be1-43ae-b9c5-31b322351a5e" />
+    <UnitTestResult executionId="0d6c7c4c-b708-4bf6-b78a-838059a5dc0b" testId="0c963b2e-4f53-8b20-536c-abf2a4d7dbdb" testName="Parse_UnorderedLines_AreReportedByTheHelper" computerName="{machine}" duration="00:00:00.0160000" startTime="2026-12-13T02:21:47.8288816+06:00" endTime="2026-12-13T02:21:47.8447090+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0d6c7c4c-b708-4bf6-b78a-838059a5dc0b" />
+    <UnitTestResult executionId="9fde5de2-bccc-4014-afcf-21a7a35d0428" testId="4a87af57-1d6b-1234-3d25-42842e4cb5b8" testName="Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect" computerName="{machine}" duration="00:00:00.0070000" startTime="2026-12-13T02:21:47.8898451+06:00" endTime="2026-12-13T02:21:47.8950619+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9fde5de2-bccc-4014-afcf-21a7a35d0428" />
+    <UnitTestResult executionId="68b27322-1d64-4610-a010-219778e6cf31" testId="13492fe1-88f6-1f47-577d-ae511e19b323" testName="Parse_NullOrEmpty_HasNoPoints" computerName="{machine}" duration="00:00:00.0050000" startTime="2026-12-13T02:21:47.8781620+06:00" endTime="2026-12-13T02:21:47.8858743+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="68b27322-1d64-4610-a010-219778e6cf31" />
+    <UnitTestResult executionId="8dc93c24-a31f-4820-8cdf-0001141b902a" testId="d0d922e8-9e05-afd1-a501-145afbfb1130" testName="FromNative_NullMessageAndOverlongMessage_EmptyAndCutAt1024" computerName="{machine}" duration="00:00:00.0070000" startTime="2026-12-13T02:21:47.8625187+06:00" endTime="2026-12-13T02:21:47.8700769+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8dc93c24-a31f-4820-8cdf-0001141b902a" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RoundTrip_Codes0_1001_2002_KeepCodeAndMessage" storage="{repo}/out/debug/workshop.core.tests.dll" id="1b0064c2-0ca8-ee80-50ea-f5d82540605d">
+      <Execution id="8e687e9d-4bff-43d3-a670-228f630a7055" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.ErrorTranslatorTests" name="RoundTrip_Codes0_1001_2002_KeepCodeAndMessage" />
+    </UnitTest>
+    <UnitTest name="FromException_UnexpectedException_Is9000WithGenericMessage" storage="{repo}/out/debug/workshop.core.tests.dll" id="c0486db9-5d0d-404b-9192-1e9f5d9cfbde">
+      <Execution id="ed0c050d-4dc2-4d5b-89e2-49810ef7ddb1" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.ErrorTranslatorTests" name="FromException_UnexpectedException_Is9000WithGenericMessage" />
+    </UnitTest>
+    <UnitTest name="RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,&quot;Zahlung — fällig&quot;)" storage="{repo}/out/debug/workshop.core.tests.dll" id="26b311b5-7ff5-d91e-ee61-c8d276a6cd74">
+      <Execution id="0efec25f-7b2d-4732-b1ba-3f53704eeaec" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.ErrorTranslatorTests" name="RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,&quot;Zahlung — fällig&quot;)" />
+    </UnitTest>
+    <UnitTest name="RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(1001,&quot;&quot;)" storage="{repo}/out/debug/workshop.core.tests.dll" id="b3f6e78c-e41d-ac30-99eb-d5018f034413">
+      <Execution id="550a06ce-ca85-4496-bc48-008daf3935db" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.ErrorTranslatorTests" name="RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(1001,&quot;&quot;)" />
+    </UnitTest>
+    <UnitTest name="Parse_WsaFaultsList_ReturnsNamedPointsAndActions" storage="{repo}/out/debug/workshop.core.tests.dll" id="8bfbc303-26df-1fd3-906c-3c9de7514816">
+      <Execution id="90de6ea5-336c-4bdf-88ca-756f3e20b746" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.FaultPointsTests" name="Parse_WsaFaultsList_ReturnsNamedPointsAndActions" />
+    </UnitTest>
+    <UnitTest name="FromNative_NullMessageAndOverlongMessage_EmptyAndCutAt1024" storage="{repo}/out/debug/workshop.core.tests.dll" id="d0d922e8-9e05-afd1-a501-145afbfb1130">
+      <Execution id="8dc93c24-a31f-4820-8cdf-0001141b902a" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.ErrorTranslatorTests" name="FromNative_NullMessageAndOverlongMessage_EmptyAndCutAt1024" />
+    </UnitTest>
+    <UnitTest name="Parse_NullOrEmpty_HasNoPoints" storage="{repo}/out/debug/workshop.core.tests.dll" id="13492fe1-88f6-1f47-577d-ae511e19b323">
+      <Execution id="68b27322-1d64-4610-a010-219778e6cf31" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.FaultPointsTests" name="Parse_NullOrEmpty_HasNoPoints" />
+    </UnitTest>
+    <UnitTest name="RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(3003,&quot;Unknown but valid&quot;)" storage="{repo}/out/debug/workshop.core.tests.dll" id="e430a5a2-4e7a-1e05-c2b4-d76f47f73d31">
+      <Execution id="efd0ffb8-04cd-471c-8033-53b865ac0061" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.ErrorTranslatorTests" name="RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(3003,&quot;Unknown but valid&quot;)" />
+    </UnitTest>
+    <UnitTest name="RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,&quot;line one\r\nline \&quot;two\&quot;&quot;)" storage="{repo}/out/debug/workshop.core.tests.dll" id="b954f496-074a-42fc-9133-3f1da3a94a54">
+      <Execution id="497f3c3a-8ebf-476b-9259-57835690b684" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.ErrorTranslatorTests" name="RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,&quot;line one\r\nline \&quot;two\&quot;&quot;)" />
+    </UnitTest>
+    <UnitTest name="Parse_RecordedDebugLog_CheckpointsCP01ToCP11AscendInDocumentedOrder" storage="{repo}/out/debug/workshop.core.tests.dll" id="051fe885-8a30-bee2-194d-802b19ab6ef7">
+      <Execution id="3983696d-e4a3-48ef-8b37-ac471540c9f2" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.CheckpointOrderTests" name="Parse_RecordedDebugLog_CheckpointsCP01ToCP11AscendInDocumentedOrder" />
+    </UnitTest>
+    <UnitTest name="ToException_CodeZero_NeverRaises" storage="{repo}/out/debug/workshop.core.tests.dll" id="85a0ce4a-aecf-3905-4b45-1f074f153914">
+      <Execution id="5b23ca4f-66de-495c-8de1-858baa48d212" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.ErrorTranslatorTests" name="ToException_CodeZero_NeverRaises" />
+    </UnitTest>
+    <UnitTest name="Parse_UnorderedLines_AreReportedByTheHelper" storage="{repo}/out/debug/workshop.core.tests.dll" id="0c963b2e-4f53-8b20-536c-abf2a4d7dbdb">
+      <Execution id="0d6c7c4c-b708-4bf6-b78a-838059a5dc0b" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.CheckpointOrderTests" name="Parse_UnorderedLines_AreReportedByTheHelper" />
+    </UnitTest>
+    <UnitTest name="Parse_UnknownArgument_ReportsWarningAndContinues" storage="{repo}/out/debug/workshop.core.tests.dll" id="f8fbdd86-f8aa-f698-e28c-64fb12ea4bc6">
+      <Execution id="50dc0f63-3be1-43ae-b9c5-31b322351a5e" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.StartInfoParserTests" name="Parse_UnknownArgument_ReportsWarningAndContinues" />
+    </UnitTest>
+    <UnitTest name="Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect" storage="{repo}/out/debug/workshop.core.tests.dll" id="4a87af57-1d6b-1234-3d25-42842e4cb5b8">
+      <Execution id="9fde5de2-bccc-4014-afcf-21a7a35d0428" />
+      <TestMethod codeBase="{repo}/out/Debug/Workshop.Core.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Core.Tests.Interop.StartInfoParserTests" name="Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="85a0ce4a-aecf-3905-4b45-1f074f153914" executionId="5b23ca4f-66de-495c-8de1-858baa48d212" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b954f496-074a-42fc-9133-3f1da3a94a54" executionId="497f3c3a-8ebf-476b-9259-57835690b684" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="26b311b5-7ff5-d91e-ee61-c8d276a6cd74" executionId="0efec25f-7b2d-4732-b1ba-3f53704eeaec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8bfbc303-26df-1fd3-906c-3c9de7514816" executionId="90de6ea5-336c-4bdf-88ca-756f3e20b746" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b3f6e78c-e41d-ac30-99eb-d5018f034413" executionId="550a06ce-ca85-4496-bc48-008daf3935db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b0064c2-0ca8-ee80-50ea-f5d82540605d" executionId="8e687e9d-4bff-43d3-a670-228f630a7055" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c0486db9-5d0d-404b-9192-1e9f5d9cfbde" executionId="ed0c050d-4dc2-4d5b-89e2-49810ef7ddb1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="051fe885-8a30-bee2-194d-802b19ab6ef7" executionId="3983696d-e4a3-48ef-8b37-ac471540c9f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e430a5a2-4e7a-1e05-c2b4-d76f47f73d31" executionId="efd0ffb8-04cd-471c-8033-53b865ac0061" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f8fbdd86-f8aa-f698-e28c-64fb12ea4bc6" executionId="50dc0f63-3be1-43ae-b9c5-31b322351a5e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0c963b2e-4f53-8b20-536c-abf2a4d7dbdb" executionId="0d6c7c4c-b708-4bf6-b78a-838059a5dc0b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4a87af57-1d6b-1234-3d25-42842e4cb5b8" executionId="9fde5de2-bccc-4014-afcf-21a7a35d0428" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13492fe1-88f6-1f47-577d-ae511e19b323" executionId="68b27322-1d64-4610-a010-219778e6cf31" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0d922e8-9e05-afd1-a501-145afbfb1130" executionId="8dc93c24-a31f-4820-8cdf-0001141b902a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="14" executed="14" passed="14" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.5.0.0: Test execution started&#xD;
+Running selected tests in {repo}/out/Debug/Workshop.Core.Tests.dll&#xD;
+   NUnit3TestExecutor discovered 14 of 14 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+NUnit Adapter 4.5.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

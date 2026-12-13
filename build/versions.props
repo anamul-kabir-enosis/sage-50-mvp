@@ -7,4 +7,76 @@
     <FlaUIUIA3Version>4.0.0</FlaUIUIA3Version>
     <NpgsqlVersion>8.0.9</NpgsqlVersion>
   </PropertyGroup>
+
+  <!-- WSA-05: database-side pins. Installed on the machine, never restored; checked by tools/dev-setup.ps1. -->
+  <PropertyGroup>
+    <PostgreSqlMajorVersion>18</PostgreSqlMajorVersion>
+    <PostgreSqlReferenceVersion>18.7</PostgreSqlReferenceVersion>
+    <PsqlOdbcVersion>18.00.0009</PsqlOdbcVersion>
+    <PsqlOdbcDriverName>PostgreSQL Unicode(x86)</PsqlOdbcDriverName>
+  </PropertyGroup>
+
+  <!--
+    WSA-05: expected package versions for PackagePins.Verify. These are metadata items, not PackageReference:
+    Npgsql is referenced by Workshop.Data.csproj through $(NpgsqlVersion); the transitives are fixed by
+    packages.lock.json and listed here so the runtime check has a self-contained list.
+    AssemblyVersion is the version of the assembly that the package version ships; it often differs from
+    Version, and it is what PackagePins.Verify and the binding redirects see.
+  -->
+  <ItemGroup>
+    <PackagePin Include="Npgsql" Version="$(NpgsqlVersion)" AssemblyVersion="$(NpgsqlVersion).0" />
+    <PackagePin Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" AssemblyVersion="8.0.0.0" />
+    <PackagePin Include="Microsoft.Bcl.HashCode" Version="1.1.1" AssemblyVersion="1.0.0.0" />
+    <PackagePin Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" AssemblyVersion="8.0.0.0" />
+    <PackagePin Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" AssemblyVersion="8.0.0.0" />
+    <PackagePin Include="System.Buffers" Version="4.5.1" AssemblyVersion="4.0.3.0" />
+    <PackagePin Include="System.Collections.Immutable" Version="8.0.0" AssemblyVersion="8.0.0.0" />
+    <PackagePin Include="System.Diagnostics.DiagnosticSource" Version="8.0.0" AssemblyVersion="8.0.0.0" />
+    <PackagePin Include="System.Memory" Version="4.5.5" AssemblyVersion="4.0.1.2" />
+    <PackagePin Include="System.Numerics.Vectors" Version="4.5.0" AssemblyVersion="4.1.4.0" />
+    <PackagePin Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" AssemblyVersion="6.0.0.0" />
+    <PackagePin Include="System.Text.Encodings.Web" Version="8.0.0" AssemblyVersion="8.0.0.0" />
+    <PackagePin Include="System.Text.Json" Version="8.0.5" AssemblyVersion="8.0.0.5" />
+    <PackagePin Include="System.Threading.Channels" Version="8.0.0" AssemblyVersion="8.0.0.0" />
+    <PackagePin Include="System.Threading.Tasks.Extensions" Version="4.5.4" AssemblyVersion="4.2.0.1" />
+    <!-- .NET Framework 4.8 always loads its own System.ValueTuple (4.0.0.0) instead of the package's 4.0.3.0. -->
+    <PackagePin Include="System.ValueTuple" Version="4.5.0" AssemblyVersion="4.0.0.0" />
+  </ItemGroup>
+
+  <!-- Residual stub of contract change CC-5b (#35): remove when the two csproj lines land. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Workshop.Data'">
+    <Compile Include="$(WorkshopRoot)obj\$(Configuration)\Workshop.Data\PackagePins.g.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Workshop.Data.Tests'">
+    <Compile Include="$(WorkshopRoot)tests\Fixtures\**\*.cs" Link="Fixtures\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <Target Name="WsaGeneratePackagePins" BeforeTargets="CoreCompile" Condition="'$(MSBuildProjectName)' == 'Workshop.Data'">
+    <PropertyGroup>
+      <_PinEntries>@(PackagePin->'            { &quot;%(Identity)&quot;, &quot;%(Version)&quot; },', '%0A')</_PinEntries>
+      <_PinAssemblyEntries>@(PackagePin->'            { &quot;%(Identity)&quot;, &quot;%(AssemblyVersion)&quot; },', '%0A')</_PinAssemblyEntries>
+      <_PinSource>// &lt;auto-generated/&gt; from build/versions.props (PackagePin items). Do not edit.
+using System.Collections.Generic%3B
+
+namespace Workshop.Data.Connections
+{
+    public static partial class PackagePins
+    {
+        /// &lt;summary&gt;Expected package versions, generated from build/versions.props.&lt;/summary&gt;
+        public static IReadOnlyDictionary&lt;string, string&gt; Expected { get%3B } = new Dictionary&lt;string, string&gt;
+        {
+$(_PinEntries)
+        }%3B
+
+        private static IReadOnlyDictionary&lt;string, string&gt; ExpectedAssemblyVersions { get%3B } = new Dictionary&lt;string, string&gt;
+        {
+$(_PinAssemblyEntries)
+        }%3B
+    }
+}
+</_PinSource>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(WorkshopRoot)obj\$(Configuration)\Workshop.Data\PackagePins.g.cs" Lines="$(_PinSource)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
 </Project>

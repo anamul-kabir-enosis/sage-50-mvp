@@ -1,0 +1,6 @@
+WSA-SETUP-OK: driver 'PostgreSQL Unicode(x86)' 18.00.0009 (32-bit view): already present
+WSA-SETUP-OK: PostgreSQL 18 on localhost:5432: already present
+WSA-SETUP-OK: role 'workshop_app': already present
+WSA-SETUP-OK: role 'workshop_provisioner': already present
+WSA-SETUP-OK: config '{home}\AppData\Local\WorkshopAccounting\config.json': already present
+WSA-SETUP-OK: setup complete

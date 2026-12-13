@@ -1,0 +1,20 @@
+# pwsh -File build/build.ps1 -Configuration Release -Clean (2026-12-13, working tree committed next, before the branch history was squashed)
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.31
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.69
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:27.62
+exit code: 0
