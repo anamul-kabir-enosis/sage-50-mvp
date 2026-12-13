@@ -43,15 +43,6 @@
     <PackagePin Include="System.ValueTuple" Version="4.5.0" AssemblyVersion="4.0.0.0" />
   </ItemGroup>
 
-  <!-- Residual stub of contract change CC-5b (#35): remove when the two csproj lines land. -->
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Workshop.Data'">
-    <Compile Include="$(WorkshopRoot)obj\$(Configuration)\Workshop.Data\PackagePins.g.cs" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Workshop.Data.Tests'">
-    <Compile Include="$(WorkshopRoot)tests\Fixtures\**\*.cs" Link="Fixtures\%(RecursiveDir)%(Filename)%(Extension)" />
-  </ItemGroup>
-
   <Target Name="WsaGeneratePackagePins" BeforeTargets="CoreCompile" Condition="'$(MSBuildProjectName)' == 'Workshop.Data'">
     <PropertyGroup>
       <_PinEntries>@(PackagePin->'            { &quot;%(Identity)&quot;, &quot;%(Version)&quot; },', '%0A')</_PinEntries>
