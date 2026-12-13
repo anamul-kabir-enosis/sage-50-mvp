@@ -1,5 +1,19 @@
 ﻿#include "CommandHandlers.h"
+#include "com/SessionStatusCommand.h"
 #include "ids_shell.h"
+
+namespace CmdSession
+{
+
+void OnSessionStatus(wsa::shell::IUserNotifier&, ActivateSessionStatus)
+{
+}
+
+void DumpCounters()
+{
+}
+
+}
 
 namespace wsa
 {

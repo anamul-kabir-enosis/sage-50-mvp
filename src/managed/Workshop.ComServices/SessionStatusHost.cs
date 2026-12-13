@@ -7,6 +7,7 @@ namespace Workshop.ComServices
     /// <summary>Registers and revokes the class object of the session-status service.</summary>
     public static class SessionStatusHost
     {
+        private static readonly SessionStatusCounters Counters = new SessionStatusCounters();
         private static ISessionStatusProvider _source;
         private static Action<int> _revoke;
         private static int? _cookie;
@@ -50,6 +51,11 @@ namespace Workshop.ComServices
         /// <summary>Writes the instance counters to the log.</summary>
         public static void DumpCounters()
         {
+        }
+
+        internal static void Add(SessionStatusService instance)
+        {
+            Counters.Add(instance);
         }
 
 #if DEBUG

@@ -19,7 +19,7 @@ namespace Workshop.Launcher
             string faultsEnv = null;
 #endif
             var warnings = new List<string>();
-            StartInfo startInfo = StartInfoParser.Parse(args, isDebug, faultsEnv, warnings);
+            StartInfo startInfo = StartInfoParser.Parse(ComHost.TakeOptions(args), isDebug, faultsEnv, warnings);
 
             using (LauncherLog log = LauncherLog.Open(startInfo.Faults.Has("launcher.log_folder_unavailable")))
             {
@@ -53,7 +53,7 @@ namespace Workshop.Launcher
                     GuardedHandler.Log = log;
                     Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
                     Application.ThreadException += (sender, threadArgs) => GuardedHandler.Report(threadArgs.Exception);
-                    int code = BridgeHost.Run(startInfo, viewFactory, log, diagnostics);
+                    int code = ComHost.Run(args, log, () => BridgeHost.Run(startInfo, viewFactory, log, diagnostics));
                     log.Info("shell-exit code=" + code);
                     return code;
                 }

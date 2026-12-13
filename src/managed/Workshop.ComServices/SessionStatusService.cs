@@ -23,6 +23,7 @@ namespace Workshop.ComServices
         {
             _source = source;
             _log = log;
+            SessionStatusHost.Add(this);
         }
 
         /// <summary>Returns the session state.</summary>
