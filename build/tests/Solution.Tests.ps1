@@ -18,7 +18,7 @@ BeforeAll {
         'Workshop.Posting'       = @('Workshop.Common', 'Workshop.NativeData')
         'Workshop.Shell'         = @('Workshop.Common', 'Workshop.NativeData', 'Workshop.Tasks', 'Workshop.Bridge')
         'Workshop.Tasks'         = @('Workshop.Common', 'Workshop.NativeData', 'Workshop.Posting')
-        'Workshop.Core.Tests'    = @('Workshop.Core', 'Workshop.Contracts')
+        'Workshop.Core.Tests'    = @('Workshop.Core', 'Workshop.Contracts', 'Workshop.ComServices')
         'Workshop.Data.Tests'    = @('Workshop.Data', 'Workshop.Core', 'Workshop.Contracts')
         'Workshop.Acceptance'    = @('Workshop.Shell', 'Workshop.Launcher')
         'Workshop.Native.Tests'  = @('Workshop.Common', 'Workshop.NativeData', 'Workshop.Posting', 'Workshop.Shell', 'Workshop.Tasks', 'Workshop.Bridge')

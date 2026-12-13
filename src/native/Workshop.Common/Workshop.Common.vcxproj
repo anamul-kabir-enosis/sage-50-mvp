@@ -44,6 +44,12 @@
     <ClInclude Include="interop\ResultTranslation.h" />
     <ClInclude Include="interop\ErrorGuard.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Midl Include="com\WorkshopSession.idl">
+      <OutputDirectory>$(IntDir)com\</OutputDirectory>
+      <HeaderFileName>WorkshopSession_h.h</HeaderFileName>
+    </Midl>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
