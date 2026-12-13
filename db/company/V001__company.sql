@@ -18,7 +18,9 @@ CREATE TABLE company_profile (
     code varchar(16) NOT NULL,
     display_name text NOT NULL,
     first_posting_date date NOT NULL,
-    currency char(3) NOT NULL DEFAULT 'USD'
+    currency char(3) NOT NULL DEFAULT 'USD',
+    CONSTRAINT ck_company_profile_code_form CHECK (code COLLATE "C" ~ '^[A-Z][A-Z0-9]{2,15}$'),
+    CONSTRAINT ck_company_profile_display_name CHECK (NOT wsa_is_blank(display_name))
 );
 
 CREATE UNIQUE INDEX uq_company_profile_single ON company_profile ((true));
@@ -32,6 +34,8 @@ CREATE TABLE account (
     is_system boolean NOT NULL DEFAULT false,
     CONSTRAINT pk_account PRIMARY KEY (account_id),
     CONSTRAINT uq_account_code UNIQUE (account_code),
+    CONSTRAINT ck_account_name CHECK (NOT wsa_is_blank(name)),
+    CONSTRAINT ck_account_code_form CHECK (account_code COLLATE "C" ~ '^[A-Z0-9-]{1,20}$'),
     CONSTRAINT ck_account_account_type CHECK (account_type IN ('asset', 'liability', 'equity', 'income', 'expense')),
     CONSTRAINT ck_account_normal_side CHECK (normal_side IN ('debit', 'credit'))
 );
@@ -55,6 +59,8 @@ CREATE TABLE customer (
     row_version integer NOT NULL DEFAULT 1,
     CONSTRAINT pk_customer PRIMARY KEY (customer_id),
     CONSTRAINT uq_customer_code UNIQUE (code),
+    CONSTRAINT ck_customer_name CHECK (NOT wsa_is_blank(name)),
+    CONSTRAINT ck_customer_code_form CHECK (code COLLATE "C" ~ '^[A-Z0-9-]{1,20}$'),
     CONSTRAINT ck_customer_billing_address CHECK (NOT wsa_is_blank(billing_address)),
     CONSTRAINT ck_customer_terms_days CHECK (terms_days BETWEEN 0 AND 365)
 );
@@ -70,6 +76,8 @@ CREATE TABLE vendor (
     row_version integer NOT NULL DEFAULT 1,
     CONSTRAINT pk_vendor PRIMARY KEY (vendor_id),
     CONSTRAINT uq_vendor_code UNIQUE (code),
+    CONSTRAINT ck_vendor_name CHECK (NOT wsa_is_blank(name)),
+    CONSTRAINT ck_vendor_code_form CHECK (code COLLATE "C" ~ '^[A-Z0-9-]{1,20}$'),
     CONSTRAINT ck_vendor_terms_days CHECK (terms_days BETWEEN 0 AND 365)
 );
 
@@ -85,6 +93,8 @@ CREATE TABLE item (
     row_version integer NOT NULL DEFAULT 1,
     CONSTRAINT pk_item PRIMARY KEY (item_id),
     CONSTRAINT uq_item_code UNIQUE (code),
+    CONSTRAINT ck_item_description CHECK (NOT wsa_is_blank(description)),
+    CONSTRAINT ck_item_code_form CHECK (code COLLATE "C" ~ '^[A-Z0-9-]{1,20}$'),
     CONSTRAINT fk_item_primary_vendor FOREIGN KEY (primary_vendor_id) REFERENCES vendor (vendor_id),
     CONSTRAINT ck_item_selling_price_range CHECK (selling_price > 0 AND selling_price <= 9999999999.99),
     CONSTRAINT ck_item_selling_price_scale CHECK (selling_price = round(selling_price, 2)),
@@ -265,3 +275,42 @@ CREATE TRIGGER tr_journal_entry_no_delete BEFORE DELETE ON journal_entry
     FOR EACH ROW EXECUTE FUNCTION wsa_reject('ck_journal_entry_no_delete', '23001');
 CREATE TRIGGER tr_journal_line_no_delete BEFORE DELETE ON journal_line
     FOR EACH ROW EXECUTE FUNCTION wsa_reject('ck_journal_line_no_delete', '23001');
+
+CREATE TRIGGER tr_company_profile_code_fixed BEFORE UPDATE ON company_profile
+    FOR EACH ROW WHEN (NEW.code IS DISTINCT FROM OLD.code)
+    EXECUTE FUNCTION wsa_reject('ck_company_profile_code_fixed', '23514');
+CREATE TRIGGER tr_account_code_fixed BEFORE UPDATE ON account
+    FOR EACH ROW WHEN (NEW.account_code IS DISTINCT FROM OLD.account_code)
+    EXECUTE FUNCTION wsa_reject('ck_account_code_fixed', '23514');
+CREATE TRIGGER tr_customer_code_fixed BEFORE UPDATE ON customer
+    FOR EACH ROW WHEN (NEW.code IS DISTINCT FROM OLD.code)
+    EXECUTE FUNCTION wsa_reject('ck_customer_code_fixed', '23514');
+CREATE TRIGGER tr_vendor_code_fixed BEFORE UPDATE ON vendor
+    FOR EACH ROW WHEN (NEW.code IS DISTINCT FROM OLD.code)
+    EXECUTE FUNCTION wsa_reject('ck_vendor_code_fixed', '23514');
+CREATE TRIGGER tr_item_code_fixed BEFORE UPDATE ON item
+    FOR EACH ROW WHEN (NEW.code IS DISTINCT FROM OLD.code)
+    EXECUTE FUNCTION wsa_reject('ck_item_code_fixed', '23514');
+CREATE TRIGGER tr_schema_info_company_id_fixed BEFORE UPDATE ON schema_info
+    FOR EACH ROW WHEN (NEW.company_id IS DISTINCT FROM OLD.company_id)
+    EXECUTE FUNCTION wsa_reject('ck_schema_info_company_id_fixed', '23514');
+CREATE TRIGGER tr_company_profile_company_id_fixed BEFORE UPDATE ON company_profile
+    FOR EACH ROW WHEN (NEW.company_id IS DISTINCT FROM OLD.company_id)
+    EXECUTE FUNCTION wsa_reject('ck_company_profile_company_id_fixed', '23514');
+
+-- The database owns the record version, whatever the writer sends; writers only compare the one they read.
+CREATE FUNCTION wsa_advance_row_version() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    NEW.row_version := OLD.row_version + 1;
+    RETURN NEW;
+END
+$$;
+
+CREATE TRIGGER tr_customer_row_version BEFORE UPDATE ON customer
+    FOR EACH ROW EXECUTE FUNCTION wsa_advance_row_version();
+CREATE TRIGGER tr_vendor_row_version BEFORE UPDATE ON vendor
+    FOR EACH ROW EXECUTE FUNCTION wsa_advance_row_version();
+CREATE TRIGGER tr_item_row_version BEFORE UPDATE ON item
+    FOR EACH ROW EXECUTE FUNCTION wsa_advance_row_version();
+CREATE TRIGGER tr_inventory_balance_row_version BEFORE UPDATE ON inventory_balance
+    FOR EACH ROW EXECUTE FUNCTION wsa_advance_row_version();
