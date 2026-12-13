@@ -55,7 +55,6 @@
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common\interop;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Shell;$(MSBuildThisFileDirectory)..;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>Disabled</Optimization>
-      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -76,7 +75,6 @@
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\..\..\res;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Common\interop;$(MSBuildThisFileDirectory)..\..\..\src\native\Workshop.Shell;$(MSBuildThisFileDirectory)..;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>MaxSpeed</Optimization>
-      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctionsEnabled>true</IntrinsicFunctionsEnabled>
     </ClCompile>
