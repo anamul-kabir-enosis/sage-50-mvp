@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using FlaUI.Core.AutomationElements;
@@ -12,6 +13,9 @@ namespace Workshop.Acceptance.Com
     [Category("UI")]
     public class SessionStatusTests
     {
+        internal const string RevokedLine = "com exit instances=0 revoked=true";
+
+        private const int SessionStatusCommandId = 114;
         private const string NoCompanyText = "Session status: No company";
         private const string NotRegisteredText =
             "The session-status service is not available (error 0x80040154).\n" +
@@ -74,7 +78,158 @@ namespace Workshop.Acceptance.Com
             }
         }
 
-        private static Window MainOf(LauncherSession session)
+        [Test]
+        [Description("US3-AC1")]
+        public void Exit_AfterTenStatusChecks_LogsRevokedWithNoInstances()
+        {
+            using (var session = LauncherSession.Start("Debug", null, null))
+            {
+                var main = MainOf(session);
+
+                // SC-002: ten checks leave no live instance behind.
+                for (int check = 0; check < 10; check++)
+                {
+                    CheckStatus(session, main);
+                }
+                var log = CloseAndReadLog(session);
+
+                Assert.That(log, Does.Contain(RevokedLine), "RED: no revocation with zero instances in the log:\n" + log);
+            }
+        }
+
+        [Test]
+        [Description("US3-AC2")]
+        public void ComSelfTest_AfterRevocation_ActivationReportsClassNotRegistered()
+        {
+            var log = RunSelfTest(0);
+
+            Assert.That(log, Does.Contain("com selftest after revoke activation hr=0x80040154 class not registered"),
+                "RED: no 'class not registered' line after the revocation:\n" + log);
+        }
+
+        [Test]
+        [Description("US3-AC3")]
+        public void ShellStartFailure_InjectedFault_RevokesAndExitsWithShellCode()
+        {
+            var faults = new Dictionary<string, string> { { "WSA_FAULTS", "shell.start_failure:fail" } };
+            using (var session = LauncherSession.Start("Debug", null, faults))
+            {
+                int code = session.WaitForExitCode(StartWait);
+                string log = session.ReadLog();
+
+                Assert.That(log, Does.Contain(RevokedLine), "RED: a failed shell start leaves no revocation in the log:\n" + log);
+                Assert.That(code, Is.EqualTo(10), "RED: exit code is not the shell's");
+            }
+        }
+
+        [Test]
+        [Description("US3-AC4")]
+        public void ComSelfTest_DebugBuild_CallsFourOperationsAndExitsZero()
+        {
+            var log = RunSelfTest(0);
+
+            AssertInOrder(log,
+                "com selftest activation hr=0x00000000",
+                "com selftest GetState hr=0x00000000 state=No company",
+                "com selftest GetActiveCompany hr=0x00000000 code=\"\" displayName=\"\"",
+                "com selftest GetSessionId hr=0x00000000 token=empty",
+                "com selftest ListCompanies hr=0x80004001 not implemented",
+                RevokedLine,
+                "com selftest after revoke activation hr=0x80040154 class not registered",
+                "com selftest passed");
+        }
+
+        [Test]
+        [Description("US3-AC5")]
+        public void ComSelfTest_ServiceNotRegistered_ExitsWithSelfTestFailureCode()
+        {
+            var log = RunSelfTest(12, "--no-com-register");
+
+            Assert.That(log, Does.Contain("com selftest activation failed hr=0x80040154"),
+                "RED: the failed activation is not named:\n" + log);
+            Assert.That(log, Does.Contain("com selftest failed"), "RED: the self-test does not report its failure:\n" + log);
+            Assert.That(log, Does.Not.Contain("com selftest passed"), "RED: a failed self-test reports success:\n" + log);
+        }
+
+        [Test]
+        [Description("US3-AC7")]
+        public void ComOption_WithoutSelfTest_StartsNormallyAndWarns()
+        {
+            using (var session = LauncherSession.Start("Debug", new[] { "--com" }, null))
+            {
+                MainOf(session);
+                var log = CloseAndReadLog(session);
+
+                Assert.That(log, Does.Contain("--com has no effect without --diagnostics-selftest"),
+                    "RED: no warning about the option:\n" + log);
+                Assert.That(log, Does.Not.Contain("com selftest "), "RED: the self-test ran:\n" + log);
+            }
+        }
+
+        [Test]
+        [Description("US3-AC8")]
+        public void Exit_ServiceNotRegistered_LogsNoRevocationClaim()
+        {
+            using (var session = LauncherSession.Start("Debug", new[] { "--no-com-register" }, null))
+            {
+                MainOf(session);
+                var log = CloseAndReadLog(session);
+
+                Assert.That(log, Does.Contain("com exit instances=0 the service was not registered"),
+                    "RED: the exit line does not say that the service was not registered:\n" + log);
+                Assert.That(log, Does.Not.Contain("revoked=true"), "RED: the log claims a revocation:\n" + log);
+            }
+        }
+
+        // Posts Company > Session status, reads the answer and closes it.
+        internal static void CheckStatus(LauncherSession session, Window main)
+        {
+            DiagnosticsDriver.PostCommand(main, SessionStatusCommandId);
+            var box = WaitForMessageBox(session, main, BoxWait);
+            Assert.That(box, Is.Not.Null, "RED: no message box within " + BoxWait.TotalSeconds + " s:\n" + session.ReadLog());
+            Assert.That(TextOf(box), Is.EqualTo(NoCompanyText), "RED: wrong session status");
+            DiagnosticsDriver.DismissDialog(box);
+
+            var deadline = DateTime.UtcNow + BoxWait;
+            while (DateTime.UtcNow < deadline
+                && (!main.Properties.IsEnabled.Value || WaitForMessageBox(session, main, TimeSpan.FromMilliseconds(1)) != null))
+            {
+                Thread.Sleep(50);
+            }
+        }
+
+        // Closes the main window, expects a normal exit and returns the log.
+        internal static string CloseAndReadLog(LauncherSession session)
+        {
+            Assert.That(session.CloseMainWindow(), Is.True, "the main window could not be closed");
+            Assert.That(session.WaitForExitCode(StartWait), Is.EqualTo(0), "exit code is not 0:\n" + session.ReadLog());
+            return session.ReadLog();
+        }
+
+        private static string RunSelfTest(int expectedCode, params string[] extra)
+        {
+            var args = new[] { "--diagnostics-selftest", "--com" }.Concat(extra).ToArray();
+            using (var session = LauncherSession.Start("Debug", args, null))
+            {
+                int code = session.WaitForExitCode(StartWait);
+                string log = session.ReadLog();
+                Assert.That(code, Is.EqualTo(expectedCode), "RED: wrong exit code of the self-test:\n" + log);
+                return log;
+            }
+        }
+
+        private static void AssertInOrder(string log, params string[] lines)
+        {
+            int position = 0;
+            foreach (var line in lines)
+            {
+                int found = log.IndexOf(line, position, StringComparison.Ordinal);
+                Assert.That(found, Is.GreaterThanOrEqualTo(0), "RED: missing or out of order: '" + line + "' in the log:\n" + log);
+                position = found + line.Length;
+            }
+        }
+
+        internal static Window MainOf(LauncherSession session)
         {
             var main = session.TryGetMainWindow(StartWait);
             Assert.That(main, Is.Not.Null, "RED: the main window did not appear");
@@ -149,6 +304,27 @@ namespace Workshop.Acceptance.Com
             var parts = box.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))
                 .Select(t => t.Properties.Name.ValueOrDefault);
             return string.Join("\n", parts).Replace("\r\n", "\n");
+        }
+    }
+
+    [TestFixture]
+    [Category("UI")]
+    public class SessionStatusReleaseTests
+    {
+        [Test]
+        [Description("US3-AC9")]
+        public void Release_ExitAfterStatusCheck_LogsRevokedWithNoInstances()
+        {
+            using (var session = LauncherSession.Start("Release", null, null))
+            {
+                var main = SessionStatusTests.MainOf(session);
+                SessionStatusTests.CheckStatus(session, main);
+
+                var log = SessionStatusTests.CloseAndReadLog(session);
+
+                Assert.That(log, Does.Contain(SessionStatusTests.RevokedLine),
+                    "RED: no revocation with zero instances in the Release log:\n" + log);
+            }
         }
     }
 }

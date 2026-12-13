@@ -36,12 +36,12 @@ public:
 
     static bool RunSelfTest()
     {
-        return SessionStatusSelfTest::CheckActivation(&SelfTestSink);
+        return SessionStatusSelfTest::CheckShippedSource(&SelfTestSink);
     }
 
     static bool VerifyRevoked()
     {
-        return true;
+        return SessionStatusSelfTest::CheckRevoked(&SelfTestSink);
     }
 
 internal:

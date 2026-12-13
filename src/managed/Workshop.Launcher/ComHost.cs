@@ -23,22 +23,51 @@ namespace Workshop.Launcher
             bool registerService = true;
 #if DEBUG
             registerService = Array.IndexOf(args, "--no-com-register") < 0;
+            bool comOption = Array.IndexOf(args, "--com") >= 0;
+            bool selfTest = comOption && Array.IndexOf(args, "--diagnostics-selftest") >= 0;
+            bool checksPassed = true;
 #endif
+            bool stopped = false;
+            int code;
             SessionStatusBridge.Start(log, registerService);
             try
             {
 #if DEBUG
-                if (Array.IndexOf(args, "--com") >= 0 && Array.IndexOf(args, "--diagnostics-selftest") >= 0)
+                if (selfTest)
                 {
-                    SessionStatusBridge.RunSelfTest();
+                    checksPassed = SessionStatusBridge.RunSelfTest();
+                }
+                else if (comOption)
+                {
+                    log.Warn("--com has no effect without --diagnostics-selftest");
                 }
 #endif
-                return runShell();
+                code = runShell();
             }
             finally
             {
-                SessionStatusBridge.Stop();
+                stopped = SessionStatusBridge.Stop();
             }
+#if DEBUG
+            if (selfTest)
+            {
+                bool revoked = SessionStatusBridge.VerifyRevoked();
+                if (checksPassed && revoked && stopped)
+                {
+                    log.Info("com selftest passed");
+                }
+                else
+                {
+                    log.Error("com selftest failed");
+                    // A failed check keeps the exit code of a failed shell; an unclean stop does not.
+                    if (code == 0 || !stopped)
+                    {
+                        return ExitCodes.SelfTestFailure;
+                    }
+                }
+            }
+#endif
+            return code;
         }
     }
 }
