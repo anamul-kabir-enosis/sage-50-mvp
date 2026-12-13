@@ -16,4 +16,10 @@
   <data name="catalog__V001__catalog" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\..\..\..\db\catalog\V001__catalog.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
+  <data name="company__V001__company" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\..\..\..\db\company\V001__company.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="company__V002__starter_chart" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\..\..\..\db\company\V002__starter_chart.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
 </root>
