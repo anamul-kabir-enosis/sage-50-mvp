@@ -32,4 +32,3 @@ The build takes the Npgsql version from `NpgsqlVersion` only. This file and [pro
 
 - Error kinds: the spec's three-kind list (FR-010, FR-018) is amended by one extra kind, `Other`, the catch-all for failures outside the three (plan D2). `DriverMissing` exists on the native path only.
 - Process hop: the managed self-test reads the native row through a child `vstest.console` process (`NativeProofRowProcessReader`, `NativeProofExport`). WSA-03 (#4) is merged and delivered the bridge and a Debug `--diagnostics-selftest` round trip, but not the database proof path (`--diagnostics-selftest --db`, contract change CC-4, recorded and not opened as an issue). Delete the reader and the hop, and call the bridge, when that path exists.
-- Temporary link stub: `Workshop.NativeData.lib` and the native test DLL use different CRT settings, so the test DLL compiles the NativeData sources itself (`Data/AdoNativeSourcesTests.cpp`). Remove it when contract change #36 lands.
