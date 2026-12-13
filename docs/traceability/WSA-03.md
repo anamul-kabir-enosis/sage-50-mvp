@@ -39,7 +39,7 @@ Evidence files are under docs/evidence/WSA-03/. Pending spec ids US3-AC6, US2-AC
 | FR-005, SC-004 | US3-AC3 | UT-M `ErrorTranslatorTests.RoundTrip_Codes0_1001_2002_KeepCodeAndMessage`; UT-N `InteropResultTests.RoundTrip_Codes0_1001_2002_KeepCodeAndMessage` | `us3-verify.txt` |
 | FR-005, FR-015 | US3-AC4 | UI `ErrorBoundaryTests.Boundary_HelloRaiseUnexpected_GenericFailureAndShellStaysRunning` | `us3-verify.txt` |
 | FR-005, SC-004 | US3-AC5 | UT-M `ErrorTranslatorTests.RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged`; UT-N `InteropResultTests.RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged`, `BridgeMarshalingTests.WsResultToString_NonAsciiCrLfQuotes1024And1025Chars_RoundTrips` | `us3-verify.txt` |
-| FR-015, FR-005 | US3-AC6 (pending spec id, D-1) | UT-N `ErrorGuardTests.GuardCall_CppAndSehEscape_Returns9000WithGenericMessage`; UI `ErrorBoundaryTests.Boundary_InjectedNativeException_ManagedReceivesGenericErrorAndShellStaysRunning`. `ErrorGuardManagedIncludeTests` (T073) NOT written: deferred by open contract-change issue #33 | `us3-verify.txt` |
+| FR-015, FR-005 | US3-AC6 (pending spec id, D-1) | UT-N `ErrorGuardTests.GuardCall_CppAndSehEscape_Returns9000WithGenericMessage`; UI `ErrorBoundaryTests.Boundary_InjectedNativeException_ManagedReceivesGenericErrorAndShellStaysRunning`. UT-N `ErrorGuardManagedIncludeTests.GuardCall_FromClrTranslationUnit_CppAndSehLegsReturn9000` (T073) | `us3-verify.txt`, `t073-verify.txt` |
 | FR-013, SC-002 | US4-AC1 | UT-M `CheckpointOrderTests.Parse_RecordedDebugLog_CheckpointsCP01ToCP11AscendInDocumentedOrder` | `debug-trace.log`, `debug-trace-notes.md`, `screenshots/cp04-Debug-main-window.png`; call-stack screenshots NOT captured (see Not automated) |
 | FR-013, SC-002 | US4-AC2 (narrowed by D-6: CP01-CP04 and CP11 only) | Release build with symbols (build-only) | `release-trace.log`, `release-trace-notes.md`, `screenshots/cp04-Release-main-window.png`; call-stack screenshots NOT captured |
 | FR-009, FR-013 | US4-AC3 | Evidence review (copy of the US2-AC6 run log) | `selftest.log` |
@@ -83,7 +83,7 @@ Evidence files are under docs/evidence/WSA-03/. Pending spec ids US3-AC6, US2-AC
 
 | Item | State |
 | --- | --- |
-| T073 `ErrorGuardManagedIncludeTests` (/clr TU, US3-AC6) | Not written. A /clr file makes `Workshop.Native.Tests.dll` mixed-mode, and vstest then runs none of its native tests (`t073-clr-attempt.txt`, contract-change #33). Partial cover: `ErrorGuard.h` compiles in the /clr Bridge and `ErrorGuardTests` runs the C++ and SEH legs natively. |
+| T073 `ErrorGuardManagedIncludeTests` (/clr TU, US3-AC6) | Written against the bridge: the native test calls the exported `WsBridge_RunTaskGuarded`, compiled in the /clr `NativeCallbacks.cpp` (`t073-verify.txt`). A /clr file in `Workshop.Native.Tests.dll` itself is not possible (`t073-clr-attempt.txt`, contract-change #33). |
 | Pending spec ids US3-AC6, US2-AC10, US2-AC11 and deltas D-1..D-7 | Exist only in `plan.md`; the signed-off spec does not carry them. |
 | Ownership | `owned-paths-check.txt`: no violations (operator extended `owned_paths` to the three test folders). Contract changes CC-1..CC-5 (#25-#29) delivered. |
 

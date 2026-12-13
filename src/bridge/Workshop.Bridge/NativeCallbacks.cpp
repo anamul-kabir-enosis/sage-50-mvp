@@ -46,10 +46,15 @@ void WsBridge_ReportError(const WsResult* error)
     wsa::interop::GuardCall([error] { g_callbacks.ReportError(g_callbacks.context, error); }, &guarded, &detail);
 }
 
-void WsBridge_RunTaskGuarded(const WsNativeCallbacks* callbacks, const WsTaskRequest* request, WsResult* out)
+long WsBridge_RunTaskGuarded(const WsNativeCallbacks* callbacks, const WsTaskRequest* request, WsResult* out)
 {
+    if (callbacks == nullptr || callbacks->RunTask == nullptr || out == nullptr)
+    {
+        return wsa::interop::kUnexpected;
+    }
     std::wstring detail;
     wsa::interop::GuardCall([callbacks, request, out] { callbacks->RunTask(callbacks->context, request, out); }, out, &detail);
+    return 0;
 }
 #pragma managed(pop)
 

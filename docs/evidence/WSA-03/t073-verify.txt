@@ -1,0 +1,12 @@
+T073 ErrorGuardManagedIncludeTests (US3-AC6, contract-change #33)
+The /clr translation unit is src/bridge/Workshop.Bridge/NativeCallbacks.cpp; the native test binds its export
+WsBridge_RunTaskGuarded at run time and passes callbacks that throw a C++ exception and raise a structured exception.
+x86 debug CRT/MFC redist directories (14.29.30133 debug_nonredist\x86) on PATH.
+
+RED (Debug, before the export): GuardCall_FromClrTranslationUnit_CppAndSehLegsReturn9000 failed with
+"WsBridge_RunTaskGuarded is not exported"; Workshop.Native.Tests 40 passed, 1 failed.
+
+GREEN: pwsh -File build/build.ps1 -Configuration Debug -Test and -Configuration Release -Test
+Both: 0 warnings; 14 and 33 managed unit tests passed; Workshop.Native.Tests 41 passed, 0 failed.
+
+UI (Debug, under the UI lock): -Test -Integration -Filter "FullyQualifiedName~ErrorBoundaryTests": 4 passed, 0 failed.

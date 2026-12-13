@@ -28,5 +28,5 @@ void* WsBridge_GetTaskInvokerHandle();
 // Bridge-internal: hands a translated result to the shell's ReportError callback; an escape from the callback is contained.
 void WsBridge_ReportError(const WsResult* error);
 
-// Bridge-internal: calls the shell's RunTask callback under GuardCall so no native exception reaches managed code.
-void WsBridge_RunTaskGuarded(const WsNativeCallbacks* callbacks, const WsTaskRequest* request, WsResult* out);
+// Calls the caller's RunTask callback under GuardCall so no native exception reaches managed code; exported for the native tests.
+extern "C" WSA_BRIDGE_API long WsBridge_RunTaskGuarded(const WsNativeCallbacks* callbacks, const WsTaskRequest* request, WsResult* out);
