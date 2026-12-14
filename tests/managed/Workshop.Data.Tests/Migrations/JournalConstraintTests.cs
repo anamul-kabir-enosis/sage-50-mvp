@@ -1,3 +1,7 @@
+using System;
+using System.Data;
+using System.Threading.Tasks;
+using Npgsql;
 using NUnit.Framework;
 using Workshop.Data.Tests.Migrations.Support;
 
@@ -87,6 +91,48 @@ namespace Workshop.Data.Tests.Migrations
             }
         }
 
+        [Test]
+        public void Journal_ConcurrentLineMoves_SecondWriterIsRejected()
+        {
+            using (var company = Seeded())
+            {
+                // Two balanced pairs, so either one can leave and the journal still balances for the writer that moves it.
+                company.Execute(RecordSql.Journal("25.00", "0.00", "0.00", "25.00")
+                    + "; " + RecordSql.JournalLine(journalId: Committed, debit: "10.00")
+                    + "; " + RecordSql.JournalLine(journalId: Committed, debit: "0.00", credit: "10.00"));
+                var writerA = company.Open();
+                var writerB = company.Open();
+
+                using (var transactionB = writerB.BeginTransaction(IsolationLevel.ReadCommitted))
+                using (var transactionA = writerA.BeginTransaction(IsolationLevel.ReadCommitted))
+                using (var checkA = new NpgsqlCommand("SET CONSTRAINTS ALL IMMEDIATE", writerA, transactionA))
+                using (var checkB = new NpgsqlCommand("SET CONSTRAINTS ALL IMMEDIATE", writerB, transactionB))
+                {
+                    MoveLines(writerA, transactionA, "8b2c3d4e-5f60-4172-9384-95a6b7c8d9e0", "25.00");
+                    MoveLines(writerB, transactionB, "9c3d4e5f-6071-4283-a495-a6b7c8d9e0f1", "10.00");
+                    checkA.ExecuteNonQuery();
+
+                    checkB.CommandTimeout = 30;
+                    Task pending = checkB.ExecuteNonQueryAsync();
+                    try
+                    {
+                        Assert.That(Task.WaitAny(new[] { pending }, TimeSpan.FromSeconds(2)), Is.EqualTo(-1), "B did not wait for A");
+                        transactionA.Commit();
+                    }
+                    finally
+                    {
+                        // A ends first, so B's command is over before B's transaction is disposed.
+                        transactionA.Dispose();
+                        Task.WaitAny(new[] { pending }, TimeSpan.FromSeconds(40));
+                    }
+
+                    var failure = Assert.Throws<PostgresException>(() => pending.GetAwaiter().GetResult());
+                    Assert.That(failure.SqlState, Is.EqualTo("23514"), failure.MessageText);
+                    Assert.That(failure.MessageText, Does.Contain("ck_journal_balanced"));
+                }
+            }
+        }
+
         [TestCase("debit")]
         [TestCase("credit")]
         public void JournalLine_NullAmount_IsRejected(string column)
@@ -129,6 +175,17 @@ namespace Workshop.Data.Tests.Migrations
                     RecordSql.StockMovement(sourceType: sourceType, sourceId: sourceId),
                     "23514",
                     "ck_stock_movement_source_id_form");
+            }
+        }
+
+        private static void MoveLines(NpgsqlConnection writer, NpgsqlTransaction transaction, string sourceId, string amount)
+        {
+            var sql = RecordSql.JournalEntry(sourceId: sourceId)
+                + "; UPDATE journal_line SET journal_id = " + NewJournal
+                + " WHERE " + amount + " IN (debit, credit) AND journal_id = " + Committed;
+            using (var command = new NpgsqlCommand(sql, writer, transaction))
+            {
+                command.ExecuteNonQuery();
             }
         }
 

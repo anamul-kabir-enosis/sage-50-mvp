@@ -2,7 +2,9 @@
 
 **Issue**: #7 | **Branch**: `wsa-06-catalog-company-schema-v1` | **Candidate**: `5fd9cec`, 196 tests of the feature filter passed in Debug and Release on 2026-12-14
 
-**Final verification**: `c75bd4d` (evidence and traceability added on top of the candidate), 2026-12-14. Feature filter in Debug: 196 of 196 passed (`verify/feature-filter-debug.log`). Release build: 0 warnings, 0 errors (`verify/release-build.log`).
+**Verification of `c75bd4d`** (evidence and traceability added on top of the candidate), 2026-12-14. Feature filter in Debug: 196 of 196 passed (`verify/feature-filter-debug.log`). Release build: 0 warnings, 0 errors (`verify/release-build.log`).
+
+**Current verification** (one test added by review refinement 1), 2026-12-14. Feature filter in Debug: 197 of 197 passed. Debug and Release builds: 0 warnings, 0 errors (`verify/refine-01-filter-debug.txt`).
 
 Tests are classes of `Workshop.Data.Tests` under `tests/managed/Workshop.Data.Tests/Migrations/`. Evidence files are under `docs/evidence/WSA-06/`; "test output" means `verify/feature-filter-debug.log`, `test-debug.txt` and `test-release.txt`.
 
@@ -59,6 +61,7 @@ Tests are classes of `Workshop.Data.Tests` under `tests/managed/Workshop.Data.Te
 | FR-019 | Supporting: partial load | `ReferenceDataTests.ReferenceData_ConflictingRecordExists_LoadsNothing` | test output |
 | FR-010 | Supporting: not a number | `MasterRecordConstraintTests.Amount_NotANumber_IsRejected` | test output |
 | FR-011 | Supporting: missing amount | `JournalConstraintTests.JournalLine_NullAmount_IsRejected` | test output |
+| FR-011 | Supporting: concurrent line moves | `JournalConstraintTests.Journal_ConcurrentLineMoves_SecondWriterIsRejected` | `verify/refine-01-filter-debug.txt` |
 | IN-05 | Supporting (ARC013): one journal per source | `JournalConstraintTests.Journal_SecondForOneSource_IsRejected` | test output |
 | IN-05 | Supporting (ARC013): `source_id` form | `JournalConstraintTests.SourceId_Malformed_IsRejected` | test output |
 | CO-02; FR-001 | Supporting (ARC013): fixed `company_id` | `CatalogConstraintTests.CompanyIdentity_Change_IsRejected` | test output |

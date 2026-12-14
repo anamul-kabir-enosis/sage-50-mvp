@@ -15,6 +15,7 @@ One **catalog** database lists the companies. Each company has its **own** datab
 
 - A new version is a new `Vnnn__name.sql` file and one entry in `src/managed/Workshop.Data/Migrations/MigrationScripts.resx`. A company script ends by setting `schema_info.version` to its own number.
 - **A wrong applied migration is corrected only by a new version.** The runner refuses a changed, unknown or missing version, and a database that holds objects but no history.
+- A database error in the runner's first history check (for example missing rights) and client-side errors such as a command timeout, including while waiting for the runner lock, surface as Npgsql exceptions, not `MigrationException`; the caller handles both.
 - The supported company version is `MigrationRunner.SupportedSchemaVersion` and `wsa::kSupportedSchemaVersion` (`src/native/Workshop.Common/SchemaVersion.h`); they change together.
 
 ## Entity relationships
@@ -114,7 +115,7 @@ The input is the company identity as 36 lowercase characters with hyphens. ALDER
 - Calculated amounts (`numeric(12,2)`), quantities and terms (`integer`) are rounded by the database, so writers supply exact values.
 - Writers supply `reference_norm` (trim, then ASCII uppercase) and the line and invoice totals. **The database checks neither**: it does not compare `reference_norm` with `reference`, so a wrong normalized reference can store one reference twice for one customer.
 - The editor and posting check the posting date against the first posting date, the due date, and that an invoice has at least one line.
-- Writers compare `row_version` with the value they read and never set it; the database advances it on every update.
+- Writers compare `row_version` with the value they read and never set it; the database advances it on every update. It advances the version on update only: an insert stores whatever it is given, so writers omit the column and take the default 1.
 - Codes (account, customer, vendor, item) are 1 to 20 of `A-Z`, `0-9`, `-`. A company code is 3 to 16 of `A-Z`, `0-9`, starting with a letter. A saved code never changes.
 
 **Posting**
