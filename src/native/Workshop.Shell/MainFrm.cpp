@@ -14,12 +14,12 @@ BEGIN_MESSAGE_MAP(MainFrame, CFrameWnd)
     ON_COMMAND(ID_DIAG_INJECT_ERROR, &MainFrame::OnDiagInjectError)
     ON_COMMAND(ID_DIAG_INJECT_NATIVE_EXCEPTION, &MainFrame::OnDiagInjectNativeException)
     ON_COMMAND(ID_DIAG_SELFTEST, &MainFrame::OnDiagSelfTest)
+    ON_COMMAND(ID_DIAG_SESSION_COUNTERS, &MainFrame::OnDiagSessionCounters)
 #endif
     ON_COMMAND_RANGE(ID_COMPANY_CREATE, ID_LISTS_SALES_INVOICES, &MainFrame::OnStubCommand)
     ON_UPDATE_COMMAND_UI_RANGE(ID_COMPANY_SESSION_STATUS, ID_COMPANY_EXIT, &MainFrame::OnUpdateExit)
     ON_UPDATE_COMMAND_UI_RANGE(ID_COMPANY_CREATE, ID_LISTS_SALES_INVOICES, &MainFrame::OnUpdateCommand)
 END_MESSAGE_MAP()
-
 MainFrame::MainFrame(bool quitOnClose)
     : m_quitOnClose(quitOnClose)
 {

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
 using System.Threading;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Definitions;
@@ -15,7 +17,7 @@ namespace Workshop.Acceptance.Com
     {
         internal const string RevokedLine = "com exit instances=0 revoked=true";
 
-        private const int SessionStatusCommandId = 114;
+        internal const int SessionStatusCommandId = 114;
         private const string NoCompanyText = "Session status: No company";
         private const string NotRegisteredText =
             "The session-status service is not available (error 0x80040154).\n" +
@@ -209,6 +211,24 @@ namespace Workshop.Acceptance.Com
             Assert.That(log, Does.Not.Contain("TOKEN-ALDER-001"), "RED: the session token is logged:\n" + log);
         }
 
+        [Test]
+        [Description("US4-AC1")]
+        public void SessionCounters_TwoStatusChecks_LogsTwoActivationsAndTwoReleases()
+        {
+            using (var session = LauncherSession.Start("Debug", null, null))
+            {
+                var main = MainOf(session);
+                CheckStatus(session, main);
+                CheckStatus(session, main);
+
+                Assert.That(DiagnosticsDriver.ChooseDiagnostics(main, "Session counters"), Is.True,
+                    "RED: no Diagnostics > Session counters item");
+
+                Assert.That(session.WaitForLogContains("com counters activations=2 releases=2 instances=0", TimeSpan.FromSeconds(5)), Is.True,
+                    "RED: no counter line with two activations and two releases:\n" + session.ReadLog());
+            }
+        }
+
         // Posts Company > Session status, reads the answer and closes it.
         internal static void CheckStatus(LauncherSession session, Window main)
         {
@@ -352,6 +372,79 @@ namespace Workshop.Acceptance.Com
 
                 Assert.That(log, Does.Contain(SessionStatusTests.RevokedLine),
                     "RED: no revocation with zero instances in the Release log:\n" + log);
+            }
+        }
+
+        // Guard: a Release build does not read the option.
+        [Test]
+        [Description("US4-AC3")]
+        public void Release_NoComRegisterArgument_IsIgnoredAndStatusShowsNoCompany()
+        {
+            using (var session = LauncherSession.Start("Release", new[] { "--no-com-register" }, null))
+            {
+                var main = SessionStatusTests.MainOf(session);
+                SessionStatusTests.CheckStatus(session, main);
+
+                var log = SessionStatusTests.CloseAndReadLog(session);
+
+                Assert.That(log, Does.Contain("unknown argument ignored: --no-com-register"),
+                    "RED: the option is not logged as ignored:\n" + log);
+            }
+        }
+
+        // Guard: a Release build has no Diagnostics menu.
+        [Test]
+        [Description("US4-AC4")]
+        public void Release_InspectMenus_NoCounterDumpCommand()
+        {
+            using (var session = LauncherSession.Start("Release", null, null))
+            {
+                var main = SessionStatusTests.MainOf(session);
+                var ids = new List<uint>();
+                var captions = new List<string>();
+
+                Collect(GetMenu(main.Properties.NativeWindowHandle.Value), ids, captions);
+
+                Assert.That(ids, Does.Contain((uint)SessionStatusTests.SessionStatusCommandId), "the menu was not read");
+                Assert.That(ids, Does.Not.Contain(3000u), "RED: the Release menu sends the counter dump command");
+                Assert.That(captions, Does.Not.Contain("Session counters"), "RED: the Release menu offers the counter dump");
+            }
+        }
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetMenu(IntPtr window);
+
+        [DllImport("user32.dll")]
+        private static extern int GetMenuItemCount(IntPtr menu);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetSubMenu(IntPtr menu, int position);
+
+        [DllImport("user32.dll")]
+        private static extern uint GetMenuItemID(IntPtr menu, int position);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern int GetMenuString(IntPtr menu, uint item, StringBuilder text, int count, uint flags);
+
+        // Collects the command ids and captions of a menu and its popups.
+        private static void Collect(IntPtr menu, List<uint> ids, List<string> captions)
+        {
+            const uint byPosition = 0x0400;
+            for (int position = 0; position < GetMenuItemCount(menu); position++)
+            {
+                var caption = new StringBuilder(128);
+                GetMenuString(menu, (uint)position, caption, caption.Capacity, byPosition);
+                captions.Add(caption.ToString());
+
+                var popup = GetSubMenu(menu, position);
+                if (popup != IntPtr.Zero)
+                {
+                    Collect(popup, ids, captions);
+                }
+                else
+                {
+                    ids.Add(GetMenuItemID(menu, position));
+                }
             }
         }
     }

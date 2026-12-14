@@ -30,6 +30,7 @@ BEGIN
         MENUITEM "Inject native error", ID_DIAG_INJECT_ERROR
         MENUITEM "Inject native exception", ID_DIAG_INJECT_NATIVE_EXCEPTION
         MENUITEM "Self-test", ID_DIAG_SELFTEST
+        MENUITEM "Session counters", ID_DIAG_SESSION_COUNTERS
     END
 #endif
     POPUP "Lists"

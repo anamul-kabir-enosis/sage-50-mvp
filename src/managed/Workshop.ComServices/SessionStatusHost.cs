@@ -36,6 +36,7 @@ namespace Workshop.ComServices
                 return;
             }
 
+            log?.Info("[trace] COM1 SessionStatusHost.Start");
             try
             {
                 _cookie = register();
@@ -64,6 +65,7 @@ namespace Workshop.ComServices
             else
             {
                 int failure = 0;
+                Log?.Info("[trace] COM4 SessionStatusHost.Stop");
                 try
                 {
                     _revoke(_cookie.Value);
@@ -100,6 +102,7 @@ namespace Workshop.ComServices
         /// <summary>Writes the instance counters to the log.</summary>
         public static void DumpCounters()
         {
+            Counters.Write(Log);
         }
 
         internal static void Add(SessionStatusService instance)

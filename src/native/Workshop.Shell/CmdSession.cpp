@@ -1,4 +1,12 @@
-﻿#include "CommandHandlers.h"
+﻿#if defined(_DEBUG) && defined(_AFXDLL)
+// The MFC headers must precede every header that includes windows.h.
+#include <afxwin.h>
+#include <afxext.h>
+#include "MainFrm.h"
+#endif
+
+#include "CommandHandlers.h"
+#include "com/BridgeLog.h"
 #include "com/SessionStatusCommand.h"
 #include "com/SessionStatusText.h"
 #include "ids_shell.h"
@@ -22,6 +30,7 @@ namespace CmdSession
 
 void OnSessionStatus(wsa::shell::IUserNotifier& notifier, ActivateSessionStatus activate)
 {
+    wsa::com::BridgeLog(0, L"[trace] COM2 CmdSession::OnSessionStatus");
     CComPtr<IWorkshopSessionStatus> status;
     HRESULT hr = activate(&status);
     if (FAILED(hr))
@@ -55,9 +64,25 @@ void OnSessionStatus(wsa::shell::IUserNotifier& notifier, ActivateSessionStatus 
 
 void DumpCounters()
 {
+    // Resolved by name, so that neither the shell nor its tests link the CLR.
+    typedef long (__cdecl* DumpFn)();
+    const HMODULE bridge = ::GetModuleHandleW(L"Workshop.Bridge.dll");
+    const DumpFn dump = bridge != nullptr
+        ? reinterpret_cast<DumpFn>(::GetProcAddress(bridge, "WsBridge_DumpSessionCounters")) : nullptr;
+    if (dump == nullptr || dump() != 0)
+    {
+        wsa::com::BridgeLog(1, L"com counters unavailable");
+    }
 }
 
 }
+
+#if defined(_DEBUG) && defined(_AFXDLL)
+void MainFrame::OnDiagSessionCounters()
+{
+    CmdSession::DumpCounters();
+}
+#endif
 
 namespace wsa
 {

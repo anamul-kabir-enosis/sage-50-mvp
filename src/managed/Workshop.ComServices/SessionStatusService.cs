@@ -31,6 +31,7 @@ namespace Workshop.ComServices
         /// <summary>Returns the session state.</summary>
         public void GetState(out int state)
         {
+            _log?.Info("[trace] COM3 SessionStatusService.GetState");
             state = (int)_source.State;
         }
 

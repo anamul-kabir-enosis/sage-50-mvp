@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include <vcclr.h>
+#include "WorkshopCommon.h"
 
 #pragma managed(push, off)
 #include "com/SessionStatusSelfTest.h"
@@ -90,3 +91,19 @@ void SelfTestSink(int level, const wchar_t* text)
     Workshop::Bridge::SessionStatusBridge::LogSelfTest(level, text);
 }
 }
+
+#ifdef _DEBUG
+// The shell resolves it by name (CmdSession::DumpCounters); no exception crosses it.
+extern "C" WSA_BRIDGE_API long WsBridge_DumpSessionCounters()
+{
+    try
+    {
+        Workshop::ComServices::SessionStatusHost::DumpCounters();
+        return 0;
+    }
+    catch (System::Exception^ e)
+    {
+        return e->HResult;
+    }
+}
+#endif
