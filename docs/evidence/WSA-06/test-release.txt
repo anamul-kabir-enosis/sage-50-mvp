@@ -1,0 +1,255 @@
+Command: pwsh -File build/build.ps1 -Configuration Release -Test -Integration -Filter "FullyQualifiedName~Migrations"
+Result: exit 0
+
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.34
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.19
+TestCaseFilter: FullyQualifiedName~Migrations
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Release\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `FullyQualifiedName~Migrations` in {repo}\out\Release\Workshop.Acceptance.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Release\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `FullyQualifiedName~Migrations` in {repo}\out\Release\Workshop.Core.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Release\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 196 of 196 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Migration_AppRoleWithCreateGrant_ReachesCurrentVersion [2 s]
+  Passed CompanyCode_DuplicateInOtherCasing_IsRejected [445 ms]
+  Passed CompanyCode_HeldByRetiredCompany_IsRejected [471 ms]
+  Passed CompanyCode_Identical_IsRejected [441 ms]
+  Passed CompanyCode_OutsideForm_IsRejected("alder","23514","ck_company_code_form") [407 ms]
+  Passed CompanyCode_OutsideForm_IsRejected("AB","23514","ck_company_code_form") [412 ms]
+  Passed CompanyCode_OutsideForm_IsRejected("1ALDER","23514","ck_company_code_form") [413 ms]
+  Passed CompanyCode_OutsideForm_IsRejected("AL-DER","23514","ck_company_code_form") [416 ms]
+  Passed CompanyCode_OutsideForm_IsRejected("ABCDEFGHIJKLMNOPQ","22001",null) [409 ms]
+  Passed CompanyIdentity_Change_IsRejected("catalog company","ck_company_company_id_fixed") [461 ms]
+  Passed CompanyIdentity_Change_IsRejected("schema_info","ck_schema_info_company_id_fixed") [515 ms]
+  Passed CompanyIdentity_Change_IsRejected("company_profile","ck_company_profile_company_id_fixed") [516 ms]
+  Passed CompanyUpdate_SetsUpdatedAt [376 ms]
+  Passed DatabaseName_Blank_IsRejected [395 ms]
+  Passed DatabaseName_SharedByTwoCompanies_IsRejected [373 ms]
+  Passed ProvisioningOperation_Reused_IsRejected [372 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("customer C100","DELETE FROM customer WHERE code = 'C100'","fk_sales_invoice_customer") [447 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("vendor V200","DELETE FROM vendor WHERE code = 'V200'","fk_item_primary_vendor") [452 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("item P300","DELETE FROM item WHERE code = 'P300'","fk_inventory_balance_item,fk_stock_movement_item,fk_sales_invoice_line_item") [443 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("account 4000","DELETE FROM account WHERE account_code = '4000'","fk_account_mapping_account,fk_journal_line_account") [429 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("role mapping AR","DELETE FROM account_mapping WHERE role = 'AR'","ck_account_mapping_no_delete") [471 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("invoice","DELETE FROM sales_invoice","ck_sales_invoice_no_delete") [591 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("invoice line","DELETE FROM sales_invoice_line","ck_sales_invoice_line_no_delete") [474 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("stock movement","DELETE FROM stock_movement WHERE source_type = 'SALES_INVOICE'","ck_stock_movement_no_delete") [509 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("journal entry","DELETE FROM journal_entry WHERE source_type = 'SALES_INVOICE'","ck_journal_entry_no_delete") [454 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("journal line","DELETE FROM journal_line WHERE credit = 25.00","ck_journal_line_no_delete") [441 ms]
+  Passed Assembly_ShippedLibrary_CarriesMigrationResource [23 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("31-character reference","ck_sales_invoice_reference_length") [445 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("31-character normalized reference","ck_sales_invoice_reference_norm_length") [482 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("blank reference","ck_sales_invoice_reference") [454 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("blank normalized reference","ck_sales_invoice_reference_norm") [512 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("blank request fingerprint","ck_sales_invoice_request_hash") [486 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("no save operation identity","save_operation_id") [512 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("no request fingerprint","request_hash") [518 ms]
+  Passed Invoice_ReusedSaveOperation_IsRejected [474 ms]
+  Passed Invoice_SameCustomerAndReference_IsRejected [451 ms]
+  Passed Invoice_SameReferenceOtherCustomer_IsStored [430 ms]
+  Passed Invoice_TermsOutsideRange_IsRejected("-1") [447 ms]
+  Passed Invoice_TermsOutsideRange_IsRejected("366") [492 ms]
+  Passed InvoiceDates_OtherSessionTimeZone_AreUnchanged [570 ms]
+  Passed InvoiceKey_Change_IsRejected [478 ms]
+  Passed InvoiceLine_DuplicateLineNumber_IsRejected [453 ms]
+  Passed InvoiceLine_NumberNotPositive_IsRejected [496 ms]
+  Passed InvoiceLine_QuantityNotPositive_IsRejected("0") [442 ms]
+  Passed InvoiceLine_QuantityNotPositive_IsRejected("-1") [482 ms]
+  Passed InvoiceSnapshot_LaterMasterChange_IsUnchanged("UPDATE customer SET billing_address = '1 New Road'","SELECT billing_address_snapshot FROM sales_invoice","18 Meadow Way") [398 ms]
+  Passed InvoiceSnapshot_LaterMasterChange_IsUnchanged("UPDATE customer SET terms_days = 15","SELECT terms_days_snapshot FROM sales_invoice","30") [658 ms]
+  Passed InvoiceSnapshot_LaterMasterChange_IsUnchanged("UPDATE item SET description = 'Card Board'","SELECT description_snapshot FROM sales_invoice_line","Poster Board") [611 ms]
+  Passed InvoiceSnapshot_LaterMasterChange_IsUnchanged("UPDATE item SET selling_price = 18.00","SELECT unit_price_snapshot FROM sales_invoice_line","12.50") [474 ms]
+  Passed InvoiceSnapshot_LaterMasterChange_IsUnchanged("UPDATE item SET standard_cost = 6.00","SELECT unit_cost_snapshot FROM sales_invoice_line","5.00") [427 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("invoice line item","fk_sales_invoice_line_item") [446 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("invoice line invoice","fk_sales_invoice_line_invoice") [427 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("invoice customer","fk_sales_invoice_customer") [461 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("item primary vendor","fk_item_primary_vendor") [467 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("journal line account","fk_journal_line_account") [461 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("journal line journal","fk_journal_line_journal") [479 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("account mapping account","fk_account_mapping_account") [440 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("stock movement item","fk_stock_movement_item") [437 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("inventory balance item","fk_inventory_balance_item") [487 ms]
+  Passed CommittedJournal_LaterLineChange_IsRejected("removes the credit line") [459 ms]
+  Passed CommittedJournal_LaterLineChange_IsRejected("alters the debit") [479 ms]
+  Passed CommittedJournal_LaterLineChange_IsRejected("moves the credit line to another journal") [469 ms]
+  Passed Journal_SecondForOneSource_IsRejected [459 ms]
+  Passed Journal_Unbalanced_IsRejectedAtCommit [464 ms]
+  Passed Journal_WithoutLines_IsRejectedAtCommit [424 ms]
+  Passed JournalLine_NotExactlyOnePositiveSide_IsRejected("25.00","25.00","ck_journal_line_one_side") [475 ms]
+  Passed JournalLine_NotExactlyOnePositiveSide_IsRejected("0.00","0.00","ck_journal_line_one_side") [469 ms]
+  Passed JournalLine_NotExactlyOnePositiveSide_IsRejected("-25.00","0.00","ck_journal_line_one_side") [485 ms]
+  Passed JournalLine_NotExactlyOnePositiveSide_IsRejected("'NaN'","'NaN'","ck_journal_line_amount_number") [497 ms]
+  Passed JournalLine_NotExactlyOnePositiveSide_IsRejected [471 ms]
+  Passed JournalLine_NullAmount_IsRejected("debit") [441 ms]
+  Passed JournalLine_NullAmount_IsRejected("credit") [428 ms]
+  Passed SourceId_Malformed_IsRejected("SALES_INVOICE","1") [658 ms]
+  Passed SourceId_Malformed_IsRejected("SALES_INVOICE","7A1B2C3D-4E5F-4061-8273-8495A6B7C8D9") [513 ms]
+  Passed SourceId_Malformed_IsRejected("OPENING_STOCK","0") [588 ms]
+  Passed SourceId_Malformed_IsRejected("OPENING_STOCK","01") [487 ms]
+  Passed SourceId_Malformed_IsRejected("OPENING_STOCK","P300") [458 ms]
+  Passed Amount_NotANumber_IsRejected("invoice total","ck_sales_invoice_total_number") [461 ms]
+  Passed Amount_NotANumber_IsRejected("line unit price","ck_sales_invoice_line_unit_price_snapshot_number") [453 ms]
+  Passed Amount_NotANumber_IsRejected("line unit cost","ck_sales_invoice_line_unit_cost_snapshot_number") [449 ms]
+  Passed Amount_NotANumber_IsRejected("line total","ck_sales_invoice_line_line_total_number") [462 ms]
+  Passed Amount_NotANumber_IsRejected("movement unit cost","ck_stock_movement_unit_cost_number") [454 ms]
+  Passed BusinessCode_DuplicateInRecordType_IsRejected("customer") [1 s]
+  Passed BusinessCode_DuplicateInRecordType_IsRejected("vendor") [647 ms]
+  Passed BusinessCode_DuplicateInRecordType_IsRejected("item") [469 ms]
+  Passed BusinessCode_DuplicateInRecordType_IsRejected("account") [531 ms]
+  Passed Customer_WithoutBillingAddress_IsRejected("NULL") [458 ms]
+  Passed Customer_WithoutBillingAddress_IsRejected("''") [505 ms]
+  Passed Customer_WithoutBillingAddress_IsRejected("'   '") [463 ms]
+  Passed Customer_WithoutBillingAddress_IsRejected("E'\\t'") [462 ms]
+  Passed IdentityRecord_Second_IsRejected("schema_info") [471 ms]
+  Passed IdentityRecord_Second_IsRejected("company_profile") [462 ms]
+  Passed PostingRole_SecondMapping_IsRejected [450 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("selling_price","0.00","range") [437 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("selling_price","-1.00","range") [472 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("selling_price","12.345","scale") [485 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("selling_price","10000000000.00","range") [468 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("selling_price","'NaN'","range") [456 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("standard_cost","0.00","range") [458 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("standard_cost","-1.00","range") [458 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("standard_cost","12.345","scale") [457 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("standard_cost","10000000000.00","range") [502 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("standard_cost","'NaN'","range") [468 ms]
+  Passed SchemaVersion_NotPositive_IsRejected [510 ms]
+  Passed Stock_ChangeBelowZero_IsRejected [602 ms]
+  Passed Terms_OutsideRange_IsRejected("customer","366") [560 ms]
+  Passed Terms_OutsideRange_IsRejected("customer","-1") [439 ms]
+  Passed Terms_OutsideRange_IsRejected("vendor","366") [456 ms]
+  Passed Terms_OutsideRange_IsRejected("vendor","-1") [467 ms]
+  Passed Value_OnBoundary_IsStored("customer terms 0") [688 ms]
+  Passed Value_OnBoundary_IsStored("vendor terms 365") [442 ms]
+  Passed Value_OnBoundary_IsStored("item selling price 0.01") [434 ms]
+  Passed Value_OnBoundary_IsStored("item standard cost maximum") [428 ms]
+  Passed Value_OnBoundary_IsStored("item code of 20 characters") [434 ms]
+  Passed Value_OnBoundary_IsStored("item without primary vendor") [425 ms]
+  Passed Value_OnBoundary_IsStored("company code of 3 characters") [346 ms]
+  Passed Value_OnBoundary_IsStored("company code of 16 characters") [353 ms]
+  Passed Value_OnBoundary_IsStored("invoice reference of 30 characters") [413 ms]
+  Passed Value_OnBoundary_IsStored("inventory balance 0") [416 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("company status","ck_company_status") [358 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("account type","ck_account_account_type") [444 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("account normal side","ck_account_normal_side") [468 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("account mapping role","ck_account_mapping_role") [428 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("stock movement type","ck_stock_movement_movement_type") [445 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("stock movement source type","ck_stock_movement_source_type") [451 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("journal source type","ck_journal_entry_source_type") [443 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("invoice status","ck_sales_invoice_status") [520 ms]
+  Passed Migration_AlteredChecksum_IsRefused [549 ms]
+  Passed Migration_CrlfTextOverLfHistory_AppliesNothing [630 ms]
+  Passed Migration_EmptyDatabases_ReachCurrentVersionWithStarterChart [1 s]
+  Passed Migration_GapInHistory_IsRefused [616 ms]
+  Passed Migration_NewerDatabase_IsRefused [507 ms]
+  Passed Migration_ObjectsWithoutHistory_IsRefused("CREATE TABLE stray (id integer)") [406 ms]
+  Passed Migration_ObjectsWithoutHistory_IsRefused("CREATE VIEW stray AS SELECT 1 AS id") [421 ms]
+  Passed Migration_ObjectsWithoutHistory_IsRefused("CREATE SEQUENCE stray") [367 ms]
+  Passed Migration_ObjectsWithoutHistory_IsRefused("CREATE FUNCTION stray() RETURNS integer LANGUAGE sql AS 'SELECT 1'") [506 ms]
+  Passed Migration_RerunAfterFailure_AppliesOnlyPendingVersions [444 ms]
+  Passed Migration_SecondRun_ChangesNothing [758 ms]
+  Passed Migration_StepFailsPartWay_LeavesNothingOfThatStep [803 ms]
+  Passed Migration_TwoRunnersAtOnce_ApplyEachVersionOnce [1 s]
+  Passed Migration_VersionOneWithCustomer_UpgradesAndKeepsData [510 ms]
+  Passed MigrationSet_NonContiguousVersions_IsRefused [5 ms]
+  Passed ReferenceData_ConflictingRecordExists_LoadsNothing [544 ms]
+  Passed ReferenceData_Loaded_HoldsRecordsAndOpeningJournal [498 ms]
+  Passed ReferenceData_SecondLoad_ChangesNothing [534 ms]
+  Passed TwoCompanies_SameCodes_StayIsolated [1 s]
+  Passed CompanySchema_Migrated_HasBothInvoiceListIndexes [577 ms]
+  Passed Schema_Migrated_HoldsEveryListedRecordTypeAndField [1 s]
+  Passed StarterAccounts_Migrated_CarryNormalSideAndSystemFlag [423 ms]
+  Passed AssertVersionsAgree_ManagedTwoNativeThree_FailsNamingBoth [4 ms]
+  Passed SupportedSchemaVersion_NativeAndManaged_AreBothTwo [10 ms]
+  Passed Code_NotNormalized_IsRejected("customer"," c100") [466 ms]
+  Passed Code_NotNormalized_IsRejected("customer","c100") [686 ms]
+  Passed Code_NotNormalized_IsRejected("customer","C 100") [458 ms]
+  Passed Code_NotNormalized_IsRejected("customer","C_100") [513 ms]
+  Passed Code_NotNormalized_IsRejected("customer","CÉ100") [568 ms]
+  Passed Code_NotNormalized_IsRejected("customer","ABCDEFGHIJ-1234567890") [563 ms]
+  Passed Code_NotNormalized_IsRejected("vendor"," c100") [472 ms]
+  Passed Code_NotNormalized_IsRejected("vendor","c100") [456 ms]
+  Passed Code_NotNormalized_IsRejected("vendor","C 100") [461 ms]
+  Passed Code_NotNormalized_IsRejected("vendor","C_100") [521 ms]
+  Passed Code_NotNormalized_IsRejected("vendor","CÉ100") [480 ms]
+  Passed Code_NotNormalized_IsRejected("vendor","ABCDEFGHIJ-1234567890") [496 ms]
+  Passed Code_NotNormalized_IsRejected("item"," c100") [584 ms]
+  Passed Code_NotNormalized_IsRejected("item","c100") [555 ms]
+  Passed Code_NotNormalized_IsRejected("item","C 100") [549 ms]
+  Passed Code_NotNormalized_IsRejected("item","C_100") [465 ms]
+  Passed Code_NotNormalized_IsRejected("item","CÉ100") [441 ms]
+  Passed Code_NotNormalized_IsRejected("item","ABCDEFGHIJ-1234567890") [496 ms]
+  Passed Code_NotNormalized_IsRejected("account"," c100") [731 ms]
+  Passed Code_NotNormalized_IsRejected("account","c100") [460 ms]
+  Passed Code_NotNormalized_IsRejected("account","C 100") [497 ms]
+  Passed Code_NotNormalized_IsRejected("account","C_100") [453 ms]
+  Passed Code_NotNormalized_IsRejected("account","CÉ100") [433 ms]
+  Passed Code_NotNormalized_IsRejected("account","ABCDEFGHIJ-1234567890") [466 ms]
+  Passed CompanyProfileCode_OutsideForm_IsRejected("al") [485 ms]
+  Passed CompanyProfileCode_OutsideForm_IsRejected("alder") [570 ms]
+  Passed CompanyProfileCode_OutsideForm_IsRejected("1ALDER") [437 ms]
+  Passed CompanyProfileCode_OutsideForm_IsRejected("AL-DER") [437 ms]
+  Passed RecordVersion_UpdateWithoutVersion_Advances("customer","name = 'New name'","code = 'C100'") [418 ms]
+  Passed RecordVersion_UpdateWithoutVersion_Advances("vendor","name = 'New name'","code = 'V200'") [415 ms]
+  Passed RecordVersion_UpdateWithoutVersion_Advances("item","description = 'New description'","code = 'P300'") [435 ms]
+  Passed RecordVersion_UpdateWithoutVersion_Advances("inventory_balance","qty_on_hand = 8","true") [431 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE customer SET code = 'C101' WHERE code = 'C100'","ck_customer_code_fixed") [473 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE customer SET name = '' WHERE code = 'C100'","ck_customer_name") [543 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE vendor SET code = 'V201' WHERE code = 'V200'","ck_vendor_code_fixed") [471 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE vendor SET name = '   ' WHERE code = 'V200'","ck_vendor_name") [459 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE item SET code = 'P301' WHERE code = 'P300'","ck_item_code_fixed") [541 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE item SET description = '' WHERE code = 'P300'","ck_item_description") [459 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE account SET account_code = '1101' WHERE account_code = '1100'","ck_account_code_fixed") [482 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE account SET name = '' WHERE account_code = '1100'","ck_account_name") [526 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE company_profile SET code = 'BIRCH'","ck_company_profile_code_fixed") [680 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE company_profile SET display_name = ''","ck_company_profile_display_name") [511 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("catalog","UPDATE company SET code = 'BIRCH'","ck_company_code_fixed") [378 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("catalog","UPDATE company SET display_name = ''","ck_company_display_name") [391 ms]
+  Passed StaleEdit_OldVersion_ChangesNothing [438 ms]
+
+Test Run Successful.
+Total tests: 196
+     Passed: 196
+ Total time: 1.7385 Minutes
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+No test matches the given testcase filter `FullyQualifiedName~Migrations` in {repo}\out\Release\Workshop.Native.Tests.dll

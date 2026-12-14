@@ -1,0 +1,21 @@
+WSA-06 T005: embedding of db/*.sql in Workshop.Data through MigrationScripts.resx (research R1).
+Build:  pwsh -File build/build.ps1 -Configuration <Debug|Release> -Test -Filter "TestCategory=Unit&FullyQualifiedName~Migrations"
+Read:   x86 Windows PowerShell, ResourceManager("Workshop.Data.Migrations.MigrationScripts").GetString("catalog__V001__catalog") on out/<configuration>/Workshop.Data.dll
+EmbeddedMigrationsTests.Assembly_ShippedLibrary_CarriesMigrationResource: failed before the .resx, passed with it in Debug and Release.
+
+[Debug, first SQL text]
+-- Catalog database, version 1.
+
+[Release, first SQL text]
+-- Catalog database, version 1.
+
+
+[Debug, after changing only db/catalog/V001__catalog.sql and running build/build.ps1 -Configuration Debug, exit 0]
+-- Catalog database, version 1.
+-- embedding proof: SQL-only change
+
+
+[Release, after changing only db/catalog/V001__catalog.sql and running build/build.ps1 -Configuration Release, exit 0]
+-- Catalog database, version 1.
+-- embedding proof: SQL-only change
+

@@ -1,0 +1,9 @@
+WSA-06 T008: native header compile check (quickstart.md).
+x86 v142 developer shell (VsDevCmd -arch=x86 -vcvars_ver=14.29), scratch check.cpp outside the repository:
+  #include "SchemaVersion.h"
+  static_assert(wsa::kSupportedSchemaVersion == 2, "version");
+cl /nologo /c /std:c++17 /W4 /WX /permissive- /I<worktree>/src/native/Workshop.Common check.cpp
+
+Microsoft (R) C/C++ Optimizing Compiler Version 19.29.30159 for x86
+check.cpp
+cl exit 0

@@ -1,0 +1,6 @@
+FR-005: only the managed migration runner changes database structure; native code does not.
+No test covers it. Search of the tracked files under src/native (59 files) for CREATE, ALTER and DROP of database objects, run on 2026-12-14:
+
+  git grep -n -i -E '\b(CREATE|ALTER|DROP)\s+(OR\s+REPLACE\s+)?(UNIQUE\s+)?(TABLE|INDEX|TRIGGER|FUNCTION|VIEW|SEQUENCE|SCHEMA|TYPE|DATABASE|CONSTRAINT|MATERIALIZED|PROCEDURE|EXTENSION|DOMAIN|ROLE)\b' -- src/native
+
+Result: no match (git grep exit code 1).
