@@ -28,7 +28,7 @@ pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-02 -Command 'pws
 - MFC controls keep their resource ID (`res/ids_*.h`) as the control ID; menu commands are found by caption (see below). No numeric literal appears in menu, handler or test code.
 - WinForms controls are named `<form>_<field>`.
 - The shell test host starts the shell through `%WINDIR%\SysWOW64\rundll32.exe out\Debug\Workshop.Shell.dll,WsShell_TestHost` (Debug only). The Debug shell links the debug MFC and CRT DLLs (`mfc140ud.dll`, `vcruntime140d.dll`); `ShellTestHost.cs` adds the Visual Studio `debug_nonredist\x86\Microsoft.VC142.Debug*` folders to the host's `PATH`, so the tests need no machine setup.
-- Menu lookup (confirmed against the real shell frame at WSA-02 T054): UIA3 exposes the frame's menu bar and its four top-level items with an empty `AutomationId`; the popup items were found by caption and no id was observed on them. Menu commands are therefore found by caption (`ByName`), and the resource ID table below is the reference for the command ids and the `WM_COMMAND` values. Open a top-level menu with `Click()` (`Invoke()` throws `InvalidOperationException` on a classic menu item), read `IsEnabled` on the items, and close with Escape.
+- Menu lookup (confirmed against the real shell frame at WSA-02 T054): UIA3 exposes the frame's menu bar and its four top-level items with an empty `AutomationId`; the popup items were found by caption and no id was observed on them. Menu commands are therefore found by caption (`ByName`), and the resource ID table below is the reference for the command ids and the `WM_COMMAND` values. Open a top-level menu with `Click()` (`Invoke()` throws `InvalidOperationException` on a classic menu item), read `IsEnabled` on the items, and close with Escape. The acceptance harness does not click menus; see [Acceptance harness](#acceptance-harness).
 - Dialog and window controls (later tickets) are different: keep their resource ID as the control ID and find them with `ByAutomationId` only after a test confirms it for that control type.
 - The menu structure and the text "Not available yet" are taken from issue #3 and are the authoritative wording for later tickets. They live in the shell string table (`IDS_NOT_AVAILABLE_YET`).
 
@@ -76,3 +76,77 @@ Menu items are found by caption; WinForms `Name` is the AutomationId (`<form>_<f
 | Native error box | `#32770` dialog | caption | `Workshop Accounting — Error`; text `Error <code>: <message>` |
 
 Tab order in the Hello form: native-callback, raise-error, raise-unexpected, close.
+
+## Acceptance harness
+
+The harness in `tests/managed/Workshop.Acceptance/Harness` starts the real `Workshop.Launcher.exe` from the test output folder, drives it through its windows and ends only the instances its check started.
+
+### Smoke check
+
+Starts the application, opens the Hello diagnostic, closes the application and expects exit code 0. Debug only:
+
+```powershell
+pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-nn -Command 'pwsh -File build/build.ps1 -Configuration Debug -Test -Integration -Filter "TestCategory=Smoke"'
+```
+
+The harness's own checks run with the filter `TestCategory=UI&FullyQualifiedName~Harness`.
+
+### Identifier contract
+
+Every ticket that adds a window keeps these identifiers, and every check looks elements up by them:
+
+| Element | Lookup | Rule |
+| --- | --- | --- |
+| Native dialog control | resource ID (UIA `AutomationId`) | keeps its resource identifier from the ticket's `res/ids_*.h` range; no numeric literal in test code |
+| WinForms control | `Name` | `<form>_<field>`, lower case with underscores (`customer_code`, `customer_billing_address`) |
+| WinForms input accessible name | never used for lookup | the visible label in plain words ("Customer code") |
+| Menu command | caption | top-level caption, then item caption |
+| Message box | caption and button name | `#32770` window |
+
+Exception: the Hello diagnostic keeps `HelloForm`, `HelloForm_NativeCallbackButton`, `HelloForm_RaiseErrorButton`, `HelloForm_RaiseUnexpectedButton` and `HelloForm_CloseButton`.
+
+No resource-backed dialog exists yet; the first ticket that adds one proves the resource-ID lookup of `NativeDialog`.
+
+### Adding a UI check
+
+A new check needs no change to the harness. Put the fixture in your ticket's own folder of `Workshop.Acceptance`, derive it from `AcceptanceCheck` and give it `[Category("UI")]`. A check that uses the Diagnostics menu is compiled only in Debug (`#if DEBUG`).
+
+| Step | Call |
+| --- | --- |
+| Start the application, with arguments and environment if needed | `Scope.Launch(args, environment)` |
+| Wait for the main window | `application.WaitForMainWindow()` |
+| Read the title and the session state | `main.Title`, `main.SessionState` |
+| Choose a menu command | `main.Choose("Maintain", "Customers")` |
+| Wait for a WinForms form by `Name` | `main.WaitForManagedForm("CustomerForm")` |
+| Reach its controls | `form.Control("customer_code")`, `form.Button("customer_save")` |
+| Press a button of a form | `form.Press("customer_save")` |
+| Wait for a native dialog or message box by title | `main.WaitForNativeDialog("Workshop Accounting")` |
+| Acknowledge it | `dialog.Button("OK").Invoke()`, then `dialog.WaitForClosed()` |
+
+- Every wait ends after 15 seconds with a `HarnessException`.
+- Do not use `Click()` or simulated keyboard input: the application may not be in front, so the input can reach another program. `Choose` sends the command of the menu item, and `Press` sends the space bar to the button.
+- Do not call `Invoke()` on a WinForms button whose click opens a modal box: the call does not return until the box is closed. Use `Press`.
+
+A screen that several checks use gets a page class in the same folder:
+
+```csharp
+internal sealed class CustomerPage : ManagedForm
+{
+    private CustomerPage(ManagedForm form)
+        : base(form.Session, form.Root)
+    {
+    }
+
+    internal static CustomerPage Open(MainWindow main)
+    {
+        main.Choose("Maintain", "Customers");
+        return new CustomerPage(main.WaitForManagedForm("CustomerForm"));
+    }
+}
+```
+
+The names in this example are illustrative: no customer form exists yet.
+
+### Failure evidence
+
+A failed check keeps `screenshot.png` and one `instance-<pid>.log` per instance under `TestResults/acceptance/<check>-<UTC time>/`. A check that passed but whose application did not exit within 15 seconds of the close request fails too and keeps the same evidence. The screenshot shows the whole screen, including other programs: look at it before you share it or copy it into `docs/evidence/`.
