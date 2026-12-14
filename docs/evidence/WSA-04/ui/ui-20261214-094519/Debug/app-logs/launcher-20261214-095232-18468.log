@@ -1,0 +1,12 @@
+2026-12-14T09:52:32.724Z INFO process-start
+2026-12-14T09:52:32.729Z INFO [trace] CP01 Program.Main
+2026-12-14T09:52:32.732Z INFO apartment STA
+2026-12-14T09:52:32.794Z WARN com not registered: --no-com-register
+2026-12-14T09:52:32.794Z INFO [trace] CP02 BridgeHost::Run
+2026-12-14T09:52:32.794Z INFO [trace] CP03 WsShell_Run
+2026-12-14T09:52:33.047Z INFO [trace] CP04 MainFrame::Open
+2026-12-14T09:52:33.047Z INFO main-window-shown
+2026-12-14T09:52:33.094Z INFO [trace] CP11 MainFrame::OnClose
+2026-12-14T09:52:33.145Z INFO [trace] CP11 WsShell_Run return
+2026-12-14T09:52:33.147Z INFO com exit instances=0 the service was not registered
+2026-12-14T09:52:33.149Z INFO shell-exit code=0

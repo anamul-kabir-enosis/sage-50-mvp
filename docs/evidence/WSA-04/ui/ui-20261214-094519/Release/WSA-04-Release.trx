@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="7b5ea566-2b9b-47b0-a94c-653124c9215e" name="anamu@ANAMUL 2026-12-14 15:54:10" runUser="ANAMUL\anamu" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-14T15:54:10.3710227+06:00" queuing="2026-12-14T15:54:10.3710227+06:00" start="2026-12-14T15:54:05.2783447+06:00" finish="2026-12-14T15:54:13.4567946+06:00" />
+  <TestSettings name="default" id="2da95ef0-5eb3-4c43-adca-5aff2ac39f07">
+    <Deployment runDeploymentRoot="anamu_ANAMUL_2026-12-14_15_54_10" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="27eae58a-85ca-4b97-9c5b-853e58e8e1de" testId="761c5b60-fdcd-5f15-d980-bdb55322dd4b" testName="Release_InspectMenus_NoCounterDumpCommand" computerName="ANAMUL" duration="00:00:01.2630000" startTime="2026-12-14T15:54:10.2788363+06:00" endTime="2026-12-14T15:54:11.5415321+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="27eae58a-85ca-4b97-9c5b-853e58e8e1de" />
+    <UnitTestResult executionId="9d305f6f-b2a7-45da-a2a8-df2453184f70" testId="043ba631-4114-0267-45fc-55e24b8167fd" testName="Release_NoComRegisterArgument_IsIgnoredAndStatusShowsNoCompany" computerName="ANAMUL" duration="00:00:00.8870000" startTime="2026-12-14T15:54:11.5445310+06:00" endTime="2026-12-14T15:54:12.4321096+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d305f6f-b2a7-45da-a2a8-df2453184f70" />
+    <UnitTestResult executionId="27cc5290-ed2d-4cb5-9ef7-cc51326325ac" testId="73132ea8-be8a-9528-6407-7294076f64bd" testName="Release_ExitAfterStatusCheck_LogsRevokedWithNoInstances" computerName="ANAMUL" duration="00:00:01.6110000" startTime="2026-12-14T15:54:08.6472971+06:00" endTime="2026-12-14T15:54:10.2589911+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="27cc5290-ed2d-4cb5-9ef7-cc51326325ac" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Release_NoComRegisterArgument_IsIgnoredAndStatusShowsNoCompany" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-ui-release\out\release\workshop.acceptance.dll" id="043ba631-4114-0267-45fc-55e24b8167fd">
+      <Execution id="9d305f6f-b2a7-45da-a2a8-df2453184f70" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-ui-release\out\Release\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusReleaseTests" name="Release_NoComRegisterArgument_IsIgnoredAndStatusShowsNoCompany" />
+    </UnitTest>
+    <UnitTest name="Release_InspectMenus_NoCounterDumpCommand" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-ui-release\out\release\workshop.acceptance.dll" id="761c5b60-fdcd-5f15-d980-bdb55322dd4b">
+      <Execution id="27eae58a-85ca-4b97-9c5b-853e58e8e1de" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-ui-release\out\Release\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusReleaseTests" name="Release_InspectMenus_NoCounterDumpCommand" />
+    </UnitTest>
+    <UnitTest name="Release_ExitAfterStatusCheck_LogsRevokedWithNoInstances" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-ui-release\out\release\workshop.acceptance.dll" id="73132ea8-be8a-9528-6407-7294076f64bd">
+      <Execution id="27cc5290-ed2d-4cb5-9ef7-cc51326325ac" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-ui-release\out\Release\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusReleaseTests" name="Release_ExitAfterStatusCheck_LogsRevokedWithNoInstances" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="761c5b60-fdcd-5f15-d980-bdb55322dd4b" executionId="27eae58a-85ca-4b97-9c5b-853e58e8e1de" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="043ba631-4114-0267-45fc-55e24b8167fd" executionId="9d305f6f-b2a7-45da-a2a8-df2453184f70" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="73132ea8-be8a-9528-6407-7294076f64bd" executionId="27cc5290-ed2d-4cb5-9ef7-cc51326325ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="3" executed="3" passed="3" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.5.0.0: Test execution started&#xD;
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-ui-release\out\Release\Workshop.Acceptance.dll&#xD;
+   NUnit3TestExecutor discovered 3 of 3 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+NUnit Adapter 4.5.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

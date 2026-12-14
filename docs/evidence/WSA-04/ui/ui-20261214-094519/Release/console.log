@@ -1,0 +1,23 @@
+tree=C:/Users/anamu/Documents/Sage50/Sources/.worktrees/wsa-04-ui-release head=56bbb6037a1cf7997940d07582188173efd8b837 config=Release lockedRunStart=2026-12-14T09:53:18.0386145Z
+build.ps1 -Configuration Release exit=0
+TestCaseFilter: TestCategory=UI&FullyQualifiedName~SessionStatusReleaseTests
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-ui-release\out\Release\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 3 of 3 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Release_ExitAfterStatusCheck_LogsRevokedWithNoInstances [1 s]
+  Passed Release_InspectMenus_NoCounterDumpCommand [1 s]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Release_NoComRegisterArgument_IsIgnoredAndStatusShowsNoCompany [887 ms]
+Results File: C:/Users/anamu/Documents/Sage50/Sources/.worktrees/wsa-04-com-session-status-service/docs/evidence/WSA-04/ui/ui-20261214-094519/Release\anamu_ANAMUL_2026-12-14_15_54_10.trx
+
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 8.1272 Seconds
+vstest exit=0 testStart=2026-12-14T09:54:03.4699509Z testEnd=2026-12-14T09:54:13.6055084Z

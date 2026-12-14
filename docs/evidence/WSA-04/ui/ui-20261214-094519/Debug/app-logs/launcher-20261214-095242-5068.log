@@ -1,0 +1,11 @@
+2026-12-14T09:52:42.477Z INFO process-start
+2026-12-14T09:52:42.479Z INFO [trace] CP01 Program.Main
+2026-12-14T09:52:42.481Z INFO apartment STA
+2026-12-14T09:52:42.594Z INFO [trace] COM1 SessionStatusHost.Start
+2026-12-14T09:52:42.598Z INFO com registered clsid={80637872-10a1-4e96-97c4-40b6b91bcb8d} context=InProcessServer flags=MultipleUse
+2026-12-14T09:52:42.601Z INFO [trace] CP02 BridgeHost::Run
+2026-12-14T09:52:42.620Z INFO [trace] CP03 WsShell_Run
+2026-12-14T09:52:42.620Z ERROR shell.start_failure fault: the shell does not start
+2026-12-14T09:52:42.622Z INFO [trace] COM4 SessionStatusHost.Stop
+2026-12-14T09:52:42.624Z INFO com exit instances=0 revoked=true
+2026-12-14T09:52:42.624Z INFO shell-exit code=10

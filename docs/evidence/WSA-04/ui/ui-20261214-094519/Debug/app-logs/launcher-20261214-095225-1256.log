@@ -1,0 +1,23 @@
+2026-12-14T09:52:25.509Z INFO process-start
+2026-12-14T09:52:25.511Z INFO [trace] CP01 Program.Main
+2026-12-14T09:52:25.513Z INFO apartment STA
+2026-12-14T09:52:25.612Z WARN com not registered: --no-com-register
+2026-12-14T09:52:25.619Z ERROR com selftest activation failed hr=0x80040154
+2026-12-14T09:52:25.620Z ERROR com selftest probe activation failed hr=0x80040154
+2026-12-14T09:52:25.622Z INFO [trace] CP02 BridgeHost::Run
+2026-12-14T09:52:25.635Z INFO [trace] CP03 WsShell_Run
+2026-12-14T09:52:25.708Z INFO [trace] CP04 MainFrame::Open
+2026-12-14T09:52:25.708Z INFO main-window-shown
+2026-12-14T09:52:25.711Z INFO selftest started
+2026-12-14T09:52:25.721Z INFO [trace] CP06 WsBridge_OpenView
+2026-12-14T09:52:25.736Z INFO [trace] CP07 HelloViewFactory.Create
+2026-12-14T09:52:25.913Z INFO [trace] CP09 NativeTaskInvoker::Run
+2026-12-14T09:52:25.924Z INFO [trace] CP10 RunTask
+2026-12-14T09:52:25.924Z INFO native callback received (silent)
+2026-12-14T09:52:25.926Z INFO selftest round-trip passed
+2026-12-14T09:52:25.926Z INFO [trace] CP11 MainFrame::OnClose
+2026-12-14T09:52:25.970Z INFO [trace] CP11 WsShell_Run return
+2026-12-14T09:52:25.977Z INFO com exit instances=0 the service was not registered
+2026-12-14T09:52:25.979Z INFO com selftest after revoke activation hr=0x80040154 class not registered
+2026-12-14T09:52:25.979Z ERROR com selftest failed
+2026-12-14T09:52:25.979Z INFO shell-exit code=12

@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b7395f23-a428-4272-8c84-6592b8070152" name="anamu@ANAMUL 2026-12-14 15:52:22" runUser="ANAMUL\anamu" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-14T15:52:22.6517878+06:00" queuing="2026-12-14T15:52:22.6517878+06:00" start="2026-12-14T15:52:15.4850498+06:00" finish="2026-12-14T15:52:50.1919924+06:00" />
+  <TestSettings name="default" id="9af0557f-3d4f-47ee-ad32-0812263bc813">
+    <Deployment runDeploymentRoot="anamu_ANAMUL_2026-12-14_15_52_22" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="0289f1d2-eb3d-4eae-b34f-2dec5fdc2c63" testId="139dd428-142b-3a17-f9a7-edbcccb8407d" testName="ShellMenu_TopLevelMenusOpened_ListEveryMvpCommand" computerName="ANAMUL" duration="00:00:02.8940000" startTime="2026-12-14T15:52:46.1349617+06:00" endTime="2026-12-14T15:52:49.0287537+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0289f1d2-eb3d-4eae-b34f-2dec5fdc2c63" />
+    <UnitTestResult executionId="b1245fed-e1b5-4e42-9472-9b7e51bd6602" testId="6eed42c5-3be2-cc49-733d-f6ba3bec9db0" testName="SessionStatus_NoCompanyOpen_ShowsNoCompany" computerName="ANAMUL" duration="00:00:02.3710000" startTime="2026-12-14T15:52:35.9409668+06:00" endTime="2026-12-14T15:52:38.3123273+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1245fed-e1b5-4e42-9472-9b7e51bd6602" />
+    <UnitTestResult executionId="1b3ba201-e111-45ab-b84d-36367f305c26" testId="441fd0b9-334d-1a8c-68c4-3e7a33545800" testName="ComOption_WithoutSelfTest_StartsNormallyAndWarns" computerName="ANAMUL" duration="00:00:01.5030000" startTime="2026-12-14T15:52:21.0197608+06:00" endTime="2026-12-14T15:52:22.5214826+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1b3ba201-e111-45ab-b84d-36367f305c26" />
+    <UnitTestResult executionId="61615f37-7bfa-4b3f-a244-6d98a90588e3" testId="00a394f9-f4f3-eed8-24e1-6cbbea86b368" testName="SessionCounters_TwoStatusChecks_LogsTwoActivationsAndTwoReleases" computerName="ANAMUL" duration="00:00:02.7160000" startTime="2026-12-14T15:52:33.2237971+06:00" endTime="2026-12-14T15:52:35.9399655+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="61615f37-7bfa-4b3f-a244-6d98a90588e3" />
+    <UnitTestResult executionId="e082e09a-ab37-4dd3-9c6c-82f2b1cf4a8d" testId="b24ec5e0-cf3b-9101-84fa-1accd5b8228c" testName="Exit_ServiceNotRegistered_LogsNoRevocationClaim" computerName="ANAMUL" duration="00:00:01.0340000" startTime="2026-12-14T15:52:32.1900688+06:00" endTime="2026-12-14T15:52:33.2237971+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e082e09a-ab37-4dd3-9c6c-82f2b1cf4a8d" />
+    <UnitTestResult executionId="482971dd-a69b-4e2c-b711-018686186f56" testId="7fb6a586-4517-5215-c0cf-d4c397d9c2b0" testName="ShellMenu_SessionNotReady_DisablesEveryCommandExceptExitAndSessionStatus" computerName="ANAMUL" duration="00:00:03.4580000" startTime="2026-12-14T15:52:42.6672509+06:00" endTime="2026-12-14T15:52:46.1247134+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="482971dd-a69b-4e2c-b711-018686186f56" />
+    <UnitTestResult executionId="f808842c-7fed-40a4-9328-e125a713ce87" testId="ba34b822-aa77-0338-4365-0bb5338d5088" testName="SessionStatus_OtherInstanceExited_StillShowsNoCompany" computerName="ANAMUL" duration="00:00:02.1900000" startTime="2026-12-14T15:52:38.3286083+06:00" endTime="2026-12-14T15:52:40.5188970+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f808842c-7fed-40a4-9328-e125a713ce87" />
+    <UnitTestResult executionId="857dcf9a-b20a-40c9-8f4c-5a7a2fc2b622" testId="cb2d3f2c-bfe1-7697-a943-8c368badf08d" testName="ComSelfTest_ProbeSource_ValuesCrossTheComBoundary" computerName="ANAMUL" duration="00:00:00.8760000" startTime="2026-12-14T15:52:24.2918546+06:00" endTime="2026-12-14T15:52:25.1676313+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="857dcf9a-b20a-40c9-8f4c-5a7a2fc2b622" />
+    <UnitTestResult executionId="c36fac0c-95d0-4d8c-bf28-f599eaca007d" testId="0eb55014-c462-359c-c8a4-3d999389b89b" testName="ComSelfTest_DebugBuild_CallsFourOperationsAndExitsZero" computerName="ANAMUL" duration="00:00:00.8880000" startTime="2026-12-14T15:52:23.4033806+06:00" endTime="2026-12-14T15:52:24.2908579+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c36fac0c-95d0-4d8c-bf28-f599eaca007d" />
+    <UnitTestResult executionId="031a2832-6b77-4fd0-a15b-330e802382bd" testId="2b3e1a96-93f4-26b4-6102-50d5648a51cf" testName="ComSelfTest_ServiceNotRegistered_ExitsWithSelfTestFailureCode" computerName="ANAMUL" duration="00:00:00.8650000" startTime="2026-12-14T15:52:25.1676313+06:00" endTime="2026-12-14T15:52:26.0327414+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="031a2832-6b77-4fd0-a15b-330e802382bd" />
+    <UnitTestResult executionId="5415f59c-875d-4935-808a-70d3c330f203" testId="23407a77-08ca-9f06-a373-f100e9aba908" testName="SessionStatus_ServiceNotRegistered_ReportsNotAvailableAndKeepsRunning" computerName="ANAMUL" duration="00:00:01.5970000" startTime="2026-12-14T15:52:40.5188970+06:00" endTime="2026-12-14T15:52:42.1153349+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5415f59c-875d-4935-808a-70d3c330f203" />
+    <UnitTestResult executionId="eb9e9c2e-a279-42e9-92de-4381a9b3e401" testId="94c2361d-41c3-cc95-c0bf-be6f803854e6" testName="Exit_AfterTenStatusChecks_LogsRevokedWithNoInstances" computerName="ANAMUL" duration="00:00:05.1110000" startTime="2026-12-14T15:52:27.0632863+06:00" endTime="2026-12-14T15:52:32.1734405+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eb9e9c2e-a279-42e9-92de-4381a9b3e401" />
+    <UnitTestResult executionId="b3d126f3-23e4-44d2-a35d-59ebac35f348" testId="09ad4861-2324-1698-6445-ac333e343754" testName="ShellStartFailure_InjectedFault_RevokesAndExitsWithShellCode" computerName="ANAMUL" duration="00:00:00.5350000" startTime="2026-12-14T15:52:42.1193439+06:00" endTime="2026-12-14T15:52:42.6545732+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b3d126f3-23e4-44d2-a35d-59ebac35f348" />
+    <UnitTestResult executionId="515c8db2-9e32-40b5-aa03-4cf2b9003ac3" testId="325c198d-7917-1bda-4c1c-001551e510a7" testName="ComSelfTest_AfterRevocation_ActivationReportsClassNotRegistered" computerName="ANAMUL" duration="00:00:00.8700000" startTime="2026-12-14T15:52:22.5334856+06:00" endTime="2026-12-14T15:52:23.4033806+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="515c8db2-9e32-40b5-aa03-4cf2b9003ac3" />
+    <UnitTestResult executionId="0c56c0bd-6b7f-4745-8c71-0e99d12edc9c" testId="680b102a-be60-d1bd-d7fc-b4b6e44d4187" testName="ComSelfTest_ShippedSource_CompanyListIsNotImplemented" computerName="ANAMUL" duration="00:00:01.0300000" startTime="2026-12-14T15:52:26.0327414+06:00" endTime="2026-12-14T15:52:27.0622857+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0c56c0bd-6b7f-4745-8c71-0e99d12edc9c" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="ShellMenu_TopLevelMenusOpened_ListEveryMvpCommand" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="139dd428-142b-3a17-f9a7-edbcccb8407d">
+      <Execution id="0289f1d2-eb3d-4eae-b34f-2dec5fdc2c63" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Shell.ShellMenuTests" name="ShellMenu_TopLevelMenusOpened_ListEveryMvpCommand" />
+    </UnitTest>
+    <UnitTest name="ShellMenu_SessionNotReady_DisablesEveryCommandExceptExitAndSessionStatus" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="7fb6a586-4517-5215-c0cf-d4c397d9c2b0">
+      <Execution id="482971dd-a69b-4e2c-b711-018686186f56" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Shell.ShellMenuTests" name="ShellMenu_SessionNotReady_DisablesEveryCommandExceptExitAndSessionStatus" />
+    </UnitTest>
+    <UnitTest name="SessionStatus_OtherInstanceExited_StillShowsNoCompany" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="ba34b822-aa77-0338-4365-0bb5338d5088">
+      <Execution id="f808842c-7fed-40a4-9328-e125a713ce87" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="SessionStatus_OtherInstanceExited_StillShowsNoCompany" />
+    </UnitTest>
+    <UnitTest name="SessionStatus_ServiceNotRegistered_ReportsNotAvailableAndKeepsRunning" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="23407a77-08ca-9f06-a373-f100e9aba908">
+      <Execution id="5415f59c-875d-4935-808a-70d3c330f203" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="SessionStatus_ServiceNotRegistered_ReportsNotAvailableAndKeepsRunning" />
+    </UnitTest>
+    <UnitTest name="Exit_AfterTenStatusChecks_LogsRevokedWithNoInstances" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="94c2361d-41c3-cc95-c0bf-be6f803854e6">
+      <Execution id="eb9e9c2e-a279-42e9-92de-4381a9b3e401" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="Exit_AfterTenStatusChecks_LogsRevokedWithNoInstances" />
+    </UnitTest>
+    <UnitTest name="SessionCounters_TwoStatusChecks_LogsTwoActivationsAndTwoReleases" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="00a394f9-f4f3-eed8-24e1-6cbbea86b368">
+      <Execution id="61615f37-7bfa-4b3f-a244-6d98a90588e3" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="SessionCounters_TwoStatusChecks_LogsTwoActivationsAndTwoReleases" />
+    </UnitTest>
+    <UnitTest name="SessionStatus_NoCompanyOpen_ShowsNoCompany" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="6eed42c5-3be2-cc49-733d-f6ba3bec9db0">
+      <Execution id="b1245fed-e1b5-4e42-9472-9b7e51bd6602" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="SessionStatus_NoCompanyOpen_ShowsNoCompany" />
+    </UnitTest>
+    <UnitTest name="ComSelfTest_ProbeSource_ValuesCrossTheComBoundary" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="cb2d3f2c-bfe1-7697-a943-8c368badf08d">
+      <Execution id="857dcf9a-b20a-40c9-8f4c-5a7a2fc2b622" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="ComSelfTest_ProbeSource_ValuesCrossTheComBoundary" />
+    </UnitTest>
+    <UnitTest name="ShellStartFailure_InjectedFault_RevokesAndExitsWithShellCode" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="09ad4861-2324-1698-6445-ac333e343754">
+      <Execution id="b3d126f3-23e4-44d2-a35d-59ebac35f348" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="ShellStartFailure_InjectedFault_RevokesAndExitsWithShellCode" />
+    </UnitTest>
+    <UnitTest name="ComSelfTest_ShippedSource_CompanyListIsNotImplemented" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="680b102a-be60-d1bd-d7fc-b4b6e44d4187">
+      <Execution id="0c56c0bd-6b7f-4745-8c71-0e99d12edc9c" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="ComSelfTest_ShippedSource_CompanyListIsNotImplemented" />
+    </UnitTest>
+    <UnitTest name="ComSelfTest_AfterRevocation_ActivationReportsClassNotRegistered" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="325c198d-7917-1bda-4c1c-001551e510a7">
+      <Execution id="515c8db2-9e32-40b5-aa03-4cf2b9003ac3" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="ComSelfTest_AfterRevocation_ActivationReportsClassNotRegistered" />
+    </UnitTest>
+    <UnitTest name="ComOption_WithoutSelfTest_StartsNormallyAndWarns" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="441fd0b9-334d-1a8c-68c4-3e7a33545800">
+      <Execution id="1b3ba201-e111-45ab-b84d-36367f305c26" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="ComOption_WithoutSelfTest_StartsNormallyAndWarns" />
+    </UnitTest>
+    <UnitTest name="ComSelfTest_ServiceNotRegistered_ExitsWithSelfTestFailureCode" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="2b3e1a96-93f4-26b4-6102-50d5648a51cf">
+      <Execution id="031a2832-6b77-4fd0-a15b-330e802382bd" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="ComSelfTest_ServiceNotRegistered_ExitsWithSelfTestFailureCode" />
+    </UnitTest>
+    <UnitTest name="Exit_ServiceNotRegistered_LogsNoRevocationClaim" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="b24ec5e0-cf3b-9101-84fa-1accd5b8228c">
+      <Execution id="e082e09a-ab37-4dd3-9c6c-82f2b1cf4a8d" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="Exit_ServiceNotRegistered_LogsNoRevocationClaim" />
+    </UnitTest>
+    <UnitTest name="ComSelfTest_DebugBuild_CallsFourOperationsAndExitsZero" storage="c:\users\anamu\documents\sage50\sources\.worktrees\wsa-04-com-session-status-service\out\debug\workshop.acceptance.dll" id="0eb55014-c462-359c-c8a4-3d999389b89b">
+      <Execution id="c36fac0c-95d0-4d8c-bf28-f599eaca007d" />
+      <TestMethod codeBase="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Com.SessionStatusTests" name="ComSelfTest_DebugBuild_CallsFourOperationsAndExitsZero" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="139dd428-142b-3a17-f9a7-edbcccb8407d" executionId="0289f1d2-eb3d-4eae-b34f-2dec5fdc2c63" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6eed42c5-3be2-cc49-733d-f6ba3bec9db0" executionId="b1245fed-e1b5-4e42-9472-9b7e51bd6602" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="441fd0b9-334d-1a8c-68c4-3e7a33545800" executionId="1b3ba201-e111-45ab-b84d-36367f305c26" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="00a394f9-f4f3-eed8-24e1-6cbbea86b368" executionId="61615f37-7bfa-4b3f-a244-6d98a90588e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b24ec5e0-cf3b-9101-84fa-1accd5b8228c" executionId="e082e09a-ab37-4dd3-9c6c-82f2b1cf4a8d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7fb6a586-4517-5215-c0cf-d4c397d9c2b0" executionId="482971dd-a69b-4e2c-b711-018686186f56" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba34b822-aa77-0338-4365-0bb5338d5088" executionId="f808842c-7fed-40a4-9328-e125a713ce87" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cb2d3f2c-bfe1-7697-a943-8c368badf08d" executionId="857dcf9a-b20a-40c9-8f4c-5a7a2fc2b622" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0eb55014-c462-359c-c8a4-3d999389b89b" executionId="c36fac0c-95d0-4d8c-bf28-f599eaca007d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2b3e1a96-93f4-26b4-6102-50d5648a51cf" executionId="031a2832-6b77-4fd0-a15b-330e802382bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="23407a77-08ca-9f06-a373-f100e9aba908" executionId="5415f59c-875d-4935-808a-70d3c330f203" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="94c2361d-41c3-cc95-c0bf-be6f803854e6" executionId="eb9e9c2e-a279-42e9-92de-4381a9b3e401" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="09ad4861-2324-1698-6445-ac333e343754" executionId="b3d126f3-23e4-44d2-a35d-59ebac35f348" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="325c198d-7917-1bda-4c1c-001551e510a7" executionId="515c8db2-9e32-40b5-aa03-4cf2b9003ac3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="680b102a-be60-d1bd-d7fc-b4b6e44d4187" executionId="0c56c0bd-6b7f-4745-8c71-0e99d12edc9c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="15" executed="15" passed="15" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.5.0.0: Test execution started&#xD;
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll&#xD;
+   NUnit3TestExecutor discovered 15 of 15 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+NUnit Adapter 4.5.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
