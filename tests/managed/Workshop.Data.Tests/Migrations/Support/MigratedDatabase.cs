@@ -114,19 +114,51 @@ namespace Workshop.Data.Tests.Migrations.Support
 
         public void LoadReferenceData()
         {
-            Execute(RepositoryFiles.ReadText("db/fixtures/reference_workflow.sql"));
+            var script = RepositoryFiles.ReadText("db/fixtures/reference_workflow.sql");
+            try
+            {
+                Execute(script);
+            }
+            catch (PostgresException)
+            {
+                // The script opens its own transaction, which a failed statement leaves open.
+                Execute("ROLLBACK");
+                throw;
+            }
         }
 
         /// <summary>
-        /// Arrange rows: the ALDER identity, C100, V200, P300 and the posted invoice SI-1001 with its stock movements and
+        /// Arrange rows: a company identity, C100, V200, P300 and the posted invoice SI-1001 with its stock movements and
         /// journals. For a migrated company database that holds no reference data.
         /// </summary>
-        public void SeedPostedSale()
+        public void SeedPostedSale(
+            string code = "ALDER",
+            string companyId = "c3f6c619-76c0-4ce8-ab6c-80052b2fdd22",
+            string displayName = "Alder Workshop")
         {
-            const string sql = @"
-INSERT INTO schema_info (version, company_id) VALUES (2, 'c3f6c619-76c0-4ce8-ab6c-80052b2fdd22');
-INSERT INTO company_profile (company_id, code, display_name, first_posting_date)
-    VALUES ('c3f6c619-76c0-4ce8-ab6c-80052b2fdd22', 'ALDER', 'Alder Workshop', '2026-01-01');
+            // Every argument is a constant of a test.
+            var identity = "INSERT INTO schema_info (version, company_id) VALUES (2, '" + companyId + "');"
+                + "INSERT INTO company_profile (company_id, code, display_name, first_posting_date) VALUES ('"
+                + companyId + "', '" + code + "', '" + displayName + "', '2026-01-01');";
+            InOneTransaction(identity + OpeningStockRows + SaleRows);
+        }
+
+        /// <summary>The rows of SI-1001 only, for a database that already holds C100 and P300.</summary>
+        public void SeedSale()
+        {
+            InOneTransaction(SaleRows);
+        }
+
+        private void InOneTransaction(string sql)
+        {
+            using (var transaction = Connection.BeginTransaction(IsolationLevel.ReadCommitted))
+            {
+                Execute(sql);
+                transaction.Commit();
+            }
+        }
+
+        private const string OpeningStockRows = @"
 INSERT INTO customer (code, name, billing_address, terms_days) VALUES ('C100', 'Finch Studio', '18 Meadow Way', 30);
 INSERT INTO vendor (code, name, email, terms_days) VALUES ('V200', 'Kite Supply', 'orders@kite-supply.example', 15);
 INSERT INTO item (code, description, primary_vendor_id, selling_price, standard_cost)
@@ -134,6 +166,16 @@ INSERT INTO item (code, description, primary_vendor_id, selling_price, standard_
 INSERT INTO inventory_balance (item_id, qty_on_hand) SELECT item_id, 8 FROM item WHERE code = 'P300';
 INSERT INTO stock_movement (item_id, movement_type, qty_delta, unit_cost, source_type, source_id, posted_at)
     SELECT item_id, 'OPENING', 10, 5.00, 'OPENING_STOCK', item_id::text, '2026-01-01T00:00:00Z' FROM item WHERE code = 'P300';
+INSERT INTO journal_entry (entry_date, source_type, source_id)
+    SELECT '2026-01-01', 'OPENING_STOCK', item_id::text FROM item WHERE code = 'P300';
+INSERT INTO journal_line (journal_id, account_id, debit, credit)
+    SELECT j.journal_id, m.account_id, v.debit, v.credit
+    FROM (VALUES ('INVENTORY', 50.00, 0.00), ('OPENING_BALANCE', 0.00, 50.00)) AS v (role, debit, credit)
+    JOIN journal_entry j ON j.source_type = 'OPENING_STOCK'
+    JOIN account_mapping m ON m.role = v.role;
+";
+
+        private const string SaleRows = @"
 INSERT INTO sales_invoice (invoice_id, reference, reference_norm, customer_id, posting_date, due_date,
         terms_days_snapshot, billing_address_snapshot, total, save_operation_id, request_hash)
     SELECT '0f1e2d3c-4b5a-4978-8695-a4b3c2d1e0f1', 'SI-1001', 'SI-1001', customer_id, '2026-03-05', '2026-04-04',
@@ -145,23 +187,14 @@ INSERT INTO sales_invoice_line (invoice_id, line_no, item_id, description_snapsh
 INSERT INTO stock_movement (item_id, movement_type, qty_delta, unit_cost, source_type, source_id)
     SELECT item_id, 'SALE', -2, 5.00, 'SALES_INVOICE', '0f1e2d3c-4b5a-4978-8695-a4b3c2d1e0f1' FROM item WHERE code = 'P300';
 INSERT INTO journal_entry (entry_date, source_type, source_id)
-    SELECT '2026-01-01', 'OPENING_STOCK', item_id::text FROM item WHERE code = 'P300';
-INSERT INTO journal_entry (entry_date, source_type, source_id)
     VALUES ('2026-03-05', 'SALES_INVOICE', '0f1e2d3c-4b5a-4978-8695-a4b3c2d1e0f1');
 INSERT INTO journal_line (journal_id, account_id, debit, credit)
     SELECT j.journal_id, m.account_id, v.debit, v.credit
-    FROM (VALUES ('OPENING_STOCK', 'INVENTORY', 50.00, 0.00), ('OPENING_STOCK', 'OPENING_BALANCE', 0.00, 50.00),
-                 ('SALES_INVOICE', 'AR', 25.00, 0.00), ('SALES_INVOICE', 'SALES', 0.00, 25.00),
-                 ('SALES_INVOICE', 'COGS', 10.00, 0.00), ('SALES_INVOICE', 'INVENTORY', 0.00, 10.00))
-        AS v (source_type, role, debit, credit)
-    JOIN journal_entry j ON j.source_type = v.source_type
-    JOIN account_mapping m ON m.role = v.role;";
-            using (var transaction = Connection.BeginTransaction(IsolationLevel.ReadCommitted))
-            {
-                Execute(sql);
-                transaction.Commit();
-            }
-        }
+    FROM (VALUES ('AR', 25.00, 0.00), ('SALES', 0.00, 25.00), ('COGS', 10.00, 0.00), ('INVENTORY', 0.00, 10.00))
+        AS v (role, debit, credit)
+    JOIN journal_entry j ON j.source_type = 'SALES_INVOICE'
+    JOIN account_mapping m ON m.role = v.role;
+";
 
         public void RejectedByConstraint(string sql, string sqlState, string constraint)
         {
