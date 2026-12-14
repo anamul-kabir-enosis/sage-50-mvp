@@ -1,0 +1,20 @@
+WSA-07 - build tests (known red)
+
+Known-red tests (operator decision, 2026-12-14); both are in files WSA-07 does not own:
+  Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged
+  ReleaseLauncher_Run_ExitsZeroWithEmptyStderr
+
+The check passes only when no other test fails and the exit code equals the number of failed tests.
+
+== T054: baseline before any edit, 2026-12-14 ==
+Commit:    e7b2a74fd8e3978ebced6b4ff823bd1d8f7841da (clean worktree)
+Command:   pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-07 -Command 'pwsh -File build/tests/Invoke-BuildTests.ps1'
+Counts:    total 32, passed 30, failed 2, skipped 0, not run 0
+Exit code: 2
+Failed:
+  Launcher run.ReleaseLauncher_Run_ExitsZeroWithEmptyStderr
+    Workshop.Launcher.exe did not exit within 30 seconds.
+  Solution structure.Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged
+    Workshop.Data has the compile item $(WorkshopRoot)obj\$(Configuration)\Workshop.Data\PackagePins.g.cs, expected wildcard items only.
+Failed tests other than the known-red ones: none
+Result:    PASS (known-red list confirmed)
