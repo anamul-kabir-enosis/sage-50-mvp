@@ -1,0 +1,104 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.99
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.73
+TestCaseFilter: FullyQualifiedName~ComServices|FullyQualifiedName~SessionStatus|FullyQualifiedName~Workshop.Acceptance.Com|FullyQualifiedName~StubCommandTests|FullyQualifiedName~ShellMenuTests
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 18 of 18 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Release_ExitAfterStatusCheck_LogsRevokedWithNoInstances [1 s]
+  Passed Release_InspectMenus_NoCounterDumpCommand [1 s]
+  Passed Release_NoComRegisterArgument_IsIgnoredAndStatusShowsNoCompany [1 s]
+  Passed ComOption_WithoutSelfTest_StartsNormallyAndWarns [1 s]
+  Passed ComSelfTest_AfterRevocation_ActivationReportsClassNotRegistered [851 ms]
+  Passed ComSelfTest_DebugBuild_CallsFourOperationsAndExitsZero [2 s]
+  Passed ComSelfTest_ProbeSource_ValuesCrossTheComBoundary [945 ms]
+  Passed ComSelfTest_ServiceNotRegistered_ExitsWithSelfTestFailureCode [990 ms]
+  Passed ComSelfTest_ShippedSource_CompanyListIsNotImplemented [1 s]
+  Passed Exit_AfterTenStatusChecks_LogsRevokedWithNoInstances [3 s]
+  Passed Exit_ServiceNotRegistered_LogsNoRevocationClaim [646 ms]
+  Passed SessionCounters_TwoStatusChecks_LogsTwoActivationsAndTwoReleases [2 s]
+  Passed SessionStatus_NoCompanyOpen_ShowsNoCompany [1 s]
+  Passed SessionStatus_OtherInstanceExited_StillShowsNoCompany [2 s]
+  Passed SessionStatus_ServiceNotRegistered_ReportsNotAvailableAndKeepsRunning [1 s]
+  Passed ShellStartFailure_InjectedFault_RevokesAndExitsWithShellCode [579 ms]
+  Passed ShellMenu_SessionNotReady_DisablesEveryCommandExceptExitAndSessionStatus [3 s]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed ShellMenu_TopLevelMenusOpened_ListEveryMvpCommand [2 s]
+
+Test Run Successful.
+Total tests: 18
+     Passed: 18
+ Total time: 34.8704 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 14 of 14 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed ManagedDeclarations_ComparedWithIdl_Match [127 ms]
+  Passed Write_CallerHoldsInstance_CountsItAsLive [8 ms]
+  Passed Start_RegistrationThrows_LogsHResultAndReturns [23 ms]
+  Passed Stop_CallerHoldsInstance_WarnsAndReturnsFalse [8 ms]
+  Passed Stop_RevocationThrows_LogsHResultAndReturnsFalse [6 ms]
+  Passed GetActiveCompany_ClosingSourceWithCompany_ReturnsStateCompanyAndToken [6 ms]
+  Passed GetActiveCompany_ReadySource_ReturnsStateCompanyAndToken [< 1 ms]
+  Passed GetState_SourceFails_ThrowsSourceHResult [44 ms]
+  Passed GetState_TransitionalStateWithoutCompany_ReturnsStateAndEmptyValues(Opening) [6 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed GetState_TransitionalStateWithoutCompany_ReturnsStateAndEmptyValues(Closing) [< 1 ms]
+  Passed ListCompanies_SourceHasCodes_ReturnsCodes [3 ms]
+  Passed ListCompanies_SourceHasNoList_ThrowsNotImplemented [5 ms]
+  Passed ListCompanies_SourceListIsEmpty_ReturnsNoCodes [6 ms]
+  Passed SessionState_Values_AreTheContractValues [2 ms]
+
+Test Run Successful.
+Total tests: 14
+     Passed: 14
+ Total time: 4.6412 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `FullyQualifiedName~ComServices|FullyQualifiedName~SessionStatus|FullyQualifiedName~Workshop.Acceptance.Com|FullyQualifiedName~StubCommandTests|FullyQualifiedName~ShellMenuTests` in {repo}\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Passed OnSessionStatus_ClassNotRegistered_ShowsNotAvailableWithRestartAdvice [2 ms]
+  Passed OnSessionStatus_OtherActivationFailure_ShowsNotAvailableWithCodeOnly [< 1 ms]
+  Passed OnSessionStatus_ReadyWithCompany_ShowsStateCompanyAndToken [< 1 ms]
+  Passed OnSessionStatus_TransitionalStateWithoutCompany_ShowsStateNameOnly [< 1 ms]
+  Passed OnSessionStatus_AnyCallFails_ShowsOnlyReadErrorWithCode [< 1 ms]
+  Passed OnSessionStatus_ClosingWithCompany_ShowsStateCompanyAndToken [< 1 ms]
+  Passed OnSessionStatus_UnknownState_ShowsNumber [< 1 ms]
+  Passed NotAvailableYet_EveryStubHandlerInvokedDirectly_ShowsMessageOnce [< 1 ms]
+  Passed StubHandler_Invoked_LeavesSessionStateUnchanged [< 1 ms]
+
+Test Run Successful.
+Total tests: 9
+     Passed: 9
+ Total time: 4.3378 Seconds
