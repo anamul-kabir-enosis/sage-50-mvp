@@ -27,10 +27,12 @@ namespace Workshop.Launcher
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WorkshopAccounting", "logs");
             try
             {
+#if WSA_TEST_HOOKS
                 if (simulateFolderUnavailable)
                 {
                     throw new IOException("simulated by fault point launcher.log_folder_unavailable");
                 }
+#endif
                 Directory.CreateDirectory(folder);
                 string name = "launcher-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture)
                     + "-" + Process.GetCurrentProcess().Id.ToString(CultureInfo.InvariantCulture) + ".log";

@@ -7,6 +7,7 @@
 #include "ShellCallbacks.h"
 #include "ShellApi.h"
 #include "interop/ResultTranslation.h"
+#include "testhooks/FaultPoints.h"
 
 namespace
 {
@@ -25,6 +26,17 @@ DWORD WINAPI WatchdogThread(LPVOID)
     }
     return 0;
 }
+
+#ifdef WSA_TEST_HOOKS
+// Both sides reach the point, also when the native one has already failed.
+bool IsSelfTestFaultInjected()
+{
+    const long nativeCode = WSA_FAULT_POINT("diag.selftest");
+    WsResult managed = {};
+    const bool reached = wsa::shell::RunDiagnostic(3, &managed);
+    return nativeCode != 0 || (reached && managed.code != 0);
+}
+#endif
 
 }
 
@@ -79,6 +91,14 @@ void MainFrame::OnDiagSelfTest()
     {
         ::CloseHandle(watchdog);
     }
+
+#ifdef WSA_TEST_HOOKS
+    if (IsSelfTestFaultInjected())
+    {
+        wsa::shell::LogLine(2, L"selftest round-trip failed: injected fault");
+        ::ExitProcess(kSelfTestFailureExitCode);
+    }
+#endif
 
     WsResult result = {};
     bool ok = wsa::shell::OpenView(WsView_Hello, &result) && result.code == 0;
