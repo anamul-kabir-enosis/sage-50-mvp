@@ -166,7 +166,7 @@ function Invoke-Reset {
         }
     }
     catch {
-        Write-Tag 'ERROR', ("Cannot read catalog $catalog on server ${pgHost}:${pgPort}: $($_.Exception.Message) " +
+        Write-Tag 'ERROR', ("Cannot read catalog $catalog on server ${pgHost}:${pgPort}: $($_.Exception.Message.TrimEnd('.')). " +
             "Check that the server runs and that $ProvisionerRole may log in and has SELECT, DELETE on company.")
         return 2
     }
