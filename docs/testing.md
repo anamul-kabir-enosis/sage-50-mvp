@@ -150,3 +150,55 @@ The names in this example are illustrative: no customer form exists yet.
 ### Failure evidence
 
 A failed check keeps `screenshot.png` and one `instance-<pid>.log` per instance under `TestResults/acceptance/<check>-<UTC time>/`. A check that passed but whose application did not exit within 15 seconds of the close request fails too and keeps the same evidence. The screenshot shows the whole screen, including other programs: look at it before you share it or copy it into `docs/evidence/`.
+
+## Fault hooks
+
+A fault point is a named place where a test can make a step fail, wait or block. It exists only where `WSA_TEST_HOOKS` is defined, which the MSBuild property `Test` does: `true` for Debug and `false` otherwise (`/p:Test=true` or `/p:Test=false` overrides it). A Release build has no fault hooks.
+
+### Setting a fault
+
+Set `WSA_FAULTS=point:action[,point:action]` in the environment of the application or of the test process. It is read each time a point is reached.
+
+| Action | Effect |
+| --- | --- |
+| `fail` | the point reports code 9001 |
+| `delay:<ms>` | the point waits that many milliseconds (digits only), then the step goes on |
+| `block:<event>` | the point waits for the named manual-reset event; after 30 000 ms without a signal, or when no such event exists as the point is reached, it reports 9001 |
+
+An unknown point, an entry without `:`, an unknown action and a bad or empty argument are ignored. Spaces around an entry are trimmed. For a repeated point the last valid entry wins.
+
+Points: `provision.after_create_db`, `provision.before_ready`, `posting.after_stock_write`, `posting.before_commit`, `item.before_commit`, `open.after_native_connect`, `open.after_managed_connect`, `close.during_critical_write`, `diag.selftest`. Only `diag.selftest` has a call site today. The startup points `launcher.unhandled_error:throw`, `launcher.log_folder_unavailable:fail`, `shell.start_failure:fail` and `view.hello_open_failure:throw` use the same variable and keep their own actions.
+
+A point that has a setting logs `fault <point> side=<native|managed> action=<action> reached`, then `... left` after a delay or a block, and `... code=9001` when it reports the code. Native lines go to the application log. Managed lines go to the sink in `Workshop.Contracts.Testing.FaultPoints.Log`, or to `Trace` when no sink is set.
+
+The self-test (`--diagnostics-selftest`, or Diagnostics > Self-test) reaches `diag.selftest` on both sides and exits with code 12 when either reports 9001. From the menu this ends the application without a message. A delay or block that outlasts the 4000 ms self-test watchdog also ends it with code 12, without a 9001 line.
+
+### Adding a call site
+
+Use one of the point names above and turn the code into the step's own failure.
+
+Native, after `pch.h`:
+
+```cpp
+#include "testhooks/FaultPoints.h"
+
+#ifdef WSA_TEST_HOOKS
+    if (WSA_FAULT_POINT("posting.before_commit") != 0)
+    {
+        // roll back and return the failure
+    }
+#endif
+```
+
+Managed (`Reach` throws `InteropException` with code 9001):
+
+```csharp
+#if WSA_TEST_HOOKS
+            Workshop.Contracts.Testing.FaultPoints.Reach("posting.before_commit");
+#endif
+```
+
+### Project skills that are out of date
+
+- `.agent/skills/integration-test-planner/SKILL.md` shows the action `throw` with a fault-point name from the list above. The hook ignores it; use `fail`.
+- `.agent/skills/postgres-test-db/SKILL.md` expects `tools/reset-fixtures.ps1` to rebuild the catalog. The reset does not create or migrate a catalog.
