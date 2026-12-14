@@ -111,6 +111,8 @@ namespace Workshop.ComServices
         /// <summary>Switches between the self-test probe source and the shipped source.</summary>
         public static void UseProbeSource(bool probe)
         {
+            // Null makes the next read of Source create the shipped one.
+            Source = probe ? new SelfTestProbeSource() : null;
         }
 #endif
 

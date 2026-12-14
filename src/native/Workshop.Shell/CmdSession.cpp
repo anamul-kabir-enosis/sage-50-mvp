@@ -1,5 +1,6 @@
 ﻿#include "CommandHandlers.h"
 #include "com/SessionStatusCommand.h"
+#include "com/SessionStatusText.h"
 #include "ids_shell.h"
 
 #include <atlbase.h>
@@ -34,11 +35,22 @@ void OnSessionStatus(wsa::shell::IUserNotifier& notifier, ActivateSessionStatus 
     }
 
     long state = 0;
+    CComBSTR code;
+    CComBSTR displayName;
+    CComBSTR token;
     hr = status->GetState(&state);
-    if (SUCCEEDED(hr) && state == 0)
+    if (SUCCEEDED(hr))
     {
-        notifier.Show(L"Session status: No company");
+        hr = status->GetActiveCompany(&code, &displayName);
     }
+    if (SUCCEEDED(hr))
+    {
+        hr = status->GetSessionId(&token);
+    }
+
+    notifier.Show(FAILED(hr)
+        ? SessionStatusText::ReadError(hr).c_str()
+        : SessionStatusText::Status(state, code, displayName, token).c_str());
 }
 
 void DumpCounters()

@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
 using Workshop.Contracts.Interop;
 
@@ -29,26 +31,34 @@ namespace Workshop.ComServices
         /// <summary>Returns the session state.</summary>
         public void GetState(out int state)
         {
-            state = (int)SessionState.NoCompany;
+            state = (int)_source.State;
         }
 
         /// <summary>Returns the code and name of the company of the session.</summary>
         public void GetActiveCompany(out string code, out string displayName)
         {
-            code = string.Empty;
-            displayName = string.Empty;
+            ActiveCompany company = _source.ActiveCompany;
+            code = company?.Code ?? string.Empty;
+            displayName = company?.DisplayName ?? string.Empty;
         }
 
         /// <summary>Returns the session token.</summary>
         public void GetSessionId(out string token)
         {
-            token = string.Empty;
+            token = _source.SessionId ?? string.Empty;
         }
 
         /// <summary>Returns the company codes.</summary>
         public void ListCompanies(out string[] codes)
         {
-            throw new NotImplementedException();
+            IReadOnlyList<string> companies = _source.Companies;
+            if (companies == null)
+            {
+                // Crosses COM as E_NOTIMPL.
+                throw new NotImplementedException();
+            }
+
+            codes = companies.ToArray();
         }
     }
 }

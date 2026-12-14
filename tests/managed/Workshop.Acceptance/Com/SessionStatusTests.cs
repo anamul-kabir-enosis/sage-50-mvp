@@ -181,6 +181,34 @@ namespace Workshop.Acceptance.Com
             }
         }
 
+        // Guard: the shipped source has no company list.
+        [Test]
+        [Description("US2-AC3")]
+        public void ComSelfTest_ShippedSource_CompanyListIsNotImplemented()
+        {
+            var log = RunSelfTest(0);
+
+            Assert.That(log, Does.Contain("com selftest ListCompanies hr=0x80004001 not implemented"),
+                "RED: the company list of the shipped source is not 'not implemented':\n" + log);
+        }
+
+        [Test]
+        [Description("FR-018")]
+        public void ComSelfTest_ProbeSource_ValuesCrossTheComBoundary()
+        {
+            var log = RunSelfTest(0);
+
+            AssertInOrder(log,
+                "com selftest probe activation hr=0x00000000",
+                "com selftest probe GetState hr=0x00000000 state=Ready",
+                "com selftest probe GetActiveCompany hr=0x00000000 code=\"ALDER\" displayName=\"Alder Workshop\"",
+                "com selftest probe GetSessionId hr=0x00000000 token=present",
+                "com selftest probe ListCompanies hr=0x00000000 codes=ALDER,BIRCH",
+                RevokedLine,
+                "com selftest passed");
+            Assert.That(log, Does.Not.Contain("TOKEN-ALDER-001"), "RED: the session token is logged:\n" + log);
+        }
+
         // Posts Company > Session status, reads the answer and closes it.
         internal static void CheckStatus(LauncherSession session, Window main)
         {

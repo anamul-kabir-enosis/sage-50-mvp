@@ -36,7 +36,19 @@ public:
 
     static bool RunSelfTest()
     {
-        return SessionStatusSelfTest::CheckShippedSource(&SelfTestSink);
+        bool passed = SessionStatusSelfTest::CheckShippedSource(&SelfTestSink);
+#ifdef _DEBUG
+        SessionStatusHost::UseProbeSource(true);
+        try
+        {
+            passed = SessionStatusSelfTest::CheckProbeSource(&SelfTestSink) && passed;
+        }
+        finally
+        {
+            SessionStatusHost::UseProbeSource(false);
+        }
+#endif
+        return passed;
     }
 
     static bool VerifyRevoked()
