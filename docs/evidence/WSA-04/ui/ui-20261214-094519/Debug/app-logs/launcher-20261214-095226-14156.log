@@ -1,0 +1,36 @@
+2026-12-14T09:52:26.408Z INFO process-start
+2026-12-14T09:52:26.410Z INFO [trace] CP01 Program.Main
+2026-12-14T09:52:26.412Z INFO apartment STA
+2026-12-14T09:52:26.506Z INFO [trace] COM1 SessionStatusHost.Start
+2026-12-14T09:52:26.511Z INFO com registered clsid={80637872-10a1-4e96-97c4-40b6b91bcb8d} context=InProcessServer flags=MultipleUse
+2026-12-14T09:52:26.522Z INFO com selftest activation hr=0x00000000
+2026-12-14T09:52:26.527Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T09:52:26.527Z INFO com selftest GetState hr=0x00000000 state=No company
+2026-12-14T09:52:26.531Z INFO com selftest GetActiveCompany hr=0x00000000 code="" displayName=""
+2026-12-14T09:52:26.531Z INFO com selftest GetSessionId hr=0x00000000 token=empty
+2026-12-14T09:52:26.548Z INFO first-chance NotImplementedException: The method or operation is not implemented.
+2026-12-14T09:52:26.552Z INFO com selftest ListCompanies hr=0x80004001 not implemented
+2026-12-14T09:52:26.558Z INFO com selftest probe activation hr=0x00000000
+2026-12-14T09:52:26.559Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T09:52:26.559Z INFO com selftest probe GetState hr=0x00000000 state=Ready
+2026-12-14T09:52:26.559Z INFO com selftest probe GetActiveCompany hr=0x00000000 code="ALDER" displayName="Alder Workshop"
+2026-12-14T09:52:26.559Z INFO com selftest probe GetSessionId hr=0x00000000 token=present
+2026-12-14T09:52:26.561Z INFO com selftest probe ListCompanies hr=0x00000000 codes=ALDER,BIRCH
+2026-12-14T09:52:26.564Z INFO [trace] CP02 BridgeHost::Run
+2026-12-14T09:52:26.579Z INFO [trace] CP03 WsShell_Run
+2026-12-14T09:52:26.650Z INFO [trace] CP04 MainFrame::Open
+2026-12-14T09:52:26.650Z INFO main-window-shown
+2026-12-14T09:52:26.651Z INFO selftest started
+2026-12-14T09:52:26.660Z INFO [trace] CP06 WsBridge_OpenView
+2026-12-14T09:52:26.676Z INFO [trace] CP07 HelloViewFactory.Create
+2026-12-14T09:52:26.867Z INFO [trace] CP09 NativeTaskInvoker::Run
+2026-12-14T09:52:26.881Z INFO [trace] CP10 RunTask
+2026-12-14T09:52:26.881Z INFO native callback received (silent)
+2026-12-14T09:52:26.881Z INFO selftest round-trip passed
+2026-12-14T09:52:26.881Z INFO [trace] CP11 MainFrame::OnClose
+2026-12-14T09:52:26.956Z INFO [trace] CP11 WsShell_Run return
+2026-12-14T09:52:26.959Z INFO [trace] COM4 SessionStatusHost.Stop
+2026-12-14T09:52:26.959Z INFO com exit instances=0 revoked=true
+2026-12-14T09:52:26.959Z INFO com selftest after revoke activation hr=0x80040154 class not registered
+2026-12-14T09:52:26.959Z INFO com selftest passed
+2026-12-14T09:52:26.959Z INFO shell-exit code=0

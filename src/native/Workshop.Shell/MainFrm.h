@@ -22,6 +22,7 @@ protected:
     afx_msg void OnDiagInjectError();
     afx_msg void OnDiagInjectNativeException();
     afx_msg void OnDiagSelfTest();
+    afx_msg void OnDiagSessionCounters();
 #endif
 
     DECLARE_MESSAGE_MAP()

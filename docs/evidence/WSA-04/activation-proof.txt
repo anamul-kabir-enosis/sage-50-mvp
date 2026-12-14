@@ -1,0 +1,30 @@
+WSA-04 T020: native activation of the in-process class object
+
+Command (Debug|x86, under the desktop UI lock, x86 v142 debug CRT and MFC on PATH, WSA_FAULTS unset):
+  {repo}\out\Debug\Workshop.Launcher.exe --diagnostics-selftest --com
+
+Registration: RegistrationClassContext.InProcessServer, RegistrationConnectionType.MultipleUse
+Activation: CoCreateInstance with CLSCTX_INPROC_SERVER from native code, on the launcher STA, before the shell runs
+Result: activation succeeded; the LocalServer fallback of plan.md (Risks to prove first) is not needed.
+
+Exit code: 0
+
+Launcher log:
+2026-12-13T20:57:58.823Z INFO process-start
+2026-12-13T20:57:58.825Z INFO [trace] CP01 Program.Main
+2026-12-13T20:57:58.827Z INFO apartment STA
+2026-12-13T20:57:58.964Z INFO com selftest activation hr=0x00000000
+2026-12-13T20:57:58.967Z INFO [trace] CP02 BridgeHost::Run
+2026-12-13T20:57:58.990Z INFO [trace] CP03 WsShell_Run
+2026-12-13T20:57:59.132Z INFO [trace] CP04 MainFrame::Open
+2026-12-13T20:57:59.132Z INFO main-window-shown
+2026-12-13T20:57:59.158Z INFO selftest started
+2026-12-13T20:57:59.184Z INFO [trace] CP06 WsBridge_OpenView
+2026-12-13T20:57:59.198Z INFO [trace] CP07 HelloViewFactory.Create
+2026-12-13T20:57:59.510Z INFO [trace] CP09 NativeTaskInvoker::Run
+2026-12-13T20:57:59.516Z INFO [trace] CP10 RunTask
+2026-12-13T20:57:59.516Z INFO native callback received (silent)
+2026-12-13T20:57:59.516Z INFO selftest round-trip passed
+2026-12-13T20:57:59.526Z INFO [trace] CP11 MainFrame::OnClose
+2026-12-13T20:57:59.655Z INFO [trace] CP11 WsShell_Run return
+2026-12-13T20:57:59.658Z INFO shell-exit code=0

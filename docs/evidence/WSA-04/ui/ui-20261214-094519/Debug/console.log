@@ -1,0 +1,35 @@
+tree=C:/Users/anamu/Documents/Sage50/Sources/.worktrees/wsa-04-com-session-status-service head=56bbb6037a1cf7997940d07582188173efd8b837 config=Debug lockedRunStart=2026-12-14T09:51:58.2048776Z
+build.ps1 -Configuration Debug exit=0
+TestCaseFilter: TestCategory=UI&(FullyQualifiedName~Workshop.Acceptance.Com|FullyQualifiedName~ShellMenuTests)&FullyQualifiedName!~SessionStatusReleaseTests
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-04-com-session-status-service\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 15 of 15 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed ComOption_WithoutSelfTest_StartsNormallyAndWarns [1 s]
+  Passed ComSelfTest_AfterRevocation_ActivationReportsClassNotRegistered [870 ms]
+  Passed ComSelfTest_DebugBuild_CallsFourOperationsAndExitsZero [888 ms]
+  Passed ComSelfTest_ProbeSource_ValuesCrossTheComBoundary [876 ms]
+  Passed ComSelfTest_ServiceNotRegistered_ExitsWithSelfTestFailureCode [865 ms]
+  Passed ComSelfTest_ShippedSource_CompanyListIsNotImplemented [1 s]
+  Passed Exit_AfterTenStatusChecks_LogsRevokedWithNoInstances [5 s]
+  Passed Exit_ServiceNotRegistered_LogsNoRevocationClaim [1 s]
+  Passed SessionCounters_TwoStatusChecks_LogsTwoActivationsAndTwoReleases [2 s]
+  Passed SessionStatus_NoCompanyOpen_ShowsNoCompany [2 s]
+  Passed SessionStatus_OtherInstanceExited_StillShowsNoCompany [2 s]
+  Passed SessionStatus_ServiceNotRegistered_ReportsNotAvailableAndKeepsRunning [1 s]
+  Passed ShellStartFailure_InjectedFault_RevokesAndExitsWithShellCode [535 ms]
+  Passed ShellMenu_SessionNotReady_DisablesEveryCommandExceptExitAndSessionStatus [3 s]
+  Passed ShellMenu_TopLevelMenusOpened_ListEveryMvpCommand [2 s]
+NUnit Adapter 4.5.0.0: Test execution complete
+Results File: C:/Users/anamu/Documents/Sage50/Sources/.worktrees/wsa-04-com-session-status-service/docs/evidence/WSA-04/ui/ui-20261214-094519/Debug\anamu_ANAMUL_2026-12-14_15_52_22.trx
+
+Test Run Successful.
+Total tests: 15
+     Passed: 15
+ Total time: 34.6226 Seconds
+vstest exit=0 testStart=2026-12-14T09:52:13.1765552Z testEnd=2026-12-14T09:52:50.3948519Z

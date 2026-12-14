@@ -1,0 +1,15 @@
+Pester v6.2.0
+
+Running tests from 1 files.
+Filter 'FullName' set to ('*ReleaseLauncher_Run_ExitsZeroWithEmptyStderr').
+Filters selected 1 tests to run.
+
+Running tests from '{home}\AppData\Local\Temp\claude\s\860443233068\scratchpad\base-d6844d1\build\tests\BuildOutputs.Tests.ps1'
+Describing Launcher run
+  [-] ReleaseLauncher_Run_ExitsZeroWithEmptyStderr 80.99s
+   RuntimeException: Workshop.Launcher.exe did not exit within 30 seconds.
+   at <ScriptBlock>, {home}\AppData\Local\Temp\claude\s\860443233068\scratchpad\base-d6844d1\build\Test-BuildOutputs.ps1:137
+   at <ScriptBlock>, {home}\AppData\Local\Temp\claude\s\860443233068\scratchpad\base-d6844d1\build\tests\BuildOutputs.Tests.ps1:124
+Tests completed in 81.79s
+Tests Passed: 0, Failed: 1, Skipped: 0, Inconclusive: 0, NotRun: 9
+RESULT passed=0 failed=1 notrun=9

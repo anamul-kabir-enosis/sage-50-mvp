@@ -1,0 +1,46 @@
+WSA-04 T066: debugger guide section 1 line references, printed from the files at commit b00347e
+
+CP    file:line                                                      text of the line
+CP01  src/managed/Workshop.Launcher/LauncherRunner.cs:28             log.Info("[trace] CP01 Program.Main");
+CP02  src/bridge/Workshop.Bridge/BridgeHost.cpp:88                   LogLine(0, "[trace] CP02 BridgeHost::Run");
+CP03  src/native/Workshop.Shell/ShellApp.cpp:23                      wsa::shell::LogLine(0, L"[trace] CP03 WsShell_Run");
+CP04  src/native/Workshop.Shell/MainFrm.cpp:48                       wsa::shell::LogLine(0, L"[trace] CP04 MainFrame::Open");
+CP05  src/native/Workshop.Shell/Diagnostics.cpp:33                   wsa::shell::LogLine(0, L"[trace] CP05 MainFrame::OnDiagHello");
+CP06  src/bridge/Workshop.Bridge/ManagedViews.cpp:115                ViewHost::Log(0, "[trace] CP06 WsBridge_OpenView");
+CP07  src/managed/Workshop.Launcher/Diagnostics/HelloViewFactory.cs:22  _log.Info("[trace] CP07 HelloViewFactory.Create");
+CP08  src/managed/Workshop.Launcher/Diagnostics/HelloForm.cs:93      _log.Info("[trace] CP08 HelloForm native-callback click");
+CP09  src/bridge/Workshop.Bridge/NativeCallbacks.cpp:72              ref class NativeTaskInvoker sealed : INativeTaskInvoker
+CP10  src/native/Workshop.Shell/ShellCallbacks.cpp:90                wsa::shell::LogLine(0, L"[trace] CP10 RunTask");
+CP11  src/native/Workshop.Shell/MainFrm.cpp:55                       wsa::shell::LogLine(0, L"[trace] CP11 MainFrame::OnClose");
+CP11  src/native/Workshop.Shell/ShellApp.cpp:47                      wsa::shell::LogLine(0, L"[trace] CP11 WsShell_Run return");
+
+Result: CP01 to CP08, CP10 and CP11 point at the line that writes the trace.
+CP09 does not: line 72 is the declaration of the class, and the trace is written at line 77. WSA-04 does not edit
+NativeCallbacks.cpp (no difference from its base commit d6844d1) or section 1, so the difference was there before this ticket.
+
+CP02 and CP03 call stacks with this ticket
+
+NOT OBSERVED IN A DEBUGGER. The stacks below are read from the source code. The debugger check of plan D6 is open.
+Innermost first:
+
+CP02  BridgeHost::Run
+      LauncherRunner.Run lambda (runShell)
+      ComHost.Run
+      LauncherRunner.Run
+      Program.Main
+
+CP03  RunShell
+      WsShell_Run (with the GuardCall frames between it and RunShell)
+      RunShellOnCallerThread
+      BridgeHost::Run
+      LauncherRunner.Run lambda (runShell)
+      ComHost.Run
+      LauncherRunner.Run
+      Program.Main
+
+Debugger guide section 2 line references, printed from the same commit
+
+COM1  src/managed/Workshop.ComServices/SessionStatusHost.cs:39       log?.Info("[trace] COM1 SessionStatusHost.Start");
+COM2  src/native/Workshop.Shell/CmdSession.cpp:33                    wsa::com::BridgeLog(0, L"[trace] COM2 CmdSession::OnSessionStatus");
+COM3  src/managed/Workshop.ComServices/SessionStatusService.cs:34    _log?.Info("[trace] COM3 SessionStatusService.GetState");
+COM4  src/managed/Workshop.ComServices/SessionStatusHost.cs:68       Log?.Info("[trace] COM4 SessionStatusHost.Stop");

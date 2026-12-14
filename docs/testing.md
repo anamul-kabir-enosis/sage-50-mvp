@@ -51,6 +51,7 @@ pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-02 -Command 'pws
 | Diagnostics (Debug only) | Inject native error | `ID_DIAG_INJECT_ERROR` | 151 |
 | Diagnostics (Debug only) | Inject native exception | `ID_DIAG_INJECT_NATIVE_EXCEPTION` | 152 |
 | Diagnostics (Debug only) | Self-test | `ID_DIAG_SELFTEST` | 153 |
+| Diagnostics (Debug only) | Session counters | `ID_DIAG_SESSION_COUNTERS` | 3000 |
 
 ID ranges: shell 100-1999, company 2000-2999, session 3000-3499, item 5000-5999, invoice 6000-6999 (inclusive). The ID-overlap test is a contract check, not a trainee-visible behaviour.
 

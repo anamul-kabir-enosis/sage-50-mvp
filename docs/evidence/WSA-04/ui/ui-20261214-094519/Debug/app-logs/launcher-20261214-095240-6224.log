@@ -1,0 +1,10 @@
+2026-12-14T09:52:40.876Z INFO process-start
+2026-12-14T09:52:40.878Z INFO [trace] CP01 Program.Main
+2026-12-14T09:52:40.880Z INFO apartment STA
+2026-12-14T09:52:40.978Z WARN com not registered: --no-com-register
+2026-12-14T09:52:40.982Z INFO [trace] CP02 BridgeHost::Run
+2026-12-14T09:52:40.999Z INFO [trace] CP03 WsShell_Run
+2026-12-14T09:52:41.051Z INFO [trace] CP04 MainFrame::Open
+2026-12-14T09:52:41.051Z INFO main-window-shown
+2026-12-14T09:52:41.683Z INFO [trace] COM2 CmdSession::OnSessionStatus
+2026-12-14T09:52:41.684Z WARN com activation failed hr=0x80040154

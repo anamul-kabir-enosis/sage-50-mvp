@@ -1,0 +1,171 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.24
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.22
+TestCaseFilter: TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke` in {repo}\out\Debug\Workshop.Acceptance.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 28 of 28 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed ManagedDeclarations_ComparedWithIdl_Match [193 ms]
+  Passed Write_CallerHoldsInstance_CountsItAsLive [9 ms]
+  Passed Start_RegistrationThrows_LogsHResultAndReturns [25 ms]
+  Passed Stop_CallerHoldsInstance_WarnsAndReturnsFalse [8 ms]
+  Passed Stop_RevocationThrows_LogsHResultAndReturnsFalse [6 ms]
+  Passed GetActiveCompany_ClosingSourceWithCompany_ReturnsStateCompanyAndToken [8 ms]
+  Passed GetActiveCompany_ReadySource_ReturnsStateCompanyAndToken [1 ms]
+  Passed GetState_SourceFails_ThrowsSourceHResult [41 ms]
+  Passed GetState_TransitionalStateWithoutCompany_ReturnsStateAndEmptyValues(Opening) [8 ms]
+  Passed GetState_TransitionalStateWithoutCompany_ReturnsStateAndEmptyValues(Closing) [< 1 ms]
+  Passed ListCompanies_SourceHasCodes_ReturnsCodes [3 ms]
+  Passed ListCompanies_SourceHasNoList_ThrowsNotImplemented [5 ms]
+  Passed ListCompanies_SourceListIsEmpty_ReturnsNoCodes [4 ms]
+  Passed SessionState_Values_AreTheContractValues [1 ms]
+  Passed Parse_RecordedDebugLog_CheckpointsCP01ToCP11AscendInDocumentedOrder [26 ms]
+  Passed Parse_UnorderedLines_AreReportedByTheHelper [1 ms]
+  Passed FromException_UnexpectedException_Is9000WithGenericMessage [3 ms]
+  Passed FromNative_NullMessageAndOverlongMessage_EmptyAndCutAt1024 [2 ms]
+  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [5 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(3003,"Unknown but valid") [1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(1001,"") [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"Zahlung — fällig") [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"line one\r\nline \"two\"") [< 1 ms]
+  Passed ToException_CodeZero_NeverRaises [1 ms]
+  Passed Parse_NullOrEmpty_HasNoPoints [2 ms]
+  Passed Parse_WsaFaultsList_ReturnsNamedPointsAndActions [3 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect [2 ms]
+  Passed Parse_UnknownArgument_ReportsWarningAndContinues [5 ms]
+
+Test Run Successful.
+Total tests: 28
+     Passed: 28
+ Total time: 4.2977 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 33 of 33 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed FactoryRedact_ContractSignature_StripsPassword [150 ms]
+  Passed Map_AnyNpgsqlFailure_IsNeverDriverMissing [173 ms]
+  Passed Map_InvalidPasswordSqlState_IsAuthFailedAndRedactsPassword [14 ms]
+  Passed Map_MissingDatabaseAndUnknownFailures_AreOther [2 ms]
+  Passed Map_SocketFailure_IsDbUnavailable [2 ms]
+  Passed Redact_PasswordKeyValues_AreStrippedWithoutSecretList [1 ms]
+  Passed Create_64Characters_IsRejectedAnd63Accepted [39 ms]
+  Passed Create_EmptyName_IsRejectedStatingFormAndLength [7 ms]
+  Passed Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter [2 ms]
+  Passed Create_WsaCatalog_ReturnsValue [1 ms]
+  Passed Compare_AllThreeAgree_ReportsMatch [9 ms]
+  Passed Compare_OneFieldDiffers_NamesThatFieldAndTheValues("WSA-PROOF|2|ALDER|12.50|2026-01-01","MISMATCH field=id expected=1 npgsql=1 ado=2") [3 ms]
+  Passed Compare_OneFieldDiffers_NamesThatFieldAndTheValues("WSA-PROOF|1|BIRCH|12.50|2026-01-01","MISMATCH field=label expected=ALDER npgsql=ALDER ado=BIRCH") [< 1 ms]
+  Passed Compare_OneFieldDiffers_NamesThatFieldAndTheValues("WSA-PROOF|1|ALDER|12.51|2026-01-01","MISMATCH field=amount expected=12.50 npgsql=12.50 ado=12.51") [< 1 ms]
+  Passed Compare_OneFieldDiffers_NamesThatFieldAndTheValues("WSA-PROOF|1|ALDER|12.5|2026-01-01","MISMATCH field=amount expected=12.50 npgsql=12.50 ado=12.5") [< 1 ms]
+  Passed Compare_OneFieldDiffers_NamesThatFieldAndTheValues("WSA-PROOF|1|ALDER|12.50|2025-12-31","MISMATCH field=created expected=2026-01-01 npgsql=2026-01-01 ado=2025-12-31") [2 ms]
+  Passed Compare_TwoFieldsDiffer_ListsBoth [1 ms]
+  Passed BuildConnectionString_WsaCatalog_TargetsWsaCatalog [84 ms]
+  Passed Expected_PinItems_MatchLockFileResolvedVersions [138 ms]
+  Passed LoadedVersion_PackageOrUnknownName_ReturnsAssemblyVersionOrNull [8 ms]
+  Passed Run_FaultedPackageVersion_StopsBeforeAnyConnection [6 ms]
+  Passed Verify_LoadedVersionDiffersFromPin_ThrowsNamingPackage [50 ms]
+  Passed Format_AmountScaleNotTwo_IsRejected("12.5") [15 ms]
+  Passed Format_AmountScaleNotTwo_IsRejected("12.500") [1 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Format_AmountScaleNotTwo_IsRejected("12") [1 ms]
+  Passed Format_BoundaryDates_AreDateOnlyInvariant(1,1,1,"0001-01-01") [4 ms]
+  Passed Format_BoundaryDates_AreDateOnlyInvariant(2026,1,1,"2026-01-01") [< 1 ms]
+  Passed Format_BoundaryDates_AreDateOnlyInvariant(2026,12,31,"2026-12-31") [< 1 ms]
+  Passed Format_BoundaryDates_AreDateOnlyInvariant(9999,12,31,"9999-12-31") [< 1 ms]
+  Passed IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer [18 ms]
+  Passed IsDroppable_PostgresAndCatalogNames_IsFalseNamingAllowedPrefixes [1 ms]
+  Passed IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse [2 ms]
+  Passed Quote_WsaCAlder_IsDoubleQuotedAndStatementsHaveNoOtherSplicedText [1 ms]
+
+Test Run Successful.
+Total tests: 33
+     Passed: 33
+ Total time: 4.9756 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Passed IsReady_StubSession_ReturnsFalse [< 1 ms]
+  Passed OnSessionStatus_ClassNotRegistered_ShowsNotAvailableWithRestartAdvice [11 ms]
+  Passed OnSessionStatus_OtherActivationFailure_ShowsNotAvailableWithCodeOnly [< 1 ms]
+  Passed OnSessionStatus_ReadyWithCompany_ShowsStateCompanyAndToken [3 ms]
+  Passed OnSessionStatus_TransitionalStateWithoutCompany_ShowsStateNameOnly [< 1 ms]
+  Passed OnSessionStatus_AnyCallFails_ShowsOnlyReadErrorWithCode [1 ms]
+  Passed OnSessionStatus_ClosingWithCompany_ShowsStateCompanyAndToken [< 1 ms]
+  Passed OnSessionStatus_UnknownState_ShowsNumber [< 1 ms]
+  Passed NotAvailableYet_EveryStubHandlerInvokedDirectly_ShowsMessageOnce [1 ms]
+  Passed StubHandler_Invoked_LeavesSessionStateUnchanged [< 1 ms]
+  Passed Ids_AllHeadersIncludedTogether_StayInReservedRangesWithInclusiveBoundaries [< 1 ms]
+  Passed Ids_AllHeadersIncludedTogether_ShareNoValue [4 ms]
+  Passed WsResultToString_NonAsciiCrLfQuotes1024And1025Chars_RoundTrips [107 ms]
+  Passed DiagnosticsIds_AllHeadersIncluded_StayInShellRangeAndCollideWithNothing [< 1 ms]
+  Passed GuardCall_FromClrTranslationUnit_CppAndSehLegsReturn9000 [7 ms]
+  Passed GuardCall_CppAndSehEscape_Returns9000WithGenericMessage [2 ms]
+  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged [< 1 ms]
+  Passed BuildConnectionString_WsaCatalog_TargetsWsaCatalog [3 ms]
+  Passed BuildConnectionString_HostWithSeparator_IsQuoted [< 1 ms]
+  Passed Open_DefaultDatabaseName_IsRejectedBeforeConnecting [1 ms]
+  Passed Open_UnregisteredDriver_IsDriverMissingNamingDriver [224 ms]
+  Passed Open_WrongPassword_IsAuthFailedNamingRoleWithoutPassword [1 s]
+  Passed Open_ClosedPort_IsDbUnavailableNamingHostAndPort [4 s]
+  Passed Open_MissingDatabase_IsOther [102 ms]
+  Passed Open_ThreeProvokedFailures_HaveDistinctKindsAndMessages [4 s]
+  Passed Map_DriverNotFoundDiagnostic_IsDriverMissing [2 ms]
+  Passed Map_AuthDiagnostic_IsAuthFailedAndRedactsPassword [1 ms]
+  Passed Map_ConnectionRefusedDiagnostic_IsDbUnavailable [1 ms]
+  Passed Map_ThreeFailureKinds_AreDistinct [< 1 ms]
+  Passed Map_MissingDatabase3D000_IsOtherNamingStateAndRedacted [7 ms]
+  Passed Map_MissingDatabaseReportedAs08001_IsOther [< 1 ms]
+  Passed Redact_PasswordLiteralAndPwdValues_AreMasked [< 1 ms]
+  Passed BuildRedactedConnectionString_MasksPassword [< 1 ms]
+  Passed Create_WsaCatalog_ReturnsValue [< 1 ms]
+  Passed Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter [< 1 ms]
+  Passed Create_EmptyName_IsRejectedStatingFormAndLength [< 1 ms]
+  Passed Create_64Characters_IsRejectedAnd63Accepted [< 1 ms]
+  Passed FormatCanonicalProofRow_BoundaryDates_AreDateOnly [3 ms]
+  Passed FormatCanonicalProofRow_AmountSignAndScale_AreExact [< 1 ms]
+  Passed IsDroppable_PostgresAndCatalogNames_IsFalse [1 ms]
+  Passed IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer [13 ms]
+  Passed IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse [< 1 ms]
+  Passed NativeProofExport [217 ms]
+  Passed ReadProofRowCanonical_Amount1250_IsExactlyTwoDecimals [99 ms]
+  Passed ReadProofRowCanonical_TimeZoneUtcMinus12AndPlus14_DateUnchanged [168 ms]
+  Passed Quote_WsaCAlder_IsDoubleQuotedInTestDbStatements [< 1 ms]
+  Passed Create_ThenDestroy_DatabaseExistsWithGuidNameThenIsGone [592 ms]
+
+Test Run Successful.
+Total tests: 48
+     Passed: 48
+ Total time: 14.9130 Seconds

@@ -1,0 +1,17 @@
+2026-12-14T09:54:11.887Z INFO process-start
+2026-12-14T09:54:11.890Z INFO [trace] CP01 Program.Main
+2026-12-14T09:54:11.890Z WARN unknown argument ignored: --no-com-register
+2026-12-14T09:54:11.892Z INFO apartment STA
+2026-12-14T09:54:11.943Z INFO [trace] COM1 SessionStatusHost.Start
+2026-12-14T09:54:11.949Z INFO com registered clsid={80637872-10a1-4e96-97c4-40b6b91bcb8d} context=InProcessServer flags=MultipleUse
+2026-12-14T09:54:11.951Z INFO [trace] CP02 BridgeHost::Run
+2026-12-14T09:54:11.969Z INFO [trace] CP03 WsShell_Run
+2026-12-14T09:54:12.016Z INFO [trace] CP04 MainFrame::Open
+2026-12-14T09:54:12.017Z INFO main-window-shown
+2026-12-14T09:54:12.033Z INFO [trace] COM2 CmdSession::OnSessionStatus
+2026-12-14T09:54:12.046Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T09:54:12.324Z INFO [trace] CP11 MainFrame::OnClose
+2026-12-14T09:54:12.361Z INFO [trace] CP11 WsShell_Run return
+2026-12-14T09:54:12.363Z INFO [trace] COM4 SessionStatusHost.Stop
+2026-12-14T09:54:12.388Z INFO com exit instances=0 revoked=true
+2026-12-14T09:54:12.388Z INFO shell-exit code=0

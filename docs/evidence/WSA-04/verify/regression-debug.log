@@ -1,0 +1,220 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.50
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.78
+TestCaseFilter: TestCategory!=Integration
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 45 of 45 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Release_ExitAfterStatusCheck_LogsRevokedWithNoInstances [1 s]
+  Passed Release_InspectMenus_NoCounterDumpCommand [1 s]
+  Passed Release_NoComRegisterArgument_IsIgnoredAndStatusShowsNoCompany [914 ms]
+  Passed ComOption_WithoutSelfTest_StartsNormallyAndWarns [1 s]
+  Passed ComSelfTest_AfterRevocation_ActivationReportsClassNotRegistered [1 s]
+  Passed ComSelfTest_DebugBuild_CallsFourOperationsAndExitsZero [1 s]
+  Passed ComSelfTest_ProbeSource_ValuesCrossTheComBoundary [1 s]
+  Passed ComSelfTest_ServiceNotRegistered_ExitsWithSelfTestFailureCode [1 s]
+  Passed ComSelfTest_ShippedSource_CompanyListIsNotImplemented [978 ms]
+  Passed Exit_AfterTenStatusChecks_LogsRevokedWithNoInstances [3 s]
+  Passed Exit_ServiceNotRegistered_LogsNoRevocationClaim [704 ms]
+  Passed SessionCounters_TwoStatusChecks_LogsTwoActivationsAndTwoReleases [2 s]
+  Passed SessionStatus_NoCompanyOpen_ShowsNoCompany [1 s]
+  Passed SessionStatus_OtherInstanceExited_StillShowsNoCompany [1 s]
+  Passed SessionStatus_ServiceNotRegistered_ReportsNotAvailableAndKeepsRunning [1 s]
+  Passed ShellStartFailure_InjectedFault_RevokesAndExitsWithShellCode [583 ms]
+  Passed ShellMenu_SessionNotReady_DisablesEveryCommandExceptExitAndSessionStatus [3 s]
+  Passed ShellMenu_TopLevelMenusOpened_ListEveryMvpCommand [3 s]
+  Passed Hello_ChooseAgain_BringsExistingFormForward [4 s]
+  Passed Hello_ChooseDiagnosticsHello_OpensModelessOwnedByMainFrame [2 s]
+  Passed Hello_NativeCallbackControl_ShowsMainFrameOwnedMessageBox [2 s]
+  Passed Hello_OpenFailureFault_ShowsErrorBoxLogsAndMainWindowStays [1 s]
+  Passed Hello_PressEnter_ActivatesDefaultControl [3 s]
+  Passed Hello_PressEsc_ClosesFormAndMainWindowStays [2 s]
+  Passed Hello_PressTab_MovesFocusToNextControl [2 s]
+  Passed Hello_ReopenAfterEscClose_OpensNewForm [3 s]
+  Passed Shell_CloseMainWindowWithHelloOpen_ClosesFormAndExitsZero [2 s]
+  Passed Boundary_HelloRaiseError2002_NativeReceivesCodeAndShellStaysRunning [2 s]
+  Passed Boundary_HelloRaiseUnexpected_GenericFailureAndShellStaysRunning [2 s]
+  Passed Boundary_InjectedNativeError_ArrivesInManagedWithCodeAndMessage [1 s]
+  Passed Boundary_InjectedNativeException_ManagedReceivesGenericErrorAndShellStaysRunning [2 s]
+  Passed Launcher_LogFolderUnavailable_ReportsToDebugOutputAndStarts [1 s]
+  Passed Launcher_ShellStartFailure_ExitsWithShellCode [543 ms]
+  Passed Launcher_UnhandledErrorFault_LogsExceptionAndExitsNonZero [443 ms]
+  Passed Launcher_Launch_LogsStaBeforeMainWindowShown [904 ms]
+  Passed SelfTest_Launch_RoundTripPassesAndExitsZero [955 ms]
+  Passed Launcher_UnknownArgument_LogsWarningAndKeepsRunning [899 ms]
+  Passed Shell_CompanyArgument_TitleStillNoCompany [952 ms]
+  Passed Release_InspectMenus_NoDiagnosticsCommand [961 ms]
+  Passed Release_SelfTestArgument_LogsUnknownArgumentWarningAndRunsNoSelfTest [2 s]
+  Passed Release_WsaFaultsSet_IsIgnored [658 ms]
+  Passed Shell_CloseMainWindow_LogsNoFirstChanceExceptions [596 ms]
+  Passed Shell_CloseMainWindow_ProcessExitsWithCodeZero [679 ms]
+  Passed Shell_LaunchWithNoCompany_StatusBarShowsNoCompany [971 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Shell_LaunchWithNoCompany_TitleIsNoCompany [894 ms]
+
+Test Run Successful.
+Total tests: 45
+     Passed: 45
+ Total time: 1.3952 Minutes
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 28 of 28 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed ManagedDeclarations_ComparedWithIdl_Match [237 ms]
+  Passed Write_CallerHoldsInstance_CountsItAsLive [9 ms]
+  Passed Start_RegistrationThrows_LogsHResultAndReturns [28 ms]
+  Passed Stop_CallerHoldsInstance_WarnsAndReturnsFalse [8 ms]
+  Passed Stop_RevocationThrows_LogsHResultAndReturnsFalse [6 ms]
+  Passed GetActiveCompany_ClosingSourceWithCompany_ReturnsStateCompanyAndToken [7 ms]
+  Passed GetActiveCompany_ReadySource_ReturnsStateCompanyAndToken [1 ms]
+  Passed GetState_SourceFails_ThrowsSourceHResult [39 ms]
+  Passed GetState_TransitionalStateWithoutCompany_ReturnsStateAndEmptyValues(Opening) [4 ms]
+  Passed GetState_TransitionalStateWithoutCompany_ReturnsStateAndEmptyValues(Closing) [< 1 ms]
+  Passed ListCompanies_SourceHasCodes_ReturnsCodes [6 ms]
+  Passed ListCompanies_SourceHasNoList_ThrowsNotImplemented [6 ms]
+  Passed ListCompanies_SourceListIsEmpty_ReturnsNoCodes [8 ms]
+  Passed SessionState_Values_AreTheContractValues [2 ms]
+  Passed Parse_RecordedDebugLog_CheckpointsCP01ToCP11AscendInDocumentedOrder [64 ms]
+  Passed Parse_UnorderedLines_AreReportedByTheHelper [3 ms]
+  Passed FromException_UnexpectedException_Is9000WithGenericMessage [9 ms]
+  Passed FromNative_NullMessageAndOverlongMessage_EmptyAndCutAt1024 [5 ms]
+  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [8 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(3003,"Unknown but valid") [3 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(1001,"") [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"Zahlung — fällig") [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"line one\r\nline \"two\"") [< 1 ms]
+  Passed ToException_CodeZero_NeverRaises [2 ms]
+  Passed Parse_NullOrEmpty_HasNoPoints [4 ms]
+  Passed Parse_WsaFaultsList_ReturnsNamedPointsAndActions [5 ms]
+  Passed Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect [4 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Parse_UnknownArgument_ReportsWarningAndContinues [16 ms]
+
+Test Run Successful.
+Total tests: 28
+     Passed: 28
+ Total time: 5.5299 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in {repo}\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 33 of 33 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed FactoryRedact_ContractSignature_StripsPassword [216 ms]
+  Passed Map_AnyNpgsqlFailure_IsNeverDriverMissing [202 ms]
+  Passed Map_InvalidPasswordSqlState_IsAuthFailedAndRedactsPassword [19 ms]
+  Passed Map_MissingDatabaseAndUnknownFailures_AreOther [2 ms]
+  Passed Map_SocketFailure_IsDbUnavailable [5 ms]
+  Passed Redact_PasswordKeyValues_AreStrippedWithoutSecretList [3 ms]
+  Passed Create_64Characters_IsRejectedAnd63Accepted [32 ms]
+  Passed Create_EmptyName_IsRejectedStatingFormAndLength [13 ms]
+  Passed Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter [3 ms]
+  Passed Create_WsaCatalog_ReturnsValue [2 ms]
+  Passed Compare_AllThreeAgree_ReportsMatch [15 ms]
+  Passed Compare_OneFieldDiffers_NamesThatFieldAndTheValues("WSA-PROOF|2|ALDER|12.50|2026-01-01","MISMATCH field=id expected=1 npgsql=1 ado=2") [5 ms]
+  Passed Compare_OneFieldDiffers_NamesThatFieldAndTheValues("WSA-PROOF|1|BIRCH|12.50|2026-01-01","MISMATCH field=label expected=ALDER npgsql=ALDER ado=BIRCH") [1 ms]
+  Passed Compare_OneFieldDiffers_NamesThatFieldAndTheValues("WSA-PROOF|1|ALDER|12.51|2026-01-01","MISMATCH field=amount expected=12.50 npgsql=12.50 ado=12.51") [1 ms]
+  Passed Compare_OneFieldDiffers_NamesThatFieldAndTheValues("WSA-PROOF|1|ALDER|12.5|2026-01-01","MISMATCH field=amount expected=12.50 npgsql=12.50 ado=12.5") [< 1 ms]
+  Passed Compare_OneFieldDiffers_NamesThatFieldAndTheValues("WSA-PROOF|1|ALDER|12.50|2025-12-31","MISMATCH field=created expected=2026-01-01 npgsql=2026-01-01 ado=2025-12-31") [< 1 ms]
+  Passed Compare_TwoFieldsDiffer_ListsBoth [1 ms]
+  Passed BuildConnectionString_WsaCatalog_TargetsWsaCatalog [126 ms]
+  Passed Expected_PinItems_MatchLockFileResolvedVersions [232 ms]
+  Passed LoadedVersion_PackageOrUnknownName_ReturnsAssemblyVersionOrNull [14 ms]
+  Passed Run_FaultedPackageVersion_StopsBeforeAnyConnection [9 ms]
+  Passed Verify_LoadedVersionDiffersFromPin_ThrowsNamingPackage [86 ms]
+  Passed Format_AmountScaleNotTwo_IsRejected("12.5") [28 ms]
+  Passed Format_AmountScaleNotTwo_IsRejected("12.500") [4 ms]
+  Passed Format_AmountScaleNotTwo_IsRejected("12") [2 ms]
+  Passed Format_BoundaryDates_AreDateOnlyInvariant(1,1,1,"0001-01-01") [6 ms]
+  Passed Format_BoundaryDates_AreDateOnlyInvariant(2026,1,1,"2026-01-01") [1 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Format_BoundaryDates_AreDateOnlyInvariant(2026,12,31,"2026-12-31") [< 1 ms]
+  Passed Format_BoundaryDates_AreDateOnlyInvariant(9999,12,31,"9999-12-31") [< 1 ms]
+  Passed IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer [50 ms]
+  Passed IsDroppable_PostgresAndCatalogNames_IsFalseNamingAllowedPrefixes [2 ms]
+  Passed IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse [3 ms]
+  Passed Quote_WsaCAlder_IsDoubleQuotedAndStatementsHaveNoOtherSplicedText [4 ms]
+
+Test Run Successful.
+Total tests: 33
+     Passed: 33
+ Total time: 7.5358 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Passed IsReady_StubSession_ReturnsFalse [< 1 ms]
+  Passed OnSessionStatus_ClassNotRegistered_ShowsNotAvailableWithRestartAdvice [3 ms]
+  Passed OnSessionStatus_OtherActivationFailure_ShowsNotAvailableWithCodeOnly [< 1 ms]
+  Passed OnSessionStatus_ReadyWithCompany_ShowsStateCompanyAndToken [< 1 ms]
+  Passed OnSessionStatus_TransitionalStateWithoutCompany_ShowsStateNameOnly [< 1 ms]
+  Passed OnSessionStatus_AnyCallFails_ShowsOnlyReadErrorWithCode [< 1 ms]
+  Passed OnSessionStatus_ClosingWithCompany_ShowsStateCompanyAndToken [< 1 ms]
+  Passed OnSessionStatus_UnknownState_ShowsNumber [< 1 ms]
+  Passed NotAvailableYet_EveryStubHandlerInvokedDirectly_ShowsMessageOnce [< 1 ms]
+  Passed StubHandler_Invoked_LeavesSessionStateUnchanged [< 1 ms]
+  Passed Ids_AllHeadersIncludedTogether_StayInReservedRangesWithInclusiveBoundaries [< 1 ms]
+  Passed Ids_AllHeadersIncludedTogether_ShareNoValue [< 1 ms]
+  Passed WsResultToString_NonAsciiCrLfQuotes1024And1025Chars_RoundTrips [110 ms]
+  Passed DiagnosticsIds_AllHeadersIncluded_StayInShellRangeAndCollideWithNothing [< 1 ms]
+  Passed GuardCall_FromClrTranslationUnit_CppAndSehLegsReturn9000 [5 ms]
+  Passed GuardCall_CppAndSehEscape_Returns9000WithGenericMessage [< 1 ms]
+  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged [< 1 ms]
+  Passed BuildConnectionString_WsaCatalog_TargetsWsaCatalog [< 1 ms]
+  Passed BuildConnectionString_HostWithSeparator_IsQuoted [1 ms]
+  Passed Open_DefaultDatabaseName_IsRejectedBeforeConnecting [< 1 ms]
+  Passed Open_UnregisteredDriver_IsDriverMissingNamingDriver [55 ms]
+  Passed Open_WrongPassword_IsAuthFailedNamingRoleWithoutPassword [111 ms]
+  Passed Open_ClosedPort_IsDbUnavailableNamingHostAndPort [4 s]
+  Passed Open_MissingDatabase_IsOther [76 ms]
+  Passed Open_ThreeProvokedFailures_HaveDistinctKindsAndMessages [4 s]
+  Passed Map_DriverNotFoundDiagnostic_IsDriverMissing [< 1 ms]
+  Passed Map_AuthDiagnostic_IsAuthFailedAndRedactsPassword [< 1 ms]
+  Passed Map_ConnectionRefusedDiagnostic_IsDbUnavailable [< 1 ms]
+  Passed Map_ThreeFailureKinds_AreDistinct [< 1 ms]
+  Passed Map_MissingDatabase3D000_IsOtherNamingStateAndRedacted [< 1 ms]
+  Passed Map_MissingDatabaseReportedAs08001_IsOther [< 1 ms]
+  Passed Redact_PasswordLiteralAndPwdValues_AreMasked [< 1 ms]
+  Passed BuildRedactedConnectionString_MasksPassword [< 1 ms]
+  Passed Create_WsaCatalog_ReturnsValue [< 1 ms]
+  Passed Create_NameWithSemicolonAndSpaces_IsRejectedNamingCharacter [< 1 ms]
+  Passed Create_EmptyName_IsRejectedStatingFormAndLength [< 1 ms]
+  Passed Create_64Characters_IsRejectedAnd63Accepted [< 1 ms]
+  Passed FormatCanonicalProofRow_BoundaryDates_AreDateOnly [< 1 ms]
+  Passed FormatCanonicalProofRow_AmountSignAndScale_AreExact [< 1 ms]
+  Passed IsDroppable_PostgresAndCatalogNames_IsFalse [< 1 ms]
+  Passed IsDroppable_EachNameInSharedCasesFile_MatchesExpectedAnswer [1 ms]
+  Passed IsDroppable_ConfiguredCatalogWithAllowedPrefix_IsFalse [< 1 ms]
+  Passed NativeProofExport [131 ms]
+  Passed ReadProofRowCanonical_Amount1250_IsExactlyTwoDecimals [116 ms]
+  Passed ReadProofRowCanonical_TimeZoneUtcMinus12AndPlus14_DateUnchanged [213 ms]
+  Passed Quote_WsaCAlder_IsDoubleQuotedInTestDbStatements [< 1 ms]
+  Passed Create_ThenDestroy_DatabaseExistsWithGuidNameThenIsGone [997 ms]
+
+Test Run Successful.
+Total tests: 48
+     Passed: 48
+ Total time: 15.0236 Seconds

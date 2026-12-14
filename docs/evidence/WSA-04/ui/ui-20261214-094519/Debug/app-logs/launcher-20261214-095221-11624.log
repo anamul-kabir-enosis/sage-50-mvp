@@ -1,0 +1,15 @@
+2026-12-14T09:52:21.848Z INFO process-start
+2026-12-14T09:52:21.851Z INFO [trace] CP01 Program.Main
+2026-12-14T09:52:21.853Z INFO apartment STA
+2026-12-14T09:52:21.964Z INFO [trace] COM1 SessionStatusHost.Start
+2026-12-14T09:52:21.969Z INFO com registered clsid={80637872-10a1-4e96-97c4-40b6b91bcb8d} context=InProcessServer flags=MultipleUse
+2026-12-14T09:52:21.969Z WARN --com has no effect without --diagnostics-selftest
+2026-12-14T09:52:21.972Z INFO [trace] CP02 BridgeHost::Run
+2026-12-14T09:52:21.999Z INFO [trace] CP03 WsShell_Run
+2026-12-14T09:52:22.088Z INFO [trace] CP04 MainFrame::Open
+2026-12-14T09:52:22.090Z INFO main-window-shown
+2026-12-14T09:52:22.292Z INFO [trace] CP11 MainFrame::OnClose
+2026-12-14T09:52:22.331Z INFO [trace] CP11 WsShell_Run return
+2026-12-14T09:52:22.334Z INFO [trace] COM4 SessionStatusHost.Stop
+2026-12-14T09:52:22.336Z INFO com exit instances=0 revoked=true
+2026-12-14T09:52:22.336Z INFO shell-exit code=0

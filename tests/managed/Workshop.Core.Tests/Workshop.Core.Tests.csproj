@@ -24,5 +24,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\src\managed\Workshop.Core\Workshop.Core.csproj" />
     <ProjectReference Include="..\..\..\src\managed\Workshop.Contracts\Workshop.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\src\managed\Workshop.ComServices\Workshop.ComServices.csproj" />
   </ItemGroup>
 </Project>

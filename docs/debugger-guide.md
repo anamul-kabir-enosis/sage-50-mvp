@@ -35,3 +35,25 @@ Release has no Diagnostics menu, Hello form or message box (spec delta D-6), so 
 ### Self-test
 
 `Workshop.Launcher.exe --diagnostics-selftest` (Debug) drives the Hello round trip without UI and exits 0. It writes CP01 to CP04, CP06, CP07, CP09, CP10 and CP11 (CP05 and CP08 need the menu command and the button click, which the self-test calls directly). Retained log: `docs/evidence/WSA-03/selftest.log`.
+
+## 2. COM session-status checkpoints (WSA-04)
+
+The session-status service writes one `[trace] COMn <place>` line per checkpoint to the launcher log. As in section 1, set the breakpoint on the line that emits the trace. The mixed-mode setup is the one of section 1.
+
+| CP | Place | Breakpoint (file:line) | Build | Expected call stack (innermost first) |
+| --- | --- | --- | --- | --- |
+| COM1 | Registration of the class factory | `src/managed/Workshop.ComServices/SessionStatusHost.cs:39` | Debug and Release | `SessionStatusHost.Start` (two overloads), `SessionStatusBridge::Start`, `ComHost.Run`, `LauncherRunner.Run`, `Program.Main` (managed, STA) |
+| COM2 | Native status command | `src/native/Workshop.Shell/CmdSession.cpp:33` | Debug and Release | `CmdSession::OnSessionStatus`, `wsa::shell::cmd::CompanySessionStatus`, `MainFrame::OnStubCommand`, MFC message-map dispatch and message pump, `WsShell_Run`, `BridgeHost::Run`, the `LauncherRunner.Run` lambda, `ComHost.Run`, `LauncherRunner.Run`, `Program.Main` |
+| COM3 | Managed state query | `src/managed/Workshop.ComServices/SessionStatusService.cs:34` | Debug and Release | `SessionStatusService.GetState`, native to managed COM transition, `CmdSession::OnSessionStatus`, then the frames of COM2 |
+| COM4 | Revocation of the class factory | `src/managed/Workshop.ComServices/SessionStatusHost.cs:68` | Debug and Release | `SessionStatusHost.Stop`, `SessionStatusBridge::Stop`, `ComHost.Run`, `LauncherRunner.Run`, `Program.Main` |
+
+The launcher runs the shell inside `ComHost.Run`, so the call stacks of CP02 and CP03 also show the `LauncherRunner.Run` lambda and `ComHost.Run` below `BridgeHost::Run`.
+
+### Status check trace (COM1 to COM4)
+
+1. Build `Debug|x86`, open `out\Debug\Workshop.Launcher.exe` in Visual Studio with native code debugging enabled and set the four breakpoints.
+2. Start debugging. Execution stops at COM1 before the main window appears; continue.
+3. Choose Company > Session status. Execution stops at COM2, then at COM3; continue and press OK on the message box (`Session status: No company`).
+4. Choose Company > Exit. Execution stops at COM4; continue until the process ends.
+
+The log lists COM1 to COM4 in this order. To see that the instance was released, choose Diagnostics > Session counters (Debug only) before the exit: after one status check the log shows `com counters activations=1 releases=1 instances=0`.

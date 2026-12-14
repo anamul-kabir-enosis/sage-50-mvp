@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="nunit_schema_2.5.xsd" name="Pester" total="32" errors="0" failures="2" not-run="0" inconclusive="0" ignored="0" skipped="0" invalid="0" date="2026-12-14" time="10:42:12">
+  <environment platform="Microsoft Windows 11 Pro|C:\WINDOWS|\Device\Harddisk0\Partition3" os-version="10.0.26300" cwd="{repo}" clr-version="11.0.1" nunit-version="2.5.8.0" />
+  <culture-info current-culture="en-US" current-uiculture="en-US" />
+  <test-suite type="TestFixture" name="Pester" executed="True" result="Failure" success="False" time="616.5883" asserts="0" description="Pester">
+    <results>
+      <test-suite type="TestFixture" name="{repo}\build\tests\BuildCommand.Tests.ps1" executed="True" result="Success" success="True" time="337.0071" asserts="0" description="{repo}\build\tests\BuildCommand.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Build command" executed="True" result="Success" success="True" time="6.5826" asserts="0" description="Build command">
+            <results>
+              <test-case description="Preflight_MissingComponent_NamesComponentAndExitsWithCode2" name="Build command.Preflight_MissingComponent_NamesComponentAndExitsWithCode2" time="0.8969" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_InvalidConfigurationOrPlatformParameter_IsRejected" name="Build command.Build_InvalidConfigurationOrPlatformParameter_IsRejected" time="5.5902" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Build command with real builds" executed="True" result="Success" success="True" time="336.061" asserts="0" description="Build command with real builds">
+            <results>
+              <test-case description="Build_TestSwitch_RunsUnitTestsAndExcludesIntegration" name="Build command with real builds.Build_TestSwitch_RunsUnitTestsAndExcludesIntegration" time="182.9884" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass" name="Build command with real builds.Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass" time="100.4312" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_TestSwitchWithFailingTest_ExitsNonZero" name="Build command with real builds.Build_TestSwitchWithFailingTest_ExitsNonZero" time="26.1034" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Restore_LockedModeCleanTree_Succeeds" name="Build command with real builds.Restore_LockedModeCleanTree_Succeeds" time="19.9148" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Lock file drift" executed="True" result="Success" success="True" time="336.1306" asserts="0" description="Lock file drift">
+            <results>
+              <test-case description="Restore_LockFileDrift_FailsNamingTheOutOfDateLockFile" name="Lock file drift.Restore_LockFileDrift_FailsNamingTheOutOfDateLockFile" time="0.0203" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Restore_NoDrift_ReturnsNoMessage" name="Lock file drift.Restore_NoDrift_ReturnsNoMessage" time="0.0204" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Debug runtime for test runs" executed="True" result="Success" success="True" time="336.336" asserts="0" description="Debug runtime for test runs">
+            <results>
+              <test-case description="DebugRuntime_RedistFolders_AreOnlyTheX86V142DebugCrtAndMfc" name="Debug runtime for test runs.DebugRuntime_RedistFolders_AreOnlyTheX86V142DebugCrtAndMfc" time="0.1153" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="TestRun_RuntimeDirectories_AreOnPathForVstestAndRemovedAfterwards" name="Debug runtime for test runs.TestRun_RuntimeDirectories_AreOnPathForVstestAndRemovedAfterwards" time="0.0692" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="{repo}\build\tests\BuildOutputs.Tests.ps1" executed="True" result="Failure" success="False" time="278.6594" asserts="0" description="{repo}\build\tests\BuildOutputs.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Build outputs" executed="True" result="Success" success="True" time="22.2749" asserts="0" description="Build outputs">
+            <results>
+              <test-case description="ManagedAssembliesAndExes_Inspected_AllReportX86MachineType" name="Build outputs.ManagedAssembliesAndExes_Inspected_AllReportX86MachineType" time="22.2661" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Binary inspection" executed="True" result="Success" success="True" time="56.843" asserts="0" description="Binary inspection">
+            <results>
+              <test-case description="ReleaseNativeDlls_Inspected_AllReportX86MachineType" name="Binary inspection.ReleaseNativeDlls_Inspected_AllReportX86MachineType" time="0.0708" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="ReleaseLauncherAndBridge_Inspected_LauncherRequires32BitAndBridgeIsX86MixedMode" name="Binary inspection.ReleaseLauncherAndBridge_Inspected_LauncherRequires32BitAndBridgeIsX86MixedMode" time="0.0466" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="BothConfigurations_Listed_EveryExeAndDllHasPdbExceptHeaderOnlyCommon" name="Binary inspection.BothConfigurations_Listed_EveryExeAndDllHasPdbExceptHeaderOnlyCommon" time="0.0283" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="ShellDll_ExportTableRead_ReleaseHasNoTestHostDebugHasIt" name="Binary inspection.ShellDll_ExportTableRead_ReleaseHasNoTestHostDebugHasIt" time="0.0211" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Clean builds" executed="True" result="Success" success="True" time="234.205" asserts="0" description="Clean builds">
+            <results>
+              <test-case description="Build_DebugClean_ProducesLauncherAndEveryProjectBinaryWithNoManagedWarnings" name="Clean builds.Build_DebugClean_ProducesLauncherAndEveryProjectBinaryWithNoManagedWarnings" time="65.3614" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_ReleaseClean_ProducesLauncherAndEveryProjectBinary" name="Clean builds.Build_ReleaseClean_ProducesLauncherAndEveryProjectBinary" time="67.5544" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_RepeatedWithoutClean_SucceedsWithSameOutputSet" name="Clean builds.Build_RepeatedWithoutClean_SucceedsWithSameOutputSet" time="29.5345" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_Completed_WritesEveryBinaryAndLibToOutConfiguration" name="Clean builds.Build_Completed_WritesEveryBinaryAndLibToOutConfiguration" time="14.8954" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Launcher run" executed="True" result="Failure" success="False" time="278.5575" asserts="0" description="Launcher run">
+            <results>
+              <test-case description="ReleaseLauncher_Run_ExitsZeroWithEmptyStderr" name="Launcher run.ReleaseLauncher_Run_ExitsZeroWithEmptyStderr" time="44.3418" asserts="0" success="False" result="Failure" executed="True">
+                <failure>
+                  <message>RuntimeException: Workshop.Launcher.exe did not exit within 30 seconds.</message>
+                  <stack-trace>at &lt;ScriptBlock&gt;, {repo}\build\Test-BuildOutputs.ps1:137
+at &lt;ScriptBlock&gt;, {repo}\build\tests\BuildOutputs.Tests.ps1:124</stack-trace>
+                </failure>
+              </test-case>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="{repo}\build\tests\Solution.Tests.ps1" executed="True" result="Failure" success="False" time="0.9218" asserts="0" description="{repo}\build\tests\Solution.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Solution structure" executed="True" result="Failure" success="False" time="0.3887" asserts="0" description="Solution structure">
+            <results>
+              <test-case description="Solution_Loaded_ContainsExactly16ProjectsWithTheContractReferences" name="Solution structure.Solution_Loaded_ContainsExactly16ProjectsWithTheContractReferences" time="0.2276" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Projects_Inspected_UseV142Net48AndMsBuildOnly" name="Solution structure.Projects_Inspected_UseV142Net48AndMsBuildOnly" time="0.097" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged" name="Solution structure.Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged" time="0.0497" asserts="0" success="False" result="Failure" executed="True">
+                <failure>
+                  <message>Expected strings to be the same, because Workshop.Data must select its own sources by wildcard so a later ticket adds files without editing the project, but they were different.
+Expected length: 0
+Actual length:   66
+Strings differ at index 0.
+Expected: ''
+But was:  '$(WorkshopRoot)obj\$(Configuration)\Workshop.Data\PackagePins.g.cs'
+           ^</message>
+                  <stack-trace>at ($perFile -join ',') | Should -Be '' -Because "$($project.Name) must select its own sources by wildcard so a later ticket adds files without editing the project", {repo}\build\tests\Solution.Tests.ps1:122</stack-trace>
+                </failure>
+              </test-case>
+              <test-case description="Solution_Opened_OffersOnlyDebugAndReleaseX86WithWin32AndX86Mappings" name="Solution structure.Solution_Opened_OffersOnlyDebugAndReleaseX86WithWin32AndX86Mappings" time="0.0118" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Shared build properties" executed="True" result="Success" success="True" time="0.4704" asserts="0" description="Shared build properties">
+            <results>
+              <test-case description="NativeProjects_Configured_CompileAtWarningLevel4AndManagedTreatWarningsAsErrors" name="Shared build properties.NativeProjects_Configured_CompileAtWarningLevel4AndManagedTreatWarningsAsErrors" time="0.0544" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Packages_Referenced_PinnedInVersionsPropsWithOneLockFilePerManagedProject" name="Shared build properties.Packages_Referenced_PinnedInVersionsPropsWithOneLockFilePerManagedProject" time="0.0249" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Launcher entry point" executed="True" result="Success" success="True" time="0.4807" asserts="0" description="Launcher entry point">
+            <results>
+              <test-case description="Launcher_MainMethod_HasStaThreadAttribute" name="Launcher entry point.Launcher_MainMethod_HasStaThreadAttribute" time="0.0068" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Shell and task resources" executed="True" result="Success" success="True" time="0.5506" asserts="0" description="Shell and task resources">
+            <results>
+              <test-case description="ResourceScripts_Inspected_PerFeatureRc2FilesExistAreEmptyAndIncludedByTheirRc" name="Shell and task resources.ResourceScripts_Inspected_PerFeatureRc2FilesExistAreEmptyAndIncludedByTheirRc" time="0.0301" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="MenuAndHandlerSources_Scanned_ContainNoNumericLiteralCommandIds" name="Shell and task resources.MenuAndHandlerSources_Scanned_ContainNoNumericLiteralCommandIds" time="0.0257" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="StubSources_Listed_AllElevenStubFilesExist" name="Shell and task resources.StubSources_Listed_AllElevenStubFilesExist" time="0.01" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Documentation" executed="True" result="Success" success="True" time="0.6322" asserts="0" description="Documentation">
+            <results>
+              <test-case description="Docs_Inspected_ContainProjectMapRequiredComponentsAndMenuIdTable" name="Documentation.Docs_Inspected_ContainProjectMapRequiredComponentsAndMenuIdTable" time="0.0582" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Docs_Inspected_ContainOwnershipRuleAndEvidenceFiles" name="Documentation.Docs_Inspected_ContainOwnershipRuleAndEvidenceFiles" time="0.0189" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+    </results>
+  </test-suite>
+</test-results>

@@ -1,0 +1,40 @@
+WSA-04: exit log of a normal close after ten status checks (revocation, instances=0), automated run on HEAD dd44564
+
+Source: launcher log written during the Debug regression run (verify/regression-debug.log) by the launcher that
+SessionStatusTests.Exit_AfterTenStatusChecks_LogsRevokedWithNoInstances drives.
+
+Launcher log:
+2026-12-14T04:37:48.212Z INFO process-start
+2026-12-14T04:37:48.214Z INFO [trace] CP01 Program.Main
+2026-12-14T04:37:48.216Z INFO apartment STA
+2026-12-14T04:37:48.314Z INFO [trace] COM1 SessionStatusHost.Start
+2026-12-14T04:37:48.318Z INFO com registered clsid={80637872-10a1-4e96-97c4-40b6b91bcb8d} context=InProcessServer flags=MultipleUse
+2026-12-14T04:37:48.320Z INFO [trace] CP02 BridgeHost::Run
+2026-12-14T04:37:48.339Z INFO [trace] CP03 WsShell_Run
+2026-12-14T04:37:48.396Z INFO [trace] CP04 MainFrame::Open
+2026-12-14T04:37:48.396Z INFO main-window-shown
+2026-12-14T04:37:48.424Z INFO [trace] COM2 CmdSession::OnSessionStatus
+2026-12-14T04:37:48.437Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T04:37:48.845Z INFO [trace] COM2 CmdSession::OnSessionStatus
+2026-12-14T04:37:48.845Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T04:37:49.094Z INFO [trace] COM2 CmdSession::OnSessionStatus
+2026-12-14T04:37:49.094Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T04:37:49.330Z INFO [trace] COM2 CmdSession::OnSessionStatus
+2026-12-14T04:37:49.331Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T04:37:49.612Z INFO [trace] COM2 CmdSession::OnSessionStatus
+2026-12-14T04:37:49.612Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T04:37:49.875Z INFO [trace] COM2 CmdSession::OnSessionStatus
+2026-12-14T04:37:49.875Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T04:37:50.110Z INFO [trace] COM2 CmdSession::OnSessionStatus
+2026-12-14T04:37:50.110Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T04:37:50.390Z INFO [trace] COM2 CmdSession::OnSessionStatus
+2026-12-14T04:37:50.390Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T04:37:50.781Z INFO [trace] COM2 CmdSession::OnSessionStatus
+2026-12-14T04:37:50.781Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T04:37:50.987Z INFO [trace] COM2 CmdSession::OnSessionStatus
+2026-12-14T04:37:50.987Z INFO [trace] COM3 SessionStatusService.GetState
+2026-12-14T04:37:51.233Z INFO [trace] CP11 MainFrame::OnClose
+2026-12-14T04:37:51.303Z INFO [trace] CP11 WsShell_Run return
+2026-12-14T04:37:51.308Z INFO [trace] COM4 SessionStatusHost.Stop
+2026-12-14T04:37:51.319Z INFO com exit instances=0 revoked=true
+2026-12-14T04:37:51.321Z INFO shell-exit code=0
