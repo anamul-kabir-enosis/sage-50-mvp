@@ -64,7 +64,7 @@ Sixteen projects, one layer each. The reference lists below are frozen by the WS
 | `Workshop.Posting` | native posting DLL | `Workshop.Common`, `Workshop.NativeData` |
 | `Workshop.Shell` | MFC shell, menu and command stubs | `Workshop.Common`, `Workshop.NativeData`, `Workshop.Tasks`, `Workshop.Bridge` |
 | `Workshop.Tasks` | MFC extension DLL for item and invoice windows | `Workshop.Common`, `Workshop.NativeData`, `Workshop.Posting` |
-| `Workshop.Core.Tests` | managed unit tests | `Workshop.Core`, `Workshop.Contracts` |
+| `Workshop.Core.Tests` | managed unit tests | `Workshop.Core`, `Workshop.Contracts`, `Workshop.ComServices` |
 | `Workshop.Data.Tests` | managed integration tests | `Workshop.Data`, `Workshop.Core`, `Workshop.Contracts` |
 | `Workshop.Acceptance` | FlaUI UI and acceptance tests | `Workshop.Shell`, `Workshop.Launcher` |
 | `Workshop.Native.Tests` | native unit and integration tests | `Workshop.Common`, `Workshop.NativeData`, `Workshop.Posting`, `Workshop.Shell`, `Workshop.Tasks`, `Workshop.Bridge` |
