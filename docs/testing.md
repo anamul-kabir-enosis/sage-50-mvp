@@ -202,3 +202,26 @@ Managed (`Reach` throws `InteropException` with code 9001):
 
 - `.agent/skills/integration-test-planner/SKILL.md` shows the action `throw` with a fault-point name from the list above. The hook ignores it; use `fail`.
 - `.agent/skills/postgres-test-db/SKILL.md` expects `tools/reset-fixtures.ps1` to rebuild the catalog. The reset does not create or migrate a catalog.
+
+## Fixture reset
+
+`tools/reset-fixtures.ps1` removes the training fixture databases that a company catalog lists, then their catalog entries. It works on the catalog named by `WSA_CATALOG_DB`, else `wsa_catalog`; `config.json` is not read. The server comes from `WSA_PG_HOST` and `WSA_PG_PORT`, the password of `workshop_provisioner` from `WSA_PROVISIONER_PASSWORD` or the git-ignored `.env`.
+
+**Warning:** a reset without `-Database` removes every listed company that passes the drop rule, without asking. Preview first.
+
+```text
+pwsh -File tools/reset-fixtures.ps1 -WhatIf                      # preview, changes nothing
+pwsh -File tools/reset-fixtures.ps1 -WhatIf -Database <name>     # preview one database
+pwsh -File tools/reset-fixtures.ps1 -Database <name>             # reset one listed database
+pwsh -File tools/reset-fixtures.ps1                              # reset to an empty catalog
+```
+
+Only a listed database is dropped, and only when its name starts with `wsa_c_` or `wsa_test_`, uses a-z, 0-9 and `_` (at most 63 characters) and is not the catalog of the run. A database in use is reported and keeps its entry; close its connections and run the reset again. Exit code 0: done, nothing to remove, or a preview. Exit code 1: a reset refused or failed for at least one database. Exit code 2: the run could not start (`ERROR` line).
+
+A catalog that `workshop_app` migrated needs one grant from that owner, run in the catalog database, or the reset ends with `ERROR`, exit 2:
+
+```sql
+GRANT SELECT, DELETE ON company TO workshop_provisioner;
+```
+
+An automated check uses `new FixtureReset(catalog).Preview()` or `.Reset()` from `Workshop.Acceptance.Harness` and passes its own temporary catalog.
