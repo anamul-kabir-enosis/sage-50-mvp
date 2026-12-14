@@ -33,4 +33,20 @@
       <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
+
+  <!-- Test builds (Debug unless /p:Test says otherwise). Assigned unconditionally so that a TEST environment variable has no effect. -->
+  <PropertyGroup>
+    <Test>false</Test>
+    <Test Condition="'$(Configuration)' == 'Debug'">true</Test>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Test)' == 'true' and '$(MSBuildProjectExtension)' == '.csproj'">
+    <DefineConstants>$(DefineConstants);WSA_TEST_HOOKS</DefineConstants>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup Condition="'$(Test)' == 'true' and '$(MSBuildProjectExtension)' == '.vcxproj'">
+    <ClCompile>
+      <PreprocessorDefinitions>WSA_TEST_HOOKS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
 </Project>
