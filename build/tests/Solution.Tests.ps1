@@ -45,7 +45,9 @@ BeforeAll {
         $items = foreach ($node in $xml.SelectNodes("//*[(local-name()='Compile' or local-name()='ClCompile') and @Include]")) {
             $include = $node.GetAttribute('Include')
             if ($include -notmatch '[*?]') {
-                $full = [System.IO.Path]::GetFullPath((Join-Path $ProjectDir ($include -replace '\\', '/')))
+                # $(WorkshopRoot) is the repository root (build/Directory.Build.props); expand it so a generated source under obj/ is outside the project
+                $expanded = $include -replace '\$\(WorkshopRoot\)', ($script:RepoRoot + '/') -replace '\\', '/'
+                $full = [System.IO.Path]::GetFullPath($expanded, $ProjectDir)
                 if ($full.StartsWith($ProjectDir.TrimEnd('\', '/') + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) { $include }
             }
         }
@@ -114,6 +116,11 @@ Describe 'Solution structure' {
         $wildcard = '<Project><ItemGroup><ClCompile Include="*.cpp" /><ClCompile Update="pch.cpp" /></ItemGroup></Project>'
         @(Get-PerFileSourceItems -ProjectText $hardCoded -ProjectDir $fixtureDir) | Should -Be @('One.cpp') -Because 'the guard must flag a per-file Compile item'
         @(Get-PerFileSourceItems -ProjectText $wildcard -ProjectDir $fixtureDir).Count | Should -Be 0 -Because 'the guard must accept wildcard items'
+        $rootedDir = Join-Path $script:RepoRoot 'src' 'managed' 'Fixture'
+        $generated = '<Project><ItemGroup><Compile Include="$(WorkshopRoot)obj\Fixture\Generated.g.cs" /></ItemGroup></Project>'
+        $rootedOwn = '<Project><ItemGroup><Compile Include="$(WorkshopRoot)src\managed\Fixture\One.cs" /></ItemGroup></Project>'
+        @(Get-PerFileSourceItems -ProjectText $generated -ProjectDir $rootedDir).Count | Should -Be 0 -Because 'a generated source outside the project folder is not a hand-listed source'
+        @(Get-PerFileSourceItems -ProjectText $rootedOwn -ProjectDir $rootedDir).Count | Should -Be 1 -Because 'the guard must flag an own source written from the repository root'
 
         $projects = @(Get-SolutionProjects)
         $projects.Count | Should -Be 16

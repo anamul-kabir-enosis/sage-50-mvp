@@ -13,8 +13,9 @@ or a binary has no PDB. Workshop.Common is header-only and produces no binary, s
 Debug or Release.
 
 .PARAMETER RunLauncher
-After the inspection, runs Workshop.Launcher.exe from the output folder and emits one object with ExitCode and StdErr.
-Throws when the exit code is not 0 or stderr is not empty.
+After the inspection, runs Workshop.Launcher.exe from the output folder, closes its main window when it appears and
+emits one object with ExitCode and StdErr. Needs an interactive desktop, so run it under the desktop UI lock.
+Throws when the launcher does not exit within 30 seconds, the exit code is not 0 or stderr is not empty.
 
 .EXAMPLE
 pwsh -NoProfile -File build/Test-BuildOutputs.ps1 -Configuration Release
@@ -132,7 +133,14 @@ if ($RunLauncher) {
     $proc = [System.Diagnostics.Process]::Start($psi)
     $errTask = $proc.StandardError.ReadToEndAsync()
     $outTask = $proc.StandardOutput.ReadToEndAsync()
-    if (-not $proc.WaitForExit(30000)) {
+    # The launcher hosts the MFC shell, which runs until its main window is closed.
+    $clock = [System.Diagnostics.Stopwatch]::StartNew()
+    while (-not $proc.HasExited -and $clock.ElapsedMilliseconds -lt 30000) {
+        $proc.Refresh()
+        if ($proc.MainWindowHandle -ne [IntPtr]::Zero -and $proc.CloseMainWindow()) { break }
+        Start-Sleep -Milliseconds 200
+    }
+    if (-not $proc.WaitForExit([int][Math]::Max(0, 30000 - $clock.ElapsedMilliseconds))) {
         $proc.Kill()
         throw 'Workshop.Launcher.exe did not exit within 30 seconds.'
     }
