@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 
 namespace Workshop.Acceptance.Harness
 {
@@ -33,6 +34,57 @@ namespace Workshop.Acceptance.Harness
         /// </summary>
         internal string Run(string database, string sql, IDictionary<string, string> variables = null)
         {
+            var start = StartInfo(database, variables);
+
+            using (var process = Process.Start(start))
+            {
+                var output = process.StandardOutput.ReadToEndAsync();
+                var error = process.StandardError.ReadToEndAsync();
+                try
+                {
+                    byte[] script = Utf8.GetBytes(sql + "\n");
+                    process.StandardInput.BaseStream.Write(script, 0, script.Length);
+                    process.StandardInput.BaseStream.Close();
+                }
+                catch (IOException)
+                {
+                    // psql ended before it read the script; its exit code and message say why.
+                }
+                if (!process.WaitForExit(TimeoutMilliseconds))
+                {
+                    process.Kill();
+                    throw new HarnessException("psql did not end within 60 seconds on " + database + ".");
+                }
+                if (process.ExitCode != 0)
+                {
+                    throw new HarnessException("psql as " + _role + " on " + database + " ended with exit code "
+                        + process.ExitCode + ": " + error.Result.Trim().Replace(_password, "***"));
+                }
+                return output.Result.Replace("\r\n", "\n").TrimEnd('\n');
+            }
+        }
+
+        /// <summary>Keeps one session open on the database until it is disposed.</summary>
+        internal IDisposable Hold(string database)
+        {
+            var process = Process.Start(StartInfo(database, null));
+            var session = new HeldSession(process);
+            var clock = Stopwatch.StartNew();
+            while (Run("postgres", "SELECT count(*) FROM pg_stat_activity WHERE datname = :'name';",
+                new Dictionary<string, string> { { "name", database } }) == "0")
+            {
+                if (process.HasExited || clock.ElapsedMilliseconds > TimeoutMilliseconds)
+                {
+                    session.Dispose();
+                    throw new HarnessException("psql did not open a session on " + database + ".");
+                }
+                Thread.Sleep(100);
+            }
+            return session;
+        }
+
+        private ProcessStartInfo StartInfo(string database, IDictionary<string, string> variables)
+        {
             var arguments = new List<string>
             {
                 "-X", "-w", "-q", "-t", "-A", "-v", "ON_ERROR_STOP=1",
@@ -61,33 +113,7 @@ namespace Workshop.Acceptance.Harness
             start.EnvironmentVariables["PGPASSWORD"] = Encoding.Default.GetString(Utf8.GetBytes(_password));
             start.EnvironmentVariables["PGCLIENTENCODING"] = "UTF8";
             start.EnvironmentVariables["PGCONNECT_TIMEOUT"] = "5";
-
-            using (var process = Process.Start(start))
-            {
-                var output = process.StandardOutput.ReadToEndAsync();
-                var error = process.StandardError.ReadToEndAsync();
-                try
-                {
-                    byte[] script = Utf8.GetBytes(sql + "\n");
-                    process.StandardInput.BaseStream.Write(script, 0, script.Length);
-                    process.StandardInput.BaseStream.Close();
-                }
-                catch (IOException)
-                {
-                    // psql ended before it read the script; its exit code and message say why.
-                }
-                if (!process.WaitForExit(TimeoutMilliseconds))
-                {
-                    process.Kill();
-                    throw new HarnessException("psql did not end within 60 seconds on " + database + ".");
-                }
-                if (process.ExitCode != 0)
-                {
-                    throw new HarnessException("psql as " + _role + " on " + database + " ended with exit code "
-                        + process.ExitCode + ": " + error.Result.Trim().Replace(_password, "***"));
-                }
-                return output.Result.Replace("\r\n", "\n").TrimEnd('\n');
-            }
+            return start;
         }
 
         internal bool DatabaseExists(string name)
@@ -172,8 +198,31 @@ namespace Workshop.Acceptance.Harness
             return found;
         }
 
+        private sealed class HeldSession : IDisposable
+        {
+            private readonly Process _process;
+
+            internal HeldSession(Process process)
+            {
+                _process = process;
+            }
+
+            public void Dispose()
+            {
+                if (!_process.HasExited)
+                {
+                    _process.StandardInput.Close();
+                    if (!_process.WaitForExit(TimeoutMilliseconds))
+                    {
+                        _process.Kill();
+                    }
+                }
+                _process.Dispose();
+            }
+        }
+
         // Windows command-line quoting: backslashes are doubled only before a quote.
-        private static string Quote(string argument)
+        internal static string Quote(string argument)
         {
             var quoted = new StringBuilder("\"");
             int backslashes = 0;
