@@ -1,0 +1,630 @@
+                                                       Table "public.account"
+    Column    |  Type   | Collation | Nullable |           Default            | Storage  | Compression | Stats target | Description 
+--------------+---------+-----------+----------+------------------------------+----------+-------------+--------------+-------------
+ account_id   | bigint  |           | not null | generated always as identity | plain    |             |              | 
+ account_code | text    |           | not null |                              | extended |             |              | 
+ name         | text    |           | not null |                              | extended |             |              | 
+ account_type | text    |           | not null |                              | extended |             |              | 
+ normal_side  | text    |           | not null |                              | extended |             |              | 
+ is_system    | boolean |           | not null | false                        | plain    |             |              | 
+Indexes:
+    "pk_account" PRIMARY KEY, btree (account_id)
+    "uq_account_code" UNIQUE CONSTRAINT, btree (account_code)
+Check constraints:
+    "ck_account_account_type" CHECK (account_type = ANY (ARRAY['asset'::text, 'liability'::text, 'equity'::text, 'income'::text, 'expense'::text]))
+    "ck_account_code_form" CHECK ((account_code COLLATE "C") ~ '^[A-Z0-9-]{1,20}$'::text)
+    "ck_account_name" CHECK (NOT wsa_is_blank(name))
+    "ck_account_normal_side" CHECK (normal_side = ANY (ARRAY['debit'::text, 'credit'::text]))
+Referenced by:
+    TABLE "account_mapping" CONSTRAINT "fk_account_mapping_account" FOREIGN KEY (account_id) REFERENCES account(account_id)
+    TABLE "journal_line" CONSTRAINT "fk_journal_line_account" FOREIGN KEY (account_id) REFERENCES account(account_id)
+Not-null constraints:
+    "account_account_id_not_null" NOT NULL "account_id"
+    "account_account_code_not_null" NOT NULL "account_code"
+    "account_name_not_null" NOT NULL "name"
+    "account_account_type_not_null" NOT NULL "account_type"
+    "account_normal_side_not_null" NOT NULL "normal_side"
+    "account_is_system_not_null" NOT NULL "is_system"
+Triggers:
+    tr_account_code_fixed BEFORE UPDATE ON account FOR EACH ROW WHEN (new.account_code IS DISTINCT FROM old.account_code) EXECUTE FUNCTION wsa_reject('ck_account_code_fixed', '23514')
+Access method: heap
+
+                   Sequence "public.account_account_id_seq"
+  Type  | Start | Minimum |       Maximum       | Increment | Cycles? | Cache 
+--------+-------+---------+---------------------+-----------+---------+-------
+ bigint |     1 |       1 | 9223372036854775807 |         1 | no      |     1
+Sequence for identity column: public.account.account_id
+
+                                       Table "public.account_mapping"
+   Column   |  Type  | Collation | Nullable | Default | Storage  | Compression | Stats target | Description 
+------------+--------+-----------+----------+---------+----------+-------------+--------------+-------------
+ role       | text   |           | not null |         | extended |             |              | 
+ account_id | bigint |           | not null |         | plain    |             |              | 
+Indexes:
+    "pk_account_mapping" PRIMARY KEY, btree (role)
+Check constraints:
+    "ck_account_mapping_role" CHECK (role = ANY (ARRAY['AR'::text, 'SALES'::text, 'INVENTORY'::text, 'COGS'::text, 'OPENING_BALANCE'::text]))
+Foreign-key constraints:
+    "fk_account_mapping_account" FOREIGN KEY (account_id) REFERENCES account(account_id)
+Not-null constraints:
+    "account_mapping_role_not_null" NOT NULL "role"
+    "account_mapping_account_id_not_null" NOT NULL "account_id"
+Triggers:
+    tr_account_mapping_no_delete BEFORE DELETE ON account_mapping FOR EACH ROW EXECUTE FUNCTION wsa_reject('ck_account_mapping_no_delete', '23001')
+Access method: heap
+
+                                                     Table "public.company_profile"
+       Column       |         Type          | Collation | Nullable |    Default    | Storage  | Compression | Stats target | Description 
+--------------------+-----------------------+-----------+----------+---------------+----------+-------------+--------------+-------------
+ company_id         | uuid                  |           | not null |               | plain    |             |              | 
+ code               | character varying(16) |           | not null |               | extended |             |              | 
+ display_name       | text                  |           | not null |               | extended |             |              | 
+ first_posting_date | date                  |           | not null |               | plain    |             |              | 
+ currency           | character(3)          |           | not null | 'USD'::bpchar | extended |             |              | 
+Indexes:
+    "uq_company_profile_single" UNIQUE, btree ((true))
+Check constraints:
+    "ck_company_profile_code_form" CHECK ((code::text COLLATE "C") ~ '^[A-Z][A-Z0-9]{2,15}$'::text)
+    "ck_company_profile_display_name" CHECK (NOT wsa_is_blank(display_name))
+Not-null constraints:
+    "company_profile_company_id_not_null" NOT NULL "company_id"
+    "company_profile_code_not_null" NOT NULL "code"
+    "company_profile_display_name_not_null" NOT NULL "display_name"
+    "company_profile_first_posting_date_not_null" NOT NULL "first_posting_date"
+    "company_profile_currency_not_null" NOT NULL "currency"
+Triggers:
+    tr_company_profile_code_fixed BEFORE UPDATE ON company_profile FOR EACH ROW WHEN (new.code::text IS DISTINCT FROM old.code::text) EXECUTE FUNCTION wsa_reject('ck_company_profile_code_fixed', '23514')
+    tr_company_profile_company_id_fixed BEFORE UPDATE ON company_profile FOR EACH ROW WHEN (new.company_id IS DISTINCT FROM old.company_id) EXECUTE FUNCTION wsa_reject('ck_company_profile_company_id_fixed', '23514')
+Access method: heap
+
+                                                        Table "public.customer"
+     Column      |  Type   | Collation | Nullable |           Default            | Storage  | Compression | Stats target | Description 
+-----------------+---------+-----------+----------+------------------------------+----------+-------------+--------------+-------------
+ customer_id     | bigint  |           | not null | generated always as identity | plain    |             |              | 
+ code            | text    |           | not null |                              | extended |             |              | 
+ name            | text    |           | not null |                              | extended |             |              | 
+ email           | text    |           |          |                              | extended |             |              | 
+ billing_address | text    |           | not null |                              | extended |             |              | 
+ terms_days      | integer |           | not null |                              | plain    |             |              | 
+ is_active       | boolean |           | not null | true                         | plain    |             |              | 
+ row_version     | integer |           | not null | 1                            | plain    |             |              | 
+Indexes:
+    "pk_customer" PRIMARY KEY, btree (customer_id)
+    "uq_customer_code" UNIQUE CONSTRAINT, btree (code)
+Check constraints:
+    "ck_customer_billing_address" CHECK (NOT wsa_is_blank(billing_address))
+    "ck_customer_code_form" CHECK ((code COLLATE "C") ~ '^[A-Z0-9-]{1,20}$'::text)
+    "ck_customer_name" CHECK (NOT wsa_is_blank(name))
+    "ck_customer_terms_days" CHECK (terms_days >= 0 AND terms_days <= 365)
+Referenced by:
+    TABLE "sales_invoice" CONSTRAINT "fk_sales_invoice_customer" FOREIGN KEY (customer_id) REFERENCES customer(customer_id)
+Not-null constraints:
+    "customer_customer_id_not_null" NOT NULL "customer_id"
+    "customer_code_not_null" NOT NULL "code"
+    "customer_name_not_null" NOT NULL "name"
+    "customer_billing_address_not_null" NOT NULL "billing_address"
+    "customer_terms_days_not_null" NOT NULL "terms_days"
+    "customer_is_active_not_null" NOT NULL "is_active"
+    "customer_row_version_not_null" NOT NULL "row_version"
+Triggers:
+    tr_customer_code_fixed BEFORE UPDATE ON customer FOR EACH ROW WHEN (new.code IS DISTINCT FROM old.code) EXECUTE FUNCTION wsa_reject('ck_customer_code_fixed', '23514')
+    tr_customer_row_version BEFORE UPDATE ON customer FOR EACH ROW EXECUTE FUNCTION wsa_advance_row_version()
+Access method: heap
+
+                  Sequence "public.customer_customer_id_seq"
+  Type  | Start | Minimum |       Maximum       | Increment | Cycles? | Cache 
+--------+-------+---------+---------------------+-----------+---------+-------
+ bigint |     1 |       1 | 9223372036854775807 |         1 | no      |     1
+Sequence for identity column: public.customer.customer_id
+
+                                      Table "public.inventory_balance"
+   Column    |  Type   | Collation | Nullable | Default | Storage | Compression | Stats target | Description 
+-------------+---------+-----------+----------+---------+---------+-------------+--------------+-------------
+ item_id     | bigint  |           | not null |         | plain   |             |              | 
+ qty_on_hand | integer |           | not null |         | plain   |             |              | 
+ row_version | integer |           | not null | 1       | plain   |             |              | 
+Indexes:
+    "pk_inventory_balance" PRIMARY KEY, btree (item_id)
+Check constraints:
+    "ck_inventory_balance_qty" CHECK (qty_on_hand >= 0)
+Foreign-key constraints:
+    "fk_inventory_balance_item" FOREIGN KEY (item_id) REFERENCES item(item_id)
+Not-null constraints:
+    "inventory_balance_item_id_not_null" NOT NULL "item_id"
+    "inventory_balance_qty_on_hand_not_null" NOT NULL "qty_on_hand"
+    "inventory_balance_row_version_not_null" NOT NULL "row_version"
+Triggers:
+    tr_inventory_balance_row_version BEFORE UPDATE ON inventory_balance FOR EACH ROW EXECUTE FUNCTION wsa_advance_row_version()
+Access method: heap
+
+                                                           Table "public.item"
+      Column       |  Type   | Collation | Nullable |           Default            | Storage  | Compression | Stats target | Description 
+-------------------+---------+-----------+----------+------------------------------+----------+-------------+--------------+-------------
+ item_id           | bigint  |           | not null | generated always as identity | plain    |             |              | 
+ code              | text    |           | not null |                              | extended |             |              | 
+ description       | text    |           | not null |                              | extended |             |              | 
+ primary_vendor_id | bigint  |           |          |                              | plain    |             |              | 
+ selling_price     | numeric |           | not null |                              | main     |             |              | 
+ standard_cost     | numeric |           | not null |                              | main     |             |              | 
+ is_active         | boolean |           | not null | true                         | plain    |             |              | 
+ row_version       | integer |           | not null | 1                            | plain    |             |              | 
+Indexes:
+    "pk_item" PRIMARY KEY, btree (item_id)
+    "uq_item_code" UNIQUE CONSTRAINT, btree (code)
+Check constraints:
+    "ck_item_code_form" CHECK ((code COLLATE "C") ~ '^[A-Z0-9-]{1,20}$'::text)
+    "ck_item_description" CHECK (NOT wsa_is_blank(description))
+    "ck_item_selling_price_range" CHECK (selling_price > 0::numeric AND selling_price <= 9999999999.99)
+    "ck_item_selling_price_scale" CHECK (selling_price = round(selling_price, 2))
+    "ck_item_standard_cost_range" CHECK (standard_cost > 0::numeric AND standard_cost <= 9999999999.99)
+    "ck_item_standard_cost_scale" CHECK (standard_cost = round(standard_cost, 2))
+Foreign-key constraints:
+    "fk_item_primary_vendor" FOREIGN KEY (primary_vendor_id) REFERENCES vendor(vendor_id)
+Referenced by:
+    TABLE "inventory_balance" CONSTRAINT "fk_inventory_balance_item" FOREIGN KEY (item_id) REFERENCES item(item_id)
+    TABLE "sales_invoice_line" CONSTRAINT "fk_sales_invoice_line_item" FOREIGN KEY (item_id) REFERENCES item(item_id)
+    TABLE "stock_movement" CONSTRAINT "fk_stock_movement_item" FOREIGN KEY (item_id) REFERENCES item(item_id)
+Not-null constraints:
+    "item_item_id_not_null" NOT NULL "item_id"
+    "item_code_not_null" NOT NULL "code"
+    "item_description_not_null" NOT NULL "description"
+    "item_selling_price_not_null" NOT NULL "selling_price"
+    "item_standard_cost_not_null" NOT NULL "standard_cost"
+    "item_is_active_not_null" NOT NULL "is_active"
+    "item_row_version_not_null" NOT NULL "row_version"
+Triggers:
+    tr_item_code_fixed BEFORE UPDATE ON item FOR EACH ROW WHEN (new.code IS DISTINCT FROM old.code) EXECUTE FUNCTION wsa_reject('ck_item_code_fixed', '23514')
+    tr_item_row_version BEFORE UPDATE ON item FOR EACH ROW EXECUTE FUNCTION wsa_advance_row_version()
+Access method: heap
+
+                      Sequence "public.item_item_id_seq"
+  Type  | Start | Minimum |       Maximum       | Increment | Cycles? | Cache 
+--------+-------+---------+---------------------+-----------+---------+-------
+ bigint |     1 |       1 | 9223372036854775807 |         1 | no      |     1
+Sequence for identity column: public.item.item_id
+
+            Index "public.ix_journal_line_journal_id"
+   Column   |  Type  | Key? | Definition | Storage | Stats target 
+------------+--------+------+------------+---------+--------------
+ journal_id | bigint | yes  | journal_id | plain   | 
+btree, for table "public.journal_line"
+
+              Index "public.ix_sales_invoice_customer"
+   Column    |  Type  | Key? | Definition  | Storage | Stats target 
+-------------+--------+------+-------------+---------+--------------
+ customer_id | bigint | yes  | customer_id | plain   | 
+btree, for table "public.sales_invoice"
+
+                  Index "public.ix_sales_invoice_list"
+     Column     | Type | Key? |   Definition   | Storage  | Stats target 
+----------------+------+------+----------------+----------+--------------
+ posting_date   | date | yes  | posting_date   | plain    | 
+ reference_norm | text | yes  | reference_norm | extended | 
+ invoice_id     | uuid | yes  | invoice_id     | plain    | 
+btree, for table "public.sales_invoice"
+
+              Index "public.ix_stock_movement_source"
+   Column    | Type | Key? | Definition  | Storage  | Stats target 
+-------------+------+------+-------------+----------+--------------
+ source_type | text | yes  | source_type | extended | 
+ source_id   | text | yes  | source_id   | extended | 
+btree, for table "public.stock_movement"
+
+                                                   Table "public.journal_entry"
+   Column    |  Type  | Collation | Nullable |           Default            | Storage  | Compression | Stats target | Description 
+-------------+--------+-----------+----------+------------------------------+----------+-------------+--------------+-------------
+ journal_id  | bigint |           | not null | generated always as identity | plain    |             |              | 
+ entry_date  | date   |           | not null |                              | plain    |             |              | 
+ source_type | text   |           | not null |                              | extended |             |              | 
+ source_id   | text   |           | not null |                              | extended |             |              | 
+ memo        | text   |           |          |                              | extended |             |              | 
+Indexes:
+    "pk_journal_entry" PRIMARY KEY, btree (journal_id)
+    "uq_journal_entry_source" UNIQUE CONSTRAINT, btree (source_type, source_id)
+Check constraints:
+    "ck_journal_entry_source_id_form" CHECK (
+CASE source_type
+    WHEN 'SALES_INVOICE'::text THEN (source_id COLLATE "C") ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text
+    WHEN 'OPENING_STOCK'::text THEN (source_id COLLATE "C") ~ '^[1-9][0-9]{0,18}$'::text
+    ELSE true
+END)
+    "ck_journal_entry_source_type" CHECK (source_type = ANY (ARRAY['OPENING_STOCK'::text, 'SALES_INVOICE'::text]))
+Referenced by:
+    TABLE "journal_line" CONSTRAINT "fk_journal_line_journal" FOREIGN KEY (journal_id) REFERENCES journal_entry(journal_id)
+Not-null constraints:
+    "journal_entry_journal_id_not_null" NOT NULL "journal_id"
+    "journal_entry_entry_date_not_null" NOT NULL "entry_date"
+    "journal_entry_source_type_not_null" NOT NULL "source_type"
+    "journal_entry_source_id_not_null" NOT NULL "source_id"
+Triggers:
+    tr_journal_entry_balance AFTER INSERT ON journal_entry DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION wsa_check_journal_balance()
+    tr_journal_entry_no_delete BEFORE DELETE ON journal_entry FOR EACH ROW EXECUTE FUNCTION wsa_reject('ck_journal_entry_no_delete', '23001')
+Access method: heap
+
+                Sequence "public.journal_entry_journal_id_seq"
+  Type  | Start | Minimum |       Maximum       | Increment | Cycles? | Cache 
+--------+-------+---------+---------------------+-----------+---------+-------
+ bigint |     1 |       1 | 9223372036854775807 |         1 | no      |     1
+Sequence for identity column: public.journal_entry.journal_id
+
+                                                      Table "public.journal_line"
+   Column   |     Type      | Collation | Nullable |           Default            | Storage | Compression | Stats target | Description 
+------------+---------------+-----------+----------+------------------------------+---------+-------------+--------------+-------------
+ line_id    | bigint        |           | not null | generated always as identity | plain   |             |              | 
+ journal_id | bigint        |           | not null |                              | plain   |             |              | 
+ account_id | bigint        |           | not null |                              | plain   |             |              | 
+ debit      | numeric(12,2) |           | not null | 0                            | main    |             |              | 
+ credit     | numeric(12,2) |           | not null | 0                            | main    |             |              | 
+Indexes:
+    "pk_journal_line" PRIMARY KEY, btree (line_id)
+    "ix_journal_line_journal_id" btree (journal_id)
+Check constraints:
+    "ck_journal_line_amount_number" CHECK (debit <> 'NaN'::numeric AND credit <> 'NaN'::numeric)
+    "ck_journal_line_one_side" CHECK (debit >= 0::numeric AND credit >= 0::numeric AND (debit = 0::numeric) <> (credit = 0::numeric))
+Foreign-key constraints:
+    "fk_journal_line_account" FOREIGN KEY (account_id) REFERENCES account(account_id)
+    "fk_journal_line_journal" FOREIGN KEY (journal_id) REFERENCES journal_entry(journal_id)
+Not-null constraints:
+    "journal_line_line_id_not_null" NOT NULL "line_id"
+    "journal_line_journal_id_not_null" NOT NULL "journal_id"
+    "journal_line_account_id_not_null" NOT NULL "account_id"
+    "journal_line_debit_not_null" NOT NULL "debit"
+    "journal_line_credit_not_null" NOT NULL "credit"
+Triggers:
+    tr_journal_line_balance AFTER INSERT OR DELETE OR UPDATE ON journal_line DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION wsa_check_journal_balance()
+    tr_journal_line_no_delete BEFORE DELETE ON journal_line FOR EACH ROW EXECUTE FUNCTION wsa_reject('ck_journal_line_no_delete', '23001')
+Access method: heap
+
+                  Sequence "public.journal_line_line_id_seq"
+  Type  | Start | Minimum |       Maximum       | Increment | Cycles? | Cache 
+--------+-------+---------+---------------------+-----------+---------+-------
+ bigint |     1 |       1 | 9223372036854775807 |         1 | no      |     1
+Sequence for identity column: public.journal_line.line_id
+
+                    Index "public.pk_account"
+   Column   |  Type  | Key? | Definition | Storage | Stats target 
+------------+--------+------+------------+---------+--------------
+ account_id | bigint | yes  | account_id | plain   | 
+primary key, btree, for table "public.account"
+
+              Index "public.pk_account_mapping"
+ Column | Type | Key? | Definition | Storage  | Stats target 
+--------+------+------+------------+----------+--------------
+ role   | text | yes  | role       | extended | 
+primary key, btree, for table "public.account_mapping"
+
+                     Index "public.pk_customer"
+   Column    |  Type  | Key? | Definition  | Storage | Stats target 
+-------------+--------+------+-------------+---------+--------------
+ customer_id | bigint | yes  | customer_id | plain   | 
+primary key, btree, for table "public.customer"
+
+              Index "public.pk_inventory_balance"
+ Column  |  Type  | Key? | Definition | Storage | Stats target 
+---------+--------+------+------------+---------+--------------
+ item_id | bigint | yes  | item_id    | plain   | 
+primary key, btree, for table "public.inventory_balance"
+
+                    Index "public.pk_item"
+ Column  |  Type  | Key? | Definition | Storage | Stats target 
+---------+--------+------+------------+---------+--------------
+ item_id | bigint | yes  | item_id    | plain   | 
+primary key, btree, for table "public.item"
+
+                 Index "public.pk_journal_entry"
+   Column   |  Type  | Key? | Definition | Storage | Stats target 
+------------+--------+------+------------+---------+--------------
+ journal_id | bigint | yes  | journal_id | plain   | 
+primary key, btree, for table "public.journal_entry"
+
+                Index "public.pk_journal_line"
+ Column  |  Type  | Key? | Definition | Storage | Stats target 
+---------+--------+------+------------+---------+--------------
+ line_id | bigint | yes  | line_id    | plain   | 
+primary key, btree, for table "public.journal_line"
+
+                Index "public.pk_sales_invoice"
+   Column   | Type | Key? | Definition | Storage | Stats target 
+------------+------+------+------------+---------+--------------
+ invoice_id | uuid | yes  | invoice_id | plain   | 
+primary key, btree, for table "public.sales_invoice"
+
+             Index "public.pk_sales_invoice_line"
+ Column  |  Type  | Key? | Definition | Storage | Stats target 
+---------+--------+------+------------+---------+--------------
+ line_id | bigint | yes  | line_id    | plain   | 
+primary key, btree, for table "public.sales_invoice_line"
+
+              Index "public.pk_schema_migrations"
+ Column  |  Type   | Key? | Definition | Storage | Stats target 
+---------+---------+------+------------+---------+--------------
+ version | integer | yes  | version    | plain   | 
+primary key, btree, for table "public.schema_migrations"
+
+                  Index "public.pk_stock_movement"
+   Column    |  Type  | Key? | Definition  | Storage | Stats target 
+-------------+--------+------+-------------+---------+--------------
+ movement_id | bigint | yes  | movement_id | plain   | 
+primary key, btree, for table "public.stock_movement"
+
+                    Index "public.pk_vendor"
+  Column   |  Type  | Key? | Definition | Storage | Stats target 
+-----------+--------+------+------------+---------+--------------
+ vendor_id | bigint | yes  | vendor_id  | plain   | 
+primary key, btree, for table "public.vendor"
+
+                                                           Table "public.sales_invoice"
+          Column          |           Type           | Collation | Nullable |    Default     | Storage  | Compression | Stats target | Description 
+--------------------------+--------------------------+-----------+----------+----------------+----------+-------------+--------------+-------------
+ invoice_id               | uuid                     |           | not null |                | plain    |             |              | 
+ reference                | text                     |           | not null |                | extended |             |              | 
+ reference_norm           | text                     |           | not null |                | extended |             |              | 
+ customer_id              | bigint                   |           | not null |                | plain    |             |              | 
+ posting_date             | date                     |           | not null |                | plain    |             |              | 
+ due_date                 | date                     |           | not null |                | plain    |             |              | 
+ terms_days_snapshot      | integer                  |           | not null |                | plain    |             |              | 
+ billing_address_snapshot | text                     |           | not null |                | extended |             |              | 
+ total                    | numeric(12,2)            |           | not null |                | main     |             |              | 
+ status                   | text                     |           | not null | 'POSTED'::text | extended |             |              | 
+ save_operation_id        | uuid                     |           | not null |                | plain    |             |              | 
+ request_hash             | text                     |           | not null |                | extended |             |              | 
+ created_at               | timestamp with time zone |           | not null | now()          | plain    |             |              | 
+Indexes:
+    "pk_sales_invoice" PRIMARY KEY, btree (invoice_id)
+    "ix_sales_invoice_customer" btree (customer_id)
+    "ix_sales_invoice_list" btree (posting_date DESC, reference_norm, invoice_id)
+    "uq_sales_invoice_customer_reference" UNIQUE CONSTRAINT, btree (customer_id, reference_norm)
+    "uq_sales_invoice_save_operation_id" UNIQUE CONSTRAINT, btree (save_operation_id)
+Check constraints:
+    "ck_sales_invoice_reference" CHECK (NOT wsa_is_blank(reference))
+    "ck_sales_invoice_reference_length" CHECK (char_length(reference) <= 30)
+    "ck_sales_invoice_reference_norm" CHECK (NOT wsa_is_blank(reference_norm))
+    "ck_sales_invoice_reference_norm_length" CHECK (char_length(reference_norm) <= 30)
+    "ck_sales_invoice_request_hash" CHECK (NOT wsa_is_blank(request_hash))
+    "ck_sales_invoice_status" CHECK (status = 'POSTED'::text)
+    "ck_sales_invoice_terms_days" CHECK (terms_days_snapshot >= 0 AND terms_days_snapshot <= 365)
+    "ck_sales_invoice_total_number" CHECK (total <> 'NaN'::numeric)
+Foreign-key constraints:
+    "fk_sales_invoice_customer" FOREIGN KEY (customer_id) REFERENCES customer(customer_id)
+Referenced by:
+    TABLE "sales_invoice_line" CONSTRAINT "fk_sales_invoice_line_invoice" FOREIGN KEY (invoice_id) REFERENCES sales_invoice(invoice_id)
+Not-null constraints:
+    "sales_invoice_invoice_id_not_null" NOT NULL "invoice_id"
+    "sales_invoice_reference_not_null" NOT NULL "reference"
+    "sales_invoice_reference_norm_not_null" NOT NULL "reference_norm"
+    "sales_invoice_customer_id_not_null" NOT NULL "customer_id"
+    "sales_invoice_posting_date_not_null" NOT NULL "posting_date"
+    "sales_invoice_due_date_not_null" NOT NULL "due_date"
+    "sales_invoice_terms_days_snapshot_not_null" NOT NULL "terms_days_snapshot"
+    "sales_invoice_billing_address_snapshot_not_null" NOT NULL "billing_address_snapshot"
+    "sales_invoice_total_not_null" NOT NULL "total"
+    "sales_invoice_status_not_null" NOT NULL "status"
+    "sales_invoice_save_operation_id_not_null" NOT NULL "save_operation_id"
+    "sales_invoice_request_hash_not_null" NOT NULL "request_hash"
+    "sales_invoice_created_at_not_null" NOT NULL "created_at"
+Triggers:
+    tr_sales_invoice_key_fixed BEFORE UPDATE ON sales_invoice FOR EACH ROW WHEN (new.invoice_id IS DISTINCT FROM old.invoice_id) EXECUTE FUNCTION wsa_reject('ck_sales_invoice_key_fixed', '23514')
+    tr_sales_invoice_no_delete BEFORE DELETE ON sales_invoice FOR EACH ROW EXECUTE FUNCTION wsa_reject('ck_sales_invoice_no_delete', '23001')
+Access method: heap
+
+                                                        Table "public.sales_invoice_line"
+        Column        |     Type      | Collation | Nullable |           Default            | Storage  | Compression | Stats target | Description 
+----------------------+---------------+-----------+----------+------------------------------+----------+-------------+--------------+-------------
+ line_id              | bigint        |           | not null | generated always as identity | plain    |             |              | 
+ invoice_id           | uuid          |           | not null |                              | plain    |             |              | 
+ line_no              | integer       |           | not null |                              | plain    |             |              | 
+ item_id              | bigint        |           | not null |                              | plain    |             |              | 
+ description_snapshot | text          |           | not null |                              | extended |             |              | 
+ quantity             | integer       |           | not null |                              | plain    |             |              | 
+ unit_price_snapshot  | numeric(12,2) |           | not null |                              | main     |             |              | 
+ unit_cost_snapshot   | numeric(12,2) |           | not null |                              | main     |             |              | 
+ line_total           | numeric(12,2) |           | not null |                              | main     |             |              | 
+Indexes:
+    "pk_sales_invoice_line" PRIMARY KEY, btree (line_id)
+    "uq_sales_invoice_line_line_no" UNIQUE CONSTRAINT, btree (invoice_id, line_no)
+Check constraints:
+    "ck_sales_invoice_line_line_no" CHECK (line_no > 0)
+    "ck_sales_invoice_line_line_total_number" CHECK (line_total <> 'NaN'::numeric)
+    "ck_sales_invoice_line_quantity" CHECK (quantity > 0)
+    "ck_sales_invoice_line_unit_cost_snapshot_number" CHECK (unit_cost_snapshot <> 'NaN'::numeric)
+    "ck_sales_invoice_line_unit_price_snapshot_number" CHECK (unit_price_snapshot <> 'NaN'::numeric)
+Foreign-key constraints:
+    "fk_sales_invoice_line_invoice" FOREIGN KEY (invoice_id) REFERENCES sales_invoice(invoice_id)
+    "fk_sales_invoice_line_item" FOREIGN KEY (item_id) REFERENCES item(item_id)
+Not-null constraints:
+    "sales_invoice_line_line_id_not_null" NOT NULL "line_id"
+    "sales_invoice_line_invoice_id_not_null" NOT NULL "invoice_id"
+    "sales_invoice_line_line_no_not_null" NOT NULL "line_no"
+    "sales_invoice_line_item_id_not_null" NOT NULL "item_id"
+    "sales_invoice_line_description_snapshot_not_null" NOT NULL "description_snapshot"
+    "sales_invoice_line_quantity_not_null" NOT NULL "quantity"
+    "sales_invoice_line_unit_price_snapshot_not_null" NOT NULL "unit_price_snapshot"
+    "sales_invoice_line_unit_cost_snapshot_not_null" NOT NULL "unit_cost_snapshot"
+    "sales_invoice_line_line_total_not_null" NOT NULL "line_total"
+Triggers:
+    tr_sales_invoice_line_no_delete BEFORE DELETE ON sales_invoice_line FOR EACH ROW EXECUTE FUNCTION wsa_reject('ck_sales_invoice_line_no_delete', '23001')
+Access method: heap
+
+               Sequence "public.sales_invoice_line_line_id_seq"
+  Type  | Start | Minimum |       Maximum       | Increment | Cycles? | Cache 
+--------+-------+---------+---------------------+-----------+---------+-------
+ bigint |     1 |       1 | 9223372036854775807 |         1 | no      |     1
+Sequence for identity column: public.sales_invoice_line.line_id
+
+                                         Table "public.schema_info"
+   Column   |  Type   | Collation | Nullable | Default | Storage | Compression | Stats target | Description 
+------------+---------+-----------+----------+---------+---------+-------------+--------------+-------------
+ version    | integer |           | not null |         | plain   |             |              | 
+ company_id | uuid    |           | not null |         | plain   |             |              | 
+Indexes:
+    "uq_schema_info_single" UNIQUE, btree ((true))
+Check constraints:
+    "ck_schema_info_version" CHECK (version > 0)
+Not-null constraints:
+    "schema_info_version_not_null" NOT NULL "version"
+    "schema_info_company_id_not_null" NOT NULL "company_id"
+Triggers:
+    tr_schema_info_company_id_fixed BEFORE UPDATE ON schema_info FOR EACH ROW WHEN (new.company_id IS DISTINCT FROM old.company_id) EXECUTE FUNCTION wsa_reject('ck_schema_info_company_id_fixed', '23514')
+Access method: heap
+
+                                               Table "public.schema_migrations"
+   Column   |           Type           | Collation | Nullable | Default | Storage  | Compression | Stats target | Description 
+------------+--------------------------+-----------+----------+---------+----------+-------------+--------------+-------------
+ version    | integer                  |           | not null |         | plain    |             |              | 
+ checksum   | text                     |           | not null |         | extended |             |              | 
+ applied_at | timestamp with time zone |           | not null | now()   | plain    |             |              | 
+Indexes:
+    "pk_schema_migrations" PRIMARY KEY, btree (version)
+Not-null constraints:
+    "schema_migrations_version_not_null" NOT NULL "version"
+    "schema_migrations_checksum_not_null" NOT NULL "checksum"
+    "schema_migrations_applied_at_not_null" NOT NULL "applied_at"
+Access method: heap
+
+                                                            Table "public.stock_movement"
+    Column     |           Type           | Collation | Nullable |           Default            | Storage  | Compression | Stats target | Description 
+---------------+--------------------------+-----------+----------+------------------------------+----------+-------------+--------------+-------------
+ movement_id   | bigint                   |           | not null | generated always as identity | plain    |             |              | 
+ item_id       | bigint                   |           | not null |                              | plain    |             |              | 
+ movement_type | text                     |           | not null |                              | extended |             |              | 
+ qty_delta     | integer                  |           | not null |                              | plain    |             |              | 
+ unit_cost     | numeric(12,2)            |           | not null |                              | main     |             |              | 
+ source_type   | text                     |           | not null |                              | extended |             |              | 
+ source_id     | text                     |           | not null |                              | extended |             |              | 
+ posted_at     | timestamp with time zone |           | not null | now()                        | plain    |             |              | 
+Indexes:
+    "pk_stock_movement" PRIMARY KEY, btree (movement_id)
+    "ix_stock_movement_source" btree (source_type, source_id)
+Check constraints:
+    "ck_stock_movement_movement_type" CHECK (movement_type = ANY (ARRAY['OPENING'::text, 'SALE'::text]))
+    "ck_stock_movement_source_id_form" CHECK (
+CASE source_type
+    WHEN 'SALES_INVOICE'::text THEN (source_id COLLATE "C") ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text
+    WHEN 'OPENING_STOCK'::text THEN (source_id COLLATE "C") ~ '^[1-9][0-9]{0,18}$'::text
+    ELSE true
+END)
+    "ck_stock_movement_source_type" CHECK (source_type = ANY (ARRAY['OPENING_STOCK'::text, 'SALES_INVOICE'::text]))
+    "ck_stock_movement_unit_cost_number" CHECK (unit_cost <> 'NaN'::numeric)
+Foreign-key constraints:
+    "fk_stock_movement_item" FOREIGN KEY (item_id) REFERENCES item(item_id)
+Not-null constraints:
+    "stock_movement_movement_id_not_null" NOT NULL "movement_id"
+    "stock_movement_item_id_not_null" NOT NULL "item_id"
+    "stock_movement_movement_type_not_null" NOT NULL "movement_type"
+    "stock_movement_qty_delta_not_null" NOT NULL "qty_delta"
+    "stock_movement_unit_cost_not_null" NOT NULL "unit_cost"
+    "stock_movement_source_type_not_null" NOT NULL "source_type"
+    "stock_movement_source_id_not_null" NOT NULL "source_id"
+    "stock_movement_posted_at_not_null" NOT NULL "posted_at"
+Triggers:
+    tr_stock_movement_no_delete BEFORE DELETE ON stock_movement FOR EACH ROW EXECUTE FUNCTION wsa_reject('ck_stock_movement_no_delete', '23001')
+Access method: heap
+
+               Sequence "public.stock_movement_movement_id_seq"
+  Type  | Start | Minimum |       Maximum       | Increment | Cycles? | Cache 
+--------+-------+---------+---------------------+-----------+---------+-------
+ bigint |     1 |       1 | 9223372036854775807 |         1 | no      |     1
+Sequence for identity column: public.stock_movement.movement_id
+
+                   Index "public.uq_account_code"
+    Column    | Type | Key? |  Definition  | Storage  | Stats target 
+--------------+------+------+--------------+----------+--------------
+ account_code | text | yes  | account_code | extended | 
+unique, btree, for table "public.account"
+
+           Index "public.uq_company_profile_single"
+ Column |  Type   | Key? | Definition | Storage | Stats target 
+--------+---------+------+------------+---------+--------------
+ expr   | boolean | yes  | (true)     | plain   | 
+unique, btree, for table "public.company_profile"
+
+               Index "public.uq_customer_code"
+ Column | Type | Key? | Definition | Storage  | Stats target 
+--------+------+------+------------+----------+--------------
+ code   | text | yes  | code       | extended | 
+unique, btree, for table "public.customer"
+
+                 Index "public.uq_item_code"
+ Column | Type | Key? | Definition | Storage  | Stats target 
+--------+------+------+------------+----------+--------------
+ code   | text | yes  | code       | extended | 
+unique, btree, for table "public.item"
+
+              Index "public.uq_journal_entry_source"
+   Column    | Type | Key? | Definition  | Storage  | Stats target 
+-------------+------+------+-------------+----------+--------------
+ source_type | text | yes  | source_type | extended | 
+ source_id   | text | yes  | source_id   | extended | 
+unique, btree, for table "public.journal_entry"
+
+            Index "public.uq_sales_invoice_customer_reference"
+     Column     |  Type  | Key? |   Definition   | Storage  | Stats target 
+----------------+--------+------+----------------+----------+--------------
+ customer_id    | bigint | yes  | customer_id    | plain    | 
+ reference_norm | text   | yes  | reference_norm | extended | 
+unique, btree, for table "public.sales_invoice"
+
+           Index "public.uq_sales_invoice_line_line_no"
+   Column   |  Type   | Key? | Definition | Storage | Stats target 
+------------+---------+------+------------+---------+--------------
+ invoice_id | uuid    | yes  | invoice_id | plain   | 
+ line_no    | integer | yes  | line_no    | plain   | 
+unique, btree, for table "public.sales_invoice_line"
+
+              Index "public.uq_sales_invoice_save_operation_id"
+      Column       | Type | Key? |    Definition     | Storage | Stats target 
+-------------------+------+------+-------------------+---------+--------------
+ save_operation_id | uuid | yes  | save_operation_id | plain   | 
+unique, btree, for table "public.sales_invoice"
+
+             Index "public.uq_schema_info_single"
+ Column |  Type   | Key? | Definition | Storage | Stats target 
+--------+---------+------+------------+---------+--------------
+ expr   | boolean | yes  | (true)     | plain   | 
+unique, btree, for table "public.schema_info"
+
+                Index "public.uq_vendor_code"
+ Column | Type | Key? | Definition | Storage  | Stats target 
+--------+------+------+------------+----------+--------------
+ code   | text | yes  | code       | extended | 
+unique, btree, for table "public.vendor"
+
+                                                       Table "public.vendor"
+   Column    |  Type   | Collation | Nullable |           Default            | Storage  | Compression | Stats target | Description 
+-------------+---------+-----------+----------+------------------------------+----------+-------------+--------------+-------------
+ vendor_id   | bigint  |           | not null | generated always as identity | plain    |             |              | 
+ code        | text    |           | not null |                              | extended |             |              | 
+ name        | text    |           | not null |                              | extended |             |              | 
+ email       | text    |           |          |                              | extended |             |              | 
+ address     | text    |           |          |                              | extended |             |              | 
+ terms_days  | integer |           | not null |                              | plain    |             |              | 
+ is_active   | boolean |           | not null | true                         | plain    |             |              | 
+ row_version | integer |           | not null | 1                            | plain    |             |              | 
+Indexes:
+    "pk_vendor" PRIMARY KEY, btree (vendor_id)
+    "uq_vendor_code" UNIQUE CONSTRAINT, btree (code)
+Check constraints:
+    "ck_vendor_code_form" CHECK ((code COLLATE "C") ~ '^[A-Z0-9-]{1,20}$'::text)
+    "ck_vendor_name" CHECK (NOT wsa_is_blank(name))
+    "ck_vendor_terms_days" CHECK (terms_days >= 0 AND terms_days <= 365)
+Referenced by:
+    TABLE "item" CONSTRAINT "fk_item_primary_vendor" FOREIGN KEY (primary_vendor_id) REFERENCES vendor(vendor_id)
+Not-null constraints:
+    "vendor_vendor_id_not_null" NOT NULL "vendor_id"
+    "vendor_code_not_null" NOT NULL "code"
+    "vendor_name_not_null" NOT NULL "name"
+    "vendor_terms_days_not_null" NOT NULL "terms_days"
+    "vendor_is_active_not_null" NOT NULL "is_active"
+    "vendor_row_version_not_null" NOT NULL "row_version"
+Triggers:
+    tr_vendor_code_fixed BEFORE UPDATE ON vendor FOR EACH ROW WHEN (new.code IS DISTINCT FROM old.code) EXECUTE FUNCTION wsa_reject('ck_vendor_code_fixed', '23514')
+    tr_vendor_row_version BEFORE UPDATE ON vendor FOR EACH ROW EXECUTE FUNCTION wsa_advance_row_version()
+Access method: heap
+
+                    Sequence "public.vendor_vendor_id_seq"
+  Type  | Start | Minimum |       Maximum       | Increment | Cycles? | Cache 
+--------+-------+---------+---------------------+-----------+---------+-------
+ bigint |     1 |       1 | 9223372036854775807 |         1 | no      |     1
+Sequence for identity column: public.vendor.vendor_id
+
+

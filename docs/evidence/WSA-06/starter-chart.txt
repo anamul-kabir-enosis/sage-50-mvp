@@ -1,0 +1,6 @@
+role | code | name | type | normal side | system
+AR | 1100 | Trade Receivables | asset | debit | true
+INVENTORY | 1300 | Stock on Hand | asset | debit | true
+OPENING_BALANCE | 3900 | Opening Balance Equity | equity | credit | true
+SALES | 4000 | Product Sales | income | credit | true
+COGS | 5000 | Cost of Goods Sold | expense | debit | true
