@@ -23,6 +23,7 @@ namespace Workshop.ComServices
 
         internal void Add(object instance)
         {
+            DropReleased();
             _instances.Add(instance);
             _activations++;
         }

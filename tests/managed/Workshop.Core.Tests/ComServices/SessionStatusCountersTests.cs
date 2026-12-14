@@ -48,5 +48,29 @@ namespace Workshop.Core.Tests.ComServices
             Assert.That(log.Lines, Is.EqualTo(new[] { "com counters activations=1 releases=1 instances=0" }),
                 "RED: a released instance is not counted as released");
         }
+
+        [Test]
+        [Description("FR-011")]
+        public void Add_EarlierInstanceReleased_DropsItBeforeTheNextCount()
+        {
+            var counters = new SessionStatusCounters();
+            var log = new RecordingLog();
+            var first = new SessionStatusService(new SessionStatusProvider(), null);
+            counters.Add(first);
+            counters.Add(new SessionStatusService(new SessionStatusProvider(), null));
+
+            // Holding the first instance after the second activation cannot bring it back into the list.
+            IntPtr held = Marshal.GetIUnknownForObject(first);
+            try
+            {
+                counters.Write(log);
+                Assert.That(log.Lines, Is.EqualTo(new[] { "com counters activations=2 releases=2 instances=0" }),
+                    "RED: a released instance stays in the list until the next count");
+            }
+            finally
+            {
+                Marshal.Release(held);
+            }
+        }
     }
 }

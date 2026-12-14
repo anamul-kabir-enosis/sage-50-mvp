@@ -57,7 +57,8 @@ FR-008 applies after the native shell returns. When the process ends before that
 - WSA-09 must keep **Company > Session status** enabled when it adds session gating.
 - WSA-09 supplies real answers through the shipped source, `SessionStatusProvider.cs`. The host creates it on first use and drops it at `Stop`. `IWorkshopSessionStatus`, `ISessionStatusProvider` and `SessionState` are frozen and do not change for this.
 - Calls run on the launcher STA. A caller on another thread or apartment is not supported or tested, and the instance list of the counters is not synchronised.
-- The host holds each created instance until a count (the Debug counter dump, or `Stop`) finds that its callers released it, so the list grows with the number of status checks between counts.
+- `Workshop.Common/com/SessionStatusSelfTest.h` (`CheckShippedSource`) requires the shipped source to answer No company, an empty company and token, and `E_NOTIMPL` for the company list. When WSA-09 gives that source a company list (even an empty one), `--diagnostics-selftest --com` exits 12 and these `SessionStatusTests` fail: `ComSelfTest_ShippedSource_CompanyListIsNotImplemented`, `ComSelfTest_DebugBuild_CallsFourOperationsAndExitsZero`, `ComSelfTest_ProbeSource_ValuesCrossTheComBoundary` and `ComSelfTest_AfterRevocation_ActivationReportsClassNotRegistered`. WSA-04 owns these files, so WSA-09 changes them through a `contract-change` issue.
+- The host holds each created instance until the next activation or count (the Debug counter dump, or `Stop`) finds that its callers released it, so the list does not grow with the number of status checks.
 - A later COM class in this process needs its own registration and revocation; this one does not cover it.
 
 ## Ticket

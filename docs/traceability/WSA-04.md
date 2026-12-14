@@ -9,6 +9,7 @@ Evidence files are under docs/evidence/WSA-04/.
 Automated rows name final-verify.md (task T068, run on HEAD dd44564) and the result log under verify/: every test named in
 the two tables passed in the feature filter and in both regression runs. Two build guard tests are red (final-verify.md);
 they are not tests of a row here.
+The refine changes after dd44564 were verified again: refine-verify.md.
 -->
 
 **Issue**: #5 | **Branch**: `wsa-04-com-session-status-service` | **Candidate**: `dd44564` (verified); this file is updated in the commit that adds the evidence
@@ -53,7 +54,7 @@ they are not tests of a row here.
 | FR-005 | Supporting | UT-N `SessionStatusCommandTests.OnSessionStatus_UnknownState_ShowsNumber` | `final-verify.md`, `verify/feature-filter.log` |
 | FR-007, FR-009 | US1-AC1 | `SessionStatusTests.SessionStatus_NoCompanyOpen_ShowsNoCompany` (registration in the launcher, activation from native code) | `final-verify.md`, `verify/feature-filter.log`, `activation-proof.txt` |
 | FR-008, FR-012 | Supporting | UT-M `SessionStatusHostTests.Stop_CallerHoldsInstance_WarnsAndReturnsFalse`, `Stop_RevocationThrows_LogsHResultAndReturnsFalse`. They prove the `false` result of `Stop`. No test covers the mapping of that result to exit code 12 under `--com`; see Not automated | `final-verify.md`, `verify/feature-filter.log` |
-| FR-011 | Supporting | UT-M `SessionStatusCountersTests.Write_CallerHoldsInstance_CountsItAsLive` | `final-verify.md`, `verify/feature-filter.log` |
+| FR-011 | Supporting | UT-M `SessionStatusCountersTests.Write_CallerHoldsInstance_CountsItAsLive`, `Add_EarlierInstanceReleased_DropsItBeforeTheNextCount` | `final-verify.md`, `verify/feature-filter.log`; second test: `refine-verify.md` |
 | FR-014, SC-007 | Supporting | Review of `docs/provenance.md` (rows with ticket WSA-04) | See Not automated |
 | FR-015 | Supporting | Review of `docs/decisions/ADR-0003-com-service.md` and debugger guide section 2 | `section1-lines.txt` (section 2 line references) |
 | FR-016, SC-006 | Supporting | Debug and Release `x86` build with `build/build.ps1` | `final-verify.md`, `verify/build-debug.log`, `verify/build-release.log` |

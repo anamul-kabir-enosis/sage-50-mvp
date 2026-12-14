@@ -43,6 +43,11 @@
     <ClInclude Include="interop\InteropTypes.h" />
     <ClInclude Include="interop\ResultTranslation.h" />
     <ClInclude Include="interop\ErrorGuard.h" />
+    <ClInclude Include="com\BridgeLog.h" />
+    <ClInclude Include="com\SessionStatusCommand.h" />
+    <ClInclude Include="com\SessionStatusSelfTest.h" />
+    <ClInclude Include="com\SessionStatusText.h" />
+    <ClInclude Include="com\WorkshopSessionCom.h" />
   </ItemGroup>
   <ItemGroup>
     <Midl Include="com\WorkshopSession.idl">

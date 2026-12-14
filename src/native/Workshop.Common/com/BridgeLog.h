@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include <windows.h>
+#include <cwchar>
 
 namespace wsa
 {
@@ -19,6 +20,14 @@ inline void BridgeLog(int level, const wchar_t* text) // 0 info, 1 warn, 2 error
     }
     ::OutputDebugStringW(text);
     ::OutputDebugStringW(L"\n");
+}
+
+// Writes a warning line with the HRESULT of the failed operation.
+inline void BridgeLogFailure(const wchar_t* what, HRESULT hr)
+{
+    wchar_t line[96] = {};
+    swprintf_s(line, L"%ls hr=0x%08lX", what, static_cast<unsigned long>(hr));
+    BridgeLog(1, line);
 }
 
 }

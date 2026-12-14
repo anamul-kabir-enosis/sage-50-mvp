@@ -56,6 +56,8 @@ namespace Workshop.Acceptance.Com
                 DiagnosticsDriver.DismissDialog(box);
                 Assert.That(session.WaitForLogContains("com not registered: --no-com-register", TimeSpan.FromSeconds(5)), Is.True,
                     "RED: the log does not record the skipped registration:\n" + session.ReadLog());
+                Assert.That(session.WaitForLogContains("com activation failed hr=0x80040154", TimeSpan.FromSeconds(5)), Is.True,
+                    "RED: the log does not record the failed activation:\n" + session.ReadLog());
                 Assert.That(session.HasExited, Is.False, "RED: the application did not stay running");
                 Assert.That(main.Properties.IsEnabled.Value, Is.True, "RED: the main window stayed disabled");
             }

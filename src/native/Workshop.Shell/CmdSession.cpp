@@ -35,6 +35,7 @@ void OnSessionStatus(wsa::shell::IUserNotifier& notifier, ActivateSessionStatus 
     HRESULT hr = activate(&status);
     if (FAILED(hr))
     {
+        wsa::com::BridgeLogFailure(L"com activation failed", hr);
         wchar_t text[192] = {};
         swprintf_s(text, L"The session-status service is not available (error 0x%08lX).%ls",
             static_cast<unsigned long>(hr),
@@ -57,6 +58,10 @@ void OnSessionStatus(wsa::shell::IUserNotifier& notifier, ActivateSessionStatus 
         hr = status->GetSessionId(&token);
     }
 
+    if (FAILED(hr))
+    {
+        wsa::com::BridgeLogFailure(L"com session status call failed", hr);
+    }
     notifier.Show(FAILED(hr)
         ? SessionStatusText::ReadError(hr).c_str()
         : SessionStatusText::Status(state, code, displayName, token).c_str());
