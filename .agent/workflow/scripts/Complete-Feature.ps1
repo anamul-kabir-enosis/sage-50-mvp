@@ -86,7 +86,8 @@ if ($Push) {
     $prOut = gh @ghArgs 2>&1
     if ($LASTEXITCODE) { throw "gh pr create failed (branch is pushed): $($prOut -join ' ')" }
     $result.pushed = $true
-    $result.pr_url = ($prOut | Select-Object -Last 1)
+    # stderr lines arrive as ErrorRecords, which ConvertTo-Json walks for many minutes: keep only a stdout string.
+    $result.pr_url = $prOut | Where-Object { $_ -is [string] -and $_ -match '^https://\S+/pull/\d+\s*$' } | Select-Object -Last 1
     gh issue edit $wf.issue_number --repo $cfg.github_repo --add-label $cfg.labels.review --remove-label $cfg.labels.in_progress 2>&1 | Out-Null
     if ($LASTEXITCODE) { Write-Warning 'PR opened, but the issue labels were not updated.' }
 }
