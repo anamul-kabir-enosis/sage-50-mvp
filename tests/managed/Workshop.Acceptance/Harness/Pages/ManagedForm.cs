@@ -10,16 +10,29 @@ namespace Workshop.Acceptance.Harness
         {
         }
 
-        /// <summary>The control with the given Name, or null.</summary>
+        /// <summary>The control with the given Name.</summary>
         public AutomationElement Control(string name)
         {
-            return null;
+            return WaitForElement(cf => cf.ByAutomationId(name), "control " + name);
         }
 
-        /// <summary>The button with the given Name, or null.</summary>
+        /// <summary>The button with the given Name.</summary>
         public Button Button(string name)
         {
-            return null;
+            return Control(name).AsButton();
+        }
+
+        /// <summary>Presses the button with the given Name and does not wait for what its click does.</summary>
+        internal void Press(string name)
+        {
+            var button = Button(name);
+            if (!button.IsEnabled)
+            {
+                throw new HarnessException("The button " + name + " is disabled.");
+            }
+
+            // Not Invoke(): a WinForms button answers it only when its click handler returns, so a modal box would block it.
+            NativeMethods.PostSpaceKey(button.Properties.NativeWindowHandle.Value);
         }
     }
 }

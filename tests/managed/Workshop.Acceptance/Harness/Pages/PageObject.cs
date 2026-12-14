@@ -1,4 +1,7 @@
-﻿using FlaUI.Core.AutomationElements;
+﻿using System;
+using System.Linq;
+using FlaUI.Core.AutomationElements;
+using FlaUI.Core.Conditions;
 
 namespace Workshop.Acceptance.Harness
 {
@@ -12,15 +15,34 @@ namespace Workshop.Acceptance.Harness
         }
 
         /// <summary>The instance this page belongs to.</summary>
-        protected AppSession Session { get; }
+        protected internal AppSession Session { get; }
 
         /// <summary>The root element of this page.</summary>
-        protected AutomationElement Root { get; }
+        protected internal AutomationElement Root { get; }
 
         /// <summary>Waits for the native dialog of this instance with the given title.</summary>
         public NativeDialog WaitForNativeDialog(string title)
         {
-            return new NativeDialog(Session, null);
+            var dialog = Session.WaitFor(
+                () => Session.Windows().FirstOrDefault(w => w.Properties.ClassName.ValueOrDefault == "#32770"
+                    && w.Properties.Name.ValueOrDefault == title),
+                "native dialog '" + title + "'");
+            return new NativeDialog(Session, dialog);
+        }
+
+        /// <summary>Waits for the WinForms form of this instance with the given Name.</summary>
+        internal ManagedForm WaitForManagedForm(string formName)
+        {
+            var form = Session.WaitFor(
+                () => Session.Windows().FirstOrDefault(w => w.Properties.AutomationId.ValueOrDefault == formName),
+                "form '" + formName + "'");
+            return new ManagedForm(Session, form);
+        }
+
+        /// <summary>Waits for an element below the root of this page.</summary>
+        protected internal AutomationElement WaitForElement(Func<ConditionFactory, ConditionBase> condition, string what)
+        {
+            return Session.WaitFor(() => Root.FindFirstDescendant(condition), what);
         }
     }
 }
