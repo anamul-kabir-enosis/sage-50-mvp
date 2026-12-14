@@ -2,7 +2,9 @@
 
 **Issue**: #7 | **Branch**: `wsa-06-catalog-company-schema-v1` | **Candidate**: `5fd9cec`, 196 tests of the feature filter passed in Debug and Release on 2026-12-14
 
-Tests are classes of `Workshop.Data.Tests` under `tests/managed/Workshop.Data.Tests/Migrations/`. Evidence files are under `docs/evidence/WSA-06/`; "test output" means `test-debug.txt` and `test-release.txt`.
+**Final verification**: `c75bd4d` (evidence and traceability added on top of the candidate), 2026-12-14. Feature filter in Debug: 196 of 196 passed (`verify/feature-filter-debug.log`). Release build: 0 warnings, 0 errors (`verify/release-build.log`).
+
+Tests are classes of `Workshop.Data.Tests` under `tests/managed/Workshop.Data.Tests/Migrations/`. Evidence files are under `docs/evidence/WSA-06/`; "test output" means `verify/feature-filter-debug.log`, `test-debug.txt` and `test-release.txt`.
 
 | Requirement | Scenario | Test | Evidence |
 | --- | --- | --- | --- |
