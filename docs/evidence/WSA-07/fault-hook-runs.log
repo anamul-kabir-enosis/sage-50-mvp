@@ -1,0 +1,72 @@
+WSA-07 T037 - fault-hook runs (US2-AC4, AC5, AC6, AC8, AC9), 2026-12-15, worktree HEAD d304ff1 plus the TempCatalog teardown retry
+native: FaultPointHookTests (US2-AC4, AC5, AC9); managed: Testing.FaultPointsTests (US2-AC4, AC5, AC9); UI Debug: Harness filter, in which SelfTestFaultTests are US2-AC5 and US2-AC8; UI Release: ReleaseFaultSettingsTests (US2-AC6) and StartupReleaseTests
+The Release rows use a narrowed filter that matches the 4 Release-named tests only; none of them sends mouse or keyboard input.
+
+== pwsh -File build/build.ps1 -Configuration Debug -Test -Filter "FullyQualifiedName~FaultPointHookTests"
+started (UTC): 2026-12-15 06:40:25  elapsed: 71.4s  exit code: 0
+    0 Warning(s)
+    0 Error(s)
+    0 Warning(s)
+    0 Error(s)
+TestCaseFilter: (FullyQualifiedName~FaultPointHookTests)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)
+  Passed Reach_BlockNeverSignalled_ReturnsInjectedCodeAfterTimeout [30 s]
+  Passed Reach_UnknownOrMalformedSetting_ReturnsZero [1 ms]
+  Passed Reach_AllNamesSetToFail_ReturnsInjectedCodeForEach [6 ms]
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 33.4615 Seconds
+
+== pwsh -File build/build.ps1 -Configuration Debug -Test -Filter "TestCategory=Unit&FullyQualifiedName~Testing.FaultPointsTests"
+started (UTC): 2026-12-15 06:41:36  elapsed: 71.5s  exit code: 0
+    0 Warning(s)
+    0 Error(s)
+    0 Warning(s)
+    0 Error(s)
+TestCaseFilter: (TestCategory=Unit&FullyQualifiedName~Testing.FaultPointsTests)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)
+  Passed Reach_AllNamesSetToFail_ThrowsInjectedCodeForEach [304 ms]
+  Passed Reach_BlockNeverSignalled_ThrowsInjectedCodeAfterTimeout [30 s]
+  Passed Reach_UnknownOrMalformedSetting_DoesNothing [6 ms]
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 36.1958 Seconds
+
+== Invoke-UiLock -Owner WSA-07: MinimizeAll; pwsh -File build/build.ps1 -Configuration Debug -Test -Integration -Filter "TestCategory=UI&FullyQualifiedName~Harness"
+started (UTC): 2026-12-15 05:50:49  elapsed: 83s  exit code: 0
+    0 Warning(s)
+    0 Error(s)
+    0 Warning(s)
+    0 Error(s)
+TestCaseFilter: TestCategory=UI&FullyQualifiedName~Harness
+Integration category: included
+  Passed CheckEnd_InstanceDoesNotClose_EndsOnlyItsOwnInstanceAndFails [17 s]
+  Passed FailedCheck_HelloDoesNotOpen_KeepsScreenshotAndLog [16 s]
+  Passed HelloDiagnostic_NativeCallbackTriggered_ConfirmationIsFoundAndAcknowledged [1 s]
+  Passed MainWindow_NoCompanyOpen_ReportsTitleAndSessionState [816 ms]
+  Passed MainWindowWait_NoWindowAppears_FailsCheckWithEvidence [933 ms]
+  Passed SelfTest_BlockOutlastsWatchdog_ExitsTwelveWithoutInjectedCode [4 s]
+  Passed SelfTest_UnknownOrMalformedFaults_Passes [835 ms]
+  Passed TwoInstances_FirstClosed_SecondKeepsRunning [878 ms]
+Test Run Successful.
+Total tests: 8
+     Passed: 8
+ Total time: 48.4673 Seconds
+
+== Invoke-UiLock -Owner WSA-07 (no mouse or keyboard input in these tests): pwsh -File build/build.ps1 -Configuration Release -Test -Integration -Filter "TestCategory=UI&(FullyQualifiedName~ReleaseFaultSettingsTests|FullyQualifiedName~StartupReleaseTests)"
+started (UTC): 2026-12-15 06:47:44  elapsed: 62.3s  exit code: 0
+    0 Warning(s)
+    0 Error(s)
+    0 Warning(s)
+    0 Error(s)
+TestCaseFilter: TestCategory=UI&(FullyQualifiedName~ReleaseFaultSettingsTests|FullyQualifiedName~StartupReleaseTests)
+Integration category: included
+  Passed Release_StartupFaultSettings_AreIgnored [1 s]
+  Passed Release_InspectMenus_NoDiagnosticsCommand [1 s]
+  Passed Release_SelfTestArgument_LogsUnknownArgumentWarningAndRunsNoSelfTest [2 s]
+  Passed Release_WsaFaultsSet_IsIgnored [1 s]
+Test Run Successful.
+Total tests: 4
+     Passed: 4
+ Total time: 13.5420 Seconds
+

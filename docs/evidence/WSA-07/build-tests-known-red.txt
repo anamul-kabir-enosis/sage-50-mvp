@@ -1,0 +1,61 @@
+WSA-07 - build tests (known red)
+
+Known-red tests (operator decision, 2026-12-14); both are in files WSA-07 does not own:
+  Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged
+  ReleaseLauncher_Run_ExitsZeroWithEmptyStderr
+
+The check passes only when no other test fails and the exit code equals the number of failed tests.
+
+== T054: baseline before any edit, 2026-12-14 ==
+Commit:    e7b2a74fd8e3978ebced6b4ff823bd1d8f7841da (clean worktree)
+Command:   pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-07 -Command 'pwsh -File build/tests/Invoke-BuildTests.ps1'
+Counts:    total 32, passed 30, failed 2, skipped 0, not run 0
+Exit code: 2
+Failed:
+  Launcher run.ReleaseLauncher_Run_ExitsZeroWithEmptyStderr
+    Workshop.Launcher.exe did not exit within 30 seconds.
+  Solution structure.Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged
+    Workshop.Data has the compile item $(WorkshopRoot)obj\$(Configuration)\Workshop.Data\PackagePins.g.cs, expected wildcard items only.
+Failed tests other than the known-red ones: none
+Result:    PASS (known-red list confirmed)
+
+== T036: second run, 2026-12-15, worktree HEAD 0a4f0c1 ==
+Commit:    0a4f0c1 (TempCatalog teardown retry; the first run of this day is described below)
+Command:   pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-07 -Command 'pwsh -File build/tests/Invoke-BuildTests.ps1'
+Counts:    total 32, passed 30, failed 2, skipped 0, not run 0
+Exit code: 2
+Failed:
+  Launcher run.ReleaseLauncher_Run_ExitsZeroWithEmptyStderr
+  Solution structure.Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged
+Failed tests other than the known-red ones: none; exit code equals the number of failed tests
+Result:    PASS (known-red list unchanged)
+
+== T036: first run, same day, worktree HEAD d304ff1 ==
+Counts:    total 32, passed 29, failed 3, exit code 3
+Failed:    the two known-red tests and Build command with real builds.Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass
+Cause:     the nested FixtureReset run failed RealCatalog_OwnedByAppRoleWithoutGrant_ReportsErrorAndChangesNothing in teardown
+           ("permission denied to terminate process"); fixed by commit 0a4f0c1, see verify-before-wsa04.log
+Result:    FAIL (a third failure, reported to the operator and fixed; not added to the known-red list)
+
+== T050: baseline re-taken on developemnt after the Phase 8 rebase, 2026-12-15 ==
+Commit:    a523bef (clean detached checkout of origin/developemnt, WSA-01, WSA-02 and WSA-04 fixes merged)
+Command:   pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-07 -Command 'pwsh -File build/tests/Invoke-BuildTests.ps1'
+Counts:    total 32, passed 32, failed 0, skipped 0, not run 0
+Exit code: 0
+Failed:    none
+Result:    PASS; both known-red tests are fixed on developemnt, the known-red list is now empty
+
+== T050: this branch after the Phase 8 rebase, 2026-12-15 ==
+Commit:    bc1610e (rebased on a523bef; Phase 8 code and docs committed)
+Command:   same
+Counts:    total 32, passed 32, failed 0, skipped 0, not run 0
+Exit code: 0
+Failed:    none
+Result:    PASS; plain exit code 0, no known-red exception needed any more
+
+== implement.verify batch final, this branch at HEAD 11df87f, 2026-12-15 ==
+Command:   pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-07 -Command 'pwsh -File build/tests/Invoke-BuildTests.ps1'
+Counts:    total 32, passed 32, failed 0, skipped 0, not run 0
+Exit code: 0
+Failed:    none
+Result:    PASS (log: verify/13-build-tests.log)

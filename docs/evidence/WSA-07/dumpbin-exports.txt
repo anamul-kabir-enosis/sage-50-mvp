@@ -1,0 +1,72 @@
+WSA-07 T051 - dumpbin /exports of the Release product binaries, commit bc1610e522484bc0430f2ab2dda5d6d9879cb5fa
+
+Workshop.Bridge.dll
+  Section contains the following exports for Workshop.Bridge.dll
+           1 ordinal base
+    ordinal hint RVA      name
+          1    0 00004DD0 WsBridge_CloseAllViews = _WsBridge_CloseAllViews
+          2    1 00005004 WsBridge_DeliverNativeResult = _WsBridge_DeliverNativeResult
+          3    2 00003EF0 WsBridge_GetVersion = _WsBridge_GetVersion
+          4    3 000040EB WsBridge_Log = _WsBridge_Log
+          5    4 00004CDC WsBridge_OpenView = _WsBridge_OpenView
+          6    5 00004EA0 WsBridge_PreTranslateMessage = _WsBridge_PreTranslateMessage
+          7    6 00005080 WsBridge_RegisterNativeCallbacks = _WsBridge_RegisterNativeCallbacks
+          8    7 00005078 WsBridge_RoundTripResult = _WsBridge_RoundTripResult
+          9    8 00004F7C WsBridge_RunDiagnostic = _WsBridge_RunDiagnostic
+         10    9 000051D0 WsBridge_RunTaskGuarded = ?WsBridge_RunTaskGuarded@@$$J0YAJPBUWsNativeCallbacks@@PBUWsTaskRequest@@PAUWsResult@@@Z (extern "C" long __cdecl WsBridge_RunTaskGuarded(struct WsNativeCallbacks const *,struct WsTaskRequest const *,struct WsResult *))
+  Summary
+
+Workshop.ComServices.dll
+  Summary
+
+Workshop.Contracts.dll
+  Summary
+
+Workshop.Core.dll
+  Summary
+
+Workshop.Data.dll
+  Summary
+
+Workshop.Launcher.exe
+  Summary
+
+Workshop.Posting.dll
+  Section contains the following exports for Workshop.Posting.dll
+           1 ordinal base
+    ordinal hint RVA      name
+          1    0 00001000 WsPosting_GetVersion = _WsPosting_GetVersion
+  Summary
+
+Workshop.Shell.dll
+  Section contains the following exports for Workshop.Shell.dll
+           1 ordinal base
+    ordinal hint RVA      name
+          1    0 00002050 ??4SessionCoordinator@shell@wsa@@QAEAAV012@$$QAV012@@Z = ??4SessionCoordinator@shell@wsa@@QAEAAV012@$$QAV012@@Z (public: class wsa::shell::SessionCoordinator & __thiscall wsa::shell::SessionCoordinator::operator=(class wsa::shell::SessionCoordinator &&))
+          2    1 00002050 ??4SessionCoordinator@shell@wsa@@QAEAAV012@ABV012@@Z = ??4SessionCoordinator@shell@wsa@@QAEAAV012@$$QAV012@@Z (public: class wsa::shell::SessionCoordinator & __thiscall wsa::shell::SessionCoordinator::operator=(class wsa::shell::SessionCoordinator &&))
+          3    2 00001070 ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z = ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z (void __cdecl wsa::shell::cmd::CompanyClose(struct wsa::shell::IUserNotifier &))
+          4    3 00001070 ?CompanyCreate@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z = ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z (void __cdecl wsa::shell::cmd::CompanyClose(struct wsa::shell::IUserNotifier &))
+          5    4 00001070 ?CompanyOpen@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z = ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z (void __cdecl wsa::shell::cmd::CompanyClose(struct wsa::shell::IUserNotifier &))
+          6    5 000016E0 ?CompanySessionStatus@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z = ?CompanySessionStatus@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z (void __cdecl wsa::shell::cmd::CompanySessionStatus(struct wsa::shell::IUserNotifier &))
+          7    6 00001070 ?CompanySwitch@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z = ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z (void __cdecl wsa::shell::cmd::CompanyClose(struct wsa::shell::IUserNotifier &))
+          8    7 000026C0 ?IsReady@SessionCoordinator@shell@wsa@@QBE_NXZ = ?IsReady@SessionCoordinator@shell@wsa@@QBE_NXZ (public: bool __thiscall wsa::shell::SessionCoordinator::IsReady(void)const )
+          9    8 00001070 ?ListsSalesInvoices@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z = ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z (void __cdecl wsa::shell::cmd::CompanyClose(struct wsa::shell::IUserNotifier &))
+         10    9 00001070 ?MaintainCustomers@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z = ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z (void __cdecl wsa::shell::cmd::CompanyClose(struct wsa::shell::IUserNotifier &))
+         11    A 00001070 ?MaintainStockItems@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z = ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z (void __cdecl wsa::shell::cmd::CompanyClose(struct wsa::shell::IUserNotifier &))
+         12    B 00001070 ?MaintainVendors@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z = ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z (void __cdecl wsa::shell::cmd::CompanyClose(struct wsa::shell::IUserNotifier &))
+         13    C 00004790 ?NotAvailableYet@shell@wsa@@YAXAAUIUserNotifier@12@@Z = ?NotAvailableYet@shell@wsa@@YAXAAUIUserNotifier@12@@Z (void __cdecl wsa::shell::NotAvailableYet(struct wsa::shell::IUserNotifier &))
+         14    D 00001CE0 ?StubCommandTable@cmd@shell@wsa@@YAPBUStubCommand@123@PAI@Z = ?StubCommandTable@cmd@shell@wsa@@YAPBUStubCommand@123@PAI@Z (struct wsa::shell::cmd::StubCommand const * __cdecl wsa::shell::cmd::StubCommandTable(unsigned int *))
+         15    E 00001070 ?TasksNewSalesInvoice@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z = ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z (void __cdecl wsa::shell::cmd::CompanyClose(struct wsa::shell::IUserNotifier &))
+         16    F 00003390 WsShell_Run = _WsShell_Run
+  Summary
+
+Workshop.Tasks.dll
+  Section contains the following exports for Workshop.Tasks.dll
+           1 ordinal base
+    ordinal hint RVA      name
+          1    0 000010D0 WsTasks_GetVersion = _WsTasks_GetVersion
+  Summary
+
+Workshop.UI.dll
+  Summary
+

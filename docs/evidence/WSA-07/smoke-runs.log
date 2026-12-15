@@ -1,0 +1,46 @@
+WSA-07 T037 - smoke runs (SC-001, US1-AC1)
+Each run is the whole command: restore, incremental build, then the smoke check. Every run finished within 60 s (limit of SC-001).
+Taken 2026-12-15 on the worktree HEAD d304ff1 (Debug); the desktop UI lock was held and all windows were minimized first.
+
+== Invoke-UiLock -Owner WSA-07: MinimizeAll; pwsh -File build/build.ps1 -Configuration Debug -Test -Integration -Filter "TestCategory=Smoke"
+started (UTC): 2026-12-15 05:48:44  elapsed: 45.2s  exit code: 0
+    0 Warning(s)
+    0 Error(s)
+    0 Warning(s)
+    0 Error(s)
+TestCaseFilter: TestCategory=Smoke
+Integration category: included
+  Passed Smoke_OpenHelloAndClose_ApplicationExitsWithCodeZero [2 s]
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 7.0569 Seconds
+
+== Invoke-UiLock -Owner WSA-07: MinimizeAll; pwsh -File build/build.ps1 -Configuration Debug -Test -Integration -Filter "TestCategory=Smoke"
+started (UTC): 2026-12-15 05:49:29  elapsed: 38.8s  exit code: 0
+    0 Warning(s)
+    0 Error(s)
+    0 Warning(s)
+    0 Error(s)
+TestCaseFilter: TestCategory=Smoke
+Integration category: included
+  Passed Smoke_OpenHelloAndClose_ApplicationExitsWithCodeZero [2 s]
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 6.1987 Seconds
+
+== Invoke-UiLock -Owner WSA-07: MinimizeAll; pwsh -File build/build.ps1 -Configuration Debug -Test -Integration -Filter "TestCategory=Smoke"
+started (UTC): 2026-12-15 05:50:08  elapsed: 37s  exit code: 0
+    0 Warning(s)
+    0 Error(s)
+    0 Warning(s)
+    0 Error(s)
+TestCaseFilter: TestCategory=Smoke
+Integration category: included
+  Passed Smoke_OpenHelloAndClose_ApplicationExitsWithCodeZero [1 s]
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 5.9517 Seconds
+

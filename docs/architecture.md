@@ -7,8 +7,8 @@ Layering and technology choices are fixed by `.agent/constitution.md` (Principle
 The boundary between the native Win32/MFC shell and the managed WinForms views is the C++/CLI bridge (`Workshop.Bridge`). Native headers contain no managed types. Every struct starts with `unsigned structSize` (additive versioning only). Strings are UTF-16 `wchar_t`, null terminated. Contract owner: WSA-03 (ADR-0001 summarises the hosting model).
 
 ### Start info
-- The launcher parses the command line and `WSA_FAULTS` into `StartInfo` (`Workshop.Contracts.Interop`) with the pure `StartInfoParser.Parse(args, isDebugBuild, faultsEnv, warnings)`.
-- Fields: `ReservedCompanyCode` (from `--company`, null when absent, never acted on), `SelfTest` (Debug only, `--diagnostics-selftest`), `Faults`.
+- The launcher parses the command line and `WSA_FAULTS` into `StartInfo` (`Workshop.Contracts.Interop`) with the pure `StartInfoParser.Parse(args, isDebugBuild, faultsEnv, warnings)`. `WSA_FAULTS` is read into `StartInfo.Faults`, and the `shellStartFailure` flag is set, only in builds with `WSA_TEST_HOOKS` (Debug unless `/p:Test=false`); other builds have no `Faults` property and ignore the variable.
+- Fields: `ReservedCompanyCode` (from `--company`, null when absent, never acted on), `SelfTest` (Debug only, `--diagnostics-selftest`), `Faults` (only with `WSA_TEST_HOOKS`).
 - An unknown argument, or `--company` without a value, produces a warning and is ignored.
 - Native mirror: `WsStartInfo { structSize, flags (bit0 selfTest, bit1 shellStartFailure), reservedCompany[64] }`, passed to the shell as `WsShellRunArgs.startInfo` by `WsShell_Run`, which returns the process exit code.
 
@@ -40,7 +40,7 @@ The boundary between the native Win32/MFC shell and the managed WinForms views i
 | Unexpected | Any non-`InteropException`, C++ or SEH exception becomes code 9000, "An unexpected error occurred."; the original text goes to the log only. |
 | Reporting | The shell logs code and message and shows one native error box, `Error <code>: <message>`, caption `Workshop Accounting — Error`, owned by the main frame, then continues. A second error while a box is open is logged only. |
 | Exit codes | 0 success; 1 unhandled launcher error; 10 shell start failure; 11 bridge or shell load failure; 12 self-test failure. The launcher returns the shell's code unchanged, except in a Debug `--diagnostics-selftest --com` run, which returns 12 when `Stop` returns false, or when a self-test check fails and the shell's code is 0. |
-| Fixture codes | 1001 injected native failure; 2002 Hello raise-error; 9000 unexpected; 4001 view open failed. |
+| Fixture codes | 1001 injected native failure; 2002 Hello raise-error; 9000 unexpected; 4001 view open failed; 9001 injected fault (test builds only). |
 
 No exception crosses the boundary: `ErrorGuard::GuardCall` wraps native functions reachable from managed code, every `WsBridge_*` export wraps its managed body in `try/catch`, and `GuardedHandler` plus `ThreadException` cover WinForms events.
 

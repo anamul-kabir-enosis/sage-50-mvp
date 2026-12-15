@@ -1,0 +1,3 @@
+WSA-RESET	CATALOG	wsa_catalog_wsa07
+WSA-RESET	NOTHING	catalog database wsa_catalog_wsa07 does not exist
+exit 0

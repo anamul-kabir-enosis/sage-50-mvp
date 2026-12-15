@@ -1,0 +1,7 @@
+2026-12-15T05:51:47.431Z INFO process-start
+2026-12-15T05:51:47.431Z INFO [trace] CP01 Program.Main
+2026-12-15T05:51:47.431Z INFO apartment STA
+2026-12-15T05:51:47.431Z INFO [trace] CP02 BridgeHost::Run
+2026-12-15T05:51:47.431Z INFO [trace] CP03 WsShell_Run
+2026-12-15T05:51:47.431Z ERROR shell.start_failure fault: the shell does not start
+2026-12-15T05:51:47.431Z INFO shell-exit code=10

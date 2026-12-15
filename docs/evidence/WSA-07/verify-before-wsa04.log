@@ -1,0 +1,40 @@
+WSA-07 T036 - interim verify before the WSA-04 rebase (plan.md "Verification" rows except US2-AC7)
+Date: 2026-12-15 (UTC). Worktree HEAD d304ff1 for the first rows; 0a4f0c1 (TempCatalog teardown retry, test code only) for every row marked "after fix".
+Status: NOT COMPLETE. The Debug Startup row has 1 failed test, the Debug Shell row and the full Release UI row were not run (desktop safety stop, see "Stop" below).
+Executed test counts are the "Total tests" lines of the run logs; a filter that matches nothing passes in build.ps1, so each count was read.
+
+Row                                                         Result
+----------------------------------------------------------  ---------------------------------------------------------------------------------
+Debug build -Clean                                          pass, 0 warnings, 0 errors (63 s; again after fix, 61 s)
+Release build -Clean                                        pass, 0 warnings, 0 errors (56 s; again after fix, 62 s)
+unit-native  FaultPointHookTests (Debug)                    pass, 3 of 3 (after fix)                                  fault-hook-runs.log
+unit-managed Testing.FaultPointsTests (Debug)               pass, 3 of 3 (after fix)                                  fault-hook-runs.log
+unit-managed ReleaseBinaryScanTests (Release)               not run: US2-AC7 is Phase 8 and waits for WSA-04
+integration-db FixtureReset (Debug, -Integration)           pass, 24 of 24 (after fix)                                fixture-reset.log
+ui Smoke (Debug), three runs                                pass, 1 of 1 each, 45.2 s, 38.8 s, 37.0 s                 smoke-runs.log
+ui Harness (Debug)                                          pass, 8 of 8                                              fault-hook-runs.log
+ui Release row, full filter "TestCategory=UI&FullyQualifiedName~Release"   not run (it also runs the mouse-driven Startup and Shell tests, see "Stop")
+ui Release row, narrowed to the four Release-named tests    pass, 4 of 4 (no mouse or keyboard input; Release_StartupFaultSettings_AreIgnored and the 3 StartupReleaseTests)
+regression Interop (Debug)                                  pass, Core.Tests 14 of 14, Native.Tests 9 of 9 (after fix)
+regression Interop (Release)                                pass, Core.Tests 14 of 14, Native.Tests 6 of 6 (after fix)
+regression ui Startup (Debug, not StartupRelease)           FAIL, 23 of 24 passed: Shell_CloseMainWindowWithHelloOpen_ClosesFormAndExitsZero
+                                                            (RED: choosing Diagnostics > Hello did not open the Hello form)
+regression ui Shell (Debug)                                 not run (see "Stop")
+regression build tests                                      pass by the "Build tests (known red)" check, second run; see build-tests-known-red.txt
+FR-007 Debug build with /p:Test=false                       pass, exit code 0, 0 warnings, 0 errors
+FR-007 then build.ps1 -Configuration Debug -Clean           pass, 0 warnings, 0 errors (hooks are back in out/Debug)
+
+Finding fixed on the way (test code, commit 0a4f0c1)
+  The first build-tests run failed a third test, Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass, because inside it
+  RealCatalog_OwnedByAppRoleWithoutGrant_ReportsErrorAndChangesNothing failed in teardown: "permission denied to terminate process" while
+  dropping the temporary catalog (the workshop_app session had just disconnected and was still listed). The test body had passed. TempCatalog.Dispose
+  now repeats the drop for up to 5 s on that message. The leftover database of that failed teardown was dropped by hand. After the fix FixtureReset
+  passed 24 of 24 and the second build-tests run passed by the known-red check.
+
+Stop (desktop safety)
+  The Startup failure is the first test that sent a menu click which the application never received: its launcher log (05:52:59 UTC) ends at
+  main-window-shown, with no MainFrame::OnDiagHello line, while the next Hello test, 19 s later, logged it. Every test that passed in that run
+  logged its clicks. The clicks of the failed test went somewhere else, and it is not known where. After the run, windows were still on screen that
+  "minimize all" had not removed: a Visual Studio dialog box ("Keep Visual Studio updated") that disables its parent window, and the assistant's own window.
+  Per the operator's rule, no further mouse-driven run was started (Startup rerun, Shell, full Release UI row). Operator: close that dialog box,
+  then re-run the Debug Startup and Shell rows and the full Release UI row.

@@ -1,0 +1,21 @@
+2026-12-15T09:26:15.620Z INFO process-start
+2026-12-15T09:26:15.624Z INFO [trace] CP01 Program.Main
+2026-12-15T09:26:15.625Z INFO apartment STA
+2026-12-15T09:26:15.744Z INFO [trace] COM1 SessionStatusHost.Start
+2026-12-15T09:26:15.751Z INFO com registered clsid={80637872-10a1-4e96-97c4-40b6b91bcb8d} context=InProcessServer flags=MultipleUse
+2026-12-15T09:26:15.753Z INFO [trace] CP02 BridgeHost::Run
+2026-12-15T09:26:15.775Z INFO [trace] CP03 WsShell_Run
+2026-12-15T09:26:15.872Z INFO [trace] CP04 MainFrame::Open
+2026-12-15T09:26:15.872Z INFO main-window-shown
+2026-12-15T09:26:15.875Z INFO selftest started
+2026-12-15T09:26:15.913Z INFO [trace] CP06 WsBridge_OpenView
+2026-12-15T09:26:15.915Z INFO [trace] CP07 HelloViewFactory.Create
+2026-12-15T09:26:16.113Z INFO [trace] CP09 NativeTaskInvoker::Run
+2026-12-15T09:26:16.113Z INFO [trace] CP10 RunTask
+2026-12-15T09:26:16.113Z INFO native callback received (silent)
+2026-12-15T09:26:16.113Z INFO selftest round-trip passed
+2026-12-15T09:26:16.113Z INFO [trace] CP11 MainFrame::OnClose
+2026-12-15T09:26:16.251Z INFO [trace] CP11 WsShell_Run return
+2026-12-15T09:26:16.253Z INFO [trace] COM4 SessionStatusHost.Stop
+2026-12-15T09:26:16.255Z INFO com exit instances=0 revoked=true
+2026-12-15T09:26:16.255Z INFO shell-exit code=0

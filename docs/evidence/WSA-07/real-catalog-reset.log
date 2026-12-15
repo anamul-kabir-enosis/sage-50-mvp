@@ -1,0 +1,126 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:46.47
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:43.08
+TestCaseFilter: TestCategory=Integration&FullyQualifiedName~FixtureReset
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in <worktree>\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 24 of 24 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Constructor_NullOrEmptyCatalog_ThrowsArgumentException(null) [325 ms]
+  Passed Constructor_NullOrEmptyCatalog_ThrowsArgumentException("") [10 ms]
+  Passed DropRule_NameWithTrailingLineFeed_IsNotDroppable [2 s]
+  Passed DropRule_Wsa05Cases_MatchExpected [1 s]
+  Passed Preview_CatalogInEnvironmentDiffers_UsesTheCatalogArgument [8 s]
+  Passed Preview_LimitedToRefusedDatabase_PrintsRefusedAndSucceeds [7 s]
+US3-AC1: databases created and catalog migrated by workshop_provisioner
+US3-AC1 preview: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_cat_7ee77a2c
+WSA-RESET	WOULD-REMOVE	wsa_c_wsa07_alder_def44085	ALDER
+WSA-RESET	WOULD-REMOVE	wsa_test_wsa07_birch_b560c69d	BIRCH
+WSA-RESET	REFUSED	customer_data	not a fixture name
+
+  Passed Preview_ListedAndForeignDatabases_ListsAndRefusesWithoutChange [19 s]
+  Passed Preview_NoCatalogDatabase_ReportsNothingAndCreatesNothing [3 s]
+RealCatalog: database wsa_test_wsa07_realcat_6f71b938 created by workshop_provisioner, migrated by workshop_app
+app-owned catalog, after grant, preview: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_6f71b938
+WSA-RESET	WOULD-REMOVE	wsa_c_wsa07_alder_8f5b29f2	ALDER
+
+app-owned catalog, after grant, reset: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_6f71b938
+WSA-RESET	REMOVED	wsa_c_wsa07_alder_8f5b29f2	ALDER
+
+  Passed RealCatalog_OwnedByAppRoleAfterOwnerGrant_PreviewsAndRemovesFixture [18 s]
+RealCatalog: database wsa_test_wsa07_realcat_60e70629 created by workshop_provisioner, migrated by workshop_app
+app-owned catalog, no grant, preview: exit 2
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_60e70629
+WSA-RESET	ERROR	Cannot read catalog wsa_test_wsa07_realcat_60e70629 on server localhost:5432: psql:<stdin>:1: ERROR:  permission denied for table company. Check that the server runs and that workshop_provisioner may log in and has SELECT, DELETE on company.
+
+app-owned catalog, no grant, reset: exit 2
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_60e70629
+WSA-RESET	ERROR	Cannot read catalog wsa_test_wsa07_realcat_60e70629 on server localhost:5432: psql:<stdin>:1: ERROR:  permission denied for table company. Check that the server runs and that workshop_provisioner may log in and has SELECT, DELETE on company.
+
+  Passed RealCatalog_OwnedByAppRoleWithoutGrant_ReportsErrorAndChangesNothing [15 s]
+  Passed Reset_CatalogListsItself_RefusesItAsTheCatalog [15 s]
+  Passed Reset_CatalogWithoutCompanyTable_ReportsNothingAndChangesNothing [16 s]
+  Passed Reset_DatabaseInUse_KeepsItsEntryAndRunFails [32 s]
+  Passed Reset_DatabaseNameWithLineBreak_IsRefusedAndOtherDatabaseSurvives [21 s]
+  Passed Reset_EntriesOutsideNamingRule_AreLeftAndRunFails [10 s]
+  Passed Reset_EntryWithoutDatabase_IsCleared [11 s]
+  Passed Reset_LimitedToOneDatabase_RemovesOnlyThatOne [27 s]
+  Passed Reset_LimitedToServerDatabase_IsRefused [8 s]
+  Passed Reset_LimitedToUnlistedDatabase_IsRefused [20 s]
+US3-AC2: databases created and catalog migrated by workshop_provisioner
+US3-AC2 reset: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_cat_b905de35
+WSA-RESET	REMOVED	wsa_c_wsa07_alder_d581a067	ALDER
+
+  Passed Reset_ListedFixture_RemovesDatabaseAndEntryAndKeepsCatalog [20 s]
+  Passed Reset_RerunAfterFailedDrop_RemovesTheRest [26 s]
+  Passed Reset_ServerUnreachable_FailsAndChangesNothing [19 s]
+  Passed Reset_UnlistedDatabase_IsKept [6 s]
+  Passed Run_NoCatalogWithDatabaseLimit_RefusesFailingNameAndReportsNothingForPassingName [7 s]
+NUnit Adapter 4.5.0.0: Test execution complete
+
+Test Run Successful.
+Total tests: 24
+     Passed: 24
+ Total time: 5.7478 Minutes
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in <worktree>\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory=Integration&FullyQualifiedName~FixtureReset` in <worktree>\out\Debug\Workshop.Core.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in <worktree>\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory=Integration&FullyQualifiedName~FixtureReset` in <worktree>\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+No test matches the given testcase filter `TestCategory=Integration&FullyQualifiedName~FixtureReset` in <worktree>\out\Debug\Workshop.Native.Tests.dll
+
+
+---- WSA-07 T053 record (FR-012) ----
+Command: pwsh -File build/build.ps1 -Configuration Debug -Test -Integration -Filter "TestCategory=Integration&FullyQualifiedName~FixtureReset"
+Commit: 171f654
+Executed: 24 of 24 passed (all in Workshop.Acceptance.dll; the other test assemblies have no matching test).
+Ownership cases (the preview and reset lines and exit codes are in the test output above):
+  US3-AC1, US3-AC2: database created by workshop_provisioner, catalog migrated by workshop_provisioner.
+    AC1 preview exit 0; AC2 reset exit 0.
+  RealCatalog_ tests: database created by workshop_provisioner, catalog migrated by workshop_app.
+    Without the grant: preview and reset print WSA-RESET ERROR and exit 2; database and entry remain.
+    After the owner grant: preview WOULD-REMOVE exit 0; reset REMOVED exit 0.
+No merged code migrates wsa_catalog yet (nothing outside Workshop.Data calls MigrationRunner); provisioning is WSA-08, issue #9.
+Operator note: a catalog migrated by workshop_app needs
+  GRANT SELECT, DELETE ON company TO workshop_provisioner
+from its owner before the reset can use it. No GitHub write was made.

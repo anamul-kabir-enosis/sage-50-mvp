@@ -242,6 +242,20 @@ extern "C" long WsBridge_RunDiagnostic(int which, WsResult* out)
         return static_cast<long>(E_POINTER);
     }
     ViewHost::Fill(out, 0, nullptr);
+#ifdef WSA_TEST_HOOKS
+    if (which == 3)
+    {
+        try
+        {
+            Workshop::Contracts::Testing::FaultPoints::Reach("diag.selftest");
+        }
+        catch (Exception^ e)
+        {
+            ViewHost::FillFromException(out, e);
+        }
+        return 0;
+    }
+#endif
     try
     {
         if (which != 1 && which != 2)

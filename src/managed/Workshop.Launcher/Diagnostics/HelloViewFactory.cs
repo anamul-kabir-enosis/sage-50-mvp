@@ -8,19 +8,32 @@ namespace Workshop.Launcher.Diagnostics
     /// <summary>Debug-only factory for the Hello view; honours the view.hello_open_failure fault point.</summary>
     internal sealed class HelloViewFactory : IViewFactory
     {
+#if WSA_TEST_HOOKS
         private readonly FaultPoints _faults;
+#endif
         private readonly IInteropLog _log;
 
+#if WSA_TEST_HOOKS
         internal HelloViewFactory(FaultPoints faults, IInteropLog log)
         {
             _faults = faults;
             _log = log;
         }
+#else
+        internal HelloViewFactory(IInteropLog log)
+        {
+            _log = log;
+        }
+#endif
 
         public IManagedView Create(ViewId id, ViewArguments args, INativeTaskInvoker native)
         {
             _log.Info("[trace] CP07 HelloViewFactory.Create");
-            if (id != ViewId.Hello || (_faults != null && _faults.Has("view.hello_open_failure")))
+            bool openFailure = false;
+#if WSA_TEST_HOOKS
+            openFailure = _faults != null && _faults.Has("view.hello_open_failure");
+#endif
+            if (id != ViewId.Hello || openFailure)
             {
                 throw new InteropException(ErrorCodes.ViewOpenFailed, "The Hello view could not be opened.");
             }

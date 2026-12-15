@@ -22,12 +22,16 @@ static long RunShell(const WsShellRunArgs* args)
     }
     wsa::shell::LogLine(0, L"[trace] CP03 WsShell_Run");
 
+#if defined(WSA_TEST_HOOKS) || defined(_DEBUG)
     const WsStartInfo* startInfo = args->structSize >= sizeof(WsShellRunArgs) ? args->startInfo : nullptr;
+#endif
+#ifdef WSA_TEST_HOOKS
     if (startInfo != nullptr && startInfo->structSize >= sizeof(WsStartInfo) && (startInfo->flags & kWsStartShellFailure) != 0)
     {
         wsa::shell::LogLine(2, L"shell.start_failure fault: the shell does not start");
         return kWsShellStartFailureExitCode;
     }
+#endif
 
     wsa::shell::RegisterNativeCallbacks();
     MainFrame* frame = new MainFrame(true);

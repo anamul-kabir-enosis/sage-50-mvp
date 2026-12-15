@@ -1,0 +1,20 @@
+WSA-07 T050 - rows held back by operator decision (2026-12-15: "Skip mouse tests")
+
+No mouse-driven or keyboard-driven desktop test was run in the Phase 8 verify. The rows below of plan.md "Verification" were not run. Every other row ran; see summary.txt.
+
+Row                                                    Not run                                                          What it would cover
+-----------------------------------------------------  ---------------------------------------------------------------  ---------------------------------------------------------------------
+regression ui Startup (Debug, not StartupRelease)      24 tests in tests/managed/Workshop.Acceptance/Startup/           WSA-03 Debug behaviour: Diagnostics > Hello menu and form, error
+                                                       (DiagnosticsHelloTests, ErrorBoundaryTests, LauncherFaultTests,   box, startup arguments, launcher log, startup faults through the
+                                                       LauncherLogTests, SelfTestTests, StartupArgumentsTests,           edited LauncherRunner, HelloViewFactory, StartInfo and FaultPoints
+                                                       StartupShellTests)                                                (US2-AC6 regression guard on the Debug side)
+regression ui Shell (Debug)                            2 tests in tests/managed/Workshop.Acceptance/Shell/ShellMenuTests the shell test host through the new Test property (Workshop.Shell.vcxproj
+                                                                                                                         no longer defines WSA_TEST_HOOKS itself)
+ui Release row, full filter                            SessionStatusReleaseTests (3 tests, WSA-04, Com/)                WSA-04 Release checks: COM revoked at exit, --com-register ignored,
+"TestCategory=UI&FullyQualifiedName~Release"           and the Startup/ and Shell/ tests that the filter also matches    no counter-dump menu command in Release
+                                                       through the out\Release path
+
+The Release UI row was run narrowed by class name to ReleaseFaultSettingsTests (1) and StartupReleaseTests (3): 4 of 4 passed. The repository has 7 Release-named UI tests (1 + 3 + 3), and the task text now says 7, so 3 of the 7 are held back.
+Also not run: Com/SessionStatusTests (13 non-Release tests, WSA-04), which are not a row of plan.md "Verification".
+
+Batch final rerun (implement.verify, HEAD 11df87f, 2026-12-15): same rows held back; every other row ran and passed fresh (summary.txt). The Release UI narrowed row again ran 4 of 4.

@@ -1,0 +1,26 @@
+WSA-07 T051 - fault log lines of US2-AC1 to AC3 (Debug build with hooks, commit bc1610e, 2026-12-15, from the SelfTestFaultTests run of docs/evidence/WSA-07/verify/08-ui-Harness-Debug.log)
+Log files: launcher-20261215-075252-19952.log (fail), launcher-20261215-075249-13160.log (delay:1000), launcher-20261215-075243-16760.log (block:wsa07_release)
+
+== US2-AC1  WSA_FAULTS=diag.selftest:fail  (exit code 12; native and managed lines name diag.selftest and 9001)
+2026-12-15T07:52:53.411Z INFO fault diag.selftest side=native action=fail reached
+2026-12-15T07:52:53.412Z WARN fault diag.selftest side=native code=9001
+2026-12-15T07:52:53.445Z INFO fault diag.selftest side=managed action=fail reached
+2026-12-15T07:52:53.445Z WARN fault diag.selftest side=managed code=9001
+2026-12-15T07:52:53.473Z ERROR selftest round-trip failed: injected fault
+
+== US2-AC2  WSA_FAULTS=diag.selftest:delay:1000  (exit code 0; 1010 ms native, 1018 ms managed between reached and left)
+2026-12-15T07:52:50.144Z INFO fault diag.selftest side=native action=delay:1000 reached
+2026-12-15T07:52:51.154Z INFO fault diag.selftest side=native left
+2026-12-15T07:52:51.175Z INFO fault diag.selftest side=managed action=delay:1000 reached
+2026-12-15T07:52:52.193Z INFO fault diag.selftest side=managed left
+2026-12-15T07:52:52.394Z INFO selftest round-trip passed
+2026-12-15T07:52:52.480Z INFO shell-exit code=0
+
+== US2-AC3  WSA_FAULTS=diag.selftest:block:wsa07_release  (event created by the test, signalled 500 ms after the native side reached the point; exit code 0)
+The test asserts that no native 'left' line exists before the signal; the managed side then finds the manual-reset event already signalled.
+2026-12-15T07:52:43.726Z INFO fault diag.selftest side=native action=block:wsa07_release reached
+2026-12-15T07:52:44.267Z INFO fault diag.selftest side=native left
+2026-12-15T07:52:44.285Z INFO fault diag.selftest side=managed action=block:wsa07_release reached
+2026-12-15T07:52:44.285Z INFO fault diag.selftest side=managed left
+2026-12-15T07:52:44.408Z INFO selftest round-trip passed
+2026-12-15T07:52:44.487Z INFO shell-exit code=0

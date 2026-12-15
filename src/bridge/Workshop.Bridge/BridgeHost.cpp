@@ -95,10 +95,12 @@ public:
             {
                 native.flags |= 1u;
             }
+#ifdef WSA_TEST_HOOKS
             if (startInfo->Faults != nullptr && startInfo->Faults->Has("shell.start_failure"))
             {
                 native.flags |= 2u;
             }
+#endif
             if (startInfo->ReservedCompanyCode != nullptr)
             {
                 std::wstring company = msclr::interop::marshal_as<std::wstring>(startInfo->ReservedCompanyCode);
