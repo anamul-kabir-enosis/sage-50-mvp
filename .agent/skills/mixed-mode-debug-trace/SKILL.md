@@ -18,7 +18,7 @@ Find the layer where a failure starts, with evidence from each boundary it cross
 
 ## Steps
 1. Reproduce once and record the exact symptom: message, exit code, and the newest log in `%LOCALAPPDATA%\WorkshopAccounting\logs`.
-2. Place the failure on the [Layer map](#layer-map). Start from the outermost layer that shows the symptom.
+2. Place the failure on the [Layer map](#layer-map). Start from the outermost layer that shows the symptom. Get the call chain to the next boundary with `graphify path "<entry symbol>" "<suspect symbol>" --graph <graph>` (`.agent/rules/graphify.md`), then confirm each C++/CLI hop by reading it: the graph can miss them.
 3. Set up symbols: PDBs from `out/<Configuration>/` (both configurations build PDBs). Add the Microsoft symbol server for system DLLs.
 4. Attach Visual Studio with **Mixed (.NET Framework and Native)**. Enable first-chance breaks for C++ exceptions, Win32 exceptions, and `System.Runtime.InteropServices.SEHException`, `COMException` and `NpgsqlException`.
 5. Break at the boundary that the layer map names. Inspect the inputs and outputs there.

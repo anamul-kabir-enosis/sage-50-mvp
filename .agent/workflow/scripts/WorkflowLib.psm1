@@ -305,6 +305,8 @@ function Update-WfContextPack {
     [void]$sb.AppendLine("REPO_ROOT: $($wf.repo_root)")
     [void]$sb.AppendLine("WORKTREE: $($wf.worktree)")
     [void]$sb.AppendLine("FEATURE_DIR: $($wf.feature_dir)")
+    $graph = Get-WfFeatureGraph $FeatureDir
+    [void]$sb.AppendLine("GRAPH: $(if ($graph) { "$graph (graphify query/path/explain --graph <this>; rules/graphify.md)" } else { 'none (use grep; rules/graphify.md)' })")
     [void]$sb.AppendLine("owned_paths: $(@($wf.owned_paths) -join ', ')")
     [void]$sb.AppendLine("rules: $(@($wf.rules) -join ', ')")
     [void]$sb.AppendLine("env: " + (($env.Keys | ForEach-Object { "$_=$($env[$_])" }) -join '; '))
@@ -342,6 +344,7 @@ function Get-WfStepEnabledDefault {
     }
     switch ($Step.id) {
         'discovery.strategic_analysis' { return $false }
+        'intake.prepare_workspace' { return [bool](Get-WfGraphifyConfig).enabled }
         'release.ui_automation' { return [bool]$Profile.ui_surface }
         'release.customer_review_ux' { return ([bool]$Profile.ui_surface -and (Resolve-WfReviewPolicy $Profile $RiskTier 'release') -ne 'none') }
         'discovery.customer_review_spec' { return ((Resolve-WfReviewPolicy $Profile $RiskTier 'discovery') -ne 'none') }
@@ -593,6 +596,133 @@ function ConvertTo-WfSlug([string]$Text, [int]$Words = 4) {
 }
 
 function Out-WfJson { param([Parameter(ValueFromPipeline)]$InputObject) process { $InputObject | ConvertTo-Json -Depth 32 } }
+
+# ---------------------------------------------------------------- graphify (knowledge graph of src/)
+function Get-WfGraphifyConfig {
+    $cfg = Get-WfConfig
+    $g = if ($cfg.Contains('graphify')) { $cfg.graphify } else { @{} }
+    return [ordered]@{
+        enabled = if ($g.Contains('enabled')) { [bool]$g.enabled } else { $false }
+        scopes  = @(if ($g.Contains('scopes') -and $g.scopes) { $g.scopes } else { 'src' })
+        out_dir = if ($g.Contains('out_dir') -and $g.out_dir) { $g.out_dir } else { 'graphify-out' }
+    }
+}
+
+function Get-WfGraphifyExe {
+    if ($env:WSA_GRAPHIFY_EXE) { return $env:WSA_GRAPHIFY_EXE }
+    $c = Get-Command graphify -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($c) { return $c.Source }
+    return $null
+}
+
+# Runs graphify with the scope folder as the working directory, so graphify-out/ is written inside the scope.
+function Invoke-WfGraphify {
+    param([Parameter(Mandatory)][string]$ScopeRoot, [Parameter(Mandatory)][string[]]$Arguments)
+    $exe = Get-WfGraphifyExe
+    if (-not $exe) { return [ordered]@{ ok = $false; status = 'graphify_not_on_path'; exit_code = $null; output = '' } }
+    Push-Location -LiteralPath $ScopeRoot
+    try {
+        $global:LASTEXITCODE = 0
+        $out = & $exe @Arguments 2>&1 | Out-String
+        $code = $LASTEXITCODE
+    } catch {
+        $out = $_.Exception.Message; $code = 1
+    } finally { Pop-Location }
+    $tail = (($out -split "`r?`n") | Where-Object { $_ } | Select-Object -Last 5) -join "`n"
+    return [ordered]@{ ok = ($code -eq 0); status = $(if ($code -eq 0) { 'ok' } else { 'failed' }); exit_code = $code; output = $tail }
+}
+
+# Incremental update (graph exists) or first offline AST build (-Build) for each scope under RepoRoot.
+function Update-WfGraph {
+    param([Parameter(Mandatory)][string]$RepoRoot, [string[]]$Scopes, [switch]$Build)
+    $gc = Get-WfGraphifyConfig
+    if (-not $Scopes) { $Scopes = $gc.scopes }
+    foreach ($scope in $Scopes) {
+        $root = Join-Path $RepoRoot $scope
+        $graph = Join-Path $root "$($gc.out_dir)/graph.json"
+        $r = [ordered]@{ scope = $scope; scope_root = ($root -replace '\\', '/'); graph = ($graph -replace '\\', '/'); action = $null; status = $null; reason = $null; exit_code = $null; output = $null }
+        if (-not (Test-Path -LiteralPath $root)) { $r.status = 'skipped'; $r.reason = 'scope folder missing'; $r; continue }
+        if (Test-Path -LiteralPath $graph) { $r.action = 'update'; $graphifyArgs = @('update', '.') }
+        elseif ($Build) { $r.action = 'build'; $graphifyArgs = @('extract', '.', '--code-only') }
+        else { $r.status = 'skipped'; $r.reason = 'no graph yet: build it on the main checkout with Update-FeatureGraph.ps1 -Build'; $r; continue }
+        $run = Invoke-WfGraphify -ScopeRoot $root -Arguments $graphifyArgs
+        $r.exit_code = $run.exit_code; $r.output = $run.output
+        $r.status = switch ($run.status) {
+            'graphify_not_on_path' { 'graphify_not_on_path' }
+            'failed' { "$($r.action)_failed" }
+            default { if (Test-Path -LiteralPath $graph) { if ($r.action -eq 'build') { 'built' } else { 'updated' } } else { "$($r.action)_failed" } }
+        }
+        if ($r.status -like '*_failed' -and $run.ok) { $r.reason = 'graphify exited 0 but wrote no graph.json' }
+        $r
+    }
+}
+
+function Get-WfGraphScopesPath([string]$FeatureDir) { Join-Path $FeatureDir 'graphify-scopes.json' }
+
+# $true / $false when Repo is a git work tree, $null when it is not one (nothing to protect).
+function Test-WfPathIgnored {
+    param([Parameter(Mandatory)][string]$Repo, [Parameter(Mandatory)][string]$Path)
+    if (-not (Test-Path -LiteralPath $Repo)) { return $null }
+    $inside = git -C $Repo rev-parse --is-inside-work-tree 2>$null
+    if ($LASTEXITCODE -ne 0 -or "$inside".Trim() -ne 'true') { return $null }
+    git -C $Repo check-ignore -q --no-index -- $Path 2>$null
+    return ($LASTEXITCODE -eq 0)
+}
+
+# Seeds the worktree's <scope>/graphify-out from the main checkout (copy only; -Update also runs graphify update).
+function Initialize-WfFeatureGraph {
+    param([Parameter(Mandatory)][string]$FeatureDir, [switch]$Update, [switch]$Force, [switch]$WhatIf)
+    $wf = Read-WfJson (Get-WorkflowPath $FeatureDir)
+    $gc = Get-WfGraphifyConfig
+    $results = foreach ($scope in $gc.scopes) {
+        $src = Join-Path $wf.repo_root "$scope/$($gc.out_dir)"
+        $dstRoot = Join-Path $wf.worktree $scope
+        $dst = Join-Path $dstRoot $gc.out_dir
+        $r = [ordered]@{
+            scope = $scope; main_graph = ((Join-Path $src 'graph.json') -replace '\\', '/')
+            worktree_scope = ($dstRoot -replace '\\', '/'); worktree_graph = ((Join-Path $dst 'graph.json') -replace '\\', '/')
+            status = $null; reason = $null; update = 'skipped'
+        }
+        if (-not $gc.enabled) { $r.status = 'disabled'; $r.reason = 'config.json graphify.enabled is false' }
+        elseif (-not (Test-Path -LiteralPath (Join-Path $src 'graph.json'))) { $r.status = 'skipped'; $r.reason = 'no graph on the main checkout' }
+        elseif (-not (Test-Path -LiteralPath $dstRoot)) { $r.status = 'skipped'; $r.reason = 'scope folder missing in the worktree' }
+        elseif ((Test-WfPathIgnored -Repo $wf.worktree -Path "$scope/$($gc.out_dir)/graph.json") -eq $false) {
+            # An unignored graph would show up as untracked files outside owned_paths and block every commit.
+            $r.status = 'skipped'; $r.reason = "$scope/$($gc.out_dir)/ is not gitignored in the worktree: the base branch needs the graphify-out/ line in .gitignore"
+        }
+        elseif ((Test-Path -LiteralPath (Join-Path $dst 'graph.json')) -and -not $Force) { $r.status = 'present'; $r.reason = 'worktree graph kept; pass -Force to copy again' }
+        elseif ($WhatIf) { $r.status = 'whatif' }
+        else {
+            if (Test-Path -LiteralPath $dst) { Remove-Item -LiteralPath $dst -Recurse -Force }
+            Copy-Item -LiteralPath $src -Destination $dstRoot -Recurse -Force
+            $r.status = 'seeded'
+        }
+        if ($Update -and -not $WhatIf -and $r.status -in 'seeded', 'present') {
+            $r.update = (Update-WfGraph -RepoRoot $wf.worktree -Scopes $scope).status
+        }
+        $r
+    }
+    $results = @($results)
+    $usable = @($results | Where-Object { $_.status -in 'seeded', 'present' })
+    $overall = if ($usable.Count -eq $results.Count -and $results.Count) { 'ready' } elseif ($usable.Count) { 'partial' } else { 'skipped' }
+    $doc = [ordered]@{
+        prepared_at = Get-UtcStamp; repo_root = $wf.repo_root; worktree = $wf.worktree; branch = $wf.branch
+        status = $overall; graph = $(if ($usable.Count) { $usable[0].worktree_graph } else { $null }); scopes = $results
+    }
+    if (-not $WhatIf) { Write-WfJson $doc (Get-WfGraphScopesPath $FeatureDir) }
+    $doc.path = (Get-WfGraphScopesPath $FeatureDir) -replace '\\', '/'
+    return $doc
+}
+
+# The graph agents query for this feature: the seeded worktree graph, else nothing (agents fall back to grep).
+function Get-WfFeatureGraph {
+    param([Parameter(Mandatory)][string]$FeatureDir)
+    $p = Get-WfGraphScopesPath $FeatureDir
+    if (-not (Test-Path -LiteralPath $p)) { return $null }
+    $doc = Read-WfJson $p
+    foreach ($s in @($doc.scopes)) { if ($s.status -in 'seeded', 'present' -and (Test-Path -LiteralPath $s.worktree_graph)) { return $s.worktree_graph } }
+    return $null
+}
 
 function Resolve-WfFeatureDir {
     param([string]$FeatureDir)

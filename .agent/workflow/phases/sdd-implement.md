@@ -29,7 +29,7 @@ Pipeline step: `implement.phase` (repeatable). This worker owns the whole wave: 
    Any incomplete item → standalone: show the table and ask "Some checklists are incomplete. Proceed anyway? (yes/no)". Orchestrator: return `blocked: checklists` with the table in `.scratchpad/implement-checklists.md`.
 3. Dot-source `FEATURE_DIR/feature-env.ps1`. Work only inside `WORKTREE`.
 4. **Ignore files** (first wave only). Check that `.gitignore` covers `bin/`, `obj/`, `Debug/`, `Release/`, `*.user`, `*.suo`, `.vs/`, `*.ipch`, `*.aps`, `*.pdb` outside `dist/`, `TestResults/`. Append missing patterns only when `.gitignore` is in `owned_paths`; otherwise report the gap.
-5. Parse the wave's tasks: ids, `[P]`, tags, file paths, dependencies.
+5. Parse the wave's tasks: ids, `[P]`, tags, file paths, dependencies. Before editing code under `src/`, find its callers and callees with the graph on the context pack's `GRAPH:` line (`graphify query` / `path` / `explain --graph <GRAPH>`, see `.agent/rules/graphify.md`), then read only the lines it points to.
 6. Execute in `tdd_mode` order:
    - `wave`: write all test tasks of the wave. Run verify for them and expect RED for the new tests only. Then write the implementation tasks. Run verify and expect GREEN.
    - `canonical`: for each test → implementation pair, write the test, verify RED, implement, verify GREEN.
@@ -40,6 +40,7 @@ Pipeline step: `implement.phase` (repeatable). This worker owns the whole wave: 
 9. Same-file tasks run in sequence. `[P]` tasks may run in any order.
 10. Before committing, run `pwsh -File .agent/workflow/scripts/Test-OwnedPaths.ps1 -FeatureDir <FEATURE_DIR>`. A violation → `blocked: ownership`.
 11. Commit the wave in the worktree. Stage by name only the files this wave changed (they are all inside `owned_paths` after step 10): `git -C <WORKTREE> add -- <file> <file> …`, never `git add -A` or `.`. Then `git -C <WORKTREE> commit -m "<TICKET_KEY> - <wave summary>"` (see `.agent/rules/commit-message-format.md`). `specs/`, `.worktrees/`, `.claude/` and `.scratchpad/` are never staged. Return the new HEAD sha as `commit`.
+12. When the commit changed files under `src/` and `GRAPH:` is not `none`, run `pwsh -File .agent/workflow/scripts/Update-FeatureGraph.ps1 -FeatureDir <FEATURE_DIR>`. Report its scope status as `graph`. A failed update is a note in `critical_gaps`, never a `fail`.
 
 ## Failures
 - One deterministic retry is allowed for: a compiler error with file:line, a single failing test, or a rule violation on a changed file. Fix only what the error cites.
@@ -64,6 +65,7 @@ wave: <Phase N / USn>
 completed_tasks: [T010, T011, …]
 commit: <sha> | none
 verify: <last verify command> -> pass | fail
+graph: updated | skipped | none | update_failed | graphify_not_on_path
 ```
 
 ## Next

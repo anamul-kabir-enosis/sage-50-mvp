@@ -1,6 +1,6 @@
 # Pre-intake
 
-The parent does these chat steps before `Invoke-Intake.ps1`. They are cheap, deterministic checks. They replace the old repository, sparse-checkout and graphify questions, because this project is a single repository.
+The parent does these chat steps before `Invoke-Intake.ps1`. They are cheap, deterministic checks. They replace the old repository, sparse-checkout and graphify-merge questions, because this project is a single repository with one graph (`src/`), which `intake.prepare_workspace` copies into the worktree after the run is approved.
 
 1. **Resolve the ticket.**
    - Accept `#n`, `WSA-nn`, an issue URL, or a `wsa-nn-*` branch.

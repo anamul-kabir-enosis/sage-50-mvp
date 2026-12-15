@@ -6,6 +6,7 @@
     { "order": 20,  "id": "intake.worktree",           "skill": "parent", "kind": "script", "script": ".agent/workflow/scripts/New-FeatureWorktree.ps1" },
     { "order": 30,  "id": "intake.materialize",        "skill": "parent", "kind": "script", "script": ".agent/workflow/scripts/Initialize-FeatureArtifacts.ps1" },
     { "order": 40,  "id": "intake.workflow_approve",   "skill": "parent", "kind": "human_gate", "gate": "workflow_approve" },
+    { "order": 50,  "id": "intake.prepare_workspace",  "skill": "parent", "kind": "script", "script": ".agent/workflow/scripts/Initialize-FeatureGraph.ps1" },
 
     { "order": 100, "id": "discovery.specify",          "skill": "sdd-specify", "kind": "agent" },
     { "order": 110, "id": "discovery.clarify",          "skill": "sdd-clarify", "kind": "agent" },

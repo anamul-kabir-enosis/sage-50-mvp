@@ -48,7 +48,8 @@ When `workflow.json` is missing, stop and return `blocked` with "run intake firs
 6. Map dependency harnesses. For each of WSA-02, WSA-05 and WSA-07 whose harness is absent, check the issue state:
    - Run `gh issue view <n> --json state`.
    - If the issue is not closed or its files are absent, add a `critical_gaps` line: `harness from WSA-0x (#n) not merged: <missing path>`.
-7. Decide the status:
+7. Graph enrichment (optional). When the context pack's `GRAPH:` is not `none`, run `graphify query "<area> classes and their callers" --graph <GRAPH>` to list the production types under `src/` that this ticket's tests target, and name them next to their test folder under `## Test projects` in test-profile.md. Never replace a probe result from steps 2–6 with a graph guess. The graph does not cover `tests/`, so it cannot prove that a test project exists.
+8. Decide the status:
 
    | Status | Rule |
    | --- | --- |
@@ -56,14 +57,14 @@ When `workflow.json` is missing, stop and return `blocked` with "run intake firs
    | `partial` | `build.ps1` exists and at least one tier is runnable, but another tier is missing a project, a harness or the database. |
    | `missing` | No `build.ps1`, or no listed tier is runnable. |
 
-8. Write `test-profile.md` from the template:
+9. Write `test-profile.md` from the template:
    - Fill the command for each tier from the verify matrix with this ticket's areas as `-Filter` values (derive `<Area>` from `owned_paths`, for example `Items`).
    - Fill the database names from `environment`.
    - List every absent artifact under `## Gaps`.
-9. Run `pwsh -File .agent/workflow/scripts/Update-ArtifactIndex.ps1 -Path <FEATURE_DIR>/test-profile.md`.
-10. Update `workflow-state.json` → `test_session`: `status`, `db_ready`, `profile`. Do not touch other keys.
-11. Run `pwsh -File .agent/workflow/scripts/Sync-WorkflowRevisions.ps1 -FeatureDir <FEATURE_DIR>`.
-12. Build `proposal_summary` (3–6 bullets) when the status is `partial` or `missing`. Name the tasks that would close each gap, inside `owned_paths` only.
+10. Run `pwsh -File .agent/workflow/scripts/Update-ArtifactIndex.ps1 -Path <FEATURE_DIR>/test-profile.md`.
+11. Update `workflow-state.json` → `test_session`: `status`, `db_ready`, `profile`. Do not touch other keys.
+12. Run `pwsh -File .agent/workflow/scripts/Sync-WorkflowRevisions.ps1 -FeatureDir <FEATURE_DIR>`.
+13. Build `proposal_summary` (3–6 bullets) when the status is `partial` or `missing`. Name the tasks that would close each gap, inside `owned_paths` only.
 
 ## Test infra proposal (parent gate)
 

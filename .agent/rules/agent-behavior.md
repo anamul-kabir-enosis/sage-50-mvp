@@ -16,7 +16,7 @@
 
 ## Context and file reads
 - Do not load files speculatively or in full without need.
-- Default: grep or symbol search, then `Read` the matched line ranges.
+- Default: under `src/`, a graphify query on the graph ([graphify.md](graphify.md)); elsewhere, grep or symbol search. Then `Read` the matched line ranges.
 - Read a full file only when it is under 200 lines or two targeted searches did not find the section.
 - Touch only the code that the task needs.
 

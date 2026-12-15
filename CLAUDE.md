@@ -18,6 +18,7 @@ Never substitute a technology listed as forbidden in the conformance table.
 @.agent/rules/agent-behavior.md
 @.agent/rules/file-ownership.md
 @.agent/rules/no-commit-workflow-artifacts.md
+@.agent/rules/graphify.md
 
 ## Situational conventions
 Read the matching file before you touch that area.

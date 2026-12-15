@@ -21,7 +21,7 @@ Workers may reason in `FEATURE_DIR/.scratchpad/<phase>-<worker>.md`. Never commi
 ## Progressive reads (workers)
 1. Check the artifact's generated `## Index` for the heading that covers the assigned ids.
 2. Grep that heading text, then `Read` only that line range.
-3. For code, use Grep/Glob scoped to `owned_paths` and their direct dependencies first. Read whole files only when they are under 200 lines, or when the boundaries are still unclear after two searches.
+3. For code under `src/`, run a graphify query on the context pack's `GRAPH:` first ([../rules/graphify.md](../rules/graphify.md)). Otherwise, use Grep/Glob scoped to `owned_paths` and their direct dependencies first. Read whole files only when they are under 200 lines, or when the boundaries are still unclear after two searches.
 4. Large generated or binary outputs never enter context: MSBuild logs, `.rc` compiler output, TRX, screenshots. Use `Select-String` for `error`/`warning`/`Failed` lines and cite the log path.
 
 ## Generated indexes

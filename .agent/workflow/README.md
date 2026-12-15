@@ -4,7 +4,7 @@ A spec-driven, test-first pipeline that takes one GitHub issue (`[WSA-nn] …`) 
 
 It is self-contained:
 - **No SpecKit.** The `sdd-*` phase docs plus the templates in `templates/` replace `.specify/`.
-- **No Python.** Scripts are PowerShell 7 with Pester tests, and the state files are JSON.
+- **No Python in the engine.** Scripts are PowerShell 7 with Pester tests, and the state files are JSON. The optional `graphify` CLI (code knowledge graph of `src/`) is the only Python tool; the run works without it.
 
 ## Map
 | File | Purpose |
@@ -20,15 +20,15 @@ It is self-contained:
 | [gherkin-conventions.md](gherkin-conventions.md) | Scenario ids `US<n>-AC<m>` and writing rules |
 | [token-efficiency.md](token-efficiency.md) | Chat vs artifacts, progressive reads, retries |
 | [parallel-features.md](parallel-features.md) | Worktrees, owned paths, per-feature PostgreSQL databases, desktop UI lock |
-| `phases/` | Phase docs that workers read: `sdd-*`, `wsa-feature-*`, `evaluate-and-refine`, `strategic-analysis` |
+| `phases/` | Phase docs that workers read: `sdd-*`, `wsa-feature-*`, `evaluate-and-refine`, `strategic-analysis`, `prepare-workspace` |
 | `templates/` | Artifact templates and JSON seeds |
 | `profiles/` | Stack profiles by path area, plus `_shared/risk-tiers.json` and `default-short-circuits.json` |
 | `scripts/` | Deterministic state engine (`WorkflowLib.psm1`) and CLI wrappers; `tests/` holds the Pester suite |
-| [config.json](config.json) | Repository, base branch, folder roots, database naming, UI lock, labels |
+| [config.json](config.json) | Repository, base branch, folder roots, database naming, UI lock, graphify scopes, labels |
 
 ## Pipeline
 ```text
-intake      profile → worktree → materialize → [human] workflow_approve
+intake      profile → worktree → materialize → [human] workflow_approve → prepare_workspace (graphify graph of src/ copied into the worktree)
 discovery   sdd-specify → sdd-clarify → (strategic-analysis) → E&R spec → sdd-review-specs ⟂ → customer review ⟂ → [human] spec_signoff
 design      sdd-plan → test-infra-detect → [human] test_infra_proposal → architect-review ⟂ → E&R plan → [human] architecture_signoff
 execution   acceptance-test-design → sdd-tasks → unit-test-scope → E&R tasks → sdd-analyze → E&R analyze_fix → [human] start_implement
@@ -44,6 +44,7 @@ workflow.json            ticket, profile, layers, owned_paths, env, pipeline_ste
 workflow-state.json      current_phase, status, revisions, gates, test_session, implement, history (written by scripts only)
 context-pack.md          generated; pasted into every worker dispatch
 feature-env.ps1          WSA_FEATURE_DIR, WSA_CATALOG_DB, WSA_TEST_DB_PREFIX
+graphify-scopes.json     worktree graph path and seed status (intake.prepare_workspace; GRAPH: line of the context pack)
 spec.md plan.md research.md data-model.md quickstart.md contracts/ tasks.md
 test-profile.md test-infra-proposal.md acceptance-tests.md checklists/ reviews/ pr-body.md
 .scratchpad/             worker reasoning and logs (never committed)
@@ -67,6 +68,8 @@ Each script is run as `pwsh -File .agent/workflow/scripts/<name>.ps1`. Each prin
 | `Get-FeaturePrerequisites.ps1 [-PathsOnly] [-RequirePlan] [-RequireTasks]` | Path resolution for standalone `sdd-*` runs |
 | `Test-OwnedPaths.ps1` | Ownership check before every commit and at tech-lead review |
 | `Invoke-UiLock.ps1 -Owner WSA-nn -Command '…'` / `-Status` | Machine-wide desktop UI lock |
+| `Initialize-FeatureGraph.ps1 [-Update] [-Force] [-WhatIf]` | `intake.prepare_workspace`: copy `src/graphify-out` from the main checkout into the worktree, write `graphify-scopes.json` |
+| `Update-FeatureGraph.ps1 [-FeatureDir] [-RepoRoot] [-Build]` | `graphify update` after a commit that changed `src/` (worktree), or build/refresh the main graph (`-Build`) |
 | `Complete-Feature.ps1 [-Push] [-Draft]` | Release checks, PR body, push and PR (push only after approval) |
 | `Remove-FeatureWorktree.ps1 -Branch … [-DeleteBranch] [-DropDatabases]` | Cleanup after merge |
 
@@ -80,8 +83,8 @@ Tests: `Invoke-Pester .agent/workflow/scripts/tests`.
 | SpecKit `.specify/` scripts, templates, hooks | `sdd-*` phase docs, `templates/`, `Get-FeaturePrerequisites.ps1` |
 | Python + YAML | PowerShell 7 + JSON + Pester |
 | AzDO stories `en-<id>`, `AB#` commits | GitHub issues `[WSA-nn]`, branch `wsa-nn-slug`, commits `WSA-nn - …`, PR `Closes #n` |
-| Nested repos, sparse checkout, graphify | One repository, one worktree per ticket, `owned_paths` enforcement |
+| Nested repos, sparse checkout, per-project graphify graphs with an optional merge | One repository, one worktree per ticket, `owned_paths` enforcement, one graphify graph of `src/` |
 | Cake + dotnet test + integration slots | `build/build.ps1` (MSBuild x86) + NUnit/vstest + per-feature PostgreSQL databases |
 | Playwright UX path | FlaUI `release.ui_automation` under a desktop UI lock, triggered by `ui_surface` |
-| `prepare_workspace` | removed |
+| `prepare_workspace` (seed graphify-out into worktrees) | `intake.prepare_workspace`: same role for the `src/` graph; no merge step, no pre-intake question |
 | Low-tier `false` gates still enabled (bug) | `off` and `false` both disable the gate step |

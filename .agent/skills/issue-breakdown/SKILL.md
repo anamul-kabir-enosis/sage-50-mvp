@@ -19,7 +19,7 @@ Analyse a feature against the code and the MVP spec, then split it into tickets 
 
 ## Steps
 1. Read the parent: `gh issue view <n> --repo <github_repo> --json title,body,labels`. Read the MVP spec sections that it cites.
-2. Find the code that the work touches. Grep, then read the matching lines. Name each file you rely on.
+2. Find the code that the work touches. Under `src/`, run `graphify query` on the graph first (`.agent/rules/graphify.md`); elsewhere, grep. Then read the matching lines. Name each file you rely on.
 3. List the existing ticket keys and their owned paths: `gh issue list --repo <github_repo> --state all --search "[WSA-" --json number,title --limit 200`, then `gh issue view` for any that overlap.
 4. Group the work into tickets with the [Ticket rules](#ticket-rules).
 5. Assign owned paths per ticket. Two tickets must never own the same file. A shared file gets a named append-only block, or a stub that an earlier ticket creates.

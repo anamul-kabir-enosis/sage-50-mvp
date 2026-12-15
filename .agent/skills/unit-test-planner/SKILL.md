@@ -19,11 +19,12 @@ Produce the minimal complete set of unit tests for the target code. Cover every 
 1. Read `.agent/rules/test-conventions.md` and the layer rule for the target (`native-cpp-conventions`, `cppcli-bridge-conventions`, `csharp-winforms-conventions`).
 2. Pick the test project from [Projects](#projects). Confirm that it mirrors the target folder. Report any mismatch.
 3. Find existing tests in that project only: the mirror path first, then grep for the class and public member names.
-4. Build the coverage matrix: one row per behaviour that can fail on its own. Use [Row types](#row-types).
-5. Mark each row `covered` (cite the test), `partial`, `indirect` (only reached through an integration or UI test), or `uncovered`.
-6. Prune with [Prune rules](#prune-rules).
-7. Report the plan in the output format.
-8. When the user asks, write the tests. Run them with the `test-run` skill using tag `unit-managed` or `unit-native`. A new test must fail first when the code under test is not written yet.
+4. Find the target's callers and callees with the `src/` graph: `graphify query` / `explain --graph <graph>` (`.agent/rules/graphify.md`). Use them only to derive rows (caller-imposed inputs, collaborators to fake). Without a graph, grep.
+5. Build the coverage matrix: one row per behaviour that can fail on its own. Use [Row types](#row-types).
+6. Mark each row `covered` (cite the test), `partial`, `indirect` (only reached through an integration or UI test), or `uncovered`.
+7. Prune with [Prune rules](#prune-rules).
+8. Report the plan in the output format.
+9. When the user asks, write the tests. Run them with the `test-run` skill using tag `unit-managed` or `unit-native`. A new test must fail first when the code under test is not written yet.
 
 ## Projects
 | Target | Test project | Framework |

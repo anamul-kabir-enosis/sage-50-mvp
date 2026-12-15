@@ -6,8 +6,8 @@ This folder is the single source of truth for the agentic workflow of the Worksh
 | Folder | Contents | Read by |
 | --- | --- | --- |
 | `constitution.md` | Non-negotiable principles and the architecture conformance table (forbidden substitutes). | Every spec/plan/analyze/review phase |
-| `rules/` | One convention per file: agent behaviour, branch/commit/PR formats, file ownership, and the native C++, MFC, C++/CLI, COM ADO, C#/WinForms, SQL/Npgsql and test conventions. | `CLAUDE.md` imports them. |
-| `skills/` | `SKILL.md` folders. Pipeline wrappers (`sdd-*`, `wsa-feature-*`, `evaluate-and-refine`, `strategic-analysis`, `wsa-feature-run`) and standalone skills (`build-msbuild`, `test-run`, `run-desktop-app`, `quality-review`, `pr-review`, `bdd-*`, …). | `.claude/skills` |
+| `rules/` | One convention per file: agent behaviour, branch/commit/PR formats, file ownership, graphify (query the `src/` graph first), and the native C++, MFC, C++/CLI, COM ADO, C#/WinForms, SQL/Npgsql and test conventions. | `CLAUDE.md` imports them. |
+| `skills/` | `SKILL.md` folders. Pipeline wrappers (`sdd-*`, `wsa-feature-*`, `evaluate-and-refine`, `strategic-analysis`, `wsa-feature-run`) and standalone skills (`build-msbuild`, `test-run`, `run-desktop-app`, `quality-review`, `pr-review`, `bdd-*`, `graphify`, …). `graphify` is the upstream skill copied unchanged, so it is exempt from `rules/skill-shape.md`. | `.claude/skills` |
 | `commands/` | Slash commands: `/wsa-feature`, `/quality-review`, `/feature-handoff`, `/review-pr`, `/run-tests-and-fix-failures`. | `.claude/commands` |
 | `agents/` | Isolated role reviewers: architect, tech lead, spec product, spec QA, success, support. | `.claude/agents`. Dispatched by phase docs. |
 | `workflow/` | The pipeline engine: orchestrator doc, phase docs, templates, profiles, PowerShell scripts with Pester tests. See [workflow/README.md](workflow/README.md). | Phase docs and the orchestrator, by relative path |
@@ -25,6 +25,14 @@ Requirements:
 - git;
 - GitHub CLI `gh`, authenticated for the repository in `workflow/config.json`;
 - for verify phases, VS 2019 v142 toolset with MFC and C++/CLI, .NET Framework 4.8 developer pack, PostgreSQL 18 with `psql` on PATH, and 32-bit psqlODBC. `tools/dev-setup.ps1` (WSA-01/05) installs these.
+- optional, for the code graph: Python 3.11 to 3.14 and `graphify` (`pip install graphifyy`, or `uv tool install graphifyy`). Without it, agents fall back to grep.
+
+## Code graph (graphify)
+Build the graph of `src/` once per clone on the main checkout, and again after `git pull`:
+```powershell
+pwsh -File .agent/workflow/scripts/Update-FeatureGraph.ps1 -Build
+```
+It writes `src/graphify-out/` (gitignored) with `graphify extract . --code-only`: tree-sitter only, offline, no API key. Each new ticket worktree gets a copy at `intake.prepare_workspace`, and workers update that copy after each commit. Agents query it before searching `src/` ([rules/graphify.md](rules/graphify.md)). Turn it off with `workflow/config.json` → `graphify.enabled: false`.
 
 ## Using it
 - Run one ticket end to end: `/wsa-feature #<issue>` or `/wsa-feature WSA-nn`. You can add `risk:high`, `tdd:canonical`, or `resume`.
@@ -41,4 +49,5 @@ These are not committed ([rules/no-commit-workflow-artifacts.md](rules/no-commit
 - `specs/`: per-feature artifacts;
 - `.worktrees/`;
 - `.claude/`;
-- `.scratchpad/`.
+- `.scratchpad/`;
+- `graphify-out/` (the code graph).

@@ -20,6 +20,7 @@ Plan integration tests only for behaviour that depends on a real external system
 2. Read `.agent/rules/test-conventions.md`, `sql-npgsql-conventions.md` and `com-ado-conventions.md`.
 3. Pick the project: managed DB tests in `tests/managed/Workshop.Data.Tests` (category `Integration`); native DB tests in `tests/native/Workshop.Native.Tests` (trait `Integration`).
 4. Find the existing integration tests and unit tests for the target in those projects only.
+   Find the target's entry points, callers and external systems with the `src/` graph: `graphify query` / `path --graph <graph>` (`.agent/rules/graphify.md`). Narrow the query or raise `--budget` when the output is cut. Without a graph, grep.
 5. List the boundary behaviours with [Boundary rows](#boundary-rows). Write each one as `<behaviour> — needs <real system> because <what a fake cannot prove>`.
 6. Gate each row: when a unit test with fakes could prove the same assertion, hand it to the unit plan and drop it here.
 7. De-duplicate: drop rows whose assertion a unit test already makes. Narrow rows with partial overlap.
