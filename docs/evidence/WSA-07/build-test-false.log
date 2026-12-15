@@ -1,0 +1,33 @@
+WSA-07 T049 - FR-007 build, 2026-12-15, worktree HEAD bc1610e
+Commands: MSBuild Workshop.sln /restore /t:Rebuild /m /v:q /p:Configuration=Debug /p:Platform=x86 /p:Test=false, then pwsh -File build/build.ps1 -Configuration Debug -Clean
+Result: both succeeded with 0 warnings and 0 errors; the second command put the hooks back into out/Debug
+
+== T049 step 1: Debug rebuild with /p:Test=false
+MSBuild version 17.14.51+25f168cee for .NET Framework
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:40.27
+msbuild exit: 0
+== step 2: Debug clean build with hooks (build.ps1 -Clean)
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.33
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.44
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:40.51
+build.ps1 exit: 0

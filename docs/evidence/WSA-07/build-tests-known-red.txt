@@ -36,3 +36,19 @@ Failed:    the two known-red tests and Build command with real builds.Build_Inte
 Cause:     the nested FixtureReset run failed RealCatalog_OwnedByAppRoleWithoutGrant_ReportsErrorAndChangesNothing in teardown
            ("permission denied to terminate process"); fixed by commit 0a4f0c1, see verify-before-wsa04.log
 Result:    FAIL (a third failure, reported to the operator and fixed; not added to the known-red list)
+
+== T050: baseline re-taken on developemnt after the Phase 8 rebase, 2026-12-15 ==
+Commit:    a523bef (clean detached checkout of origin/developemnt, WSA-01, WSA-02 and WSA-04 fixes merged)
+Command:   pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-07 -Command 'pwsh -File build/tests/Invoke-BuildTests.ps1'
+Counts:    total 32, passed 32, failed 0, skipped 0, not run 0
+Exit code: 0
+Failed:    none
+Result:    PASS; both known-red tests are fixed on developemnt, the known-red list is now empty
+
+== T050: this branch after the Phase 8 rebase, 2026-12-15 ==
+Commit:    bc1610e (rebased on a523bef; Phase 8 code and docs committed)
+Command:   same
+Counts:    total 32, passed 32, failed 0, skipped 0, not run 0
+Exit code: 0
+Failed:    none
+Result:    PASS; plain exit code 0, no known-red exception needed any more

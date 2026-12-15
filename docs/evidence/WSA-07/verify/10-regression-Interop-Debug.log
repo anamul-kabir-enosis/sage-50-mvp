@@ -1,0 +1,82 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.02
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.05
+TestCaseFilter: (FullyQualifiedName~Interop)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `(FullyQualifiedName~Interop)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 14 of 14 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Parse_RecordedDebugLog_CheckpointsCP01ToCP11AscendInDocumentedOrder [928 ms]
+  Passed Parse_UnorderedLines_AreReportedByTheHelper [26 ms]
+  Passed FromException_UnexpectedException_Is9000WithGenericMessage [21 ms]
+  Passed FromNative_NullMessageAndOverlongMessage_EmptyAndCutAt1024 [30 ms]
+  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [11 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(3003,"Unknown but valid") [4 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(1001,"") [1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"Zahlung ΓÇö f├ñllig") [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"line one\r\nline \"two\"") [< 1 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed ToException_CodeZero_NeverRaises [3 ms]
+  Passed Parse_NullOrEmpty_HasNoPoints [11 ms]
+  Passed Parse_WsaFaultsList_ReturnsNamedPointsAndActions [8 ms]
+  Passed Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect [17 ms]
+  Passed Parse_UnknownArgument_ReportsWarningAndContinues [18 ms]
+
+Test Run Successful.
+Total tests: 14
+     Passed: 14
+ Total time: 5.8873 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `(FullyQualifiedName~Interop)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Passed WsResultToString_NonAsciiCrLfQuotes1024And1025Chars_RoundTrips [114 ms]
+  Passed DiagnosticsIds_AllHeadersIncluded_StayInShellRangeAndCollideWithNothing [6 ms]
+  Passed GuardCall_FromClrTranslationUnit_CppAndSehLegsReturn9000 [6 ms]
+  Passed GuardCall_CppAndSehEscape_Returns9000WithGenericMessage [2 ms]
+  Passed Reach_BlockNeverSignalled_ReturnsInjectedCodeAfterTimeout [30 s]
+  Passed Reach_UnknownOrMalformedSetting_ReturnsZero [< 1 ms]
+  Passed Reach_AllNamesSetToFail_ReturnsInjectedCodeForEach [3 ms]
+  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [2 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged [1 ms]
+
+Test Run Successful.
+Total tests: 9
+     Passed: 9
+ Total time: 33.4801 Seconds

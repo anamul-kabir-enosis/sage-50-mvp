@@ -1,0 +1,111 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.15
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.60
+TestCaseFilter: TestCategory=Integration&FullyQualifiedName~FixtureReset
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 24 of 24 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Constructor_NullOrEmptyCatalog_ThrowsArgumentException(null) [91 ms]
+  Passed Constructor_NullOrEmptyCatalog_ThrowsArgumentException("") [3 ms]
+  Passed DropRule_NameWithTrailingLineFeed_IsNotDroppable [620 ms]
+  Passed DropRule_Wsa05Cases_MatchExpected [432 ms]
+  Passed Preview_CatalogInEnvironmentDiffers_UsesTheCatalogArgument [1 s]
+  Passed Preview_LimitedToRefusedDatabase_PrintsRefusedAndSucceeds [2 s]
+US3-AC1: databases created and catalog migrated by workshop_provisioner
+US3-AC1 preview: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_cat_10a0a790
+WSA-RESET	WOULD-REMOVE	wsa_c_wsa07_alder_7a1f1e06	ALDER
+WSA-RESET	WOULD-REMOVE	wsa_test_wsa07_birch_1e6d6c87	BIRCH
+WSA-RESET	REFUSED	customer_data	not a fixture name
+
+  Passed Preview_ListedAndForeignDatabases_ListsAndRefusesWithoutChange [9 s]
+  Passed Preview_NoCatalogDatabase_ReportsNothingAndCreatesNothing [1 s]
+RealCatalog: database wsa_test_wsa07_realcat_ce6a1b00 created by workshop_provisioner, migrated by workshop_app
+app-owned catalog, after grant, preview: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_ce6a1b00
+WSA-RESET	WOULD-REMOVE	wsa_c_wsa07_alder_1d95ecc6	ALDER
+
+app-owned catalog, after grant, reset: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_ce6a1b00
+WSA-RESET	REMOVED	wsa_c_wsa07_alder_1d95ecc6	ALDER
+
+  Passed RealCatalog_OwnedByAppRoleAfterOwnerGrant_PreviewsAndRemovesFixture [5 s]
+RealCatalog: database wsa_test_wsa07_realcat_6bc7c24b created by workshop_provisioner, migrated by workshop_app
+app-owned catalog, no grant, preview: exit 2
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_6bc7c24b
+WSA-RESET	ERROR	Cannot read catalog wsa_test_wsa07_realcat_6bc7c24b on server localhost:5432: psql:<stdin>:1: ERROR:  permission denied for table company. Check that the server runs and that workshop_provisioner may log in and has SELECT, DELETE on company.
+
+app-owned catalog, no grant, reset: exit 2
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_6bc7c24b
+WSA-RESET	ERROR	Cannot read catalog wsa_test_wsa07_realcat_6bc7c24b on server localhost:5432: psql:<stdin>:1: ERROR:  permission denied for table company. Check that the server runs and that workshop_provisioner may log in and has SELECT, DELETE on company.
+
+  Passed RealCatalog_OwnedByAppRoleWithoutGrant_ReportsErrorAndChangesNothing [5 s]
+  Passed Reset_CatalogListsItself_RefusesItAsTheCatalog [7 s]
+  Passed Reset_CatalogWithoutCompanyTable_ReportsNothingAndChangesNothing [1 s]
+  Passed Reset_DatabaseInUse_KeepsItsEntryAndRunFails [12 s]
+  Passed Reset_DatabaseNameWithLineBreak_IsRefusedAndOtherDatabaseSurvives [3 s]
+  Passed Reset_EntriesOutsideNamingRule_AreLeftAndRunFails [5 s]
+  Passed Reset_EntryWithoutDatabase_IsCleared [2 s]
+  Passed Reset_LimitedToOneDatabase_RemovesOnlyThatOne [5 s]
+  Passed Reset_LimitedToServerDatabase_IsRefused [3 s]
+  Passed Reset_LimitedToUnlistedDatabase_IsRefused [4 s]
+US3-AC2: databases created and catalog migrated by workshop_provisioner
+US3-AC2 reset: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_cat_5019c5e9
+WSA-RESET	REMOVED	wsa_c_wsa07_alder_92bcbd6f	ALDER
+
+  Passed Reset_ListedFixture_RemovesDatabaseAndEntryAndKeepsCatalog [3 s]
+  Passed Reset_RerunAfterFailedDrop_RemovesTheRest [10 s]
+  Passed Reset_ServerUnreachable_FailsAndChangesNothing [8 s]
+  Passed Reset_UnlistedDatabase_IsKept [3 s]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Run_NoCatalogWithDatabaseLimit_RefusesFailingNameAndReportsNothingForPassingName [1 s]
+
+Test Run Successful.
+Total tests: 24
+     Passed: 24
+ Total time: 1.7804 Minutes
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory=Integration&FullyQualifiedName~FixtureReset` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory=Integration&FullyQualifiedName~FixtureReset` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+No test matches the given testcase filter `TestCategory=Integration&FullyQualifiedName~FixtureReset` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Native.Tests.dll
+
