@@ -1,0 +1,80 @@
+WSA-07 T037 - fixture reset runs (US3-AC1 to AC14), 2026-12-15
+Integration row: FixtureReset, 24 tests. The US3-AC1/AC2 and RealCatalog_ tests write their script lines through TestContext.Progress (no passwords).
+
+== pwsh -File build/build.ps1 -Configuration Debug -Test -Integration -Filter "TestCategory=Integration&FullyQualifiedName~FixtureReset"
+started (UTC): 2026-12-15 06:44:58  elapsed: 166.3s  exit code: 0
+    0 Warning(s)
+    0 Error(s)
+    0 Warning(s)
+    0 Error(s)
+TestCaseFilter: TestCategory=Integration&FullyQualifiedName~FixtureReset
+Integration category: included
+  Passed Constructor_NullOrEmptyCatalog_ThrowsArgumentException(null) [121 ms]
+  Passed Constructor_NullOrEmptyCatalog_ThrowsArgumentException("") [3 ms]
+  Passed DropRule_NameWithTrailingLineFeed_IsNotDroppable [771 ms]
+  Passed DropRule_Wsa05Cases_MatchExpected [489 ms]
+  Passed Preview_CatalogInEnvironmentDiffers_UsesTheCatalogArgument [1 s]
+  Passed Preview_LimitedToRefusedDatabase_PrintsRefusedAndSucceeds [2 s]
+US3-AC1: databases created and catalog migrated by workshop_provisioner
+US3-AC1 preview: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_cat_bdf8aa20
+WSA-RESET	WOULD-REMOVE	wsa_c_wsa07_alder_b7c48482	ALDER
+WSA-RESET	WOULD-REMOVE	wsa_test_wsa07_birch_2c5a0a4b	BIRCH
+WSA-RESET	REFUSED	customer_data	not a fixture name
+  Passed Preview_ListedAndForeignDatabases_ListsAndRefusesWithoutChange [7 s]
+  Passed Preview_NoCatalogDatabase_ReportsNothingAndCreatesNothing [1 s]
+RealCatalog: database wsa_test_wsa07_realcat_dc34cf9a created by workshop_provisioner, migrated by workshop_app
+app-owned catalog, after grant, preview: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_dc34cf9a
+WSA-RESET	WOULD-REMOVE	wsa_c_wsa07_alder_9c7f9d9d	ALDER
+app-owned catalog, after grant, reset: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_dc34cf9a
+WSA-RESET	REMOVED	wsa_c_wsa07_alder_9c7f9d9d	ALDER
+  Passed RealCatalog_OwnedByAppRoleAfterOwnerGrant_PreviewsAndRemovesFixture [8 s]
+RealCatalog: database wsa_test_wsa07_realcat_7df4ba94 created by workshop_provisioner, migrated by workshop_app
+app-owned catalog, no grant, preview: exit 2
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_7df4ba94
+WSA-RESET	ERROR	Cannot read catalog wsa_test_wsa07_realcat_7df4ba94 on server localhost:5432: psql:<stdin>:1: ERROR:  permission denied for table company. Check that the server runs and that workshop_provisioner may log in and has SELECT, DELETE on company.
+app-owned catalog, no grant, reset: exit 2
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_7df4ba94
+WSA-RESET	ERROR	Cannot read catalog wsa_test_wsa07_realcat_7df4ba94 on server localhost:5432: psql:<stdin>:1: ERROR:  permission denied for table company. Check that the server runs and that workshop_provisioner may log in and has SELECT, DELETE on company.
+  Passed RealCatalog_OwnedByAppRoleWithoutGrant_ReportsErrorAndChangesNothing [5 s]
+  Passed Reset_CatalogListsItself_RefusesItAsTheCatalog [6 s]
+  Passed Reset_CatalogWithoutCompanyTable_ReportsNothingAndChangesNothing [2 s]
+  Passed Reset_DatabaseInUse_KeepsItsEntryAndRunFails [13 s]
+  Passed Reset_DatabaseNameWithLineBreak_IsRefusedAndOtherDatabaseSurvives [4 s]
+  Passed Reset_EntriesOutsideNamingRule_AreLeftAndRunFails [6 s]
+  Passed Reset_EntryWithoutDatabase_IsCleared [2 s]
+  Passed Reset_LimitedToOneDatabase_RemovesOnlyThatOne [7 s]
+  Passed Reset_LimitedToServerDatabase_IsRefused [7 s]
+  Passed Reset_LimitedToUnlistedDatabase_IsRefused [6 s]
+US3-AC2: databases created and catalog migrated by workshop_provisioner
+US3-AC2 reset: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_cat_1e7281c0
+WSA-RESET	REMOVED	wsa_c_wsa07_alder_3eb5cf87	ALDER
+  Passed Reset_ListedFixture_RemovesDatabaseAndEntryAndKeepsCatalog [6 s]
+  Passed Reset_RerunAfterFailedDrop_RemovesTheRest [13 s]
+  Passed Reset_ServerUnreachable_FailsAndChangesNothing [7 s]
+  Passed Reset_UnlistedDatabase_IsKept [4 s]
+  Passed Run_NoCatalogWithDatabaseLimit_RefusesFailingNameAndReportsNothingForPassingName [3 s]
+Test Run Successful.
+Total tests: 24
+     Passed: 24
+ Total time: 2.0958 Minutes
+
+Preview commands of issue #8 (nothing is changed; the real catalog wsa_catalog_wsa07 does not exist on this machine yet, provisioning is WSA-08)
+
+== pwsh -File tools/reset-fixtures.ps1 -WhatIf
+started (UTC): 2026-12-15 06:51:38  elapsed: 1s  exit code: 0
+WSA-RESET	CATALOG	wsa_catalog_wsa07
+WSA-RESET	NOTHING	catalog database wsa_catalog_wsa07 does not exist
+
+== pwsh -File tools/reset-fixtures.ps1 -WhatIf -Database postgres
+started (UTC): 2026-12-15 06:51:39  elapsed: 1.1s  exit code: 0
+WSA-RESET	CATALOG	wsa_catalog_wsa07
+WSA-RESET	REFUSED	postgres	not a fixture name
+
+WSA-RESET	CATALOG	wsa_catalog_wsa07
+WSA-RESET	NOTHING	catalog database wsa_catalog_wsa07 does not exist
+WSA-RESET	CATALOG	wsa_catalog_wsa07
+WSA-RESET	REFUSED	postgres	not a fixture name

@@ -1,0 +1,3 @@
+WSA-07 T037 - CI gap
+Issue #8 asks that the smoke test pass "locally and in CI (integration job)". There is no hosted CI for this repository (ADR-0002), so the smoke test was run locally only: three Debug runs in a row, each within 60 s (smoke-runs.log).
+The gap against that acceptance criterion is accepted and was told to the operator at workflow approval; the harness needs an interactive desktop, so it runs under the machine-wide UI lock (.agent/workflow/scripts/Invoke-UiLock.ps1).

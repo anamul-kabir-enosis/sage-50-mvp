@@ -18,3 +18,21 @@ Failed:
     Workshop.Data has the compile item $(WorkshopRoot)obj\$(Configuration)\Workshop.Data\PackagePins.g.cs, expected wildcard items only.
 Failed tests other than the known-red ones: none
 Result:    PASS (known-red list confirmed)
+
+== T036: second run, 2026-12-15, worktree HEAD 0a4f0c1 ==
+Commit:    0a4f0c1 (TempCatalog teardown retry; the first run of this day is described below)
+Command:   pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-07 -Command 'pwsh -File build/tests/Invoke-BuildTests.ps1'
+Counts:    total 32, passed 30, failed 2, skipped 0, not run 0
+Exit code: 2
+Failed:
+  Launcher run.ReleaseLauncher_Run_ExitsZeroWithEmptyStderr
+  Solution structure.Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged
+Failed tests other than the known-red ones: none; exit code equals the number of failed tests
+Result:    PASS (known-red list unchanged)
+
+== T036: first run, same day, worktree HEAD d304ff1 ==
+Counts:    total 32, passed 29, failed 3, exit code 3
+Failed:    the two known-red tests and Build command with real builds.Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass
+Cause:     the nested FixtureReset run failed RealCatalog_OwnedByAppRoleWithoutGrant_ReportsErrorAndChangesNothing in teardown
+           ("permission denied to terminate process"); fixed by commit 0a4f0c1, see verify-before-wsa04.log
+Result:    FAIL (a third failure, reported to the operator and fixed; not added to the known-red list)

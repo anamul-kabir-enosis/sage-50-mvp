@@ -1,0 +1,12 @@
+2026-12-15T05:51:28.678Z INFO process-start
+2026-12-15T05:51:28.678Z INFO [trace] CP01 Program.Main
+2026-12-15T05:51:28.678Z INFO apartment STA
+2026-12-15T05:51:28.692Z INFO [trace] CP02 BridgeHost::Run
+2026-12-15T05:51:28.719Z INFO [trace] CP03 WsShell_Run
+2026-12-15T05:51:28.809Z INFO [trace] CP04 MainFrame::Open
+2026-12-15T05:51:28.809Z INFO main-window-shown
+2026-12-15T05:51:28.906Z INFO [trace] CP05 MainFrame::OnDiagHello
+2026-12-15T05:51:28.927Z INFO [trace] CP06 WsBridge_OpenView
+2026-12-15T05:51:28.931Z INFO [trace] CP07 HelloViewFactory.Create
+2026-12-15T05:51:28.935Z INFO first-chance InteropException: The Hello view could not be opened.
+2026-12-15T05:51:28.944Z ERROR open view failed: InteropException: The Hello view could not be opened.

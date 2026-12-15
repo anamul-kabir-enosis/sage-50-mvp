@@ -1,0 +1,50 @@
+WSA-07 T019 - Release scan before T025 to T027 (recorded RED; starting state for US2-AC7)
+Commit:  1f092a51b26f99a3b7003638979b56128e05aadc + uncommitted test files of Phase 4 only (no product source changed)
+Build:   pwsh -File build/build.ps1 -Configuration Release
+Terms:   WSA_FAULTS, FaultPoint, Faults, FaultHook, provision.after_create_db, provision.before_ready, posting.after_stock_write, posting.before_commit, item.before_commit, open.after_native_connect, open.after_managed_connect, close.during_critical_write, diag.selftest, launcher.unhandled_error, launcher.log_folder_unavailable, shell.start_failure, view.hello_open_failure
+Search:  case-sensitive, over the raw bytes, single-byte and UTF-16LE (both byte alignments); exports from dumpbin /exports
+
+Workshop.Bridge.dll
+  terms found: 3
+    FaultPoint (single-byte)
+    Faults (single-byte)
+    shell.start_failure (UTF-16LE)
+  exports (10): WsBridge_CloseAllViews, WsBridge_DeliverNativeResult, WsBridge_GetVersion, WsBridge_Log, WsBridge_OpenView, WsBridge_PreTranslateMessage, WsBridge_RegisterNativeCallbacks, WsBridge_RoundTripResult, WsBridge_RunDiagnostic, WsBridge_RunTaskGuarded
+Workshop.ComServices.dll
+  terms found: 0
+  exports (0): none
+Workshop.Contracts.dll
+  terms found: 6
+    FaultPoint (single-byte)
+    Faults (single-byte)
+    launcher.unhandled_error (UTF-16LE)
+    launcher.log_folder_unavailable (UTF-16LE)
+    shell.start_failure (UTF-16LE)
+    view.hello_open_failure (UTF-16LE)
+  exports (0): none
+Workshop.Core.dll
+  terms found: 0
+  exports (0): none
+Workshop.Data.dll
+  terms found: 0
+  exports (0): none
+Workshop.Launcher.exe
+  terms found: 4
+    FaultPoint (single-byte)
+    Faults (single-byte)
+    launcher.unhandled_error (UTF-16LE)
+    launcher.log_folder_unavailable (UTF-16LE)
+  exports (0): none
+Workshop.Posting.dll
+  terms found: 0
+  exports (1): WsPosting_GetVersion
+Workshop.Shell.dll
+  terms found: 1
+    shell.start_failure (UTF-16LE)
+  exports (16): ??4SessionCoordinator@shell@wsa@@QAEAAV012@$$QAV012@@Z, ??4SessionCoordinator@shell@wsa@@QAEAAV012@ABV012@@Z, ?CompanyClose@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, ?CompanyCreate@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, ?CompanyOpen@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, ?CompanySessionStatus@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, ?CompanySwitch@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, ?IsReady@SessionCoordinator@shell@wsa@@QBE_NXZ, ?ListsSalesInvoices@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, ?MaintainCustomers@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, ?MaintainStockItems@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, ?MaintainVendors@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, ?NotAvailableYet@shell@wsa@@YAXAAUIUserNotifier@12@@Z, ?StubCommandTable@cmd@shell@wsa@@YAPBUStubCommand@123@PAI@Z, ?TasksNewSalesInvoice@cmd@shell@wsa@@YAXAAUIUserNotifier@23@@Z, WsShell_Run
+Workshop.Tasks.dll
+  terms found: 0
+  exports (1): WsTasks_GetVersion
+Workshop.UI.dll
+  terms found: 0
+  exports (0): none
