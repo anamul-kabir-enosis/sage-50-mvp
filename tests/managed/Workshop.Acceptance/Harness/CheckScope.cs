@@ -11,7 +11,7 @@ namespace Workshop.Acceptance.Harness
     public sealed class CheckScope
     {
         private readonly string _checkName;
-        private AppSession _session;
+        private readonly List<AppSession> _sessions = new List<AppSession>();
         private CheckReport _report;
 
         /// <summary>Creates the scope of the named check.</summary>
@@ -30,13 +30,9 @@ namespace Workshop.Acceptance.Harness
                 throw new HarnessException("The check " + _checkName + " has already ended.");
             }
 
-            if (_session != null)
-            {
-                throw new HarnessException("The check " + _checkName + " already has an instance.");
-            }
-
-            _session = AppSession.Start(args, environment);
-            return _session;
+            var session = AppSession.Start(args, environment);
+            _sessions.Add(session);
+            return session;
         }
 
         /// <summary>Ends the instances of this check and keeps evidence when it failed; a second call changes nothing.</summary>
@@ -58,7 +54,10 @@ namespace Workshop.Acceptance.Harness
             {
                 if (!checkFailed)
                 {
-                    Close(reasons);
+                    foreach (var session in _sessions)
+                    {
+                        Close(session, reasons);
+                    }
                 }
 
                 if (reasons.Count > 0)
@@ -68,24 +67,37 @@ namespace Workshop.Acceptance.Harness
             }
             finally
             {
-                _session?.End();
+                EndInstances(0);
             }
 
             _report = new CheckReport(reasons, evidence);
             return _report;
         }
 
-        private void Close(ICollection<string> reasons)
+        // Every instance is ended, also when ending an earlier one throws.
+        private void EndInstances(int index)
         {
-            if (_session == null)
+            if (index >= _sessions.Count)
             {
                 return;
             }
 
+            try
+            {
+                _sessions[index].End();
+            }
+            finally
+            {
+                EndInstances(index + 1);
+            }
+        }
+
+        private static void Close(AppSession session, ICollection<string> reasons)
+        {
             string notSent = null;
             try
             {
-                _session.RequestClose();
+                session.RequestClose();
             }
             catch (HarnessException e)
             {
@@ -95,7 +107,7 @@ namespace Workshop.Acceptance.Harness
 
             try
             {
-                _session.WaitForExit();
+                session.WaitForExit();
             }
             catch (HarnessException e)
             {
@@ -128,15 +140,15 @@ namespace Workshop.Acceptance.Harness
                 reasons.Add("No screenshot was saved: " + e.Message);
             }
 
-            if (_session != null)
+            foreach (var session in _sessions)
             {
                 try
                 {
-                    File.WriteAllText(Path.Combine(folder, "instance-" + _session.ProcessId + ".log"), _session.ReadLog());
+                    File.WriteAllText(Path.Combine(folder, "instance-" + session.ProcessId + ".log"), session.ReadLog());
                 }
                 catch (IOException e)
                 {
-                    reasons.Add("No instance log was saved: " + e.Message);
+                    reasons.Add("No log of instance " + session.ProcessId + " was saved: " + e.Message);
                 }
             }
 
