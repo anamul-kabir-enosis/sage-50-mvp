@@ -3,13 +3,13 @@
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:03.78
+Time Elapsed 00:00:03.40
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:05.37
+Time Elapsed 00:00:05.09
 TestCaseFilter: TestCategory=UI&FullyQualifiedName~Harness
 Integration category: included
 VSTest version 17.14.0 (x64)
@@ -20,23 +20,23 @@ A total of 1 test files matched the specified pattern.
 NUnit Adapter 4.5.0.0: Test execution started
 Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
    NUnit3TestExecutor discovered 11 of 11 NUnit test cases using Current Discovery mode, Non-Explicit run
-  Passed CheckEnd_InstanceDoesNotClose_EndsOnlyItsOwnInstanceAndFails [17 s]
+  Passed CheckEnd_InstanceDoesNotClose_EndsOnlyItsOwnInstanceAndFails [18 s]
   Passed FailedCheck_HelloDoesNotOpen_KeepsScreenshotAndLog [16 s]
-  Passed HelloDiagnostic_NativeCallbackTriggered_ConfirmationIsFoundAndAcknowledged [1 s]
-  Passed MainWindow_NoCompanyOpen_ReportsTitleAndSessionState [711 ms]
-  Passed MainWindowWait_NoWindowAppears_FailsCheckWithEvidence [793 ms]
+  Passed HelloDiagnostic_NativeCallbackTriggered_ConfirmationIsFoundAndAcknowledged [2 s]
+  Passed MainWindow_NoCompanyOpen_ReportsTitleAndSessionState [738 ms]
+  Passed MainWindowWait_NoWindowAppears_FailsCheckWithEvidence [993 ms]
   Passed SelfTest_BlockedPointReleased_LeavesAfterSignalAndPasses [1 s]
   Passed SelfTest_BlockOutlastsWatchdog_ExitsTwelveWithoutInjectedCode [4 s]
-  Passed SelfTest_FaultSetToDelay_HoldsEachSideThenPasses [3 s]
-  Passed SelfTest_FaultSetToFail_ExitsTwelveAndLogsBothSides [1 s]
-  Passed SelfTest_UnknownOrMalformedFaults_Passes [1 s]
+  Passed SelfTest_FaultSetToDelay_HoldsEachSideThenPasses [2 s]
+  Passed SelfTest_FaultSetToFail_ExitsTwelveAndLogsBothSides [679 ms]
+  Passed SelfTest_UnknownOrMalformedFaults_Passes [826 ms]
 NUnit Adapter 4.5.0.0: Test execution complete
-  Passed TwoInstances_FirstClosed_SecondKeepsRunning [1 s]
+  Passed TwoInstances_FirstClosed_SecondKeepsRunning [895 ms]
 
 Test Run Successful.
 Total tests: 11
      Passed: 11
- Total time: 54.9026 Seconds
+ Total time: 55.4818 Seconds
 VSTest version 17.14.0 (x64)
 vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
 

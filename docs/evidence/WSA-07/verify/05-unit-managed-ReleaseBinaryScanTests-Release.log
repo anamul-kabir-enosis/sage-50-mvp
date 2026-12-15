@@ -3,13 +3,13 @@
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:03.24
+Time Elapsed 00:00:03.47
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:05.05
+Time Elapsed 00:00:05.00
 TestCaseFilter: (TestCategory=Unit&FullyQualifiedName~ReleaseBinaryScanTests)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)
 VSTest version 17.14.0 (x64)
 vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
@@ -20,12 +20,12 @@ NUnit Adapter 4.5.0.0: Test execution started
 Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Release\Workshop.Acceptance.dll
    NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run
 NUnit Adapter 4.5.0.0: Test execution complete
-  Passed Scan_ReleaseProductBinaries_FindsNoFaultHookText [246 ms]
+  Passed Scan_ReleaseProductBinaries_FindsNoFaultHookText [269 ms]
 
 Test Run Successful.
 Total tests: 1
      Passed: 1
- Total time: 4.7409 Seconds
+ Total time: 4.8150 Seconds
 VSTest version 17.14.0 (x64)
 vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
 

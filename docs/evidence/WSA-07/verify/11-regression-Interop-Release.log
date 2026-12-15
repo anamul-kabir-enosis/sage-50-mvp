@@ -3,13 +3,13 @@
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:03.55
+Time Elapsed 00:00:03.46
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:05.52
+Time Elapsed 00:00:06.19
 TestCaseFilter: (FullyQualifiedName~Interop)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)
 VSTest version 17.14.0 (x64)
 vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
@@ -30,24 +30,24 @@ A total of 1 test files matched the specified pattern.
 NUnit Adapter 4.5.0.0: Test execution started
 Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Release\Workshop.Core.Tests.dll
    NUnit3TestExecutor discovered 12 of 12 NUnit test cases using Current Discovery mode, Non-Explicit run
-  Passed Parse_RecordedDebugLog_CheckpointsCP01ToCP11AscendInDocumentedOrder [93 ms]
-  Passed Parse_UnorderedLines_AreReportedByTheHelper [14 ms]
-  Passed FromException_UnexpectedException_Is9000WithGenericMessage [3 ms]
-  Passed FromNative_NullMessageAndOverlongMessage_EmptyAndCutAt1024 [8 ms]
-  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [7 ms]
+  Passed Parse_RecordedDebugLog_CheckpointsCP01ToCP11AscendInDocumentedOrder [91 ms]
+  Passed Parse_UnorderedLines_AreReportedByTheHelper [17 ms]
+  Passed FromException_UnexpectedException_Is9000WithGenericMessage [2 ms]
+  Passed FromNative_NullMessageAndOverlongMessage_EmptyAndCutAt1024 [9 ms]
+  Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [4 ms]
   Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(3003,"Unknown but valid") [1 ms]
   Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(1001,"") [< 1 ms]
-  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"Zahlung ΓÇö f├ñllig") [< 1 ms]
+  Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"Zahlung — fällig") [< 1 ms]
   Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged(2002,"line one\r\nline \"two\"") [< 1 ms]
 NUnit Adapter 4.5.0.0: Test execution complete
   Passed ToException_CodeZero_NeverRaises [1 ms]
-  Passed Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect [10 ms]
-  Passed Parse_UnknownArgument_ReportsWarningAndContinues [7 ms]
+  Passed Parse_ReservedCompanyArgument_IsAcceptedWithoutEffect [15 ms]
+  Passed Parse_UnknownArgument_ReportsWarningAndContinues [6 ms]
 
 Test Run Successful.
 Total tests: 12
      Passed: 12
- Total time: 4.3794 Seconds
+ Total time: 4.0915 Seconds
 VSTest version 17.14.0 (x64)
 vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
 
@@ -64,14 +64,14 @@ vstest.console.exe is running in emulated mode as x64. For better performance, p
 
 Starting test execution, please wait...
 A total of 1 test files matched the specified pattern.
-  Passed WsResultToString_NonAsciiCrLfQuotes1024And1025Chars_RoundTrips [51 ms]
+  Passed WsResultToString_NonAsciiCrLfQuotes1024And1025Chars_RoundTrips [49 ms]
   Passed DiagnosticsIds_AllHeadersIncluded_StayInShellRangeAndCollideWithNothing [< 1 ms]
-  Passed GuardCall_FromClrTranslationUnit_CppAndSehLegsReturn9000 [268 ms]
-  Passed GuardCall_CppAndSehEscape_Returns9000WithGenericMessage [< 1 ms]
+  Passed GuardCall_FromClrTranslationUnit_CppAndSehLegsReturn9000 [334 ms]
+  Passed GuardCall_CppAndSehEscape_Returns9000WithGenericMessage [1 ms]
   Passed RoundTrip_Codes0_1001_2002_KeepCodeAndMessage [< 1 ms]
   Passed RoundTrip_OutOfSetCodesAndUnusualMessages_AreUnchanged [< 1 ms]
 
 Test Run Successful.
 Total tests: 6
      Passed: 6
- Total time: 3.9114 Seconds
+ Total time: 3.5281 Seconds

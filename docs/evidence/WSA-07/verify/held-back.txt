@@ -16,3 +16,5 @@ ui Release row, full filter                            SessionStatusReleaseTests
 
 The Release UI row was run narrowed by class name to ReleaseFaultSettingsTests (1) and StartupReleaseTests (3): 4 of 4 passed. The task text expects 8; the repository has 7 Release-named UI tests (1 + 3 + 3), so 3 of the 7 are held back.
 Also not run: Com/SessionStatusTests (13 non-Release tests, WSA-04), which are not a row of plan.md "Verification".
+
+Batch final rerun (implement.verify, HEAD 11df87f, 2026-12-15): same rows held back; every other row ran and passed fresh (summary.txt). The Release UI narrowed row again ran 4 of 4.

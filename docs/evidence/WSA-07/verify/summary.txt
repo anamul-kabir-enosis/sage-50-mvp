@@ -1,12 +1,16 @@
-01-build-debug-clean               exit=0 executed=0 passed=0 failed=0 warnings=[0,0,0] 94s
-02-build-release-clean             exit=0 executed=0 passed=0 failed=0 warnings=[0,0,0] 56s
-03-unit-native-FaultPointHookTests-Debug exit=0 executed=3 passed=3 failed=0 warnings=[0,0] 69s
-04-unit-managed-Testing-FaultPointsTests-Debug exit=0 executed=3 passed=3 failed=0 warnings=[0,0] 64s
-05-unit-managed-ReleaseBinaryScanTests-Release exit=0 executed=1 passed=1 failed=0 warnings=[0,0] 35s
-06-integration-db-FixtureReset-Debug exit=0 executed=24 passed=24 failed=0 warnings=[0,0] 136s
-07-ui-Smoke-Debug                  exit=0 executed=1 passed=1 failed=0 warnings=[0,0] 43s
-08-ui-Harness-Debug                exit=0 executed=11 passed=11 failed=0 warnings=[0,0] 1,060s
-09-ui-Release-narrowed             exit=0 executed=4 passed=4 failed=0 warnings=[0,0] 1,004s
-10-regression-Interop-Debug        exit=0 executed=23 passed=23 failed=0 warnings=[0,0] 68s
-11-regression-Interop-Release      exit=0 executed=18 passed=18 failed=0 warnings=[0,0] 40s
+01-build-debug-clean                                 exit=0 executed=0 passed=0 failed=0 warnings=[0,0,0] 54s
+02-build-release-clean                               exit=0 executed=0 passed=0 failed=0 warnings=[0,0,0] 54s
+03-unit-native-FaultPointHookTests-Debug             exit=0 executed=3 passed=3 failed=0 warnings=[0,0] 67s
+04-unit-managed-Testing-FaultPointsTests-Debug       exit=0 executed=3 passed=3 failed=0 warnings=[0,0] 66s
+05-unit-managed-ReleaseBinaryScanTests-Release       exit=0 executed=1 passed=1 failed=0 warnings=[0,0] 38s
+06-integration-db-FixtureReset-Debug                 exit=0 executed=24 passed=24 failed=0 warnings=[0,0] 116s
+07-ui-Smoke-Debug                                    exit=0 executed=1 passed=1 failed=0 warnings=[0,0] 38s
+08-ui-Harness-Debug                                  exit=0 executed=11 passed=11 failed=0 warnings=[0,0] 86s
+09-ui-Release-narrowed                               exit=0 executed=4 passed=4 failed=0 warnings=[0,0] 39s
+10-regression-Interop-Debug                          exit=0 executed=23 passed=23 failed=0 warnings=[0,0] 74s
+11-regression-Interop-Release                        exit=0 executed=18 passed=18 failed=0 warnings=[0,0] 35s
+12-feature-filter-Debug                              exit=0 executed=42 passed=42 failed=0 warnings=[0,0] 235s
+13-build-tests                                       exit=0 executed=32 passed=32 failed=0 warnings=[] 752s
+14-build-test-false                                  exit=0 executed=0 passed=0 failed=0 warnings=[] 55s
+15-build-debug-clean-restore-hooks                   exit=0 executed=0 passed=0 failed=0 warnings=[0,0,0] 69s
 done

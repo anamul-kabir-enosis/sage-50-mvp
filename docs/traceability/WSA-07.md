@@ -56,7 +56,7 @@ Tests are classes of `tests/managed/Workshop.Acceptance` (`Harness/Tests`, `Smok
 
 ## Phase 8 verify and rows held back
 
-Results of the final verify (T050) are in `verify/summary.txt` and the numbered logs; the build tests (32 of 32, exit code 0, baseline re-taken on `developemnt`) are in `build-tests-known-red.txt`. Held back by operator decision, not run:
+Results of the final verify are in `verify/summary.txt` and the numbered logs, taken fresh at HEAD `11df87f` on 2026-12-15 (the `implement.verify` batch `final`, all rows green; the build tests are `13-build-tests.log`, 32 of 32, exit code 0, and `build-tests-known-red.txt`). The Debug and Release `Interop` unit rows are `10-` and `11-`. Held back by operator decision, not run:
 
 | Row | Tests not run | Scenarios they would cover |
 | --- | --- | --- |
