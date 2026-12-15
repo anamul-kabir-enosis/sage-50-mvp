@@ -74,3 +74,18 @@ The repository has 7 Release-named UI tests (1 + 3 + 3), and `tasks.md` now says
 | SC-005 | A feature ticket adds a check or a fault call by the guide | Review of `docs/testing.md` at the tech lead review |
 | #8 AC1 (CI part) | Smoke test in the `integration` job | `ci-gap.txt`: no hosted CI (ADR-0002) |
 | FR-002 | Resource-ID lookup in a native dialog | None yet; the first ticket that adds a resource-backed dialog proves it |
+
+## UI automation evidence ui-20261215-092447
+
+Run on 2026-12-15 at HEAD be1ba4b under the desktop UI lock, limited to the tests that post window messages (operator decision "Skip mouse tests"). Debug 12 of 12 passed, Release 4 of 4 passed. Details, filters and the held-back rows: `docs/evidence/WSA-07/ui/ui-20261215-092447/summary.md`. No screenshots are kept (the harness screenshot shows the whole screen).
+
+| Scenario | Test | UI evidence |
+| --- | --- | --- |
+| US1-AC1 | `SmokeTests/Smoke_OpenHelloAndClose_ApplicationExitsWithCodeZero` | `ui/ui-20261215-092447/Debug/Debug.trx` |
+| US1-AC2 to US1-AC6 | `HarnessBehaviourTests` (5 tests) | `ui/ui-20261215-092447/Debug/Debug.trx`, `ui/ui-20261215-092447/Debug/instance-logs/` |
+| US2-AC1, AC2, AC3, AC5 (UI), AC8 | `SelfTestFaultTests` (5 tests) | `ui/ui-20261215-092447/Debug/Debug.trx`, `ui/ui-20261215-092447/Debug/instance-logs/` |
+| US4-AC1 | `TwoInstancesTests/TwoInstances_FirstClosed_SecondKeepsRunning` | `ui/ui-20261215-092447/Debug/Debug.trx` |
+| US2-AC6 | `ReleaseFaultSettingsTests/Release_StartupFaultSettings_AreIgnored` | `ui/ui-20261215-092447/Release/Release.trx`, `ui/ui-20261215-092447/Release/instance-logs/` |
+| WSA-03 Release regression | `StartupReleaseTests` (3 tests) | `ui/ui-20261215-092447/Release/Release.trx` |
+
+The mouse-driven rows stay held back (see the section above and `summary.md`).

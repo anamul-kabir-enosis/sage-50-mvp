@@ -1,0 +1,9 @@
+2026-12-15T09:25:25.698Z INFO process-start
+2026-12-15T09:25:25.698Z INFO [trace] CP01 Program.Main
+2026-12-15T09:25:25.698Z INFO apartment STA
+2026-12-15T09:25:25.837Z INFO [trace] COM1 SessionStatusHost.Start
+2026-12-15T09:25:25.845Z INFO com registered clsid={80637872-10a1-4e96-97c4-40b6b91bcb8d} context=InProcessServer flags=MultipleUse
+2026-12-15T09:25:25.847Z INFO [trace] CP02 BridgeHost::Run
+2026-12-15T09:25:25.863Z INFO [trace] CP03 WsShell_Run
+2026-12-15T09:25:26.056Z INFO [trace] CP04 MainFrame::Open
+2026-12-15T09:25:26.057Z INFO main-window-shown

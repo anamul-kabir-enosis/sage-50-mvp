@@ -1,0 +1,16 @@
+2026-12-15T09:26:14.716Z INFO process-start
+2026-12-15T09:26:14.716Z INFO [trace] CP01 Program.Main
+2026-12-15T09:26:14.716Z INFO apartment STA
+2026-12-15T09:26:14.869Z INFO [trace] COM1 SessionStatusHost.Start
+2026-12-15T09:26:14.876Z INFO com registered clsid={80637872-10a1-4e96-97c4-40b6b91bcb8d} context=InProcessServer flags=MultipleUse
+2026-12-15T09:26:14.881Z INFO [trace] CP02 BridgeHost::Run
+2026-12-15T09:26:14.900Z INFO [trace] CP03 WsShell_Run
+2026-12-15T09:26:15.008Z INFO [trace] CP04 MainFrame::Open
+2026-12-15T09:26:15.008Z INFO main-window-shown
+2026-12-15T09:26:15.014Z INFO selftest started
+2026-12-15T09:26:15.016Z INFO fault diag.selftest side=native action=fail reached
+2026-12-15T09:26:15.016Z WARN fault diag.selftest side=native code=9001
+2026-12-15T09:26:15.045Z INFO fault diag.selftest side=managed action=fail reached
+2026-12-15T09:26:15.045Z WARN fault diag.selftest side=managed code=9001
+2026-12-15T09:26:15.054Z INFO first-chance InteropException: Injected fault at diag.selftest.
+2026-12-15T09:26:15.060Z ERROR selftest round-trip failed: injected fault
