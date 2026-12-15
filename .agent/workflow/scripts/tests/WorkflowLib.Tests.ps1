@@ -284,3 +284,136 @@ Describe 'Owned paths against a real repository' {
         (Get-WfGateDispatchDecision -FeatureDir $fd -Gate tech_lead_review).action | Should -Be 'dispatch'
     }
 }
+
+Describe 'Graphify graph of src/' {
+    BeforeAll {
+        # A stand-in for the graphify CLI: logs its arguments and working folder, writes graphify-out/graph.json
+        # in the working folder, and exits with $env:FAKE_GRAPHIFY_EXIT (default 0).
+        $script:fakeDir = Join-Path ([System.IO.Path]::GetTempPath()) ("wsa-fakegfy-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
+        New-Item -ItemType Directory -Path $fakeDir -Force | Out-Null
+        $script:fakeLog = Join-Path $fakeDir 'calls.log'
+        $script:fake = Join-Path $fakeDir 'graphify.ps1'
+        Set-Content $fake @'
+Add-Content -LiteralPath $env:FAKE_GRAPHIFY_LOG -Value ("{0}|{1}" -f (Get-Location).Path, ($args -join ' '))
+if ($env:FAKE_GRAPHIFY_EXIT -and $env:FAKE_GRAPHIFY_EXIT -ne '0') { exit [int]$env:FAKE_GRAPHIFY_EXIT }
+New-Item -ItemType Directory -Path graphify-out -Force | Out-Null
+Set-Content graphify-out/graph.json ('{"nodes":[],"by":"' + $args[0] + '"}')
+exit 0
+'@
+        function New-GraphFeature {
+            $root = Join-Path ([System.IO.Path]::GetTempPath()) ("wsa-gfy-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
+            $main = Join-Path $root 'main'; $wt = Join-Path $root 'wt'; $fd = Join-Path $root 'fd'
+            New-Item -ItemType Directory -Path (Join-Path $main 'src/graphify-out/cache'), (Join-Path $wt 'src/native'), $fd -Force | Out-Null
+            Set-Content (Join-Path $main 'src/graphify-out/graph.json') '{"nodes":["main"]}'
+            Set-Content (Join-Path $main 'src/graphify-out/cache/a.json') 'cache'
+            Copy-Item (Join-Path $PSScriptRoot '../../templates/workflow-state.initial.json') (Join-Path $fd 'workflow-state.json')
+            Write-WfJson ([ordered]@{ ticket_key = 'WSA-09'; issue_number = 9; repo_root = $main; worktree = $wt; branch = 'wsa-09-posting-dll'; feature_dir = $fd; base_branch = 'developemnt'; profile = 'native-core'; layers = @('native-core'); risk_tier = 'high'; tdd_mode = 'wave'; ui_surface = $false; primary_verification = @('unit-native'); owned_paths = @(); rules = @(); environment = [ordered]@{ WSA_CATALOG_DB = 'wsa_catalog_wsa09' } }) (Join-Path $fd 'workflow.json')
+            return [pscustomobject]@{ root = $root; main = $main; wt = $wt; fd = $fd }
+        }
+    }
+    AfterAll { Remove-Item $fakeDir -Recurse -Force -ErrorAction SilentlyContinue }
+    BeforeEach {
+        $f = New-GraphFeature
+        $env:WSA_GRAPHIFY_EXE = $fake; $env:FAKE_GRAPHIFY_LOG = $fakeLog; $env:FAKE_GRAPHIFY_EXIT = '0'
+        Remove-Item $fakeLog -ErrorAction SilentlyContinue
+    }
+    AfterEach {
+        Remove-Item $f.root -Recurse -Force -ErrorAction SilentlyContinue
+        Remove-Item Env:WSA_GRAPHIFY_EXE, Env:FAKE_GRAPHIFY_LOG, Env:FAKE_GRAPHIFY_EXIT -ErrorAction SilentlyContinue
+    }
+
+    It 'config enables one src scope' {
+        $gc = Get-WfGraphifyConfig
+        $gc.enabled | Should -BeTrue
+        $gc.scopes | Should -Be @('src')
+    }
+
+    It 'seeds the worktree graph, records it and puts it on the context pack' {
+        $r = Initialize-WfFeatureGraph -FeatureDir $f.fd
+        $r.status | Should -Be 'ready'
+        $r.scopes[0].status | Should -Be 'seeded'
+        Get-Content (Join-Path $f.wt 'src/graphify-out/graph.json') | Should -Be '{"nodes":["main"]}'
+        Test-Path (Join-Path $f.wt 'src/graphify-out/cache/a.json') | Should -BeTrue
+        Test-Path (Join-Path $f.wt 'src/graphify-out/graphify-out') | Should -BeFalse
+        (Read-WfJson (Join-Path $f.fd 'graphify-scopes.json')).graph | Should -Be $r.scopes[0].worktree_graph
+        Get-WfFeatureGraph $f.fd | Should -Be $r.scopes[0].worktree_graph
+        Get-Content (Update-WfContextPack $f.fd) -Raw | Should -Match ([regex]::Escape("GRAPH: $($r.scopes[0].worktree_graph)"))
+        Test-Path $fakeLog | Should -BeFalse   # copy only: graphify is not run at intake
+    }
+
+    It 'keeps an existing worktree graph unless -Force, and copies again with -Force' {
+        [void](Initialize-WfFeatureGraph -FeatureDir $f.fd)
+        Set-Content (Join-Path $f.wt 'src/graphify-out/graph.json') 'worktree'
+        (Initialize-WfFeatureGraph -FeatureDir $f.fd).scopes[0].status | Should -Be 'present'
+        Get-Content (Join-Path $f.wt 'src/graphify-out/graph.json') | Should -Be 'worktree'
+        (Initialize-WfFeatureGraph -FeatureDir $f.fd -Force).scopes[0].status | Should -Be 'seeded'
+        Get-Content (Join-Path $f.wt 'src/graphify-out/graph.json') | Should -Be '{"nodes":["main"]}'
+    }
+
+    It 'skips without failing when the main checkout has no graph' {
+        Remove-Item (Join-Path $f.main 'src/graphify-out') -Recurse -Force
+        $r = Initialize-WfFeatureGraph -FeatureDir $f.fd
+        $r.status | Should -Be 'skipped'
+        $r.scopes[0].reason | Should -Match 'no graph on the main checkout'
+        Get-WfFeatureGraph $f.fd | Should -BeNullOrEmpty
+        Get-Content (Update-WfContextPack $f.fd) -Raw | Should -Match 'GRAPH: none'
+    }
+
+    It 'refuses to copy into a git worktree that does not ignore graphify-out/' {
+        git -C $f.wt init -q
+        $r = Initialize-WfFeatureGraph -FeatureDir $f.fd
+        $r.scopes[0].status | Should -Be 'skipped'
+        $r.scopes[0].reason | Should -Match 'not gitignored'
+        Test-Path (Join-Path $f.wt 'src/graphify-out') | Should -BeFalse
+        Set-Content (Join-Path $f.wt '.gitignore') 'graphify-out/'
+        (Initialize-WfFeatureGraph -FeatureDir $f.fd).scopes[0].status | Should -Be 'seeded'
+    }
+
+    It 'writes nothing with -WhatIf' {
+        $r = Initialize-WfFeatureGraph -FeatureDir $f.fd -WhatIf
+        $r.scopes[0].status | Should -Be 'whatif'
+        Test-Path (Join-Path $f.wt 'src/graphify-out') | Should -BeFalse
+        Test-Path (Join-Path $f.fd 'graphify-scopes.json') | Should -BeFalse
+    }
+
+    It 'runs graphify update in the worktree scope after the copy with -Update' {
+        $r = Initialize-WfFeatureGraph -FeatureDir $f.fd -Update
+        $r.scopes[0].update | Should -Be 'updated'
+        $call = Get-Content $fakeLog
+        $call | Should -HaveCount 1
+        $call | Should -BeLike ('*|update .')
+        ($call -split '\|')[0] -replace '\\', '/' | Should -Be ((Join-Path $f.wt 'src') -replace '\\', '/')
+    }
+
+    It 'builds a missing graph only with -Build, offline and code-only' {
+        Remove-Item (Join-Path $f.main 'src/graphify-out') -Recurse -Force
+        (Update-WfGraph -RepoRoot $f.main).status | Should -Be 'skipped'
+        Test-Path $fakeLog | Should -BeFalse
+        $r = Update-WfGraph -RepoRoot $f.main -Build
+        $r.action | Should -Be 'build'
+        $r.status | Should -Be 'built'
+        Get-Content $fakeLog | Should -BeLike '*|extract . --code-only'
+        Test-Path (Join-Path $f.main 'src/graphify-out/graph.json') | Should -BeTrue
+    }
+
+    It 'updates an existing graph, reports failures and a missing graphify' {
+        (Update-WfGraph -RepoRoot $f.main).status | Should -Be 'updated'
+        $env:FAKE_GRAPHIFY_EXIT = '3'
+        $r = Update-WfGraph -RepoRoot $f.main
+        $r.status | Should -Be 'update_failed'
+        $r.exit_code | Should -Be 3
+        Mock -ModuleName WorkflowLib Get-WfGraphifyExe { $null }
+        (Update-WfGraph -RepoRoot $f.main).status | Should -Be 'graphify_not_on_path'
+    }
+
+    It 'adds prepare_workspace right after workflow_approve, enabled while graphify is on' {
+        $tiers = Read-WfJson (Join-Path $PSScriptRoot '../../profiles/_shared/risk-tiers.json')
+        $data = Read-WfJson (Join-Path $PSScriptRoot '../../profiles/managed-data.json')
+        $steps = @(New-WfPipelineSteps -Profile $data -RiskTier low -RiskTiers $tiers)
+        $i = [array]::IndexOf(@($steps.id), 'intake.prepare_workspace')
+        $steps[$i - 1].id | Should -Be 'intake.workflow_approve'
+        $steps[$i].kind | Should -Be 'script'
+        $steps[$i].enabled | Should -BeTrue
+        (Read-WfJson (Join-Path $PSScriptRoot '../../phases.json')).phases.Contains('intake.prepare_workspace') | Should -BeTrue
+    }
+}

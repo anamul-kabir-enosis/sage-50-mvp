@@ -98,7 +98,7 @@ Exits: `approved` | `approved_with_minor` | `max_iterations` | `blocked` | `bloc
   - `pwsh -File build/build.ps1 -Configuration Debug`.
   - The scoped test command for the highest tag (from [verify-matrix.md](../verify-matrix.md)), under `Invoke-UiLock.ps1` for UI tags.
   - Append the commands and their results under `## Verification (iteration N)` in the verdict file.
-  - When verification passes, commit the iteration: `Test-OwnedPaths.ps1` must pass, then `git -C <WORKTREE> add -- <files touched>` and `git -C <WORKTREE> commit -m "<TICKET_KEY> - Refine: <one-line summary>"`. Never leave refine edits uncommitted; never commit a failing iteration (return `blocked` instead, with the edits left in the tree).
+  - When verification passes, commit the iteration: `Test-OwnedPaths.ps1` must pass, then `git -C <WORKTREE> add -- <files touched>` and `git -C <WORKTREE> commit -m "<TICKET_KEY> - Refine: <one-line summary>"`. Never leave refine edits uncommitted; never commit a failing iteration (return `blocked` instead, with the edits left in the tree). After a commit that changed files under `src/`, run `Update-FeatureGraph.ps1 -FeatureDir <FEATURE_DIR>` (`.agent/rules/graphify.md`); a failed update is a note, not a block.
 - Deterministic retry, once: one compiler error with file:line, or one failing test, in the same scope. Then `blocked`.
 - If the verdict contradicts the spec or the constitution, return `blocked`.
 - Return only: files touched, verification pass/fail, and the commit sha (code target).

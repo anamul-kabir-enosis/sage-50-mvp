@@ -24,6 +24,11 @@
     "script": "build/build.ps1",
     "configurations": ["Debug|x86", "Release|x86"]
   },
+  "graphify": {
+    "enabled": true,
+    "scopes": ["src"],
+    "out_dir": "graphify-out"
+  },
   "labels": {
     "in_progress": "agent:in-progress",
     "review": "agent:review",

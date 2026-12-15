@@ -92,13 +92,18 @@ artifacts_touched: [paths]
    pwsh -File .agent/workflow/scripts/Add-ContextPackDecision.ps1 -FeatureDir <fd> -Gate workflow_approve -Text "<one sentence>"
    ```
    The plan screen says the run will set the `agent:in-progress` label, so an approve covers it. Then run `gh issue edit <n> --repo <config.github_repo> --add-label agent:in-progress`. Labels are workflow metadata; the approved run covers later label swaps too (`agent:blocked` on a stop, `agent:review` after the PR).
+4. **`intake.prepare_workspace`** (when enabled; on by default while `config.json` → `graphify.enabled` is true) is the first unit after the approval. Run it directly, never as a Task ([phases/prepare-workspace.md](phases/prepare-workspace.md)):
+   ```powershell
+   pwsh -File .agent/workflow/scripts/Initialize-FeatureGraph.ps1 -FeatureDir <fd>
+   ```
+   It copies `src/graphify-out/` from the main checkout into the worktree, writes `FEATURE_DIR/graphify-scopes.json` and puts the graph path on the context pack's `GRAPH:` line. It never stops the run. When it returns `skipped` because the main checkout has no graph, say once that `Update-FeatureGraph.ps1 -Build` on the main checkout builds it, and continue: workers then use grep.
 
 ## Pipeline execution
 Source of truth: `FEATURE_DIR/workflow.json` → `pipeline_steps` and `pipeline_short_circuits`.
 
 1. Run `Test-PipelineSteps.ps1 -FeatureDir <fd>`. Abort on errors.
 2. Run `Get-ExecutionUnits.ps1 -FeatureDir <fd> -From <current_phase>`. Walk the units in order.
-3. `kind: script` intake steps already ran. On resume, skip them unless `force`. `release.open_pr` is handled in **Release** below.
+3. `kind: script` steps: `intake.profile`, `intake.worktree` and `intake.materialize` already ran inside `Invoke-Intake.ps1`; on resume, skip them unless `force`. `intake.prepare_workspace` runs as described in **Intake** step 4. `release.open_pr` is handled in **Release** below.
 4. `kind: human_gate`: apply **Human gates**. Never fold a gate into the next dispatch.
 5. Gate-bound agent steps (`spec_review`, `customer_review_spec`, `architect_review`, `tech_lead_review`, `customer_review_ux`): first run `Test-GateDispatch.ps1 -Gate <key>`. On `skip`, append history with `-GateStatus unchanged` and move on.
 6. `kind: agent`: send one Task per unit.
@@ -155,6 +160,7 @@ release:   tech-lead-review (gate) → E&R(code) → human merge_ready
 ### Step table
 | Phase id | Worker reads |
 | --- | --- |
+| `intake.prepare_workspace` | parent runs `scripts/Initialize-FeatureGraph.ps1` per `phases/prepare-workspace.md` |
 | `discovery.specify` / `clarify` | `phases/sdd-specify.md`, `phases/sdd-clarify.md` |
 | `discovery.strategic_analysis` | `phases/strategic-analysis.md` |
 | `discovery.refine_spec`, `design.refine_plan`, `execution.refine_tasks`, `execution.analyze_fix`, `release.refine_code` | `phases/evaluate-and-refine.md` with `evaluate_target`, rubric [rubrics.md](rubrics.md) composed by layers |
@@ -190,7 +196,8 @@ Work proceeds in waves:
 For each wave:
 1. Dispatch `implement.phase` with the wave and `tdd_mode`. The worker ([phases/sdd-implement.md](phases/sdd-implement.md)) runs the whole wave:
    - test tasks, then verify with batch `red` (expect RED), then implementation tasks, then verify with batch `green` (expect GREEN). In canonical mode RED and GREEN alternate per pair. The worker follows [phases/wsa-feature-implement-verify.md](phases/wsa-feature-implement-verify.md) for each run;
-   - on GREEN, `Test-OwnedPaths.ps1`, then `git add` of the owned files it changed and one commit `WSA-nn - <wave summary>` ([../rules/commit-message-format.md](../rules/commit-message-format.md)).
+   - on GREEN, `Test-OwnedPaths.ps1`, then `git add` of the owned files it changed and one commit `WSA-nn - <wave summary>` ([../rules/commit-message-format.md](../rules/commit-message-format.md));
+   - when the commit changed files under `src/`, `Update-FeatureGraph.ps1 -FeatureDir <fd>`, so the next wave queries a current graph. The envelope's `graph` field reports the result; a failed update is a note, never a stop.
    The approved workflow authorizes these commits. Nothing under `specs/`, `.worktrees/`, `.claude/` or `.scratchpad/` is ever staged. **Never push** before `release.open_pr` is approved.
 2. Record the envelope (above). Do not dispatch `implement.verify` per wave.
 3. After the last wave, dispatch `implement.converge`:
@@ -203,7 +210,7 @@ For each wave:
 An implement worker that returns `fail` or `blocked` after its one deterministic retry leaves the wave uncommitted: stop the run and report the failing tests.
 
 ### Release
-1. `release.tech_lead_review`: gate bound to the worktree HEAD sha. Then `release.refine_code` (E&R on the code). The Refiner commits each iteration (`WSA-nn - Refine: <summary>`), so the next Evaluator sees the change.
+1. `release.tech_lead_review`: gate bound to the worktree HEAD sha. Then `release.refine_code` (E&R on the code). The Refiner commits each iteration (`WSA-nn - Refine: <summary>`), so the next Evaluator sees the change, and updates the worktree graph after a commit that touched `src/`.
    - If refine_code committed anything, the tech-lead gate is now bound to an old HEAD. Re-dispatch `release.tech_lead_review` once with `delta: <base sha>..HEAD`. A second `merge_ready_with_gaps` does not loop again: carry the gaps into the merge_ready brief.
 2. `release.merge_ready`: human gate, bound to HEAD when approved.
 3. When `ui_surface` is set: run `release.ui_automation` (FlaUI under the desktop UI lock). It commits only `docs/evidence/<key>/ui/**` and `docs/traceability/<key>.md`. Then `customer_review_ux` with `-UxRunId`. Then the `ux_acceptance` human gate.
@@ -222,6 +229,7 @@ An implement worker that returns `fail` or `blocked` after its one deterministic
 - Read `workflow-state.json`. Run `Sync-WorkflowRevisions.ps1` first so that edits made while paused mark gates stale.
 - Continue from `current_phase` with `Get-ExecutionUnits.ps1 -From <current_phase>`. Skip phases already in `history` unless `force`. Re-run `stale` gates.
 - If the worktree is missing, re-run `New-FeatureWorktree.ps1 -Branch <branch>`. It re-attaches the existing branch.
+- If `intake.prepare_workspace` is enabled and the worktree has no `src/graphify-out/graph.json` (a re-created worktree, or the graph was built after intake), run `Initialize-FeatureGraph.ps1 -FeatureDir <fd> -Update`. Waves already committed are then in the graph.
 
 ## Chat output
 After each unit, post only this:

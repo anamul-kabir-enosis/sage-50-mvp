@@ -82,6 +82,7 @@ specs/
 .worktrees/
 .claude/
 .scratchpad/
+graphify-out/
 
 # Workflow evidence is committed even when a file or folder name matches a build-output pattern above.
 !docs/evidence/**

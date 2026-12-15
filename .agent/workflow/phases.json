@@ -6,6 +6,7 @@
     "intake.worktree":                 { "doc": null, "runner": "parent", "script": "scripts/New-FeatureWorktree.ps1" },
     "intake.materialize":              { "doc": null, "runner": "parent", "script": "scripts/Initialize-FeatureArtifacts.ps1" },
     "intake.workflow_approve":         { "doc": null, "runner": "parent", "gate": "workflow_approve" },
+    "intake.prepare_workspace":        { "doc": "phases/prepare-workspace.md", "runner": "parent", "script": "scripts/Initialize-FeatureGraph.ps1" },
     "discovery.specify":               { "doc": "phases/sdd-specify.md" },
     "discovery.clarify":               { "doc": "phases/sdd-clarify.md" },
     "discovery.strategic_analysis":    { "doc": "phases/strategic-analysis.md",

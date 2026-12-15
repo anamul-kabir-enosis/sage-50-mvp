@@ -6,6 +6,7 @@ Never stage, commit, or include these paths in a PR unless the user explicitly n
 - `.worktrees/` — feature worktrees
 - `.claude/` — local links into `.agent/`
 - `**/.scratchpad/`
+- `**/graphify-out/` — the graphify code graph (rebuilt locally; see [graphify.md](graphify.md))
 
 `.agent/` itself **is** committed: it is the shared workflow source.
 
