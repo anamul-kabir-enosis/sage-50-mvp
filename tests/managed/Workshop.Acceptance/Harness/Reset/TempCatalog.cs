@@ -143,8 +143,7 @@ namespace Workshop.Acceptance.Harness
             {
                 try
                 {
-                    Client.Run("postgres", "DROP DATABASE IF EXISTS :\"name\" WITH (FORCE);",
-                        new Dictionary<string, string> { { "name", name } });
+                    DropWithRetry(name);
                     _created.Remove(name);
                 }
                 catch (HarnessException exception)
@@ -155,6 +154,29 @@ namespace Workshop.Acceptance.Harness
             if (failures.Count > 0)
             {
                 throw new HarnessException("Teardown could not drop " + string.Join("; ", failures));
+            }
+        }
+
+        // A session of another role that has just disconnected can still be listed while its backend exits; the provisioner may not
+        // terminate it, so the drop is repeated for a few seconds until that backend is gone.
+        private void DropWithRetry(string name)
+        {
+            for (int attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    Client.Run("postgres", "DROP DATABASE IF EXISTS :\"name\" WITH (FORCE);",
+                        new Dictionary<string, string> { { "name", name } });
+                    return;
+                }
+                catch (HarnessException exception)
+                {
+                    if (attempt >= 10 || exception.Message.IndexOf("permission denied to terminate process", StringComparison.Ordinal) < 0)
+                    {
+                        throw;
+                    }
+                    System.Threading.Thread.Sleep(500);
+                }
             }
         }
 
