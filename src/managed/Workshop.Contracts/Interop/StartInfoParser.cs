@@ -34,7 +34,11 @@ namespace Workshop.Contracts.Interop
                     warnings.Add("unknown argument ignored: " + arg);
                 }
             }
+#if WSA_TEST_HOOKS
             return new StartInfo(company, selfTest, FaultPoints.Parse(isDebugBuild ? faultsEnv : null));
+#else
+            return new StartInfo(company, selfTest);
+#endif
         }
     }
 }

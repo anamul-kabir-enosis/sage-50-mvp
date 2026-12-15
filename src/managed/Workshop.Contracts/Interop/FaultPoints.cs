@@ -1,3 +1,4 @@
+#if WSA_TEST_HOOKS
 using System;
 using System.Collections.Generic;
 
@@ -53,3 +54,4 @@ namespace Workshop.Contracts.Interop
         }
     }
 }
+#endif

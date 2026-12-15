@@ -1,3 +1,4 @@
+#if WSA_TEST_HOOKS
 using NUnit.Framework;
 using Workshop.Contracts.Interop;
 
@@ -33,3 +34,4 @@ namespace Workshop.Core.Tests.Interop
         }
     }
 }
+#endif
