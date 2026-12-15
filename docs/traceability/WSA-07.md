@@ -1,6 +1,6 @@
 # Traceability: WSA-07 — Acceptance test harness — UI automation, fixture reset and controlled fault hooks
 
-**Issue**: #8 | **Branch**: `wsa-07-acceptance-test-harness-ui` | **Candidate**: `bc1610e` plus the Phase 8 evidence commit (rebased on `developemnt` a523bef; Phase 8 done)
+**Issue**: #8 | **Branch**: `wsa-07-acceptance-test-harness-ui` | **Verified code commit**: `11df87f`, with the evidence-only commit that follows it (rebased on `developemnt` a523bef; Phase 8 done)
 
 State on 2026-12-15: all 30 scenarios have a test and a passing run. US2-AC1, AC2, AC3 and AC7 turned green in Phase 8 (T039 to T052). The mouse-driven regression rows were **held back by operator decision** ("Skip mouse tests"): the Debug `Startup` row (24 tests, WSA-03 Debug behaviour and the startup fault points through the edited launcher), the Debug `Shell` row (2 tests, the shell test host through the new `Test` property) and the Release-named `SessionStatusReleaseTests` (3 tests, WSA-04) of the full Release UI row. They are listed in `verify/held-back.txt`; T036 stays open for the same reason.
 
@@ -64,7 +64,7 @@ Results of the final verify are in `verify/summary.txt` and the numbered logs, t
 | Debug `Shell` regression | `ShellMenuTests` (2) | The shell test host after `Workshop.Shell.vcxproj` stopped defining `WSA_TEST_HOOKS` itself (Phase 4) |
 | Release UI, full filter | `SessionStatusReleaseTests` (3), plus the `Startup/` and `Shell/` tests the filter also matches | WSA-04 Release checks next to US2-AC6 |
 
-The 8 Release-named tests that `tasks.md` expects could not be reproduced: the repository has 7 (1 + 3 + 3); 4 ran.
+The repository has 7 Release-named UI tests (1 + 3 + 3), and `tasks.md` now says 7; 4 ran and the 3 `SessionStatusReleaseTests` are held back.
 
 ## Not automated
 
