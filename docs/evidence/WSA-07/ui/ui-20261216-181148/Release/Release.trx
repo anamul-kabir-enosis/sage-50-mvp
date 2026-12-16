@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="dbc14689-3a28-490c-9d3f-7e103bf117fd" name="USER@MACHINE 2026-12-17 00:13:44" runUser="MACHINE\USER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-17T00:13:44.3242057+06:00" queuing="2026-12-17T00:13:44.3242057+06:00" start="2026-12-17T00:13:39.5656166+06:00" finish="2026-12-17T00:13:48.8518942+06:00" />
+  <TestSettings name="default" id="a5dc3417-6bb2-4d4d-a402-053c1c72be6b">
+    <Deployment runDeploymentRoot="USER_USERL_2026-12-17_00_13_44" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b547c489-a511-4e00-80e4-5bff8a8a3ccf" testId="a5b4b5f3-6be3-26d1-cfae-dac87321aa9d" testName="Release_SelfTestArgument_LogsUnknownArgumentWarningAndRunsNoSelfTest" computerName="MACHINE" duration="00:00:02.4030000" startTime="2026-12-17T00:13:44.7928512+06:00" endTime="2026-12-17T00:13:47.1930025+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b547c489-a511-4e00-80e4-5bff8a8a3ccf" />
+    <UnitTestResult executionId="d9e1e0a6-8a29-4e6a-b307-fd19877ab643" testId="fba1fd53-3691-24ff-b8fd-1fb97f165b07" testName="Release_StartupFaultSettings_AreIgnored" computerName="MACHINE" duration="00:00:01.4580000" startTime="2026-12-17T00:13:42.4162487+06:00" endTime="2026-12-17T00:13:43.8808584+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d9e1e0a6-8a29-4e6a-b307-fd19877ab643" />
+    <UnitTestResult executionId="1d77f41a-395e-42fd-b7b0-21fe5bf67ec5" testId="ee6080e2-385c-d36a-ff0d-2856d2010f6f" testName="Release_InspectMenus_NoDiagnosticsCommand" computerName="MACHINE" duration="00:00:00.8460000" startTime="2026-12-17T00:13:43.9491925+06:00" endTime="2026-12-17T00:13:44.7928512+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1d77f41a-395e-42fd-b7b0-21fe5bf67ec5" />
+    <UnitTestResult executionId="4a69ff6f-0f28-465d-8bb5-664e4790c17b" testId="fdbbb4bc-0da8-2420-46a9-026f7b93b84e" testName="Release_WsaFaultsSet_IsIgnored" computerName="MACHINE" duration="00:00:00.6320000" startTime="2026-12-17T00:13:47.1930025+06:00" endTime="2026-12-17T00:13:47.8300057+06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4a69ff6f-0f28-465d-8bb5-664e4790c17b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Release_WsaFaultsSet_IsIgnored" storage="c:\users\USER\documents\sage50\sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\release\workshop.acceptance.dll" id="fdbbb4bc-0da8-2420-46a9-026f7b93b84e">
+      <Execution id="4a69ff6f-0f28-465d-8bb5-664e4790c17b" />
+      <TestMethod codeBase="C:\Users\USER\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Release\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Startup.StartupReleaseTests" name="Release_WsaFaultsSet_IsIgnored" />
+    </UnitTest>
+    <UnitTest name="Release_SelfTestArgument_LogsUnknownArgumentWarningAndRunsNoSelfTest" storage="c:\users\USER\documents\sage50\sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\release\workshop.acceptance.dll" id="a5b4b5f3-6be3-26d1-cfae-dac87321aa9d">
+      <Execution id="b547c489-a511-4e00-80e4-5bff8a8a3ccf" />
+      <TestMethod codeBase="C:\Users\USER\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Release\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Startup.StartupReleaseTests" name="Release_SelfTestArgument_LogsUnknownArgumentWarningAndRunsNoSelfTest" />
+    </UnitTest>
+    <UnitTest name="Release_InspectMenus_NoDiagnosticsCommand" storage="c:\users\USER\documents\sage50\sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\release\workshop.acceptance.dll" id="ee6080e2-385c-d36a-ff0d-2856d2010f6f">
+      <Execution id="1d77f41a-395e-42fd-b7b0-21fe5bf67ec5" />
+      <TestMethod codeBase="C:\Users\USER\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Release\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Startup.StartupReleaseTests" name="Release_InspectMenus_NoDiagnosticsCommand" />
+    </UnitTest>
+    <UnitTest name="Release_StartupFaultSettings_AreIgnored" storage="c:\users\USER\documents\sage50\sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\release\workshop.acceptance.dll" id="fba1fd53-3691-24ff-b8fd-1fb97f165b07">
+      <Execution id="d9e1e0a6-8a29-4e6a-b307-fd19877ab643" />
+      <TestMethod codeBase="C:\Users\USER\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Release\Workshop.Acceptance.dll" adapterTypeName="executor://nunit3testexecutor/" className="Workshop.Acceptance.Harness.Tests.ReleaseFaultSettingsTests" name="Release_StartupFaultSettings_AreIgnored" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a5b4b5f3-6be3-26d1-cfae-dac87321aa9d" executionId="b547c489-a511-4e00-80e4-5bff8a8a3ccf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fba1fd53-3691-24ff-b8fd-1fb97f165b07" executionId="d9e1e0a6-8a29-4e6a-b307-fd19877ab643" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ee6080e2-385c-d36a-ff0d-2856d2010f6f" executionId="1d77f41a-395e-42fd-b7b0-21fe5bf67ec5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fdbbb4bc-0da8-2420-46a9-026f7b93b84e" executionId="4a69ff6f-0f28-465d-8bb5-664e4790c17b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.5.0.0: Test execution started&#xD;
+Running selected tests in C:\Users\USER\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Release\Workshop.Acceptance.dll&#xD;
+   NUnit3TestExecutor discovered 4 of 4 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+NUnit Adapter 4.5.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

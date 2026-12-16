@@ -1,0 +1,43 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.30
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.25
+TestCaseFilter: (TestCategory=Smoke&FullyQualifiedName~SmokeTests)|(TestCategory=UI&(FullyQualifiedName~HarnessBehaviourTests|FullyQualifiedName~TwoInstancesTests|FullyQualifiedName~SelfTestFaultTests|FullyQualifiedName~ReleaseFaultSettingsTests))
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\USER\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 12 of 12 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed CheckEnd_InstanceDoesNotClose_EndsOnlyItsOwnInstanceAndFails [18 s]
+  Passed FailedCheck_HelloDoesNotOpen_KeepsScreenshotAndLog [17 s]
+  Passed HelloDiagnostic_NativeCallbackTriggered_ConfirmationIsFoundAndAcknowledged [1 s]
+  Passed MainWindow_NoCompanyOpen_ReportsTitleAndSessionState [763 ms]
+  Passed MainWindowWait_NoWindowAppears_FailsCheckWithEvidence [1 s]
+  Passed SelfTest_BlockedPointReleased_LeavesAfterSignalAndPasses [2 s]
+  Passed SelfTest_BlockOutlastsWatchdog_ExitsTwelveWithoutInjectedCode [4 s]
+  Passed SelfTest_FaultSetToDelay_HoldsEachSideThenPasses [3 s]
+  Passed SelfTest_FaultSetToFail_ExitsTwelveAndLogsBothSides [569 ms]
+  Passed SelfTest_UnknownOrMalformedFaults_Passes [977 ms]
+  Passed TwoInstances_FirstClosed_SecondKeepsRunning [929 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Smoke_OpenHelloAndClose_ApplicationExitsWithCodeZero [1 s]
+Results File: C:\Users\USER\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\docs\evidence\WSA-07\ui\ui-20261216-181148\Debug\trx-raw\USER_MACHINE_2026-12-17_00_12_43.trx
+
+Test Run Successful.
+Total tests: 12
+     Passed: 12
+ Total time: 58.1905 Seconds
+0
+VSTEST_DONE

@@ -1,0 +1,12 @@
+2026-12-16T18:13:06.533Z INFO process-start
+2026-12-16T18:13:06.537Z INFO [trace] CP01 Program.Main
+2026-12-16T18:13:06.539Z INFO apartment STA
+2026-12-16T18:13:06.688Z INFO [trace] COM1 SessionStatusHost.Start
+2026-12-16T18:13:06.695Z INFO com registered clsid={80637872-10a1-4e96-97c4-40b6b91bcb8d} context=InProcessServer flags=MultipleUse
+2026-12-16T18:13:06.698Z INFO [trace] CP02 BridgeHost::Run
+2026-12-16T18:13:06.717Z INFO [trace] CP03 WsShell_Run
+2026-12-16T18:13:06.805Z INFO [trace] CP04 MainFrame::Open
+2026-12-16T18:13:06.805Z INFO main-window-shown
+2026-12-16T18:13:06.814Z INFO selftest started
+2026-12-16T18:13:06.814Z INFO fault diag.selftest side=native action=block:wsa07_never reached
+2026-12-16T18:13:10.822Z ERROR selftest round-trip failed: watchdog timeout

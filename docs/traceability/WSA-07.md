@@ -120,3 +120,18 @@ Held back: no mouse- or keyboard-driven row was added or run in this change (ope
 Known external failures (not WSA-07): 7 WSA-08 Workshop.Data.Tests Provision_* integration tests ("the creator record could not be written", company_creator_record absent from db/, WSA-06 contract-change #58 open) make the build test Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass fail (cc56/verify/11-build-tests.log).
 WSA-08 follow-up (information, not a WSA-07 edit): ProvisionFaultPointsAdapter should call Workshop.Contracts.Testing.FaultPoints.Reach(name, context) and register a Npgsql IFaultEffects fixture; the reserve-barrier call site and the two new Release scan names are WSA-08's. WSA-08 US1-AC6, AC7 and the US2 rows are proved in WSA-08.
 Header line "Verified code commit": existing pattern names the last verified code commit; not updated here.
+
+## UI automation evidence ui-20261216-181148
+
+Run on 2026-12-16 at HEAD 47a01cc (contract-change #56) under the desktop UI lock, limited to the tests that post window messages (operator decision "Skip mouse tests"). Debug 12 of 12 passed, Release 4 of 4 passed; no UI changed in #56. Details, filters and the held-back rows: `docs/evidence/WSA-07/ui/ui-20261216-181148/summary.md`. No screenshots are kept (the harness screenshot shows the whole screen).
+
+| Scenario | Test | UI evidence |
+| --- | --- | --- |
+| US1-AC1 | `SmokeTests/Smoke_OpenHelloAndClose_ApplicationExitsWithCodeZero` | `ui/ui-20261216-181148/Debug/Debug.trx` |
+| US1-AC2 to US1-AC6 | `HarnessBehaviourTests` (5 tests) | `ui/ui-20261216-181148/Debug/Debug.trx`, `ui/ui-20261216-181148/Debug/instance-logs/` |
+| US2-AC1, AC2, AC3, AC5 (UI), AC8 | `SelfTestFaultTests` (5 tests) | `ui/ui-20261216-181148/Debug/Debug.trx`, `ui/ui-20261216-181148/Debug/instance-logs/` |
+| US4-AC1 | `TwoInstancesTests/TwoInstances_FirstClosed_SecondKeepsRunning` | `ui/ui-20261216-181148/Debug/Debug.trx` |
+| US2-AC6 | `ReleaseFaultSettingsTests/Release_StartupFaultSettings_AreIgnored` | `ui/ui-20261216-181148/Release/Release.trx`, `ui/ui-20261216-181148/Release/instance-logs/` |
+| WSA-03 Release regression | `StartupReleaseTests` (3 tests) | `ui/ui-20261216-181148/Release/Release.trx` |
+
+The mouse-driven rows stay held back (see `summary.md`).
