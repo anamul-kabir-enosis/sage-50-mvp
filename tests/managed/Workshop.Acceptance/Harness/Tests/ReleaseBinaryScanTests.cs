@@ -14,16 +14,22 @@ namespace Workshop.Acceptance.Harness.Tests
     [Category("Unit")]
     public class ReleaseBinaryScanTests
     {
-        private static readonly string[] Terms =
+        // Names that exist only in the hook code; the WSA-08 provisioning seam types that ship in Release are not listed.
+        private static readonly string[] HookOnlyMarkers =
         {
-            "WSA_FAULTS", "FaultPoint", "Faults", "FaultHook",
+            "Workshop.Contracts.Testing", "IFaultEffects", "FaultContext", "FaultTimeoutException", "CatalogRefusal",
+        };
+
+        private static readonly string[] Terms = new[]
+        {
+            "WSA_FAULTS", "Faults",
             "provision.after_create_db", "provision.before_ready", "posting.after_stock_write", "posting.before_commit",
             "item.before_commit", "open.after_native_connect", "open.after_managed_connect", "close.during_critical_write",
             "diag.selftest", "launcher.unhandled_error", "launcher.log_folder_unavailable", "shell.start_failure",
             "view.hello_open_failure",
             "provision.migrate", "provision.validate", "provision.reserve_barrier", "provision.catalog_refusal",
             "wsa_test_catalog_refusal", "tr_company_wsa_test_refusal", "FaultRepeat",
-        };
+        }.Concat(HookOnlyMarkers).ToArray();
 
         private static string RepositoryRoot()
         {
@@ -130,6 +136,22 @@ namespace Workshop.Acceptance.Harness.Tests
             }
 
             Assert.That(found, Is.Empty, "RED: fault-hook text in the product binaries");
+        }
+
+        /// <summary>Positive control: the hook-only markers are found in the Debug build of Workshop.Contracts, which holds the hook code.</summary>
+        [Test]
+        [Description("US2-AC7")]
+        public void Scan_DebugContractsBinary_FindsEveryHookOnlyMarker()
+        {
+            string debugContracts = Path.Combine(RepositoryRoot(), "out", "Debug", "Workshop.Contracts.dll");
+            if (!File.Exists(debugContracts))
+            {
+                Assert.Ignore("no Debug build of Workshop.Contracts at " + debugContracts);
+            }
+
+            byte[] data = File.ReadAllBytes(debugContracts);
+            string[] missing = HookOnlyMarkers.Where(marker => !ContainsText(data, marker)).ToArray();
+            Assert.That(missing, Is.Empty, "the scan terms miss the hook code of the Debug build: " + string.Join(", ", missing));
         }
     }
 }
