@@ -7,7 +7,12 @@ namespace Workshop.Data.Tests.Provisioning.Fakes
     {
         private readonly Dictionary<string, CreatorRecord> _records = new Dictionary<string, CreatorRecord>();
 
-        public List<string> CallLog { get; } = new List<string>();
+        public FakeCreatorRecordStore(List<string> callLog = null)
+        {
+            CallLog = callLog ?? new List<string>();
+        }
+
+        public List<string> CallLog { get; }
 
         public void Write(CreatorRecord record)
         {

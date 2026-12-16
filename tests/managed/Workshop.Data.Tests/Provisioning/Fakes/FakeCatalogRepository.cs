@@ -10,7 +10,12 @@ namespace Workshop.Data.Tests.Provisioning.Fakes
     {
         private readonly List<CatalogRow> _rows = new List<CatalogRow>();
 
-        public List<string> CallLog { get; } = new List<string>();
+        public FakeCatalogRepository(List<string> callLog = null)
+        {
+            CallLog = callLog ?? new List<string>();
+        }
+
+        public List<string> CallLog { get; }
 
         public void Seed(CatalogRow row)
         {
