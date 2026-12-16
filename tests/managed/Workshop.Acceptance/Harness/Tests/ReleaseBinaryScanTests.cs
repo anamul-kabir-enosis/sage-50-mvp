@@ -20,6 +20,13 @@ namespace Workshop.Acceptance.Harness.Tests
             "Workshop.Contracts.Testing", "IFaultEffects", "FaultContext", "FaultTimeoutException", "CatalogRefusal",
         };
 
+        // Contract-change #56 terms of the Terms list that the Debug Workshop.Contracts must hold, so a mistyped term cannot pass the scan vacuously.
+        private static readonly string[] ContractChange56Terms =
+        {
+            "provision.migrate", "provision.validate", "provision.reserve_barrier", "provision.catalog_refusal",
+            "wsa_test_catalog_refusal", "tr_company_wsa_test_refusal", "FaultRepeat",
+        };
+
         private static readonly string[] Terms = new[]
         {
             "WSA_FAULTS", "Faults",
@@ -152,6 +159,25 @@ namespace Workshop.Acceptance.Harness.Tests
             byte[] data = File.ReadAllBytes(debugContracts);
             string[] missing = HookOnlyMarkers.Where(marker => !ContainsText(data, marker)).ToArray();
             Assert.That(missing, Is.Empty, "the scan terms miss the hook code of the Debug build: " + string.Join(", ", missing));
+        }
+
+        /// <summary>Positive control: every contract-change #56 scan term is found in the Debug build of Workshop.Contracts.</summary>
+        [Test]
+        [Description("CC56-AC15")]
+        public void Scan_DebugContractsBinary_FindsEveryContractChange56Term()
+        {
+            string debugContracts = Path.Combine(RepositoryRoot(), "out", "Debug", "Workshop.Contracts.dll");
+            if (!File.Exists(debugContracts))
+            {
+                Assert.Ignore("no Debug build of Workshop.Contracts at " + debugContracts);
+            }
+
+            byte[] data = File.ReadAllBytes(debugContracts);
+            string[] notInTerms = ContractChange56Terms.Where(term => !Terms.Contains(term)).ToArray();
+            Assert.That(notInTerms, Is.Empty, "the control lists terms that the scan does not search for: " + string.Join(", ", notInTerms));
+
+            string[] missing = ContractChange56Terms.Where(term => !ContainsText(data, term)).ToArray();
+            Assert.That(missing, Is.Empty, "the Debug build lacks scan terms (mistyped or stale): " + string.Join(", ", missing));
         }
     }
 }
