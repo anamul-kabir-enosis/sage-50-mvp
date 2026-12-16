@@ -1,0 +1,67 @@
+COMMAND: pwsh -File build/build.ps1 -Configuration Debug -Test -Integration -Filter TestCategory=Integration&FullyQualifiedName~CatalogRefusal
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.31
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.74
+TestCaseFilter: TestCategory=Integration&FullyQualifiedName~CatalogRefusal
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 5 of 5 NUnit test cases using Current Discovery mode, Non-Explicit run
+refuse:target=all:phase=after_create: ReserveInsert=passed, ReserveTakeover=passed, MarkProvisioning=passed, MarkReady=refused, MarkFailedKeepPointer=refused, MarkFailedClearPointer=refused, ClearPointer=refused
+  Passed Install_AfterCreateAll_RefusesReadyAndFailedWritesButNotMarkProvisioning [9 s]
+refuse:target=failed:phase=after_create: ReserveInsert=passed, ReserveTakeover=passed, MarkProvisioning=passed, MarkReady=passed, MarkFailedKeepPointer=refused, MarkFailedClearPointer=refused, ClearPointer=refused
+  Passed Install_AfterCreateFailed_RefusesTheThreeFailedWrites [9 s]
+refuse:target=ready:phase=after_create: ReserveInsert=passed, ReserveTakeover=passed, MarkProvisioning=passed, MarkReady=refused, MarkFailedKeepPointer=passed, MarkFailedClearPointer=passed, ClearPointer=passed
+  Passed Install_AfterCreateReady_RefusesMarkReadyOnly [8 s]
+refuse:target=all:phase=before_create: ReserveInsert=refused, ReserveTakeover=refused, MarkProvisioning=passed, MarkReady=passed, MarkFailedKeepPointer=passed, MarkFailedClearPointer=passed, ClearPointer=passed
+  Passed Install_BeforeCreateAll_RefusesReserveWritesOnly [8 s]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Remove_AfterInstall_EveryWritePasses [7 s]
+
+Test Run Successful.
+Total tests: 5
+     Passed: 5
+ Total time: 47.5115 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory=Integration&FullyQualifiedName~CatalogRefusal` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory=Integration&FullyQualifiedName~CatalogRefusal` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+No test matches the given testcase filter `TestCategory=Integration&FullyQualifiedName~CatalogRefusal` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Native.Tests.dll
+

@@ -1,0 +1,169 @@
+COMMAND: pwsh -File .agent/workflow/scripts/Invoke-UiLock.ps1 -Owner WSA-07 -Command pwsh -File build/build.ps1 -Configuration Debug -Test -Integration -Filter "FullyQualifiedName~Acceptance.Harness|FullyQualifiedName~Acceptance.Smoke|FullyQualifiedName~Testing.FaultPointsTests|FullyQualifiedName~FaultPointHookTests"
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.52
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.66
+TestCaseFilter: FullyQualifiedName~Acceptance.Harness|FullyQualifiedName~Acceptance.Smoke|FullyQualifiedName~Testing.FaultPointsTests|FullyQualifiedName~FaultPointHookTests
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 41 of 41 NUnit test cases using Current Discovery mode, Non-Explicit run
+refuse:target=all:phase=after_create: ReserveInsert=passed, ReserveTakeover=passed, MarkProvisioning=passed, MarkReady=refused, MarkFailedKeepPointer=refused, MarkFailedClearPointer=refused, ClearPointer=refused
+  Passed Install_AfterCreateAll_RefusesReadyAndFailedWritesButNotMarkProvisioning [8 s]
+refuse:target=failed:phase=after_create: ReserveInsert=passed, ReserveTakeover=passed, MarkProvisioning=passed, MarkReady=passed, MarkFailedKeepPointer=refused, MarkFailedClearPointer=refused, ClearPointer=refused
+  Passed Install_AfterCreateFailed_RefusesTheThreeFailedWrites [8 s]
+refuse:target=ready:phase=after_create: ReserveInsert=passed, ReserveTakeover=passed, MarkProvisioning=passed, MarkReady=refused, MarkFailedKeepPointer=passed, MarkFailedClearPointer=passed, ClearPointer=passed
+  Passed Install_AfterCreateReady_RefusesMarkReadyOnly [9 s]
+refuse:target=all:phase=before_create: ReserveInsert=refused, ReserveTakeover=refused, MarkProvisioning=passed, MarkReady=passed, MarkFailedKeepPointer=passed, MarkFailedClearPointer=passed, ClearPointer=passed
+  Passed Install_BeforeCreateAll_RefusesReserveWritesOnly [9 s]
+  Passed Remove_AfterInstall_EveryWritePasses [7 s]
+  Passed Constructor_NullOrEmptyCatalog_ThrowsArgumentException(null) [27 ms]
+  Passed Constructor_NullOrEmptyCatalog_ThrowsArgumentException("") [1 ms]
+  Passed DropRule_NameWithTrailingLineFeed_IsNotDroppable [686 ms]
+  Passed DropRule_Wsa05Cases_MatchExpected [485 ms]
+  Passed Preview_CatalogInEnvironmentDiffers_UsesTheCatalogArgument [1 s]
+  Passed Preview_LimitedToRefusedDatabase_PrintsRefusedAndSucceeds [1 s]
+US3-AC1: databases created and catalog migrated by workshop_provisioner
+US3-AC1 preview: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_cat_40ba4fe7
+WSA-RESET	WOULD-REMOVE	wsa_c_wsa07_alder_3aa10f5f	ALDER
+WSA-RESET	WOULD-REMOVE	wsa_test_wsa07_birch_26d4369d	BIRCH
+WSA-RESET	REFUSED	customer_data	not a fixture name
+
+  Passed Preview_ListedAndForeignDatabases_ListsAndRefusesWithoutChange [6 s]
+  Passed Preview_NoCatalogDatabase_ReportsNothingAndCreatesNothing [903 ms]
+RealCatalog: database wsa_test_wsa07_realcat_9f6ce51e created by workshop_provisioner, migrated by workshop_app
+app-owned catalog, after grant, preview: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_9f6ce51e
+WSA-RESET	WOULD-REMOVE	wsa_c_wsa07_alder_cef69a66	ALDER
+
+app-owned catalog, after grant, reset: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_9f6ce51e
+WSA-RESET	REMOVED	wsa_c_wsa07_alder_cef69a66	ALDER
+
+  Passed RealCatalog_OwnedByAppRoleAfterOwnerGrant_PreviewsAndRemovesFixture [4 s]
+RealCatalog: database wsa_test_wsa07_realcat_135833c1 created by workshop_provisioner, migrated by workshop_app
+app-owned catalog, no grant, preview: exit 2
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_135833c1
+WSA-RESET	ERROR	Cannot read catalog wsa_test_wsa07_realcat_135833c1 on server localhost:5432: psql:<stdin>:1: ERROR:  permission denied for table company. Check that the server runs and that workshop_provisioner may log in and has SELECT, DELETE on company.
+
+app-owned catalog, no grant, reset: exit 2
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_135833c1
+WSA-RESET	ERROR	Cannot read catalog wsa_test_wsa07_realcat_135833c1 on server localhost:5432: psql:<stdin>:1: ERROR:  permission denied for table company. Check that the server runs and that workshop_provisioner may log in and has SELECT, DELETE on company.
+
+  Passed RealCatalog_OwnedByAppRoleWithoutGrant_ReportsErrorAndChangesNothing [3 s]
+  Passed Reset_CatalogListsItself_RefusesItAsTheCatalog [4 s]
+  Passed Reset_CatalogWithoutCompanyTable_ReportsNothingAndChangesNothing [1 s]
+  Passed Reset_DatabaseInUse_KeepsItsEntryAndRunFails [11 s]
+  Passed Reset_DatabaseNameWithLineBreak_IsRefusedAndOtherDatabaseSurvives [3 s]
+  Passed Reset_EntriesOutsideNamingRule_AreLeftAndRunFails [4 s]
+  Passed Reset_EntryWithoutDatabase_IsCleared [2 s]
+  Passed Reset_LimitedToOneDatabase_RemovesOnlyThatOne [5 s]
+  Passed Reset_LimitedToServerDatabase_IsRefused [3 s]
+  Passed Reset_LimitedToUnlistedDatabase_IsRefused [3 s]
+US3-AC2: databases created and catalog migrated by workshop_provisioner
+US3-AC2 reset: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_cat_cbcf7e07
+WSA-RESET	REMOVED	wsa_c_wsa07_alder_36a97a6c	ALDER
+
+  Passed Reset_ListedFixture_RemovesDatabaseAndEntryAndKeepsCatalog [3 s]
+  Passed Reset_RerunAfterFailedDrop_RemovesTheRest [9 s]
+  Passed Reset_ServerUnreachable_FailsAndChangesNothing [6 s]
+  Passed Reset_UnlistedDatabase_IsKept [2 s]
+  Passed Run_NoCatalogWithDatabaseLimit_RefusesFailingNameAndReportsNothingForPassingName [1 s]
+  Passed CheckEnd_InstanceDoesNotClose_EndsOnlyItsOwnInstanceAndFails [18 s]
+  Passed FailedCheck_HelloDoesNotOpen_KeepsScreenshotAndLog [16 s]
+  Passed HelloDiagnostic_NativeCallbackTriggered_ConfirmationIsFoundAndAcknowledged [2 s]
+  Passed MainWindow_NoCompanyOpen_ReportsTitleAndSessionState [1 s]
+  Passed MainWindowWait_NoWindowAppears_FailsCheckWithEvidence [1 s]
+  Passed SelfTest_BlockedPointReleased_LeavesAfterSignalAndPasses [1 s]
+  Passed SelfTest_BlockOutlastsWatchdog_ExitsTwelveWithoutInjectedCode [4 s]
+  Passed SelfTest_FaultSetToDelay_HoldsEachSideThenPasses [2 s]
+  Passed SelfTest_FaultSetToFail_ExitsTwelveAndLogsBothSides [555 ms]
+  Passed SelfTest_UnknownOrMalformedFaults_Passes [875 ms]
+  Passed TwoInstances_FirstClosed_SecondKeepsRunning [965 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Smoke_OpenHelloAndClose_ApplicationExitsWithCodeZero [1 s]
+
+Test Run Successful.
+Total tests: 41
+     Passed: 41
+ Total time: 3.0757 Minutes
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 26 of 26 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed CatalogRefusal_Parse_AcceptsEveryValidTargetAndPhasePair [87 ms]
+  Passed CatalogRefusal_Parse_RejectsBeforeCreateWithReadyOrFailedAndOtherValues [5 ms]
+  Passed FaultRepeat_Run_DefaultsToTwentyRepeatsAndResetsBarrierThenEffectsThenCallerBeforeEach [2 s]
+  Passed FaultRepeat_Run_FailingRepeatIsLoggedAsRepeatIOfNAndTheOriginalExceptionReachesTheCaller [36 ms]
+  Passed Names_AfterContractChange56_EqualsTheDocumentedThirteenNames [24 ms]
+  Passed Reach_AfterCreateFailAndHold_CallsHoldThenThrowsInjectedCode [8 ms]
+  Passed Reach_AfterCreateHold_CallsHoldAndReturns [8 ms]
+  Passed Reach_AllNamesSetToFail_ThrowsInjectedCodeForEach [20 ms]
+  Passed Reach_BarrierLoneCaller_ThrowsInjectedCodeAfterThirtySeconds [30 s]
+  Passed Reach_BarrierPartiesOneSeventeenOrNotNumeric_IsIgnored [12 ms]
+  Passed Reach_BarrierTwoParties_BothCallersPassTogether [532 ms]
+  Passed Reach_BlockNeverSignalled_ThrowsInjectedCodeAfterTimeout [30 s]
+  Passed Reach_DropConnectionAndAlterCreator_CallTheirEffectOnceWithDatabaseNameAndOperationId [20 ms]
+  Passed Reach_FailDelayBlockAtNewPoints_StillWork [6 ms]
+  Passed Reach_HangThenTokenCancelled_ThrowsFaultTimeoutException [329 ms]
+  Passed Reach_HangWithoutToken_ThrowsInjectedCodeAfterThirtySeconds [30 s]
+  Passed Reach_LastValidEntryOfPointWins [12 ms]
+  Passed Reach_MigrateAndValidateModes_AcceptedAndAlterCreatorOrFailAndHoldRejected [23 ms]
+  Passed Reach_ModeNotAllowedAtPoint_IsIgnored [6 ms]
+  Passed Reach_SeamModeWithoutEffects_ThrowsInjectedCodeAndLogsWarning [22 ms]
+  Passed Reach_Timeout_ThrowsFaultTimeoutExceptionAtOnce [157 ms]
+  Passed Reach_UnknownKeyOrBadValue_IsIgnored [5 ms]
+  Passed Reach_UnknownOrMalformedSetting_DoesNothing [3 ms]
+  Passed Reach_ValidateConsumerModes_ReturnsNormallyAndActiveModeReportsTheToken [2 ms]
+  Passed ResetBarriers_AfterFailedRepeat_NextRepeatStartsClean [311 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed StateCheckTimesOut_TimeoutAndHang_TrueAndOtherModesFalse [9 ms]
+
+Test Run Successful.
+Total tests: 26
+     Passed: 26
+ Total time: 1.6397 Minutes
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `FullyQualifiedName~Acceptance.Harness|FullyQualifiedName~Acceptance.Smoke|FullyQualifiedName~Testing.FaultPointsTests|FullyQualifiedName~FaultPointHookTests` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Passed Reach_BlockNeverSignalled_ReturnsInjectedCodeAfterTimeout [30 s]
+  Passed Reach_UnknownOrMalformedSetting_ReturnsZero [< 1 ms]
+  Passed Reach_AllNamesSetToFail_ReturnsInjectedCodeForEach [4 ms]
+  Passed Reach_ManagedOnlyModeAtNewPoint_ReturnsZero [< 1 ms]
+
+Test Run Successful.
+Total tests: 4
+     Passed: 4
+ Total time: 33.3039 Seconds
