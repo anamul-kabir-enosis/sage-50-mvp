@@ -20,6 +20,9 @@ namespace Workshop.Data.Tests.Provisioning.Fakes
         /// <summary>When set, MarkFailed is refused and the row keeps its state.</summary>
         public bool RefuseMarkFailed { get; set; }
 
+        /// <summary>When set, a reserve or takeover is refused by a CHECK constraint on this field.</summary>
+        public string RejectInputField { get; set; }
+
         public void Seed(CatalogRow row)
         {
             _rows.Add(row);
@@ -39,6 +42,11 @@ namespace Workshop.Data.Tests.Provisioning.Fakes
         public bool Reserve(CatalogRow row, bool takeover)
         {
             CallLog.Add((takeover ? "takeover " : "reserve ") + row.Code);
+            if (RejectInputField != null)
+            {
+                throw new CatalogInputRejectedException(RejectInputField, "the catalog rejected the value");
+            }
+
             if (!takeover)
             {
                 if (_rows.Any(r => string.Equals(r.Code, row.Code, StringComparison.OrdinalIgnoreCase)))
@@ -58,6 +66,8 @@ namespace Workshop.Data.Tests.Provisioning.Fakes
 
             existing.Status = ProvisionState.Reserved;
             existing.CreatorOperationId = row.CreatorOperationId;
+            existing.DisplayName = row.DisplayName;
+            existing.FirstPostingDate = row.FirstPostingDate;
             return true;
         }
 

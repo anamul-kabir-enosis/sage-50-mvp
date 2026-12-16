@@ -146,6 +146,28 @@ namespace Workshop.Data.Tests.Provisioning
             Assert.That(row.DatabaseName, Is.EqualTo(Database), "RED: database name kept");
         }
 
+        [Test]
+        [Description("Operator decision: a takeover of a failed row gives the row the new request's display name and first posting date, keeping the company identity and database name")]
+        public void Provision_RetryWithNewNameAndDate_TakeoverUpdatesCatalogRow()
+        {
+            var rig = new Rig();
+            rig.Reader.SchemaVersion = 1;
+            rig.State.Next = DatabaseState.Absent;
+            rig.Provisioner.Provision(Request());
+
+            rig.Reader.SchemaVersion = ProvisioningSchema.RequiredVersion;
+            QueueRetry(rig);
+
+            ProvisionResult result = rig.Provisioner.Provision(new ProvisionRequest("Alder Holdings", "alder", "2026-08-01", ValidToken));
+
+            Assert.That(result.IsSuccess, Is.True, "RED: the retry succeeds: " + result.Message);
+            CatalogRow row = rig.Catalog.FindByCompanyId(CompanyId);
+            Assert.That(row.DisplayName, Is.EqualTo("Alder Holdings"), "RED: display name from the new request");
+            Assert.That(row.FirstPostingDate, Is.EqualTo(new DateTime(2026, 8, 1)), "RED: first posting date from the new request");
+            Assert.That(row.DatabaseName, Is.EqualTo(Database), "RED: database name kept");
+            Assert.That(row.CompanyId, Is.EqualTo(CompanyId), "RED: company identity kept");
+        }
+
         [TestCase(DatabaseState.Exists)]
         [TestCase(DatabaseState.Unknown)]
         [Description("FR-019 (US2-AC8, US2-AC19 to AC21): a retry while a leftover or an unknown state remains is refused, creates nothing and names the database")]

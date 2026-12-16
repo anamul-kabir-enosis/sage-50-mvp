@@ -17,7 +17,7 @@ namespace Workshop.Data.Catalog
             + "ON CONFLICT DO NOTHING";
 
         public const string ReserveTakeover =
-            "UPDATE company SET status = 'reserved', provisioning_operation_id = @operation_id "
+            "UPDATE company SET status = 'reserved', provisioning_operation_id = @operation_id, display_name = @display_name, first_posting_date = @first_posting_date "
             + "WHERE company_id = @company_id AND status = 'failed' AND provisioning_operation_id IS NULL";
 
         public const string MarkProvisioning =

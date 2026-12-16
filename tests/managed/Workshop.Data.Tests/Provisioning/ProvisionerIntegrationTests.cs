@@ -104,6 +104,45 @@ namespace Workshop.Data.Tests.Provisioning
             }
         }
 
+        [Test]
+        [Description("US3-AC1: a padded lower-case code is stored upper-case and the company ends ready")]
+        public void Provision_PaddedLowerCaseCode_StoresUpperCaseAndReady()
+        {
+            AssertCodeStoredAndReady(" alder ", "ALDER");
+        }
+
+        [Test]
+        [Description("US3-AC14: a tab-padded code is stored as ALDER and the company ends ready")]
+        public void Provision_TabPaddedCode_StoresAlderAndReady()
+        {
+            AssertCodeStoredAndReady("\talder\t", "ALDER");
+        }
+
+        private static void AssertCodeStoredAndReady(string code, string expected)
+        {
+            using (MigratedDatabase catalog = MigratedDatabase.Catalog())
+            {
+                ConnectionSettings settings = ProofEnvironment.Provisioner();
+                var catalogName = DatabaseName.Create(catalog.Name);
+                ProvisionResult result = Provisioner.Create(settings, catalogName, new NoProvisionFaultPoints(), new ProvisionLog(line => { }), new FakeProvisionProgress(), new FakeSessionTokenValidator("session-token"))
+                    .Provision(new ProvisionRequest("Alder Workshop", code, FirstPostingDate, "session-token"));
+
+                try
+                {
+                    Assert.That(result.IsSuccess, Is.True, "RED: " + result.Message);
+
+                    var repository = new CatalogRepository(settings, catalogName);
+                    CatalogRow row = repository.FindByCompanyId(result.CompanyId.Value);
+                    Assert.That(row.Code, Is.EqualTo(expected), "RED: stored code");
+                    Assert.That(row.Status, Is.EqualTo(ProvisionState.Ready), "RED: status");
+                }
+                finally
+                {
+                    DropCompany(settings, result);
+                }
+            }
+        }
+
         private static ConnectionSettings WithTimeZone(ConnectionSettings settings, string zone)
         {
             return new ConnectionSettings

@@ -118,7 +118,7 @@ namespace Workshop.Data.Provisioning
             {
                 companyId = existing.CompanyId;
                 database = DatabaseName.Create(existing.DatabaseName);
-                held = TakeOver(operation, code.Value, existing);
+                held = TakeOver(operation, code.Value, name.Value, date.Value, existing);
             }
             else
             {
@@ -240,6 +240,10 @@ namespace Workshop.Data.Provisioning
             {
                 reserved = _catalog.Reserve(row, false);
             }
+            catch (CatalogInputRejectedException rejected)
+            {
+                return Fail(operation, ProvisionCategory.InvalidInput, rejected.Field, rejected.Message);
+            }
             catch (Exception)
             {
                 return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.CatalogWriteRefused), code, "the catalog could not reserve the code");
@@ -257,7 +261,7 @@ namespace Workshop.Data.Provisioning
         /// <summary>
         /// Retry for a failed row. With a creator pointer, the database state decides: exists or unknown refuses the retry and names the database (FR-019); verified absent clears the pointer first. Then the row is taken over with its identity and database name (FR-012). Returns the refusal, or null when taken over.
         /// </summary>
-        private ProvisionResult TakeOver(Guid operation, string code, CatalogRow failed)
+        private ProvisionResult TakeOver(Guid operation, string code, string name, DateTime date, CatalogRow failed)
         {
             if (failed.CreatorOperationId.HasValue)
             {
@@ -285,6 +289,8 @@ namespace Workshop.Data.Provisioning
             {
                 CompanyId = failed.CompanyId,
                 Code = code,
+                DisplayName = name,
+                FirstPostingDate = date,
                 CreatorOperationId = operation,
                 DatabaseName = failed.DatabaseName,
             };
@@ -293,6 +299,10 @@ namespace Workshop.Data.Provisioning
             try
             {
                 taken = _catalog.Reserve(row, true);
+            }
+            catch (CatalogInputRejectedException rejected)
+            {
+                return Fail(operation, ProvisionCategory.InvalidInput, rejected.Field, rejected.Message);
             }
             catch (Exception)
             {

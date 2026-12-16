@@ -54,6 +54,18 @@ namespace Workshop.Data.Catalog
 
         public bool Reserve(CatalogRow row, bool takeover)
         {
+            try
+            {
+                return ReserveRow(row, takeover);
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23514" && FieldFor(ex.ConstraintName) != null)
+            {
+                throw new CatalogInputRejectedException(FieldFor(ex.ConstraintName), ex.Message);
+            }
+        }
+
+        private bool ReserveRow(CatalogRow row, bool takeover)
+        {
             if (row == null)
             {
                 throw new ArgumentNullException(nameof(row));
@@ -64,7 +76,9 @@ namespace Workshop.Data.Catalog
                 return ExecuteWith(
                     CatalogSql.ReserveTakeover,
                     Param("company_id", NpgsqlDbType.Uuid, row.CompanyId),
-                    Param("operation_id", NpgsqlDbType.Uuid, OperationOf(row))) == 1;
+                    Param("operation_id", NpgsqlDbType.Uuid, OperationOf(row)),
+                    Param("display_name", NpgsqlDbType.Text, row.DisplayName),
+                    Param("first_posting_date", NpgsqlDbType.Date, row.FirstPostingDate)) == 1;
             }
 
             FieldCheck<string> code = CompanyCode.Validate(row.Code);
@@ -130,6 +144,20 @@ namespace Workshop.Data.Catalog
             }
 
             return rows;
+        }
+
+        /// <summary>Maps the catalog CHECK constraints (db/catalog V001) to the input field names used in the Provisioner messages.</summary>
+        private static string FieldFor(string constraintName)
+        {
+            switch (constraintName)
+            {
+                case "ck_company_code_form":
+                    return "code";
+                case "ck_company_display_name":
+                    return "display name";
+                default:
+                    return null;
+            }
         }
 
         private static Guid OperationOf(CatalogRow row)
