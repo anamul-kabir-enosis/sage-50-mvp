@@ -135,3 +135,16 @@ Run on 2026-12-16 at HEAD 47a01cc (contract-change #56) under the desktop UI loc
 | WSA-03 Release regression | `StartupReleaseTests` (3 tests) | `ui/ui-20261216-181148/Release/Release.trx` |
 
 The mouse-driven rows stay held back (see `summary.md`).
+
+## Review fixes SUP501, SUP502
+
+Support review 2026-12-16 (reviews/support-review-2026-12-16.md), commit 2135978. Evidence folder: docs/evidence/WSA-07/cc56/review-fixes/.
+
+| Finding | Requirement | Scenario | Test | Evidence |
+| --- | --- | --- | --- | --- |
+| SUP501 (HIGH): ignored WSA_FAULTS entries leave no trace | FR-017 | CC56-AC2 | Core/Testing/FaultPointsTests: Reach_IgnoredEntries_LogOneWarningEachNamingEntryAndReason, Reach_ModeNotAllowedAtPoint_LogLineListsTheAllowedModes, Reach_ValidBlankAndStartupEntries_LogNoIgnoredLine, Reach_IgnoredEntryRepeated_LogsOncePerEntryAndSetting; existing Reach_ModeNotAllowedAtPoint_IsIgnored, Reach_UnknownKeyOrBadValue_IsIgnored, Reach_UnknownOrMalformedSetting_DoesNothing unchanged | review-fixes/00a (RED 3 of 30 failed), review-fixes/01 (30 of 30), 02 (Interop 2 of 2), 03 (native FaultPointHookTests 4 of 4) |
+| SUP502 (HIGH): refusal trigger has no database-name guard | FR-022 | CC56-AC12 | Acceptance/CatalogRefusalTests: Install_OnDatabaseOutsideTestNamePattern_RefusesAndInstallsNothing, Install_OnTemporaryCatalog_InstallsTriggerAndFunctionAndRunsAgain; the five earlier install and removal tests unchanged | review-fixes/00b (RED), review-fixes/04 (9 of 9, temporary catalog) |
+| SUP502: refused-write message has no removal hint; no removal SQL in the guide | FR-022, FR-024 | CC56-AC16 | Acceptance/CatalogRefusalTests: RefusedWrite_Message_NamesTriggerAndCarriesRemovalHint, DocumentedRemovalSql_AfterInstall_RemovesTriggerAndFunction (runs the sql block of docs/testing.md) | review-fixes/00b (RED), review-fixes/04 (9 of 9) |
+| Builds and Release scan after the fixes | FR-024 | CC56-AC15 | ReleaseBinaryScanTests (3 of 3, Release), Debug and Release clean builds | review-fixes/05, 06 (0 warnings), 07 |
+
+Native side left unchanged for SUP501 (managed only); the mouse- and keyboard-driven rows stay held back as before.

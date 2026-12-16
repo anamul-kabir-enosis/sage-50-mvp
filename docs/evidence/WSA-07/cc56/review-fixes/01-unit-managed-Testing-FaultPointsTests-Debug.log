@@ -1,0 +1,88 @@
+COMMAND: pwsh -File build/build.ps1 -Configuration Debug -Test -Filter TestCategory=Unit&FullyQualifiedName~Testing.FaultPointsTests
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.58
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:14.87
+TestCaseFilter: (TestCategory=Unit&FullyQualifiedName~Testing.FaultPointsTests)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `(TestCategory=Unit&FullyQualifiedName~Testing.FaultPointsTests)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 30 of 30 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed CatalogRefusal_Parse_AcceptsEveryValidTargetAndPhasePair [177 ms]
+  Passed CatalogRefusal_Parse_RejectsBeforeCreateWithReadyOrFailedAndOtherValues [23 ms]
+  Passed FaultRepeat_Run_DefaultsToTwentyRepeatsAndResetsBarrierThenEffectsThenCallerBeforeEach [2 s]
+  Passed FaultRepeat_Run_FailingRepeatIsLoggedAsRepeatIOfNAndTheOriginalExceptionReachesTheCaller [49 ms]
+  Passed Names_AfterContractChange56_EqualsTheDocumentedThirteenNames [35 ms]
+  Passed Reach_AfterCreateFailAndHold_CallsHoldThenThrowsInjectedCode [11 ms]
+  Passed Reach_AfterCreateHold_CallsHoldAndReturns [12 ms]
+  Passed Reach_AllNamesSetToFail_ThrowsInjectedCodeForEach [37 ms]
+  Passed Reach_BarrierLoneCaller_ThrowsInjectedCodeAfterThirtySeconds [30 s]
+  Passed Reach_BarrierPartiesOneSeventeenOrNotNumeric_IsIgnored [18 ms]
+  Passed Reach_BarrierTwoParties_BothCallersPassTogether [522 ms]
+  Passed Reach_BlockNeverSignalled_ThrowsInjectedCodeAfterTimeout [30 s]
+  Passed Reach_DropConnectionAndAlterCreator_CallTheirEffectOnceWithDatabaseNameAndOperationId [48 ms]
+  Passed Reach_FailDelayBlockAtNewPoints_StillWork [11 ms]
+  Passed Reach_HangThenTokenCancelled_ThrowsFaultTimeoutException [350 ms]
+  Passed Reach_HangWithoutToken_ThrowsInjectedCodeAfterThirtySeconds [30 s]
+  Passed Reach_IgnoredEntries_LogOneWarningEachNamingEntryAndReason [18 ms]
+  Passed Reach_IgnoredEntryRepeated_LogsOncePerEntryAndSetting [6 ms]
+  Passed Reach_LastValidEntryOfPointWins [5 ms]
+  Passed Reach_MigrateAndValidateModes_AcceptedAndAlterCreatorOrFailAndHoldRejected [13 ms]
+  Passed Reach_ModeNotAllowedAtPoint_IsIgnored [4 ms]
+  Passed Reach_ModeNotAllowedAtPoint_LogLineListsTheAllowedModes [23 ms]
+  Passed Reach_SeamModeWithoutEffects_ThrowsInjectedCodeAndLogsWarning [5 ms]
+  Passed Reach_Timeout_ThrowsFaultTimeoutExceptionAtOnce [9 ms]
+  Passed Reach_UnknownKeyOrBadValue_IsIgnored [5 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Reach_UnknownOrMalformedSetting_DoesNothing [4 ms]
+  Passed Reach_ValidateConsumerModes_ReturnsNormallyAndActiveModeReportsTheToken [6 ms]
+  Passed Reach_ValidBlankAndStartupEntries_LogNoIgnoredLine [7 ms]
+  Passed ResetBarriers_AfterFailedRepeat_NextRepeatStartsClean [323 ms]
+  Passed StateCheckTimesOut_TimeoutAndHang_TrueAndOtherModesFalse [4 ms]
+
+Test Run Successful.
+Total tests: 30
+     Passed: 30
+ Total time: 1.6753 Minutes
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `(TestCategory=Unit&FullyQualifiedName~Testing.FaultPointsTests)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+No test matches the given testcase filter `(TestCategory=Unit&FullyQualifiedName~Testing.FaultPointsTests)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Native.Tests.dll
+
+EXIT=0 seconds=150

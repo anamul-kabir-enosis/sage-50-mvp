@@ -1,0 +1,20 @@
+COMMAND: pwsh -File build/build.ps1 -Configuration Debug -Clean
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.13
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.77
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:51.93
+EXIT=0 seconds=67

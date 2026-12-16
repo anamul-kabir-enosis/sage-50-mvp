@@ -1,0 +1,108 @@
+COMMAND: pwsh -File build/build.ps1 -Configuration Debug -Test -Integration -Filter TestCategory=Integration&FullyQualifiedName~CatalogRefusal
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.39
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.95
+TestCaseFilter: TestCategory=Integration&FullyQualifiedName~CatalogRefusal
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 9 of 9 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Failed DocumentedRemovalSql_AfterInstall_RemovesTriggerAndFunction [279 ms]
+  Error Message:
+     RED: docs/testing.md has no sql block with the removal statements
+  Expected: True
+  But was:  False
+
+  Stack Trace:
+     at Workshop.Acceptance.Harness.Tests.CatalogRefusalTests.DocumentedRemovalSql_AfterInstall_RemovesTriggerAndFunction() in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Acceptance\Harness\Tests\CatalogRefusalTests.cs:line 347
+
+1)    at Workshop.Acceptance.Harness.Tests.CatalogRefusalTests.DocumentedRemovalSql_AfterInstall_RemovesTriggerAndFunction() in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Acceptance\Harness\Tests\CatalogRefusalTests.cs:line 347
+
+
+refuse:target=all:phase=after_create: ReserveInsert=passed, ReserveTakeover=passed, MarkProvisioning=passed, MarkReady=refused, MarkFailedKeepPointer=refused, MarkFailedClearPointer=refused, ClearPointer=refused
+  Passed Install_AfterCreateAll_RefusesReadyAndFailedWritesButNotMarkProvisioning [8 s]
+refuse:target=failed:phase=after_create: ReserveInsert=passed, ReserveTakeover=passed, MarkProvisioning=passed, MarkReady=passed, MarkFailedKeepPointer=refused, MarkFailedClearPointer=refused, ClearPointer=refused
+  Passed Install_AfterCreateFailed_RefusesTheThreeFailedWrites [8 s]
+refuse:target=ready:phase=after_create: ReserveInsert=passed, ReserveTakeover=passed, MarkProvisioning=passed, MarkReady=refused, MarkFailedKeepPointer=passed, MarkFailedClearPointer=passed, ClearPointer=passed
+  Passed Install_AfterCreateReady_RefusesMarkReadyOnly [8 s]
+refuse:target=all:phase=before_create: ReserveInsert=refused, ReserveTakeover=refused, MarkProvisioning=passed, MarkReady=passed, MarkFailedKeepPointer=passed, MarkFailedClearPointer=passed, ClearPointer=passed
+  Passed Install_BeforeCreateAll_RefusesReserveWritesOnly [8 s]
+  Failed Install_OnDatabaseOutsideTestNamePattern_RefusesAndInstallsNothing [2 s]
+  Error Message:
+     RED: the install ran on a database outside the wsa_test_ pattern
+  Expected: <Workshop.Acceptance.Harness.HarnessException>
+  But was:  null
+
+  Stack Trace:
+     at Workshop.Acceptance.Harness.Tests.CatalogRefusalTests.Install_OnDatabaseOutsideTestNamePattern_RefusesAndInstallsNothing() in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Acceptance\Harness\Tests\CatalogRefusalTests.cs:line 297
+
+1)    at Workshop.Acceptance.Harness.Tests.CatalogRefusalTests.Install_OnDatabaseOutsideTestNamePattern_RefusesAndInstallsNothing() in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Acceptance\Harness\Tests\CatalogRefusalTests.cs:line 297
+
+
+  Passed Install_OnTemporaryCatalog_InstallsTriggerAndFunctionAndRunsAgain [1 s]
+  Failed RefusedWrite_Message_NamesTriggerAndCarriesRemovalHint [999 ms]
+  Error Message:
+     RED: the message has no removal hint
+  Expected: String containing "DROP TRIGGER IF EXISTS tr_company_wsa_test_refusal" and containing "DROP FUNCTION IF EXISTS wsa_test_catalog_refusal"
+  But was:  "psql as workshop_provisioner on wsa_test_wsa07_cat_66cb7afe ended with exit code 3: psql:<stdin>:1: ERROR:  tr_company_wsa_test_refusal: INSERT on company refused by the catalog refusal trigger
+CONTEXT:  PL/pgSQL function wsa_test_catalog_refusal() line 3 at RAISE"
+
+  Stack Trace:
+     at Workshop.Acceptance.Harness.Tests.CatalogRefusalTests.RefusedWrite_Message_NamesTriggerAndCarriesRemovalHint() in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Acceptance\Harness\Tests\CatalogRefusalTests.cs:line 332
+
+1)    at Workshop.Acceptance.Harness.Tests.CatalogRefusalTests.RefusedWrite_Message_NamesTriggerAndCarriesRemovalHint() in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Acceptance\Harness\Tests\CatalogRefusalTests.cs:line 332
+
+
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Remove_AfterInstall_EveryWritePasses [6 s]
+
+Total tests: 9
+     Passed: 6
+Test Run Failed.
+     Failed: 3
+ Total time: 50.6931 Seconds
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory=Integration&FullyQualifiedName~CatalogRefusal` in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory=Integration&FullyQualifiedName~CatalogRefusal` in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+No test matches the given testcase filter `TestCategory=Integration&FullyQualifiedName~CatalogRefusal` in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Native.Tests.dll
+
+Tests failed (vstest exit code 1).
+EXIT=1 seconds=81
