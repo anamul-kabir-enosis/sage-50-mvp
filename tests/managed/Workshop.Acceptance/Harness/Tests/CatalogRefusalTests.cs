@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 
 namespace Workshop.Acceptance.Harness.Tests
@@ -275,6 +276,84 @@ namespace Workshop.Acceptance.Harness.Tests
                     "SELECT (SELECT count(*) FROM pg_trigger WHERE tgname = 'tr_company_wsa_test_refusal') "
                     + "|| ' ' || (SELECT count(*) FROM pg_proc WHERE proname = 'wsa_test_catalog_refusal');");
                 Assert.That(left, Is.EqualTo("0 0"), "RED: the trigger or its function is still in the catalog");
+            }
+        }
+
+        private const string InstalledCount =
+            "SELECT (SELECT count(*) FROM pg_trigger WHERE tgname = 'tr_company_wsa_test_refusal') "
+            + "|| ' ' || (SELECT count(*) FROM pg_proc WHERE proname = 'wsa_test_catalog_refusal');";
+
+        [Test]
+        [Description("CC56-AC12")]
+        public void Install_OnDatabaseOutsideTestNamePattern_RefusesAndInstallsNothing()
+        {
+            Refusal refusal = Load("refuse:target=all:phase=after_create");
+            using (TempCatalog catalog = TempCatalog.Create())
+            {
+                string name = TempCatalog.NewCompanyDatabaseName("guard");
+                catalog.CreateDatabase(name);
+                TempCatalog.ApplySchema(catalog.Client, name);
+
+                var failure = Assert.Throws<HarnessException>(
+                    () => catalog.Client.Run(name, refusal.InstallSql),
+                    "RED: the install ran on a database outside the wsa_test_ pattern");
+
+                Assert.That(failure.Message, Does.Contain("wsa_test_").And.Contain(name), "RED: the error does not name the rule and the database");
+                Assert.That(catalog.Client.Run(name, InstalledCount), Is.EqualTo("0 0"), "RED: the refused install left the trigger or its function");
+            }
+        }
+
+        [Test]
+        [Description("CC56-AC12")]
+        public void Install_OnTemporaryCatalog_InstallsTriggerAndFunctionAndRunsAgain()
+        {
+            Refusal refusal = Load("refuse:target=all:phase=before_create");
+            using (TempCatalog catalog = TempCatalog.Create())
+            {
+                catalog.Client.Run(catalog.Name, refusal.InstallSql);
+                catalog.Client.Run(catalog.Name, refusal.InstallSql);
+                Assert.That(catalog.Client.Run(catalog.Name, InstalledCount), Is.EqualTo("1 1"), "RED: the guard blocked the install on the temporary catalog");
+            }
+        }
+
+        [Test]
+        [Description("CC56-AC16")]
+        public void RefusedWrite_Message_NamesTriggerAndCarriesRemovalHint()
+        {
+            Refusal refusal = Load("refuse:target=all:phase=before_create");
+            using (TempCatalog catalog = TempCatalog.Create())
+            {
+                catalog.Client.Run(catalog.Name, refusal.InstallSql);
+                var failure = Assert.Throws<HarnessException>(
+                    () => catalog.Client.Run(catalog.Name, Writes["ReserveInsert"].Sql, Variables(Guid.NewGuid().ToString("D"), Guid.NewGuid().ToString("D"))),
+                    "RED: the write was not refused");
+
+                Assert.That(failure.Message, Does.Contain(TriggerName).And.Not.Contain("wsa_reject"), "RED: the message does not name the catalog trigger");
+                Assert.That(
+                    failure.Message,
+                    Does.Contain("DROP TRIGGER IF EXISTS " + TriggerName).And.Contain("DROP FUNCTION IF EXISTS wsa_test_catalog_refusal"),
+                    "RED: the message has no removal hint");
+            }
+        }
+
+        [Test]
+        [Description("CC56-AC16")]
+        public void DocumentedRemovalSql_AfterInstall_RemovesTriggerAndFunction()
+        {
+            Refusal refusal = Load("refuse:target=all:phase=after_create");
+            string guide = File.ReadAllText(Path.Combine(PsqlClient.FindRepositoryRoot(), "docs", "testing.md"));
+            Match block = Regex.Match(
+                guide, @"```sql\r?\n(?<sql>(?:(?!```).)*?DROP TRIGGER IF EXISTS tr_company_wsa_test_refusal(?:(?!```).)*?)```", RegexOptions.Singleline);
+            Assert.That(block.Success, Is.True, "RED: docs/testing.md has no sql block with the removal statements");
+
+            using (TempCatalog catalog = TempCatalog.Create())
+            {
+                catalog.Client.Run(catalog.Name, refusal.InstallSql);
+                Assert.That(catalog.Client.Run(catalog.Name, InstalledCount), Is.EqualTo("1 1"), "the install did not create the trigger");
+
+                catalog.Client.Run(catalog.Name, block.Groups["sql"].Value);
+                Assert.That(catalog.Client.Run(catalog.Name, InstalledCount), Is.EqualTo("0 0"), "RED: the documented SQL left the trigger or its function");
+                catalog.Client.Run(catalog.Name, block.Groups["sql"].Value);
             }
         }
     }

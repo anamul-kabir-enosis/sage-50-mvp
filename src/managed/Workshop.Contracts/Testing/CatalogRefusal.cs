@@ -31,7 +31,7 @@ namespace Workshop.Contracts.Testing
 
         public CatalogRefusalPhase Phase { get; }
 
-        /// <summary>Creates wsa_test_catalog_refusal and tr_company_wsa_test_refusal on company; a fixed literal, safe to run again.</summary>
+        /// <summary>Creates wsa_test_catalog_refusal and tr_company_wsa_test_refusal on company; a fixed literal, safe to run again. It raises an error and installs nothing unless the database name starts with wsa_test_.</summary>
         public string InstallSql { get; private set; } = string.Empty;
 
         /// <summary>Drops the trigger and its function.</summary>
@@ -80,12 +80,21 @@ namespace Workshop.Contracts.Testing
             return new CatalogRefusal(parsedTarget, parsedPhase);
         }
 
-        private const string DropSql =
-            "DROP TRIGGER IF EXISTS tr_company_wsa_test_refusal ON company;\n"
-            + "DROP FUNCTION IF EXISTS wsa_test_catalog_refusal();";
+        private const string DropTriggerSql = "DROP TRIGGER IF EXISTS tr_company_wsa_test_refusal ON company;";
+
+        private const string DropFunctionSql = "DROP FUNCTION IF EXISTS wsa_test_catalog_refusal();";
+
+        private const string DropSql = DropTriggerSql + "\n" + DropFunctionSql;
+
+        // Stops the script, so with ON_ERROR_STOP or one command nothing of the install runs on another database.
+        private const string GuardSql =
+            "DO $$ BEGIN IF left(current_database(), 9) <> 'wsa_test_' THEN "
+            + "RAISE EXCEPTION 'wsa_test_catalog_refusal install refused: database % is not a test database (the name must start with wsa_test_)', current_database(); "
+            + "END IF; END $$;\n";
 
         private const string Refuse =
-            "RAISE EXCEPTION 'tr_company_wsa_test_refusal: % on company refused by the catalog refusal trigger', TG_OP;";
+            "RAISE EXCEPTION 'tr_company_wsa_test_refusal: % on company refused by the catalog refusal trigger; remove it with: "
+            + DropTriggerSql + " " + DropFunctionSql + "', TG_OP;";
 
         private const string ReserveTakeoverCondition = "OLD.status = 'failed' AND NEW.status = 'reserved'";
 
@@ -103,7 +112,7 @@ namespace Workshop.Contracts.Testing
         // OLD is not assigned in an insert, so the update conditions sit inside their own branch.
         private static string Function(string insertRefused, string updateCondition)
         {
-            return DropSql + "\n"
+            return GuardSql + DropSql + "\n"
                 + "CREATE FUNCTION wsa_test_catalog_refusal() RETURNS trigger LANGUAGE plpgsql AS $$\n"
                 + "BEGIN\n"
                 + (insertRefused == null ? string.Empty : "    IF TG_OP = 'INSERT' THEN " + insertRefused + " END IF;\n")

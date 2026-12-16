@@ -547,6 +547,95 @@ namespace Workshop.Core.Tests.Testing
             Assert.That(_log.All, Has.Some.Contains("repeat 3 of 5"), "RED: the failure is not logged as repeat 3 of 5");
         }
 
+        [Test]
+        [Description("CC56-AC2")]
+        public void Reach_IgnoredEntries_LogOneWarningEachNamingEntryAndReason()
+        {
+            var expected = new Dictionary<string, string>
+            {
+                { "no.such.point:fail", "unknown point" },
+                { "diag.selftest", "malformed" },
+                { "diag.selftest:explode", "unknown mode" },
+                { "provision.before_ready:hold", "not allowed" },
+                { "diag.selftest:delay:abc", "invalid value" },
+                { Barrier + ":barrier:17", "invalid value" },
+                { Refusal + ":refuse:target=ready:phase=before_create", "invalid value" },
+            };
+            Set(string.Join(",", expected.Keys));
+
+            Assert.That(() => FaultPoints.Reach("diag.selftest"), Throws.Nothing, "an ignored entry changed the point");
+
+            foreach (KeyValuePair<string, string> entry in expected)
+            {
+                string[] lines = _log.Warnings.FindAll(line => line.Contains("'" + entry.Key + "'")).ToArray();
+                Assert.That(lines, Has.Length.EqualTo(1), "RED: not one warning for the ignored entry " + entry.Key);
+                Assert.That(lines[0], Does.Contain(entry.Value), "RED: the line of " + entry.Key + " does not give the reason: " + lines[0]);
+            }
+
+            Assert.That(_log.Warnings, Has.Count.EqualTo(expected.Count), "RED: the warnings are not one per ignored entry");
+        }
+
+        [Test]
+        [Description("CC56-AC2")]
+        public void Reach_ModeNotAllowedAtPoint_LogLineListsTheAllowedModes()
+        {
+            Set("provision.before_ready:hold," + Migrate + ":alter_creator");
+
+            FaultPoints.Reach("provision.before_ready");
+
+            string before = _log.Warnings.Find(line => line.Contains("'provision.before_ready:hold'"));
+            Assert.That(before, Is.Not.Null, "RED: no warning for provision.before_ready:hold");
+            Assert.That(before, Does.Contain("fail").And.Contain("delay").And.Contain("block"), "RED: the allowed modes are not listed: " + before);
+            Assert.That(before, Does.Not.Contain("drop_connection"), "RED: a mode of another point is listed as allowed");
+
+            string migrate = _log.Warnings.Find(line => line.Contains("'" + Migrate + ":alter_creator'"));
+            Assert.That(migrate, Is.Not.Null, "RED: no warning for " + Migrate + ":alter_creator");
+            Assert.That(migrate, Does.Contain("not allowed").And.Contain("hold").And.Contain("hang"), "RED: the modes of the point are not listed: " + migrate);
+        }
+
+        [Test]
+        [Description("CC56-AC2")]
+        public void Reach_ValidBlankAndStartupEntries_LogNoIgnoredLine()
+        {
+            Set("diag.selftest:delay:0,launcher.unhandled_error:throw,shell.start_failure:fail,,  ,"
+                + Validate + ":schema_version," + Barrier + ":barrier:2," + Refusal + ":refuse:target=all:phase=after_create,"
+                + AfterCreate + ":fail_and_hold," + Migrate + ":hang,diag.selftest:delay:0,");
+
+            FaultPoints.Reach("diag.selftest");
+
+            Assert.That(_log.Warnings, Is.Empty, "RED: a valid, blank or startup entry was reported as ignored");
+            Assert.That(_log.All.FindAll(line => line.Contains("ignored")), Is.Empty, "RED: a line says an entry was ignored");
+        }
+
+        [Test]
+        [Description("CC56-AC2")]
+        public void Reach_IgnoredEntryRepeated_LogsOncePerEntryAndSetting()
+        {
+            Set("diag.selftest:explode,diag.selftest:explode,no.such.point:fail");
+
+            for (int index = 0; index < 3; index++)
+            {
+                FaultPoints.Reach("diag.selftest");
+                FaultPoints.Reach(Migrate, Context());
+                FaultPoints.ActiveMode("diag.selftest");
+                FaultPoints.StateCheckTimesOut(Validate);
+            }
+
+            Assert.That(_log.Count("'diag.selftest:explode'"), Is.EqualTo(1), "RED: the repeated entry is not logged exactly once");
+            Assert.That(_log.Count("'no.such.point:fail'"), Is.EqualTo(1), "RED: the unknown point is not logged exactly once");
+
+            Set("diag.selftest:explode,diag.selftest:bogus");
+            FaultPoints.Reach("diag.selftest");
+            FaultPoints.Reach("diag.selftest");
+            Assert.That(_log.Count("'diag.selftest:bogus'"), Is.EqualTo(1), "RED: the entry of the new setting is not logged exactly once");
+
+            var other = new RecordingLog();
+            FaultPoints.Log = other;
+            FaultPoints.Reach("diag.selftest");
+            FaultPoints.Reach("diag.selftest");
+            Assert.That(other.Count("ignored"), Is.EqualTo(2), "RED: a new log sink does not get one line per ignored entry");
+        }
+
         private static FaultContext Context()
         {
             return new FaultContext("wsa_test_company", Guid.Parse("11111111-2222-3333-4444-555555555555"));

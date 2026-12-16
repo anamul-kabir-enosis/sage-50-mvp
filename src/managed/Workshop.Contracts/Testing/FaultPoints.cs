@@ -32,6 +32,11 @@ namespace Workshop.Contracts.Testing
         private static readonly string[] StepModes = { "hold", "drop_connection", "timeout", "hang" };
         private static readonly string[] ValidateConsumerModes = { "schema_version", "missing_mapping", "identity_mismatch" };
 
+        private static readonly object ReportGate = new object();
+        private static readonly HashSet<string> Reported = new HashSet<string>(StringComparer.Ordinal);
+        private static string _reportedSetting;
+        private static IInteropLog _log;
+
         private static readonly object BarrierGate = new object();
         private static readonly Dictionary<string, BarrierState> Barriers = new Dictionary<string, BarrierState>(StringComparer.Ordinal);
 
@@ -54,7 +59,22 @@ namespace Workshop.Contracts.Testing
         });
 
         /// <summary>Where fault log lines go; null writes to Trace.</summary>
-        public static IInteropLog Log { get; set; }
+        public static IInteropLog Log
+        {
+            get
+            {
+                return _log;
+            }
+
+            set
+            {
+                lock (ReportGate)
+                {
+                    _log = value;
+                    _reportedSetting = null;
+                }
+            }
+        }
 
         /// <summary>The test-supplied database effects; null when none is registered.</summary>
         public static IFaultEffects Effects { get; set; }
@@ -158,7 +178,13 @@ namespace Workshop.Contracts.Testing
         private static string FindAction(string point)
         {
             string setting = Environment.GetEnvironmentVariable("WSA_FAULTS");
-            if (setting == null || !Names.Contains(point, StringComparer.Ordinal))
+            if (setting == null)
+            {
+                return null;
+            }
+
+            ReportIgnored(setting);
+            if (!Names.Contains(point, StringComparer.Ordinal))
             {
                 return null;
             }
@@ -181,6 +207,128 @@ namespace Workshop.Contracts.Testing
             }
 
             return found;
+        }
+
+        // One warning per ignored entry for each setting and log sink; Reach still ignores the entry.
+        private static void ReportIgnored(string setting)
+        {
+            lock (ReportGate)
+            {
+                if (!string.Equals(_reportedSetting, setting, StringComparison.Ordinal))
+                {
+                    _reportedSetting = setting;
+                    Reported.Clear();
+                }
+
+                foreach (string part in setting.Split(','))
+                {
+                    string entry = part.Trim();
+                    if (entry.Length == 0 || !Reported.Add(entry))
+                    {
+                        continue;
+                    }
+
+                    string reason = IgnoredReason(entry);
+                    if (reason != null)
+                    {
+                        Write("fault entry '" + entry + "' ignored: " + reason, true);
+                    }
+                }
+            }
+        }
+
+        // Null when the entry is valid or belongs to the startup parser of Workshop.Contracts.Interop.
+        private static string IgnoredReason(string entry)
+        {
+            int colon = entry.IndexOf(':');
+            if (colon < 0)
+            {
+                return "malformed, expected <point>:<action>";
+            }
+
+            string point = entry.Substring(0, colon);
+            if (Workshop.Contracts.Interop.FaultPoints.IsStartupPoint(point))
+            {
+                return null;
+            }
+
+            if (!Names.Contains(point, StringComparer.Ordinal))
+            {
+                return "unknown point '" + point + "'";
+            }
+
+            string action = entry.Substring(colon + 1);
+            if (IsValid(point, action))
+            {
+                return null;
+            }
+
+            string mode = ModeOf(action);
+            string allowed = "; allowed at " + point + ": " + string.Join(", ", ModesAt(point).Select(FormOf));
+            if (!IsKnownMode(mode))
+            {
+                return "unknown mode '" + mode + "'" + allowed;
+            }
+
+            if (!ModesAt(point).Contains(mode))
+            {
+                return "mode '" + mode + "' is not allowed at " + point + allowed;
+            }
+
+            return "invalid value '" + action + "' for mode '" + mode + "'" + allowed;
+        }
+
+        private static IList<string> ModesAt(string point)
+        {
+            var modes = new List<string> { FailAction, "delay", "block" };
+            if (point == AfterCreatePoint)
+            {
+                modes.AddRange(AfterCreateModes);
+            }
+            else if (point == MigratePoint)
+            {
+                modes.AddRange(StepModes);
+            }
+            else if (point == ValidatePoint)
+            {
+                modes.AddRange(StepModes);
+                modes.AddRange(ValidateConsumerModes);
+            }
+            else if (point == BarrierPoint)
+            {
+                modes.Add("barrier");
+            }
+            else if (point == RefusalPoint)
+            {
+                modes.Add("refuse");
+            }
+
+            return modes;
+        }
+
+        private static bool IsKnownMode(string mode)
+        {
+            return mode == FailAction || mode == "delay" || mode == "block" || mode == "barrier" || mode == "refuse"
+                || Array.IndexOf(AfterCreateModes, mode) >= 0
+                || Array.IndexOf(StepModes, mode) >= 0
+                || Array.IndexOf(ValidateConsumerModes, mode) >= 0;
+        }
+
+        private static string FormOf(string mode)
+        {
+            switch (mode)
+            {
+                case "delay":
+                    return "delay:<ms>";
+                case "block":
+                    return "block:<event>";
+                case "barrier":
+                    return "barrier:<2 to 16>";
+                case "refuse":
+                    return "refuse:target=<ready|failed|all>:phase=<before_create|after_create>";
+                default:
+                    return mode;
+            }
         }
 
         private static string ModeOf(string action)
