@@ -108,6 +108,14 @@ namespace Workshop.Data.Catalog
                 Param("operation_id", NpgsqlDbType.Uuid, operationId)) == 1;
         }
 
+        public bool ClearPointer(Guid companyId, Guid operationId)
+        {
+            return ExecuteWith(
+                CatalogSql.ClearPointer,
+                Param("company_id", NpgsqlDbType.Uuid, companyId),
+                Param("operation_id", NpgsqlDbType.Uuid, operationId)) == 1;
+        }
+
         public IReadOnlyList<CatalogRow> ListReady()
         {
             var rows = new List<CatalogRow>();

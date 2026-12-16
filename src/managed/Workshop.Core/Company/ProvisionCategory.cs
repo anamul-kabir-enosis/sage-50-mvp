@@ -27,6 +27,7 @@ namespace Workshop.Core.Company
         MigrationFailure,
         ValidationFailure,
         MarkReadyRefused,
+        RetryRefusedByLeftover,
     }
 
     /// <summary>Maps failures to FR-014 categories and composes the message with one fixed action phrase.</summary>
@@ -57,14 +58,17 @@ namespace Workshop.Core.Company
                     return ProvisionCategory.MigrationFailed;
                 case ProvisionFailure.ValidationFailure:
                     return ProvisionCategory.ValidationFailed;
+                case ProvisionFailure.RetryRefusedByLeftover:
+                    return ProvisionCategory.DatabaseCreationFailed;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(failure));
             }
         }
 
+        /// <summary>FR-021: a refused failed mark is reported as database creation failed, whatever the original category.</summary>
         public static ProvisionCategory ForMarkFailedRefused(ProvisionCategory original)
         {
-            return original;
+            return ProvisionCategory.DatabaseCreationFailed;
         }
 
         public static string Message(ProvisionCategory category, string quotedName)

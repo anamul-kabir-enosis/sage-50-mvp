@@ -45,6 +45,13 @@ namespace Workshop.Core.Tests.Company
         }
 
         [Test]
+        [Description("FR-019: a retry refused by a leftover or an unknown database state is database creation failed")]
+        public void Map_RetryRefusedByLeftover_IsDatabaseCreationFailed()
+        {
+            Assert.That(ProvisionCategoryMap.For(ProvisionFailure.RetryRefusedByLeftover), Is.EqualTo(ProvisionCategory.DatabaseCreationFailed), "RED: leftover retry refusal category");
+        }
+
+        [Test]
         [Description("FR-014 mapping: validation fails")]
         public void Map_ValidationFailure_IsValidationFailed()
         {
@@ -52,12 +59,12 @@ namespace Workshop.Core.Tests.Company
         }
 
         [Test]
-        [Description("FR-014 mapping: mark failed refused keeps the original category and names the catalog")]
-        public void Map_MarkFailedRefused_KeepsOriginalCategoryNamingCatalog()
+        [Description("FR-014 and FR-021: a refused failed mark is database creation failed and names the catalog")]
+        public void Map_MarkFailedRefused_IsDatabaseCreationFailedNamingCatalog()
         {
             ProvisionCategory category = ProvisionCategoryMap.ForMarkFailedRefused(ProvisionCategory.MigrationFailed);
 
-            Assert.That(category, Is.EqualTo(ProvisionCategory.MigrationFailed));
+            Assert.That(category, Is.EqualTo(ProvisionCategory.DatabaseCreationFailed), "RED: refused failed mark category");
             Assert.That(ProvisionCategoryMap.MarkFailedRefusedMessage(category, "wsa_catalog_wsa08"), Does.Contain("'wsa_catalog_wsa08'"));
         }
 

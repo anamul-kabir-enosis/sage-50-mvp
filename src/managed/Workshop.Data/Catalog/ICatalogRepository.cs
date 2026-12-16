@@ -39,6 +39,8 @@ namespace Workshop.Data.Catalog
 
         bool MarkFailed(Guid companyId, Guid operationId, bool clearPointer);
 
+        bool ClearPointer(Guid companyId, Guid operationId);
+
         IReadOnlyList<CatalogRow> ListReady();
     }
 }

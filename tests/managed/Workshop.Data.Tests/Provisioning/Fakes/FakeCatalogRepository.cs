@@ -27,7 +27,6 @@ namespace Workshop.Data.Tests.Provisioning.Fakes
 
         public CatalogRow FindByCode(string code)
         {
-            CallLog.Add("find " + code);
             return _rows.FirstOrDefault(r => string.Equals(r.Code, code, StringComparison.OrdinalIgnoreCase));
         }
 
@@ -90,6 +89,19 @@ namespace Workshop.Data.Tests.Provisioning.Fakes
             }
 
             return SetStatus(companyId, operationId, ProvisionState.Failed, keepPointer: !clearPointer);
+        }
+
+        public bool ClearPointer(Guid companyId, Guid operationId)
+        {
+            CallLog.Add("clear-pointer " + companyId);
+            CatalogRow row = FindRow(companyId);
+            if (row == null || row.Status != ProvisionState.Failed || row.CreatorOperationId != operationId)
+            {
+                return false;
+            }
+
+            row.CreatorOperationId = null;
+            return true;
         }
 
         public IReadOnlyList<CatalogRow> ListReady()

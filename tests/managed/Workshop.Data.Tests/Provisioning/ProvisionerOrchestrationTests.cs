@@ -18,6 +18,8 @@ namespace Workshop.Data.Tests.Provisioning
         private static readonly Guid CompanyId = new Guid("c3f6c619-76c0-4ce8-ab6c-80052b2fdd22");
         private const string CatalogName = "wsa_catalog_wsa08";
         private const string Database = "wsa_c_c3f6c61976c04ce8ab6c80052b2fdd22";
+        private static readonly Guid RetryOperationId = new Guid("7b1d4e2c-8a3f-4c5d-9e6a-2f1b0c9d8e7a");
+        private static readonly Guid SpareId = new Guid("0a4c8e6f-2d1b-4f3a-8c5e-7d9b1a2c3e4f");
         private const string ValidToken = "session-token";
 
         [Test]
@@ -111,9 +113,113 @@ namespace Workshop.Data.Tests.Provisioning
 
             Assert.That(result.IsSuccess, Is.False, "RED: the attempt fails");
             Assert.That(result.Message, Does.Contain("Catalog '" + CatalogName + "'"), "RED: the catalog is named");
+            Assert.That(result.Category, Is.EqualTo(ProvisionCategory.DatabaseCreationFailed), "RED: refused failed mark category");
 
             CatalogRow row = rig.Catalog.FindByCompanyId(CompanyId);
             Assert.That(row.Status, Is.EqualTo(ProvisionState.Provisioning), "RED: provisioning state kept");
+        }
+
+        [Test]
+        [Description("FR-012 (US2-AC3): a retry for a failed row without a leftover takes the row over with its identity and database name, and runs the attempt")]
+        public void Provision_RetryAfterCleanedFailure_TakesOverWithSameIdentity()
+        {
+            var rig = new Rig();
+            rig.Reader.SchemaVersion = 1;
+            rig.State.Next = DatabaseState.Absent;
+            rig.Provisioner.Provision(Request());
+
+            rig.Reader.SchemaVersion = ProvisioningSchema.RequiredVersion;
+            QueueRetry(rig);
+            int before = rig.Order.Count;
+
+            ProvisionResult result = rig.Provisioner.Provision(Request());
+
+            Assert.That(result.IsSuccess, Is.True, "RED: the retry succeeds: " + result.Message);
+            Assert.That(result.CompanyId, Is.EqualTo(CompanyId), "RED: company identity kept");
+
+            List<string> retry = rig.Order.Skip(before).ToList();
+            Assert.That(retry, Does.Contain("takeover ALDER"), "RED: the failed row is taken over");
+            Assert.That(retry, Does.Contain("exec CREATE DATABASE \"" + Database + "\""), "RED: the attempt creates the same database name");
+
+            CatalogRow row = rig.Catalog.FindByCompanyId(CompanyId);
+            Assert.That(row.Status, Is.EqualTo(ProvisionState.Ready), "RED: row ready");
+            Assert.That(row.DatabaseName, Is.EqualTo(Database), "RED: database name kept");
+        }
+
+        [TestCase(DatabaseState.Exists)]
+        [TestCase(DatabaseState.Unknown)]
+        [Description("FR-019 (US2-AC8, US2-AC19 to AC21): a retry while a leftover or an unknown state remains is refused, creates nothing and names the database")]
+        public void Provision_RetryWithLeftoverOrUnknownState_RefusesWithoutCreating(DatabaseState state)
+        {
+            var rig = new Rig();
+            rig.Reader.SchemaVersion = 1;
+            rig.State.Next = state;
+            rig.Provisioner.Provision(Request());
+
+            rig.Reader.SchemaVersion = ProvisioningSchema.RequiredVersion;
+            QueueRetry(rig);
+            int before = rig.Order.Count;
+
+            ProvisionResult result = rig.Provisioner.Provision(Request());
+
+            Assert.That(result.IsSuccess, Is.False, "RED: the retry is refused");
+            Assert.That(result.Category, Is.EqualTo(ProvisionCategory.DatabaseCreationFailed), "RED: refusal category");
+            Assert.That(result.Message, Does.Contain(Database), "RED: the database is named");
+
+            List<string> retry = rig.Order.Skip(before).ToList();
+            Assert.That(retry.Where(step => !step.StartsWith("state ", StringComparison.Ordinal)), Is.Empty, "RED: nothing is created, written or removed");
+
+            CatalogRow row = rig.Catalog.FindByCompanyId(CompanyId);
+            Assert.That(row.Status, Is.EqualTo(ProvisionState.Failed), "RED: row stays failed");
+            Assert.That(row.CreatorOperationId, Is.EqualTo(OperationId), "RED: pointer kept");
+        }
+
+        [Test]
+        [Description("FR-019 then FR-012: after a leftover is verified absent, the next retry clears the pointer and then takes the row over")]
+        public void Provision_RetryAfterLeftoverVerifiedAbsent_ClearsPointerThenTakesOver()
+        {
+            var rig = new Rig();
+            rig.Reader.SchemaVersion = 1;
+            rig.State.Next = DatabaseState.Exists;
+            rig.Provisioner.Provision(Request());
+
+            rig.Reader.SchemaVersion = ProvisioningSchema.RequiredVersion;
+            rig.State.Next = DatabaseState.Absent;
+            QueueRetry(rig);
+            int before = rig.Order.Count;
+
+            ProvisionResult result = rig.Provisioner.Provision(Request());
+
+            Assert.That(result.IsSuccess, Is.True, "RED: the retry succeeds: " + result.Message);
+            Assert.That(result.CompanyId, Is.EqualTo(CompanyId), "RED: company identity kept");
+
+            List<string> retry = rig.Order.Skip(before).ToList();
+            int clear = retry.IndexOf("clear-pointer " + CompanyId);
+            int takeover = retry.IndexOf("takeover ALDER");
+            Assert.That(clear, Is.GreaterThanOrEqualTo(0), "RED: pointer cleared after verified absence");
+            Assert.That(takeover, Is.GreaterThan(clear), "RED: takeover follows the clear");
+        }
+
+        [Test]
+        [Description("FR-012: a retry whose database name is held by a foreign database is refused by the server, and nothing is removed")]
+        public void Provision_RetryWhenForeignDatabaseHoldsName_RefusesCreateAndRemovesNothing()
+        {
+            var rig = new Rig();
+            rig.Reader.SchemaVersion = 1;
+            rig.State.Next = DatabaseState.Absent;
+            rig.Provisioner.Provision(Request());
+
+            rig.Reader.SchemaVersion = ProvisioningSchema.RequiredVersion;
+            rig.Admin.RefusedPrefix = "CREATE DATABASE";
+            QueueRetry(rig);
+            int before = rig.Order.Count;
+
+            ProvisionResult result = rig.Provisioner.Provision(Request());
+
+            Assert.That(result.IsSuccess, Is.False, "RED: the retry fails");
+            Assert.That(result.Category, Is.EqualTo(ProvisionCategory.DatabaseCreationFailed), "RED: creation category");
+            Assert.That(rig.Order.Skip(before).Any(step => step.Contains("DROP")), Is.False, "RED: no removal runs");
+            Assert.That(rig.Catalog.FindByCompanyId(CompanyId).Status, Is.EqualTo(ProvisionState.Failed), "RED: row stays failed");
         }
 
         [Test]
@@ -166,6 +272,13 @@ namespace Workshop.Data.Tests.Provisioning
             Assert.That(row.CreatorOperationId, Is.EqualTo(OperationId), "RED: pointer kept");
         }
 
+        /// <summary>A retry takes the operation identity from the queue; the spare id covers a call that also asks for a company identity.</summary>
+        private static void QueueRetry(Rig rig)
+        {
+            rig.Ids.Enqueue(RetryOperationId);
+            rig.Ids.Enqueue(SpareId);
+        }
+
         private static ProvisionRequest Request()
         {
             return new ProvisionRequest("Alder Trading", "alder", "2026-07-01", ValidToken);
@@ -174,10 +287,9 @@ namespace Workshop.Data.Tests.Provisioning
         /// <summary>One provisioner with fakes that share a single call log, so tests can assert the order of writes.</summary>
         private sealed class Rig
         {
-            private readonly Queue<Guid> _ids = new Queue<Guid>(new[] { OperationId, CompanyId });
-
             public Rig()
             {
+                Ids = new Queue<Guid>(new[] { OperationId, CompanyId });
                 Order = new List<string>();
                 Reader = new FakeCompanyDatabaseReader(Order)
                 {
@@ -203,9 +315,11 @@ namespace Workshop.Data.Tests.Provisioning
                     new FakeSessionTokenValidator(ValidToken),
                     State,
                     CatalogName,
-                    () => _ids.Dequeue(),
+                    () => Ids.Dequeue(),
                     MigrationRunner.SupportedSchemaVersion);
             }
+
+            public Queue<Guid> Ids { get; }
 
             public List<string> Order { get; }
 

@@ -101,36 +101,36 @@ namespace Workshop.Data.Provisioning
                 return Fail(operation, ProvisionCategory.InvalidInput, "first posting date", date.Reason);
             }
 
-            Guid companyId = _newGuid();
-            DatabaseName database = CompanyDatabaseFor(companyId);
-
-            var row = new CatalogRow
-            {
-                CompanyId = companyId,
-                Code = code.Value,
-                DisplayName = name.Value,
-                FirstPostingDate = date.Value,
-                Status = ProvisionState.Reserved,
-                CreatorOperationId = operation,
-                DatabaseName = database.Value,
-            };
-
-            bool reserved;
+            CatalogRow existing;
             try
             {
-                reserved = _catalog.Reserve(row, false);
+                existing = _catalog.FindByCode(code.Value);
             }
             catch (Exception)
             {
-                return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.CatalogWriteRefused), code.Value, "the catalog could not reserve the code");
+                return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.CatalogWriteRefused), code.Value, "the catalog could not be read");
             }
 
-            if (!reserved)
+            Guid companyId;
+            DatabaseName database;
+            ProvisionResult held;
+            if (existing != null && existing.Status == ProvisionState.Failed)
             {
-                return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.CodeHeldByRow), code.Value, null);
+                companyId = existing.CompanyId;
+                database = DatabaseName.Create(existing.DatabaseName);
+                held = TakeOver(operation, code.Value, existing);
+            }
+            else
+            {
+                companyId = _newGuid();
+                database = CompanyDatabaseFor(companyId);
+                held = ReserveNew(operation, companyId, database, code.Value, name.Value, date.Value);
             }
 
-            Record(operation, code.Value, "reserve");
+            if (held != null)
+            {
+                return held;
+            }
 
             // Creation refused: nothing of this attempt exists on the server, so the pointer is cleared (creator-record lifecycle).
             if (!Attempt(() => _databases.Create(database)))
@@ -219,6 +219,93 @@ namespace Workshop.Data.Provisioning
 
             Record(operation, code.Value, "ready");
             return ProvisionResult.Succeeded(operation, companyId, ProvisioningSchema.RequiredVersion);
+        }
+
+        /// <summary>Reserves a row for a code that no row holds. Returns the refusal, or null when reserved.</summary>
+        private ProvisionResult ReserveNew(Guid operation, Guid companyId, DatabaseName database, string code, string name, DateTime date)
+        {
+            var row = new CatalogRow
+            {
+                CompanyId = companyId,
+                Code = code,
+                DisplayName = name,
+                FirstPostingDate = date,
+                Status = ProvisionState.Reserved,
+                CreatorOperationId = operation,
+                DatabaseName = database.Value,
+            };
+
+            bool reserved;
+            try
+            {
+                reserved = _catalog.Reserve(row, false);
+            }
+            catch (Exception)
+            {
+                return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.CatalogWriteRefused), code, "the catalog could not reserve the code");
+            }
+
+            if (!reserved)
+            {
+                return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.CodeHeldByRow), code, null);
+            }
+
+            Record(operation, code, "reserve");
+            return null;
+        }
+
+        /// <summary>
+        /// Retry for a failed row. With a creator pointer, the database state decides: exists or unknown refuses the retry and names the database (FR-019); verified absent clears the pointer first. Then the row is taken over with its identity and database name (FR-012). Returns the refusal, or null when taken over.
+        /// </summary>
+        private ProvisionResult TakeOver(Guid operation, string code, CatalogRow failed)
+        {
+            if (failed.CreatorOperationId.HasValue)
+            {
+                DatabaseState state = CheckState(DatabaseName.Create(failed.DatabaseName));
+                Log(operation, code, "state", state.ToString().ToLowerInvariant(), null, null);
+
+                if (DatabaseStateDecision.Decide(state) != CleanupOutcome.Cleared)
+                {
+                    string reason = state == DatabaseState.Unknown
+                        ? "the state of the earlier database could not be verified"
+                        : "an earlier attempt left its database in place";
+                    return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.RetryRefusedByLeftover), code, reason, failed.DatabaseName);
+                }
+
+                Guid previous = failed.CreatorOperationId.Value;
+                bool cleared = TryCatalog(() => _catalog.ClearPointer(failed.CompanyId, previous));
+                Log(operation, code, "clear-pointer", cleared ? "ok" : "refused", null, null);
+                if (!cleared)
+                {
+                    return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.CatalogWriteRefused), code, "the catalog did not clear the creator pointer");
+                }
+            }
+
+            var row = new CatalogRow
+            {
+                CompanyId = failed.CompanyId,
+                Code = code,
+                CreatorOperationId = operation,
+                DatabaseName = failed.DatabaseName,
+            };
+
+            bool taken;
+            try
+            {
+                taken = _catalog.Reserve(row, true);
+            }
+            catch (Exception)
+            {
+                return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.CatalogWriteRefused), code, "the catalog could not take the code over");
+            }
+
+            if (!taken)
+            {
+                return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.CodeHeldByRow), code, null);
+            }
+
+            Record(operation, code, "takeover");
+            return null;
         }
 
         /// <summary>
