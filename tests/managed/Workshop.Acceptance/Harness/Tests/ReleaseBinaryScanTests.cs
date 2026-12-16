@@ -21,6 +21,8 @@ namespace Workshop.Acceptance.Harness.Tests
             "item.before_commit", "open.after_native_connect", "open.after_managed_connect", "close.during_critical_write",
             "diag.selftest", "launcher.unhandled_error", "launcher.log_folder_unavailable", "shell.start_failure",
             "view.hello_open_failure",
+            "provision.migrate", "provision.validate", "provision.reserve_barrier", "provision.catalog_refusal",
+            "wsa_test_catalog_refusal", "tr_company_wsa_test_refusal", "FaultRepeat",
         };
 
         private static string RepositoryRoot()

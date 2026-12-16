@@ -23,14 +23,18 @@ namespace Workshop.Contracts.Testing
         {
             Target = target;
             Phase = phase;
+            InstallSql = SelectInstallSql(target, phase);
+            RemoveSql = DropSql;
         }
 
         public CatalogRefusalTarget Target { get; }
 
         public CatalogRefusalPhase Phase { get; }
 
+        /// <summary>Creates wsa_test_catalog_refusal and tr_company_wsa_test_refusal on company; a fixed literal, safe to run again.</summary>
         public string InstallSql { get; private set; } = string.Empty;
 
+        /// <summary>Drops the trigger and its function.</summary>
         public string RemoveSql { get; private set; } = string.Empty;
 
         /// <summary>Reads refuse:target=...:phase=...; null when the text is not valid.</summary>
@@ -74,6 +78,60 @@ namespace Workshop.Contracts.Testing
             }
 
             return new CatalogRefusal(parsedTarget, parsedPhase);
+        }
+
+        private const string DropSql =
+            "DROP TRIGGER IF EXISTS tr_company_wsa_test_refusal ON company;\n"
+            + "DROP FUNCTION IF EXISTS wsa_test_catalog_refusal();";
+
+        private const string Refuse =
+            "RAISE EXCEPTION 'tr_company_wsa_test_refusal: % on company refused by the catalog refusal trigger', TG_OP;";
+
+        private const string ReserveTakeoverCondition = "OLD.status = 'failed' AND NEW.status = 'reserved'";
+
+        private const string ReadyCondition = "OLD.status = 'provisioning' AND NEW.status = 'ready'";
+
+        private const string FailedCondition =
+            "(OLD.status IN ('reserved', 'provisioning') AND NEW.status = 'failed') "
+            + "OR (OLD.status = 'failed' AND NEW.status = 'failed' "
+            + "AND OLD.provisioning_operation_id IS NOT NULL AND NEW.provisioning_operation_id IS NULL)";
+
+        private const string CreateTrigger =
+            "CREATE TRIGGER tr_company_wsa_test_refusal BEFORE INSERT OR UPDATE ON company "
+            + "FOR EACH ROW EXECUTE FUNCTION wsa_test_catalog_refusal();";
+
+        // OLD is not assigned in an insert, so the update conditions sit inside their own branch.
+        private static string Function(string insertRefused, string updateCondition)
+        {
+            return DropSql + "\n"
+                + "CREATE FUNCTION wsa_test_catalog_refusal() RETURNS trigger LANGUAGE plpgsql AS $$\n"
+                + "BEGIN\n"
+                + (insertRefused == null ? string.Empty : "    IF TG_OP = 'INSERT' THEN " + insertRefused + " END IF;\n")
+                + "    IF TG_OP = 'UPDATE' THEN\n"
+                + "        IF " + updateCondition + " THEN " + Refuse + " END IF;\n"
+                + "    END IF;\n"
+                + "    RETURN NEW;\n"
+                + "END\n"
+                + "$$;\n"
+                + CreateTrigger;
+        }
+
+        private static string SelectInstallSql(CatalogRefusalTarget target, CatalogRefusalPhase phase)
+        {
+            if (phase == CatalogRefusalPhase.BeforeCreate)
+            {
+                return Function(Refuse, ReserveTakeoverCondition);
+            }
+
+            switch (target)
+            {
+                case CatalogRefusalTarget.Ready:
+                    return Function(null, ReadyCondition);
+                case CatalogRefusalTarget.Failed:
+                    return Function(null, FailedCondition);
+                default:
+                    return Function(null, "(" + ReadyCondition + ") OR (" + FailedCondition + ")");
+            }
         }
 
         private static bool TryTarget(string text, out CatalogRefusalTarget target)

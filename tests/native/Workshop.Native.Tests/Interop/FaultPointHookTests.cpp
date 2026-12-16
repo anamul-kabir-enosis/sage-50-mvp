@@ -60,6 +60,10 @@ const char* const kPointNames[] =
     "open.after_managed_connect",
     "close.during_critical_write",
     "diag.selftest",
+    "provision.migrate",
+    "provision.validate",
+    "provision.reserve_barrier",
+    "provision.catalog_refusal",
 };
 
 }
@@ -133,6 +137,21 @@ public:
 
         setting.Set(L"diag.selftest:fail,diag.selftest:delay:0");
         Assert::AreEqual(0L, wsa::testhooks::Reach("diag.selftest"), L"the last valid entry did not win");
+    }
+
+    BEGIN_TEST_METHOD_ATTRIBUTE(Reach_ManagedOnlyModeAtNewPoint_ReturnsZero)
+        TEST_METHOD_ATTRIBUTE(L"TestCategory", L"Unit")
+        TEST_METHOD_ATTRIBUTE(L"Scenario", L"CC56-AC1")
+    END_TEST_METHOD_ATTRIBUTE()
+    TEST_METHOD(Reach_ManagedOnlyModeAtNewPoint_ReturnsZero)
+    {
+        FaultSetting setting(
+            L"provision.migrate:hold,provision.reserve_barrier:barrier:2,"
+            L"provision.catalog_refusal:refuse:target=all:phase=after_create");
+
+        Assert::AreEqual(0L, wsa::testhooks::Reach("provision.migrate"), L"a managed-only mode was not ignored");
+        Assert::AreEqual(0L, wsa::testhooks::Reach("provision.reserve_barrier"), L"a managed-only mode was not ignored");
+        Assert::AreEqual(0L, wsa::testhooks::Reach("provision.catalog_refusal"), L"a managed-only mode was not ignored");
     }
 };
 
