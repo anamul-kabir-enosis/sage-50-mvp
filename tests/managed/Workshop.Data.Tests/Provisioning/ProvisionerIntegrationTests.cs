@@ -28,7 +28,7 @@ namespace Workshop.Data.Tests.Provisioning
             {
                 ConnectionSettings settings = ProofEnvironment.Provisioner();
                 var catalogName = DatabaseName.Create(catalog.Name);
-                ProvisionResult result = Provisioner.Create(settings, catalogName, new NoProvisionFaultPoints(), new ProvisionLog(line => { }), new FakeProvisionProgress())
+                ProvisionResult result = Provisioner.Create(settings, catalogName, new NoProvisionFaultPoints(), new ProvisionLog(line => { }), new FakeProvisionProgress(), new FakeSessionTokenValidator("session-token"))
                     .Provision(new ProvisionRequest("Alder Workshop", "alder", FirstPostingDate, "session-token"));
 
                 try
@@ -56,7 +56,7 @@ namespace Workshop.Data.Tests.Provisioning
             {
                 ConnectionSettings settings = ProofEnvironment.Provisioner();
                 var catalogName = DatabaseName.Create(catalog.Name);
-                ProvisionResult result = Provisioner.Create(settings, catalogName, new NoProvisionFaultPoints(), new ProvisionLog(line => { }), new FakeProvisionProgress())
+                ProvisionResult result = Provisioner.Create(settings, catalogName, new NoProvisionFaultPoints(), new ProvisionLog(line => { }), new FakeProvisionProgress(), new FakeSessionTokenValidator("session-token"))
                     .Provision(new ProvisionRequest("  Alder Workshop\t", "alder", FirstPostingDate, "session-token"));
 
                 try
@@ -82,7 +82,7 @@ namespace Workshop.Data.Tests.Provisioning
             {
                 ConnectionSettings settings = ProofEnvironment.Provisioner();
                 var catalogName = DatabaseName.Create(catalog.Name);
-                ProvisionResult result = Provisioner.Create(settings, catalogName, new NoProvisionFaultPoints(), new ProvisionLog(line => { }), new FakeProvisionProgress())
+                ProvisionResult result = Provisioner.Create(settings, catalogName, new NoProvisionFaultPoints(), new ProvisionLog(line => { }), new FakeProvisionProgress(), new FakeSessionTokenValidator("session-token"))
                     .Provision(new ProvisionRequest("Alder Workshop", "alder", FirstPostingDate, "session-token"));
 
                 try

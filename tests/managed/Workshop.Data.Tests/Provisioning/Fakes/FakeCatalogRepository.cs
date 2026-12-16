@@ -17,6 +17,9 @@ namespace Workshop.Data.Tests.Provisioning.Fakes
 
         public List<string> CallLog { get; }
 
+        /// <summary>When set, MarkFailed is refused and the row keeps its state.</summary>
+        public bool RefuseMarkFailed { get; set; }
+
         public void Seed(CatalogRow row)
         {
             _rows.Add(row);
@@ -81,6 +84,11 @@ namespace Workshop.Data.Tests.Provisioning.Fakes
         public bool MarkFailed(Guid companyId, Guid operationId, bool clearPointer)
         {
             CallLog.Add("mark-failed " + companyId);
+            if (RefuseMarkFailed)
+            {
+                return false;
+            }
+
             return SetStatus(companyId, operationId, ProvisionState.Failed, keepPointer: !clearPointer);
         }
 

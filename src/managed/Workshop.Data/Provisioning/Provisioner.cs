@@ -6,7 +6,7 @@ using Workshop.Data.Migrations;
 
 namespace Workshop.Data.Provisioning
 {
-    /// <summary>Orchestrates the write order of Definitions: reserve, create, creator record, migrate, validate, mark ready.</summary>
+    /// <summary>Orchestrates the write order of Definitions: reserve, create, creator record, migrate, validate, mark ready. Any recoverable failure after CREATE runs the cleanup path.</summary>
     public sealed class Provisioner
     {
         private const string CompanyDatabasePrefix = "wsa_c_";
@@ -19,6 +19,9 @@ namespace Workshop.Data.Provisioning
         private readonly IProvisionFaultPoints _faultPoints;
         private readonly IProvisionLog _log;
         private readonly IProvisionProgress _progress;
+        private readonly CompanyCallGate _gate;
+        private readonly IDatabaseStateChecker _stateChecker;
+        private readonly string _catalogName;
         private readonly Func<Guid> _newGuid;
 
         public Provisioner(
@@ -30,6 +33,9 @@ namespace Workshop.Data.Provisioning
             IProvisionFaultPoints faultPoints,
             IProvisionLog log,
             IProvisionProgress progress,
+            ISessionTokenValidator tokens,
+            IDatabaseStateChecker stateChecker,
+            string catalogName,
             Func<Guid> newGuid,
             int supportedSchemaVersion)
         {
@@ -47,11 +53,14 @@ namespace Workshop.Data.Provisioning
             _faultPoints = faultPoints ?? throw new ArgumentNullException(nameof(faultPoints));
             _log = log ?? throw new ArgumentNullException(nameof(log));
             _progress = progress ?? throw new ArgumentNullException(nameof(progress));
+            _gate = new CompanyCallGate(tokens);
+            _stateChecker = stateChecker ?? throw new ArgumentNullException(nameof(stateChecker));
+            _catalogName = catalogName ?? throw new ArgumentNullException(nameof(catalogName));
             _newGuid = newGuid ?? throw new ArgumentNullException(nameof(newGuid));
         }
 
         /// <summary>
-        /// Runs the success path of Definitions. Failure cleanup and the leftover rule belong to the removal path (US2) and are not run here.
+        /// Runs Definitions for one request. The session token is checked before any work (FR-015, FR-016).
         /// </summary>
         public ProvisionResult Provision(ProvisionRequest request)
         {
@@ -62,6 +71,18 @@ namespace Workshop.Data.Provisioning
 
             Guid operation = _newGuid();
 
+            try
+            {
+                return _gate.Run(request.SessionToken, () => ProvisionAfterGate(request, operation));
+            }
+            catch (SessionTokenRefusedException)
+            {
+                return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.SessionToken), "session token", "the session token is missing or not valid");
+            }
+        }
+
+        private ProvisionResult ProvisionAfterGate(ProvisionRequest request, Guid operation)
+        {
             FieldCheck<string> code = CompanyCode.Validate(request.Code);
             if (!code.IsAccepted)
             {
@@ -94,60 +115,177 @@ namespace Workshop.Data.Provisioning
                 DatabaseName = database.Value,
             };
 
-            if (!_catalog.Reserve(row, false))
+            bool reserved;
+            try
+            {
+                reserved = _catalog.Reserve(row, false);
+            }
+            catch (Exception)
+            {
+                return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.CatalogWriteRefused), code.Value, "the catalog could not reserve the code");
+            }
+
+            if (!reserved)
             {
                 return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.CodeHeldByRow), code.Value, null);
             }
 
             Record(operation, code.Value, "reserve");
 
-            _databases.Create(database);
+            // Creation refused: nothing of this attempt exists on the server, so the pointer is cleared (creator-record lifecycle).
+            if (!Attempt(() => _databases.Create(database)))
+            {
+                return MarkFailed(operation, companyId, code.Value, ProvisionCategoryMap.For(ProvisionFailure.CreateRefused), "the server refused to create the company database", null);
+            }
+
             Record(operation, code.Value, "create");
 
-            _creatorRecords.Write(new CreatorRecord { CompanyId = companyId, OperationId = operation, DatabaseName = database.Value });
+            if (!Attempt(() => _creatorRecords.Write(new CreatorRecord { CompanyId = companyId, OperationId = operation, DatabaseName = database.Value })))
+            {
+                return CleanUp(operation, companyId, code.Value, database, ProvisionCategoryMap.For(ProvisionFailure.CreatorRecordRefused), "the creator record could not be written");
+            }
+
             Record(operation, code.Value, "record");
 
-            if (!_catalog.MarkProvisioning(companyId, operation))
+            if (!TryCatalog(() => _catalog.MarkProvisioning(companyId, operation)))
             {
-                return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.CatalogWriteRefused), code.Value, "the catalog did not record the provisioning status");
+                return CleanUp(operation, companyId, code.Value, database, ProvisionCategoryMap.For(ProvisionFailure.CatalogWriteRefused), "the catalog did not record the provisioning status");
             }
 
             Record(operation, code.Value, "mark-provisioning");
-            Reach(FaultHook.AfterCreateDb);
 
-            _migrator.Migrate(database);
+            if (!Attempt(() => Reach(FaultHook.AfterCreateDb)))
+            {
+                return CleanUp(operation, companyId, code.Value, database, ProvisionCategoryMap.For(ProvisionFailure.FailureAfterCreate), "an injected failure point stopped the attempt");
+            }
+
+            if (!Attempt(() => _migrator.Migrate(database)))
+            {
+                return CleanUp(operation, companyId, code.Value, database, ProvisionCategoryMap.For(ProvisionFailure.MigrationFailure), "the schema could not be applied");
+            }
+
             Record(operation, code.Value, "migrate");
 
-            CompanyProvisioner company = _companyFor(database);
-            CompanyStepOutcome profile = company.WriteProfile(companyId, code.Value, name.Value, date.Value);
+            CompanyProvisioner company;
+            try
+            {
+                company = _companyFor(database);
+            }
+            catch (Exception)
+            {
+                return CleanUp(operation, companyId, code.Value, database, ProvisionCategoryMap.For(ProvisionFailure.MigrationFailure), "the company database could not be opened");
+            }
+
+            CompanyStepOutcome profile = null;
+            if (!Attempt(() => profile = company.WriteProfile(companyId, code.Value, name.Value, date.Value)))
+            {
+                return CleanUp(operation, companyId, code.Value, database, ProvisionCategoryMap.For(ProvisionFailure.MigrationFailure), "the company profile could not be written");
+            }
+
             if (!profile.IsSuccess)
             {
-                return Fail(operation, profile.Category.Value, code.Value, profile.Detail);
+                return CleanUp(operation, companyId, code.Value, database, profile.Category.Value, profile.Detail);
             }
 
             Record(operation, code.Value, "profile");
-            Reach(FaultHook.Migrate);
 
-            CompanyStepOutcome validation = company.ValidateCompany(companyId);
+            if (!Attempt(() => Reach(FaultHook.Migrate)))
+            {
+                return CleanUp(operation, companyId, code.Value, database, ProvisionCategoryMap.For(ProvisionFailure.MigrationFailure), "an injected failure point stopped the attempt");
+            }
+
+            CompanyStepOutcome validation = null;
+            if (!Attempt(() => validation = company.ValidateCompany(companyId)))
+            {
+                return CleanUp(operation, companyId, code.Value, database, ProvisionCategoryMap.For(ProvisionFailure.ValidationFailure), "the company database could not be validated");
+            }
+
             if (!validation.IsSuccess)
             {
-                return Fail(operation, validation.Category.Value, code.Value, validation.Detail);
+                return CleanUp(operation, companyId, code.Value, database, validation.Category.Value, validation.Detail);
             }
 
             Record(operation, code.Value, "validate");
-            Reach(FaultHook.Validate);
-            Reach(FaultHook.BeforeReady);
 
-            if (!_catalog.MarkReady(companyId, operation, ProvisioningSchema.RequiredVersion))
+            if (!Attempt(() => Reach(FaultHook.Validate)) || !Attempt(() => Reach(FaultHook.BeforeReady)))
             {
-                return Fail(operation, ProvisionCategoryMap.For(ProvisionFailure.MarkReadyRefused), code.Value, "the catalog did not record the ready status");
+                return CleanUp(operation, companyId, code.Value, database, ProvisionCategoryMap.For(ProvisionFailure.ValidationFailure), "an injected failure point stopped the attempt");
+            }
+
+            if (!TryCatalog(() => _catalog.MarkReady(companyId, operation, ProvisioningSchema.RequiredVersion)))
+            {
+                return CleanUp(operation, companyId, code.Value, database, ProvisionCategoryMap.For(ProvisionFailure.MarkReadyRefused), "the catalog did not record the ready status");
             }
 
             Record(operation, code.Value, "ready");
             return ProvisionResult.Succeeded(operation, companyId, ProvisioningSchema.RequiredVersion);
         }
 
-        private static ProvisionResult Fail(Guid operation, ProvisionCategory category, string quotedName, string detail)
+        /// <summary>
+        /// Failure after CREATE: remove only this attempt's database (creator record and name must match), check its state, then apply the leftover rule (FR-010, FR-011, FR-019).
+        /// </summary>
+        private ProvisionResult CleanUp(Guid operation, Guid companyId, string code, DatabaseName database, ProvisionCategory category, string detail)
+        {
+            RemoveOwnDatabase(operation, code, database);
+
+            DatabaseState state = CheckState(database);
+            Log(operation, code, "state", state.ToString().ToLowerInvariant(), null, null);
+
+            CleanupOutcome outcome = DatabaseStateDecision.Decide(state);
+            string leftover = outcome == CleanupOutcome.Cleared ? null : database.Value;
+            return MarkFailed(operation, companyId, code, category, detail, leftover);
+        }
+
+        private void RemoveOwnDatabase(Guid operation, string code, DatabaseName database)
+        {
+            bool dropped;
+            try
+            {
+                CreatorRecord record = _creatorRecords.Read(database.Value);
+                dropped = _databases.DropOwned(database, database.Value, operation, record);
+            }
+            catch (Exception)
+            {
+                dropped = false;
+            }
+
+            Log(operation, code, "remove", dropped ? "ok" : "refused", null, null);
+        }
+
+        private DatabaseState CheckState(DatabaseName database)
+        {
+            try
+            {
+                return _stateChecker.Check(database);
+            }
+            catch (Exception)
+            {
+                return DatabaseState.Unknown;
+            }
+        }
+
+        /// <summary>Marks the row failed. The pointer is cleared only when no leftover is named. A refused write keeps the prior state and names the catalog.</summary>
+        private ProvisionResult MarkFailed(Guid operation, Guid companyId, string code, ProvisionCategory category, string detail, string leftover)
+        {
+            bool clearPointer = leftover == null;
+            bool marked = TryCatalog(() => _catalog.MarkFailed(companyId, operation, clearPointer));
+            Log(operation, code, "mark-failed", marked ? "ok" : "refused", category, leftover);
+
+            if (!marked)
+            {
+                string refusal = ProvisionCategoryMap.MarkFailedRefusedMessage(category, _catalogName);
+                if (leftover != null)
+                {
+                    refusal += " " + ProvisionCategoryMap.LeftoverMessage(leftover);
+                }
+
+                return ProvisionResult.Failed(operation, ProvisionCategoryMap.ForMarkFailedRefused(category), refusal);
+            }
+
+            return Fail(operation, category, code, detail, leftover);
+        }
+
+        private static ProvisionResult Fail(Guid operation, ProvisionCategory category, string quotedName, string detail, string leftoverName = null)
         {
             string message = ProvisionCategoryMap.Message(category, quotedName);
             if (!string.IsNullOrEmpty(detail))
@@ -155,13 +293,48 @@ namespace Workshop.Data.Provisioning
                 message += " Reason: " + detail + ".";
             }
 
+            if (leftoverName != null)
+            {
+                message += " " + ProvisionCategoryMap.LeftoverMessage(leftoverName);
+            }
+
             return ProvisionResult.Failed(operation, category, message);
         }
 
         private void Record(Guid operation, string code, string step)
         {
-            _log.Write(new ProvisionLogEvent(DateTime.UtcNow, operation, code, step, "ok", null, null));
+            Log(operation, code, step, "ok", null, null);
+        }
+
+        private void Log(Guid operation, string code, string step, string outcome, ProvisionCategory? category, string leftoverName)
+        {
+            _log.Write(new ProvisionLogEvent(DateTime.UtcNow, operation, code, step, outcome, category, leftoverName));
             _progress.Report(step);
+        }
+
+        private static bool Attempt(Action step)
+        {
+            try
+            {
+                step();
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        private static bool TryCatalog(Func<bool> write)
+        {
+            try
+            {
+                return write();
+            }
+            catch (Exception)
+            {
+                return false;
+            }
         }
 
         private enum FaultHook
@@ -211,7 +384,8 @@ namespace Workshop.Data.Provisioning
             DatabaseName catalog,
             IProvisionFaultPoints faultPoints,
             IProvisionLog log,
-            IProvisionProgress progress)
+            IProvisionProgress progress,
+            ISessionTokenValidator tokens)
         {
             return new Provisioner(
                 new CatalogRepository(settings, catalog),
@@ -224,6 +398,9 @@ namespace Workshop.Data.Provisioning
                 faultPoints,
                 log,
                 progress,
+                tokens,
+                new DatabaseStateChecker(settings, new ProvisionOptions()),
+                catalog.Value,
                 Guid.NewGuid,
                 MigrationRunner.SupportedSchemaVersion);
         }

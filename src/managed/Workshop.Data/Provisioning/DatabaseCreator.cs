@@ -51,6 +51,26 @@ namespace Workshop.Data.Provisioning
             Execute(DatabaseCreatorSql.Drop(name), name);
         }
 
+        /// <summary>Drops the database only when its creator record equals this operation and the name matches the row (FR-011). Returns false and drops nothing otherwise.</summary>
+        public bool DropOwned(DatabaseName name, string rowDatabaseName, Guid operationId, CreatorRecord record)
+        {
+            if (name == null)
+            {
+                throw new ArgumentNullException(nameof(name));
+            }
+
+            if (record == null
+                || record.OperationId != operationId
+                || !string.Equals(record.DatabaseName, name.Value, StringComparison.Ordinal)
+                || !string.Equals(rowDatabaseName, name.Value, StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            Execute(DatabaseCreatorSql.Drop(name), name);
+            return true;
+        }
+
         private void Execute(string statement, DatabaseName name)
         {
             if (name == null)
