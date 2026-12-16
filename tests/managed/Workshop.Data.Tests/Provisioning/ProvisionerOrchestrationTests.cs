@@ -258,6 +258,46 @@ namespace Workshop.Data.Tests.Provisioning
         }
 
         [Test]
+        [Description("PO-11 (US5-AC5, US5-AC7): a successful run reports each step in order under one operation identity, and logs each step with that identity")]
+        public void Provision_SuccessfulRun_ReportsStepsInOrder()
+        {
+            var rig = new Rig();
+
+            ProvisionResult result = rig.Provisioner.Provision(Request());
+
+            Assert.That(result.IsSuccess, Is.True, "RED: Provision did not succeed: " + result.Message);
+            Assert.That(result.OperationId, Is.EqualTo(OperationId), "RED: result carries the operation identity");
+
+            var expected = new List<string> { "reserve", "create", "record", "mark-provisioning", "migrate", "profile", "validate", "ready" };
+            Assert.That(rig.Progress.Steps, Is.EqualTo(expected), "RED: progress steps in order");
+
+            List<string[]> columns = rig.Lines.Select(line => line.Split('\t')).ToList();
+            Assert.That(columns.Select(c => c[1]).Distinct().ToList(), Is.EqualTo(new List<string> { OperationId.ToString("D") }), "RED: one operation identity on every log line");
+            Assert.That(columns.Select(c => c[3]).ToList(), Is.EqualTo(expected), "RED: log steps in order");
+        }
+
+        [Test]
+        [Description("PO-12 (US5-AC6): a failure before ready reports validate, then cleanup, then mark failed, under one operation identity")]
+        public void Provision_BeforeReadyFailure_ReportsValidateCleanupThenMarkFailed()
+        {
+            var rig = new Rig();
+            rig.Catalog.RefuseMarkReady = true;
+
+            ProvisionResult result = rig.Provisioner.Provision(Request());
+
+            Assert.That(result.IsSuccess, Is.False, "RED: the attempt fails");
+            Assert.That(result.OperationId, Is.EqualTo(OperationId), "RED: result carries the operation identity");
+
+            var expected = new List<string> { "reserve", "create", "record", "mark-provisioning", "migrate", "profile", "validate", "remove", "state", "mark-failed" };
+            Assert.That(rig.Progress.Steps, Is.EqualTo(expected), "RED: steps, then cleanup, then mark failed");
+            Assert.That(rig.Admin.CallLog, Does.Contain("exec DROP DATABASE \"" + Database + "\""), "RED: cleanup removes the verified creator match");
+
+            List<string[]> columns = rig.Lines.Select(line => line.Split('\t')).ToList();
+            Assert.That(columns.Select(c => c[1]).Distinct().ToList(), Is.EqualTo(new List<string> { OperationId.ToString("D") }), "RED: one operation identity on every log line");
+            Assert.That(columns.Select(c => c[3]).ToList(), Is.EqualTo(expected), "RED: log steps in order");
+        }
+
+        [Test]
         [Description("CREATE refusal maps to database creation failed, clears the pointer and drops nothing")]
         public void Provision_CreateRefused_MapsToCategoryAndClearsPointer()
         {
@@ -324,6 +364,8 @@ namespace Workshop.Data.Tests.Provisioning
                 Admin = new FakeAdminConnection(Order);
                 Records = new FakeCreatorRecordStore(Order);
                 State = new FakeDatabaseStateChecker(Order);
+                Lines = new List<string>();
+                Progress = new FakeProvisionProgress();
 
                 Provisioner = new Provisioner(
                     Catalog,
@@ -332,8 +374,8 @@ namespace Workshop.Data.Tests.Provisioning
                     new FakeCompanyMigrator(Order),
                     database => new CompanyProvisioner(Reader, Writer),
                     new FakeProvisionFaultPoints(Order),
-                    new ProvisionLog(line => { }),
-                    new FakeProvisionProgress(),
+                    new ProvisionLog(Lines.Add),
+                    Progress,
                     new FakeSessionTokenValidator(ValidToken),
                     State,
                     CatalogName,
@@ -356,6 +398,10 @@ namespace Workshop.Data.Tests.Provisioning
             public FakeCreatorRecordStore Records { get; }
 
             public FakeDatabaseStateChecker State { get; }
+
+            public List<string> Lines { get; }
+
+            public FakeProvisionProgress Progress { get; }
 
             public Provisioner Provisioner { get; }
         }

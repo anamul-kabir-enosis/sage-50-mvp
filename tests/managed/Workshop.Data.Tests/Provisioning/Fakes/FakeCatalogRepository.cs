@@ -20,6 +20,9 @@ namespace Workshop.Data.Tests.Provisioning.Fakes
         /// <summary>When set, MarkFailed is refused and the row keeps its state.</summary>
         public bool RefuseMarkFailed { get; set; }
 
+        /// <summary>When set, MarkReady is refused and the row keeps its provisioning state.</summary>
+        public bool RefuseMarkReady { get; set; }
+
         /// <summary>When set, a reserve or takeover is refused by a CHECK constraint on this field.</summary>
         public string RejectInputField { get; set; }
 
@@ -81,7 +84,7 @@ namespace Workshop.Data.Tests.Provisioning.Fakes
         {
             CallLog.Add("mark-ready " + companyId);
             CatalogRow row = FindRow(companyId);
-            if (!SetStatus(companyId, operationId, ProvisionState.Ready, keepPointer: false))
+            if (RefuseMarkReady || !SetStatus(companyId, operationId, ProvisionState.Ready, keepPointer: false))
             {
                 return false;
             }
