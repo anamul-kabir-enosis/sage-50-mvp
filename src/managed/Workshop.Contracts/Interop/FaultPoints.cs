@@ -42,6 +42,11 @@ namespace Workshop.Contracts.Interop
             return result;
         }
 
+        internal static bool IsStartupPoint(string name)
+        {
+            return name != null && Known.ContainsKey(name);
+        }
+
         public string GetAction(string name)
         {
             string action;

@@ -1,0 +1,504 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="nunit_schema_2.5.xsd" name="Pester" total="32" errors="0" failures="1" not-run="0" inconclusive="0" ignored="0" skipped="0" invalid="0" date="2026-12-16" time="23:44:48">
+  <environment clr-version="11.0.1" user-domain="ANAMUL" user="anamu" nunit-version="2.5.8.0" cwd="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui" os-version="10.0.26300" machine-name="ANAMUL" platform="Microsoft Windows 11 Pro|C:\WINDOWS|\Device\Harddisk0\Partition3" />
+  <culture-info current-culture="en-US" current-uiculture="en-US" />
+  <test-suite type="TestFixture" name="Pester" executed="True" result="Failure" success="False" time="746.6538" asserts="0" description="Pester">
+    <results>
+      <test-suite type="TestFixture" name="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\build\tests\BuildCommand.Tests.ps1" executed="True" result="Failure" success="False" time="542.3948" asserts="0" description="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\build\tests\BuildCommand.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Build command" executed="True" result="Success" success="True" time="2.2042" asserts="0" description="Build command">
+            <results>
+              <test-case description="Preflight_MissingComponent_NamesComponentAndExitsWithCode2" name="Build command.Preflight_MissingComponent_NamesComponentAndExitsWithCode2" time="0.8296" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_InvalidConfigurationOrPlatformParameter_IsRejected" name="Build command.Build_InvalidConfigurationOrPlatformParameter_IsRejected" time="1.2858" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Build command with real builds" executed="True" result="Failure" success="False" time="541.1914" asserts="0" description="Build command with real builds">
+            <results>
+              <test-case description="Build_TestSwitch_RunsUnitTestsAndExcludesIntegration" name="Build command with real builds.Build_TestSwitch_RunsUnitTestsAndExcludesIntegration" time="175.0093" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass" name="Build command with real builds.Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass" time="336.5185" asserts="0" success="False" result="Failure" executed="True">
+                <failure>
+                  <message>Expected 0, because 0 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:03.85
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:06.57
+TestCaseFilter: TestCategory=Integration
+Integration category: included
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 29 of 29 NUnit test cases using Current Discovery mode, Non-Explicit run
+refuse:target=all:phase=after_create: ReserveInsert=passed, ReserveTakeover=passed, MarkProvisioning=passed, MarkReady=refused, MarkFailedKeepPointer=refused, MarkFailedClearPointer=refused, ClearPointer=refused
+  Passed Install_AfterCreateAll_RefusesReadyAndFailedWritesButNotMarkProvisioning [8 s]
+refuse:target=failed:phase=after_create: ReserveInsert=passed, ReserveTakeover=passed, MarkProvisioning=passed, MarkReady=passed, MarkFailedKeepPointer=refused, MarkFailedClearPointer=refused, ClearPointer=refused
+  Passed Install_AfterCreateFailed_RefusesTheThreeFailedWrites [7 s]
+refuse:target=ready:phase=after_create: ReserveInsert=passed, ReserveTakeover=passed, MarkProvisioning=passed, MarkReady=refused, MarkFailedKeepPointer=passed, MarkFailedClearPointer=passed, ClearPointer=passed
+  Passed Install_AfterCreateReady_RefusesMarkReadyOnly [7 s]
+refuse:target=all:phase=before_create: ReserveInsert=refused, ReserveTakeover=refused, MarkProvisioning=passed, MarkReady=passed, MarkFailedKeepPointer=passed, MarkFailedClearPointer=passed, ClearPointer=passed
+  Passed Install_BeforeCreateAll_RefusesReserveWritesOnly [8 s]
+  Passed Remove_AfterInstall_EveryWritePasses [6 s]
+  Passed Constructor_NullOrEmptyCatalog_ThrowsArgumentException(null) [37 ms]
+  Passed Constructor_NullOrEmptyCatalog_ThrowsArgumentException("") [3 ms]
+  Passed DropRule_NameWithTrailingLineFeed_IsNotDroppable [649 ms]
+  Passed DropRule_Wsa05Cases_MatchExpected [399 ms]
+  Passed Preview_CatalogInEnvironmentDiffers_UsesTheCatalogArgument [1 s]
+  Passed Preview_LimitedToRefusedDatabase_PrintsRefusedAndSucceeds [1 s]
+US3-AC1: databases created and catalog migrated by workshop_provisioner
+US3-AC1 preview: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_cat_14d53888
+WSA-RESET	WOULD-REMOVE	wsa_c_wsa07_alder_a3d0f996	ALDER
+WSA-RESET	WOULD-REMOVE	wsa_test_wsa07_birch_131e7cb9	BIRCH
+WSA-RESET	REFUSED	customer_data	not a fixture name
+  Passed Preview_ListedAndForeignDatabases_ListsAndRefusesWithoutChange [7 s]
+  Passed Preview_NoCatalogDatabase_ReportsNothingAndCreatesNothing [799 ms]
+RealCatalog: database wsa_test_wsa07_realcat_418d4fe2 created by workshop_provisioner, migrated by workshop_app
+app-owned catalog, after grant, preview: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_418d4fe2
+WSA-RESET	WOULD-REMOVE	wsa_c_wsa07_alder_5a617574	ALDER
+app-owned catalog, after grant, reset: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_418d4fe2
+WSA-RESET	REMOVED	wsa_c_wsa07_alder_5a617574	ALDER
+  Passed RealCatalog_OwnedByAppRoleAfterOwnerGrant_PreviewsAndRemovesFixture [4 s]
+RealCatalog: database wsa_test_wsa07_realcat_43b19f33 created by workshop_provisioner, migrated by workshop_app
+app-owned catalog, no grant, preview: exit 2
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_43b19f33
+WSA-RESET	ERROR	Cannot read catalog wsa_test_wsa07_realcat_43b19f33 on server localhost:5432: psql:&lt;stdin&gt;:1: ERROR:  permission denied for table company. Check that the server runs and that workshop_provisioner may log in and has SELECT, DELETE on company.
+app-owned catalog, no grant, reset: exit 2
+WSA-RESET	CATALOG	wsa_test_wsa07_realcat_43b19f33
+WSA-RESET	ERROR	Cannot read catalog wsa_test_wsa07_realcat_43b19f33 on server localhost:5432: psql:&lt;stdin&gt;:1: ERROR:  permission denied for table company. Check that the server runs and that workshop_provisioner may log in and has SELECT, DELETE on company.
+  Passed RealCatalog_OwnedByAppRoleWithoutGrant_ReportsErrorAndChangesNothing [3 s]
+  Passed Reset_CatalogListsItself_RefusesItAsTheCatalog [4 s]
+  Passed Reset_CatalogWithoutCompanyTable_ReportsNothingAndChangesNothing [1 s]
+  Passed Reset_DatabaseInUse_KeepsItsEntryAndRunFails [10 s]
+  Passed Reset_DatabaseNameWithLineBreak_IsRefusedAndOtherDatabaseSurvives [3 s]
+  Passed Reset_EntriesOutsideNamingRule_AreLeftAndRunFails [3 s]
+  Passed Reset_EntryWithoutDatabase_IsCleared [2 s]
+  Passed Reset_LimitedToOneDatabase_RemovesOnlyThatOne [4 s]
+  Passed Reset_LimitedToServerDatabase_IsRefused [3 s]
+  Passed Reset_LimitedToUnlistedDatabase_IsRefused [4 s]
+US3-AC2: databases created and catalog migrated by workshop_provisioner
+US3-AC2 reset: exit 0
+WSA-RESET	CATALOG	wsa_test_wsa07_cat_57a7393f
+WSA-RESET	REMOVED	wsa_c_wsa07_alder_009d6ddc	ALDER
+  Passed Reset_ListedFixture_RemovesDatabaseAndEntryAndKeepsCatalog [3 s]
+  Passed Reset_RerunAfterFailedDrop_RemovesTheRest [11 s]
+  Passed Reset_ServerUnreachable_FailsAndChangesNothing [6 s]
+  Passed Reset_UnlistedDatabase_IsKept [3 s]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Run_NoCatalogWithDatabaseLimit_RefusesFailingNameAndReportsNothingForPassingName [2 s]
+Test Run Successful.
+Total tests: 29
+     Passed: 29
+ Total time: 2.1833 Minutes
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `TestCategory=Integration` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 234 of 234 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed Open_ClosedPort_IsDbUnavailableNamingHostAndPort [4 s]
+  Passed Open_WrongPassword_IsAuthFailedNamingRoleWithoutPassword [297 ms]
+  Passed Open_WrongPasswordThenClosedPort_AreAuthFailedThenDbUnavailableNeverDriverMissing [4 s]
+  Passed Start_PinnedPackages_LoadAtPinnedVersionsAndRedirectsMatch [373 ms]
+  Passed Create_ThenDispose_DatabaseExistsWithGuidNameThenIsGone [900 ms]
+  Passed Create_TwoFeaturePrefixesConcurrently_EachDropsOnlyOwnDatabases [813 ms]
+  Passed Drop_PostgresAndWsaCatalogWsa05_IsRefusedAndBothStillExist [11 ms]
+  Passed Drop_WsaCAlderTest1_DropsDatabase [356 ms]
+  Passed Migration_AppRoleWithCreateGrant_ReachesCurrentVersion [1 s]
+  Passed CompanyCode_DuplicateInOtherCasing_IsRejected [488 ms]
+  Passed CompanyCode_HeldByRetiredCompany_IsRejected [645 ms]
+  Passed CompanyCode_Identical_IsRejected [465 ms]
+  Passed CompanyCode_OutsideForm_IsRejected("alder","23514","ck_company_code_form") [422 ms]
+  Passed CompanyCode_OutsideForm_IsRejected("AB","23514","ck_company_code_form") [441 ms]
+  Passed CompanyCode_OutsideForm_IsRejected("1ALDER","23514","ck_company_code_form") [569 ms]
+  Passed CompanyCode_OutsideForm_IsRejected("AL-DER","23514","ck_company_code_form") [470 ms]
+  Passed CompanyCode_OutsideForm_IsRejected("ABCDEFGHIJKLMNOPQ","22001",null) [440 ms]
+  Passed CompanyIdentity_Change_IsRejected("catalog company","ck_company_company_id_fixed") [650 ms]
+  Passed CompanyIdentity_Change_IsRejected("schema_info","ck_schema_info_company_id_fixed") [707 ms]
+  Passed CompanyIdentity_Change_IsRejected("company_profile","ck_company_profile_company_id_fixed") [582 ms]
+  Passed CompanyUpdate_SetsUpdatedAt [432 ms]
+  Passed DatabaseName_Blank_IsRejected [516 ms]
+  Passed DatabaseName_SharedByTwoCompanies_IsRejected [446 ms]
+  Passed ProvisioningOperation_Reused_IsRejected [461 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("customer C100","DELETE FROM customer WHERE code = 'C100'","fk_sales_invoice_customer") [517 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("vendor V200","DELETE FROM vendor WHERE code = 'V200'","fk_item_primary_vendor") [749 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("item P300","DELETE FROM item WHERE code = 'P300'","fk_inventory_balance_item,fk_stock_movement_item,fk_sales_invoice_line_item") [553 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("account 4000","DELETE FROM account WHERE account_code = '4000'","fk_account_mapping_account,fk_journal_line_account") [526 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("role mapping AR","DELETE FROM account_mapping WHERE role = 'AR'","ck_account_mapping_no_delete") [612 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("invoice","DELETE FROM sales_invoice","ck_sales_invoice_no_delete") [538 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("invoice line","DELETE FROM sales_invoice_line","ck_sales_invoice_line_no_delete") [492 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("stock movement","DELETE FROM stock_movement WHERE source_type = 'SALES_INVOICE'","ck_stock_movement_no_delete") [504 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("journal entry","DELETE FROM journal_entry WHERE source_type = 'SALES_INVOICE'","ck_journal_entry_no_delete") [485 ms]
+  Passed Delete_ReferencedOrPostedRecord_IsRejected("journal line","DELETE FROM journal_line WHERE credit = 25.00","ck_journal_line_no_delete") [653 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("31-character reference","ck_sales_invoice_reference_length") [476 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("31-character normalized reference","ck_sales_invoice_reference_norm_length") [608 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("blank reference","ck_sales_invoice_reference") [518 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("blank normalized reference","ck_sales_invoice_reference_norm") [515 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("blank request fingerprint","ck_sales_invoice_request_hash") [499 ms]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("no save operation identity","save_operation_id") [1 s]
+  Passed Invoice_DefectiveIdentityValue_IsRejected("no request fingerprint","request_hash") [892 ms]
+  Passed Invoice_ReusedSaveOperation_IsRejected [572 ms]
+  Passed Invoice_SameCustomerAndReference_IsRejected [712 ms]
+  Passed Invoice_SameReferenceOtherCustomer_IsStored [623 ms]
+  Passed Invoice_TermsOutsideRange_IsRejected("-1") [777 ms]
+  Passed Invoice_TermsOutsideRange_IsRejected("366") [567 ms]
+  Passed InvoiceDates_OtherSessionTimeZone_AreUnchanged [679 ms]
+  Passed InvoiceKey_Change_IsRejected [521 ms]
+  Passed InvoiceLine_DuplicateLineNumber_IsRejected [717 ms]
+  Passed InvoiceLine_NumberNotPositive_IsRejected [567 ms]
+  Passed InvoiceLine_QuantityNotPositive_IsRejected("0") [535 ms]
+  Passed InvoiceLine_QuantityNotPositive_IsRejected("-1") [521 ms]
+  Passed InvoiceSnapshot_LaterMasterChange_IsUnchanged("UPDATE customer SET billing_address = '1 New Road'","SELECT billing_address_snapshot FROM sales_invoice","18 Meadow Way") [458 ms]
+  Passed InvoiceSnapshot_LaterMasterChange_IsUnchanged("UPDATE customer SET terms_days = 15","SELECT terms_days_snapshot FROM sales_invoice","30") [518 ms]
+  Passed InvoiceSnapshot_LaterMasterChange_IsUnchanged("UPDATE item SET description = 'Card Board'","SELECT description_snapshot FROM sales_invoice_line","Poster Board") [623 ms]
+  Passed InvoiceSnapshot_LaterMasterChange_IsUnchanged("UPDATE item SET selling_price = 18.00","SELECT unit_price_snapshot FROM sales_invoice_line","12.50") [506 ms]
+  Passed InvoiceSnapshot_LaterMasterChange_IsUnchanged("UPDATE item SET standard_cost = 6.00","SELECT unit_cost_snapshot FROM sales_invoice_line","5.00") [616 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("invoice line item","fk_sales_invoice_line_item") [574 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("invoice line invoice","fk_sales_invoice_line_invoice") [755 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("invoice customer","fk_sales_invoice_customer") [515 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("item primary vendor","fk_item_primary_vendor") [554 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("journal line account","fk_journal_line_account") [566 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("journal line journal","fk_journal_line_journal") [607 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("account mapping account","fk_account_mapping_account") [557 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("stock movement item","fk_stock_movement_item") [561 ms]
+  Passed Record_ReferringToMissingRecord_IsRejected("inventory balance item","fk_inventory_balance_item") [649 ms]
+  Passed CommittedJournal_LaterLineChange_IsRejected("removes the credit line") [511 ms]
+  Passed CommittedJournal_LaterLineChange_IsRejected("alters the debit") [552 ms]
+  Passed CommittedJournal_LaterLineChange_IsRejected("moves the credit line to another journal") [521 ms]
+  Passed Journal_ConcurrentLineMoves_SecondWriterIsRejected [2 s]
+  Passed Journal_SecondForOneSource_IsRejected [548 ms]
+  Passed Journal_Unbalanced_IsRejectedAtCommit [551 ms]
+  Passed Journal_WithoutLines_IsRejectedAtCommit [534 ms]
+  Passed JournalLine_NotExactlyOnePositiveSide_IsRejected("25.00","25.00","ck_journal_line_one_side") [495 ms]
+  Passed JournalLine_NotExactlyOnePositiveSide_IsRejected("0.00","0.00","ck_journal_line_one_side") [866 ms]
+  Passed JournalLine_NotExactlyOnePositiveSide_IsRejected("-25.00","0.00","ck_journal_line_one_side") [521 ms]
+  Passed JournalLine_NotExactlyOnePositiveSide_IsRejected("'NaN'","'NaN'","ck_journal_line_amount_number") [575 ms]
+  Passed JournalLine_NotExactlyOnePositiveSide_IsRejected [537 ms]
+  Passed JournalLine_NullAmount_IsRejected("debit") [522 ms]
+  Passed JournalLine_NullAmount_IsRejected("credit") [526 ms]
+  Passed SourceId_Malformed_IsRejected("SALES_INVOICE","1") [521 ms]
+  Passed SourceId_Malformed_IsRejected("SALES_INVOICE","7A1B2C3D-4E5F-4061-8273-8495A6B7C8D9") [641 ms]
+  Passed SourceId_Malformed_IsRejected("OPENING_STOCK","0") [767 ms]
+  Passed SourceId_Malformed_IsRejected("OPENING_STOCK","01") [543 ms]
+  Passed SourceId_Malformed_IsRejected("OPENING_STOCK","P300") [610 ms]
+  Passed Amount_NotANumber_IsRejected("invoice total","ck_sales_invoice_total_number") [514 ms]
+  Passed Amount_NotANumber_IsRejected("line unit price","ck_sales_invoice_line_unit_price_snapshot_number") [469 ms]
+  Passed Amount_NotANumber_IsRejected("line unit cost","ck_sales_invoice_line_unit_cost_snapshot_number") [515 ms]
+  Passed Amount_NotANumber_IsRejected("line total","ck_sales_invoice_line_line_total_number") [498 ms]
+  Passed Amount_NotANumber_IsRejected("movement unit cost","ck_stock_movement_unit_cost_number") [554 ms]
+  Passed BusinessCode_DuplicateInRecordType_IsRejected("customer") [523 ms]
+  Passed BusinessCode_DuplicateInRecordType_IsRejected("vendor") [597 ms]
+  Passed BusinessCode_DuplicateInRecordType_IsRejected("item") [608 ms]
+  Passed BusinessCode_DuplicateInRecordType_IsRejected("account") [487 ms]
+  Passed Customer_WithoutBillingAddress_IsRejected("NULL") [488 ms]
+  Passed Customer_WithoutBillingAddress_IsRejected("''") [484 ms]
+  Passed Customer_WithoutBillingAddress_IsRejected("'   '") [517 ms]
+  Passed Customer_WithoutBillingAddress_IsRejected("E'\\t'") [432 ms]
+  Passed IdentityRecord_Second_IsRejected("schema_info") [462 ms]
+  Passed IdentityRecord_Second_IsRejected("company_profile") [554 ms]
+  Passed PostingRole_SecondMapping_IsRejected [476 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("selling_price","0.00","range") [478 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("selling_price","-1.00","range") [468 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("selling_price","12.345","scale") [536 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("selling_price","10000000000.00","range") [567 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("selling_price","'NaN'","range") [524 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("standard_cost","0.00","range") [506 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("standard_cost","-1.00","range") [794 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("standard_cost","12.345","scale") [1 s]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("standard_cost","10000000000.00","range") [656 ms]
+  Passed PriceOrCost_InvalidAmount_IsRejectedNotRounded("standard_cost","'NaN'","range") [803 ms]
+  Passed SchemaVersion_NotPositive_IsRejected [649 ms]
+  Passed Stock_ChangeBelowZero_IsRejected [559 ms]
+  Passed Terms_OutsideRange_IsRejected("customer","366") [532 ms]
+  Passed Terms_OutsideRange_IsRejected("customer","-1") [520 ms]
+  Passed Terms_OutsideRange_IsRejected("vendor","366") [575 ms]
+  Passed Terms_OutsideRange_IsRejected("vendor","-1") [494 ms]
+  Passed Value_OnBoundary_IsStored("customer terms 0") [514 ms]
+  Passed Value_OnBoundary_IsStored("vendor terms 365") [987 ms]
+  Passed Value_OnBoundary_IsStored("item selling price 0.01") [619 ms]
+  Passed Value_OnBoundary_IsStored("item standard cost maximum") [476 ms]
+  Passed Value_OnBoundary_IsStored("item code of 20 characters") [437 ms]
+  Passed Value_OnBoundary_IsStored("item without primary vendor") [457 ms]
+  Passed Value_OnBoundary_IsStored("company code of 3 characters") [395 ms]
+  Passed Value_OnBoundary_IsStored("company code of 16 characters") [579 ms]
+  Passed Value_OnBoundary_IsStored("invoice reference of 30 characters") [491 ms]
+  Passed Value_OnBoundary_IsStored("inventory balance 0") [452 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("company status","ck_company_status") [406 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("account type","ck_account_account_type") [472 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("account normal side","ck_account_normal_side") [462 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("account mapping role","ck_account_mapping_role") [535 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("stock movement type","ck_stock_movement_movement_type") [480 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("stock movement source type","ck_stock_movement_source_type") [511 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("journal source type","ck_journal_entry_source_type") [503 ms]
+  Passed Value_OutsideAllowedSet_IsRejected("invoice status","ck_sales_invoice_status") [446 ms]
+  Passed Migration_AlteredChecksum_IsRefused [527 ms]
+  Passed Migration_CrlfTextOverLfHistory_AppliesNothing [596 ms]
+  Passed Migration_EmptyDatabases_ReachCurrentVersionWithStarterChart [1 s]
+  Passed Migration_GapInHistory_IsRefused [743 ms]
+  Passed Migration_NewerDatabase_IsRefused [692 ms]
+  Passed Migration_ObjectsWithoutHistory_IsRefused("CREATE TABLE stray (id integer)") [428 ms]
+  Passed Migration_ObjectsWithoutHistory_IsRefused("CREATE VIEW stray AS SELECT 1 AS id") [445 ms]
+  Passed Migration_ObjectsWithoutHistory_IsRefused("CREATE SEQUENCE stray") [406 ms]
+  Passed Migration_ObjectsWithoutHistory_IsRefused("CREATE FUNCTION stray() RETURNS integer LANGUAGE sql AS 'SELECT 1'") [594 ms]
+  Passed Migration_RerunAfterFailure_AppliesOnlyPendingVersions [500 ms]
+  Passed Migration_SecondRun_ChangesNothing [497 ms]
+  Passed Migration_StepFailsPartWay_LeavesNothingOfThatStep [426 ms]
+  Passed Migration_TwoRunnersAtOnce_ApplyEachVersionOnce [1 s]
+  Passed Migration_VersionOneWithCustomer_UpgradesAndKeepsData [513 ms]
+  Passed MigrationSet_NonContiguousVersions_IsRefused [4 ms]
+  Passed ReferenceData_ConflictingRecordExists_LoadsNothing [645 ms]
+  Passed ReferenceData_Loaded_HoldsRecordsAndOpeningJournal [559 ms]
+  Passed ReferenceData_SecondLoad_ChangesNothing [747 ms]
+  Passed TwoCompanies_SameCodes_StayIsolated [1 s]
+  Passed CompanySchema_Migrated_HasBothInvoiceListIndexes [493 ms]
+  Passed Schema_Migrated_HoldsEveryListedRecordTypeAndField [1 s]
+  Passed StarterAccounts_Migrated_CarryNormalSideAndSystemFlag [461 ms]
+  Passed Code_NotNormalized_IsRejected("customer"," c100") [516 ms]
+  Passed Code_NotNormalized_IsRejected("customer","c100") [492 ms]
+  Passed Code_NotNormalized_IsRejected("customer","C 100") [505 ms]
+  Passed Code_NotNormalized_IsRejected("customer","C_100") [533 ms]
+  Passed Code_NotNormalized_IsRejected("customer","CÉ100") [471 ms]
+  Passed Code_NotNormalized_IsRejected("customer","ABCDEFGHIJ-1234567890") [525 ms]
+  Passed Code_NotNormalized_IsRejected("vendor"," c100") [589 ms]
+  Passed Code_NotNormalized_IsRejected("vendor","c100") [507 ms]
+  Passed Code_NotNormalized_IsRejected("vendor","C 100") [645 ms]
+  Passed Code_NotNormalized_IsRejected("vendor","C_100") [530 ms]
+  Passed Code_NotNormalized_IsRejected("vendor","CÉ100") [447 ms]
+  Passed Code_NotNormalized_IsRejected("vendor","ABCDEFGHIJ-1234567890") [468 ms]
+  Passed Code_NotNormalized_IsRejected("item"," c100") [498 ms]
+  Passed Code_NotNormalized_IsRejected("item","c100") [547 ms]
+  Passed Code_NotNormalized_IsRejected("item","C 100") [644 ms]
+  Passed Code_NotNormalized_IsRejected("item","C_100") [462 ms]
+  Passed Code_NotNormalized_IsRejected("item","CÉ100") [518 ms]
+  Passed Code_NotNormalized_IsRejected("item","ABCDEFGHIJ-1234567890") [518 ms]
+  Passed Code_NotNormalized_IsRejected("account"," c100") [518 ms]
+  Passed Code_NotNormalized_IsRejected("account","c100") [486 ms]
+  Passed Code_NotNormalized_IsRejected("account","C 100") [526 ms]
+  Passed Code_NotNormalized_IsRejected("account","C_100") [485 ms]
+  Passed Code_NotNormalized_IsRejected("account","CÉ100") [665 ms]
+  Passed Code_NotNormalized_IsRejected("account","ABCDEFGHIJ-1234567890") [473 ms]
+  Passed CompanyProfileCode_OutsideForm_IsRejected("al") [493 ms]
+  Passed CompanyProfileCode_OutsideForm_IsRejected("alder") [470 ms]
+  Passed CompanyProfileCode_OutsideForm_IsRejected("1ALDER") [470 ms]
+  Passed CompanyProfileCode_OutsideForm_IsRejected("AL-DER") [471 ms]
+  Passed RecordVersion_UpdateWithoutVersion_Advances("customer","name = 'New name'","code = 'C100'") [497 ms]
+  Passed RecordVersion_UpdateWithoutVersion_Advances("vendor","name = 'New name'","code = 'V200'") [460 ms]
+  Passed RecordVersion_UpdateWithoutVersion_Advances("item","description = 'New description'","code = 'P300'") [496 ms]
+  Passed RecordVersion_UpdateWithoutVersion_Advances("inventory_balance","qty_on_hand = 8","true") [493 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE customer SET code = 'C101' WHERE code = 'C100'","ck_customer_code_fixed") [491 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE customer SET name = '' WHERE code = 'C100'","ck_customer_name") [705 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE vendor SET code = 'V201' WHERE code = 'V200'","ck_vendor_code_fixed") [459 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE vendor SET name = '   ' WHERE code = 'V200'","ck_vendor_name") [535 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE item SET code = 'P301' WHERE code = 'P300'","ck_item_code_fixed") [515 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE item SET description = '' WHERE code = 'P300'","ck_item_description") [490 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE account SET account_code = '1101' WHERE account_code = '1100'","ck_account_code_fixed") [534 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE account SET name = '' WHERE account_code = '1100'","ck_account_name") [469 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE company_profile SET code = 'BIRCH'","ck_company_profile_code_fixed") [449 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("company","UPDATE company_profile SET display_name = ''","ck_company_profile_display_name") [510 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("catalog","UPDATE company SET code = 'BIRCH'","ck_company_code_fixed") [395 ms]
+  Passed SavedRecord_CodeChangeOrBlankName_IsRejected("catalog","UPDATE company SET display_name = ''","ck_company_display_name") [414 ms]
+  Passed StaleEdit_OldVersion_ChangesNothing [536 ms]
+  Passed Proof_TimeZoneUtcMinus12AndPlus14_NpgsqlDateUnchanged("Etc/GMT+12") [166 ms]
+  Passed Proof_TimeZoneUtcMinus12AndPlus14_NpgsqlDateUnchanged("Etc/GMT-14") [111 ms]
+  Passed Proof_Amount1250_IsExactlyTwoDecimalsOnNpgsqlPath [15 ms]
+MISMATCH field=amount expected=12.50 npgsql=12.51 ado=12.51
+  Passed Proof_AmountChangedTo1251_NamesFieldAndBothValuesAndRestoresRow [8 s]
+MATCH
+  Passed Proof_BothPathsReadSameRow_PrintsMatch [5 s]
+  Passed ProofScript_DatabaseName_OnlyProofNamesPassTheCheck("wsa_catalog_wsa05",False) [746 ms]
+  Passed ProofScript_DatabaseName_OnlyProofNamesPassTheCheck("wsa_catalog",False) [467 ms]
+  Passed ProofScript_DatabaseName_OnlyProofNamesPassTheCheck("postgres",False) [408 ms]
+  Passed ProofScript_DatabaseName_OnlyProofNamesPassTheCheck("wsa_proofx",False) [413 ms]
+  Passed ProofScript_DatabaseName_OnlyProofNamesPassTheCheck("wsa_proof_",False) [458 ms]
+  Passed ProofScript_DatabaseName_OnlyProofNamesPassTheCheck("wsa_proof",True) [4 s]
+  Passed ProofScript_DatabaseName_OnlyProofNamesPassTheCheck("wsa_proof_alder",True) [4 s]
+  Passed ProofScript_RunTwice_LeavesOneOriginalRow [2 s]
+  Passed Find_FailedCompany_ReturnsFailedStatusNotListed [708 ms]
+  Passed Find_ReadyCompany_ReturnsDatabaseNameStatusAndSchemaVersion [531 ms]
+  Passed Find_UnknownIdentity_ReturnsNotFound [604 ms]
+  Passed ListReady_NoReadyCompany_ReturnsEmptyList [551 ms]
+  Passed ListReady_ProvisioningCompany_IsNotListed [560 ms]
+  Failed Provision_CodeOfOpenCompany_RejectedAndSnapshotUnchanged [1 s]
+  Error Message:
+     RED: open company: Company 'BIRCH' could not be created. Try again later. Reason: the creator record could not be written. Database 'wsa_c_fce1690fd5784601ad365571c18f991a' was not removed and is a possible leftover. Next step: remove the leftover database outside the product.
+  Expected: True
+  But was:  False
+  Stack Trace:
+     at Workshop.Data.Tests.Provisioning.CatalogIntegrationTests.Provision_CodeOfOpenCompany_RejectedAndSnapshotUnchanged() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\CatalogIntegrationTests.cs:line 178
+1)    at Workshop.Data.Tests.Provisioning.CatalogIntegrationTests.Provision_CodeOfOpenCompany_RejectedAndSnapshotUnchanged() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\CatalogIntegrationTests.cs:line 178
+  Failed Provision_FailureBeforeReady_LeavesOpenCompanyUnchanged [1 s]
+  Error Message:
+     RED: open company: Company 'BIRCH' could not be created. Try again later. Reason: the creator record could not be written. Database 'wsa_c_6a31ec73fe0840689b7425556438ee59' was not removed and is a possible leftover. Next step: remove the leftover database outside the product.
+  Expected: True
+  But was:  False
+  Stack Trace:
+     at Workshop.Data.Tests.Provisioning.CatalogIntegrationTests.Provision_FailureBeforeReady_LeavesOpenCompanyUnchanged() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\CatalogIntegrationTests.cs:line 128
+1)    at Workshop.Data.Tests.Provisioning.CatalogIntegrationTests.Provision_FailureBeforeReady_LeavesOpenCompanyUnchanged() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\CatalogIntegrationTests.cs:line 128
+  Passed Reserve_CodeInUseInAnyCase_RejectsSecondRequest [696 ms]
+  Passed Reserve_ProvisioningRow_RejectsSecondRequest [558 ms]
+  Passed Reserve_ReservedRow_RejectsSecondRequest [598 ms]
+  Passed Profile_WriteAfterMigrate_ReadsBackTrimmedNameDateAndFiveAccountMappings [621 ms]
+  Passed Validate_FreshStarterChartCompany_Passes [704 ms]
+  Failed Provision_FirstPostingDate_ReadsBackUnchangedInUtcAndUtcMinus12 [1 s]
+  Error Message:
+     RED: Company 'ALDER' could not be created. Try again later. Reason: the creator record could not be written. Database 'wsa_c_d31bd63499ff4dd296e1fccbd46ad9a8' was not removed and is a possible leftover. Next step: remove the leftover database outside the product.
+  Expected: True
+  But was:  False
+  Stack Trace:
+     at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.Provision_FirstPostingDate_ReadsBackUnchangedInUtcAndUtcMinus12() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 90
+1)    at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.Provision_FirstPostingDate_ReadsBackUnchangedInUtcAndUtcMinus12() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 90
+  Failed Provision_PaddedDisplayName_StoresTrimmedNameAndFiveAccounts [1 s]
+  Error Message:
+     RED: Company 'ALDER' could not be created. Try again later. Reason: the creator record could not be written. Database 'wsa_c_9ff83a36c72e4e03959d6730aab68601' was not removed and is a possible leftover. Next step: remove the leftover database outside the product.
+  Expected: True
+  But was:  False
+  Stack Trace:
+     at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.Provision_PaddedDisplayName_StoresTrimmedNameAndFiveAccounts() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 64
+1)    at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.Provision_PaddedDisplayName_StoresTrimmedNameAndFiveAccounts() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 64
+  Failed Provision_PaddedLowerCaseCode_StoresUpperCaseAndReady [1 s]
+  Error Message:
+     RED: Company 'ALDER' could not be created. Try again later. Reason: the creator record could not be written. Database 'wsa_c_f98bafafb2f24a6f8d8ec55edf1a241a' was not removed and is a possible leftover. Next step: remove the leftover database outside the product.
+  Expected: True
+  But was:  False
+  Stack Trace:
+     at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.AssertCodeStoredAndReady(String code, String expected) in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 132
+   at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.Provision_PaddedLowerCaseCode_StoresUpperCaseAndReady() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 111
+1)    at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.AssertCodeStoredAndReady(String code, String expected) in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 132
+   at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.Provision_PaddedLowerCaseCode_StoresUpperCaseAndReady() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 111
+  Failed Provision_TabPaddedCode_StoresAlderAndReady [1 s]
+  Error Message:
+     RED: Company 'ALDER' could not be created. Try again later. Reason: the creator record could not be written. Database 'wsa_c_c0c95119c49f4cdc89fc2f05f4109890' was not removed and is a possible leftover. Next step: remove the leftover database outside the product.
+  Expected: True
+  But was:  False
+  Stack Trace:
+     at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.AssertCodeStoredAndReady(String code, String expected) in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 132
+   at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.Provision_TabPaddedCode_StoresAlderAndReady() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 118
+1)    at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.AssertCodeStoredAndReady(String code, String expected) in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 132
+   at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.Provision_TabPaddedCode_StoresAlderAndReady() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 118
+  Failed Provision_ValidRequest_EndsReadyWithSchemaVersionAndChooserEntry [1 s]
+  Error Message:
+     RED: Company 'ALDER' could not be created. Try again later. Reason: the creator record could not be written. Database 'wsa_c_f2dd08c7c30c46708edec6e31faded7d' was not removed and is a possible leftover. Next step: remove the leftover database outside the product.
+  Expected: True
+  But was:  False
+  Stack Trace:
+     at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.Provision_ValidRequest_EndsReadyWithSchemaVersionAndChooserEntry() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 36
+1)    at Workshop.Data.Tests.Provisioning.ProvisionerIntegrationTests.Provision_ValidRequest_EndsReadyWithSchemaVersionAndChooserEntry() in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\tests\managed\Workshop.Data.Tests\Provisioning\ProvisionerIntegrationTests.cs:line 36
+  Passed Reserve_TwoRequestsAtBarrier_ProducesOneReservation [616 ms]
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed Takeover_TwoRetriesAtBarrier_ProducesOneTakeover [684 ms]
+Total tests: 234
+     Passed: 227
+     Failed: 7
+ Total time: 2.9456 Minutes
+Test Run Failed.
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+No test matches the given testcase filter `TestCategory=Integration` in C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Native.Tests.dll
+Tests failed (vstest exit code 1)., but got 1.</message>
+                  <stack-trace>at $result.ExitCode | Should -Be 0 -Because $result.Output, C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\build\tests\BuildCommand.Tests.ps1:65</stack-trace>
+                </failure>
+              </test-case>
+              <test-case description="Build_TestSwitchWithFailingTest_ExitsNonZero" name="Build command with real builds.Build_TestSwitchWithFailingTest_ExitsNonZero" time="13.6915" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Restore_LockedModeCleanTree_Succeeds" name="Build command with real builds.Restore_LockedModeCleanTree_Succeeds" time="13.7204" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Lock file drift" executed="True" result="Success" success="True" time="541.2839" asserts="0" description="Lock file drift">
+            <results>
+              <test-case description="Restore_LockFileDrift_FailsNamingTheOutOfDateLockFile" name="Lock file drift.Restore_LockFileDrift_FailsNamingTheOutOfDateLockFile" time="0.0377" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Restore_NoDrift_ReturnsNoMessage" name="Lock file drift.Restore_NoDrift_ReturnsNoMessage" time="0.0224" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Debug runtime for test runs" executed="True" result="Success" success="True" time="541.5276" asserts="0" description="Debug runtime for test runs">
+            <results>
+              <test-case description="DebugRuntime_RedistFolders_AreOnlyTheX86V142DebugCrtAndMfc" name="Debug runtime for test runs.DebugRuntime_RedistFolders_AreOnlyTheX86V142DebugCrtAndMfc" time="0.127" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="TestRun_RuntimeDirectories_AreOnPathForVstestAndRemovedAfterwards" name="Debug runtime for test runs.TestRun_RuntimeDirectories_AreOnPathForVstestAndRemovedAfterwards" time="0.0821" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\build\tests\BuildOutputs.Tests.ps1" executed="True" result="Success" success="True" time="203.078" asserts="0" description="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\build\tests\BuildOutputs.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Build outputs" executed="True" result="Success" success="True" time="15.371" asserts="0" description="Build outputs">
+            <results>
+              <test-case description="ManagedAssembliesAndExes_Inspected_AllReportX86MachineType" name="Build outputs.ManagedAssembliesAndExes_Inspected_AllReportX86MachineType" time="15.3655" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Binary inspection" executed="True" result="Success" success="True" time="38.636" asserts="0" description="Binary inspection">
+            <results>
+              <test-case description="ReleaseNativeDlls_Inspected_AllReportX86MachineType" name="Binary inspection.ReleaseNativeDlls_Inspected_AllReportX86MachineType" time="0.0446" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="ReleaseLauncherAndBridge_Inspected_LauncherRequires32BitAndBridgeIsX86MixedMode" name="Binary inspection.ReleaseLauncherAndBridge_Inspected_LauncherRequires32BitAndBridgeIsX86MixedMode" time="0.0338" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="BothConfigurations_Listed_EveryExeAndDllHasPdbExceptHeaderOnlyCommon" name="Binary inspection.BothConfigurations_Listed_EveryExeAndDllHasPdbExceptHeaderOnlyCommon" time="0.0227" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="ShellDll_ExportTableRead_ReleaseHasNoTestHostDebugHasIt" name="Binary inspection.ShellDll_ExportTableRead_ReleaseHasNoTestHostDebugHasIt" time="0.0153" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Clean builds" executed="True" result="Success" success="True" time="188.8662" asserts="0" description="Clean builds">
+            <results>
+              <test-case description="Build_DebugClean_ProducesLauncherAndEveryProjectBinaryWithNoManagedWarnings" name="Clean builds.Build_DebugClean_ProducesLauncherAndEveryProjectBinaryWithNoManagedWarnings" time="59.7642" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_ReleaseClean_ProducesLauncherAndEveryProjectBinary" name="Clean builds.Build_ReleaseClean_ProducesLauncherAndEveryProjectBinary" time="53.8933" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_RepeatedWithoutClean_SucceedsWithSameOutputSet" name="Clean builds.Build_RepeatedWithoutClean_SucceedsWithSameOutputSet" time="23.3497" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Build_Completed_WritesEveryBinaryAndLibToOutConfiguration" name="Clean builds.Build_Completed_WritesEveryBinaryAndLibToOutConfiguration" time="13.1917" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Launcher run" executed="True" result="Success" success="True" time="202.9291" asserts="0" description="Launcher run">
+            <results>
+              <test-case description="ReleaseLauncher_Run_ExitsZeroWithEmptyStderr" name="Launcher run.ReleaseLauncher_Run_ExitsZeroWithEmptyStderr" time="14.0476" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\build\tests\Solution.Tests.ps1" executed="True" result="Success" success="True" time="1.181" asserts="0" description="C:\Users\anamu\Documents\Sage50\Sources\.worktrees\wsa-07-acceptance-test-harness-ui\build\tests\Solution.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Solution structure" executed="True" result="Success" success="True" time="0.5435" asserts="0" description="Solution structure">
+            <results>
+              <test-case description="Solution_Loaded_ContainsExactly16ProjectsWithTheContractReferences" name="Solution structure.Solution_Loaded_ContainsExactly16ProjectsWithTheContractReferences" time="0.282" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Projects_Inspected_UseV142Net48AndMsBuildOnly" name="Solution structure.Projects_Inspected_UseV142Net48AndMsBuildOnly" time="0.0714" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged" name="Solution structure.Projects_Inspected_SourcesAreWildcardItemsAndIdHeadersAndReferencesUnchanged" time="0.129" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Solution_Opened_OffersOnlyDebugAndReleaseX86WithWin32AndX86Mappings" name="Solution structure.Solution_Opened_OffersOnlyDebugAndReleaseX86WithWin32AndX86Mappings" time="0.0532" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Shared build properties" executed="True" result="Success" success="True" time="0.6244" asserts="0" description="Shared build properties">
+            <results>
+              <test-case description="NativeProjects_Configured_CompileAtWarningLevel4AndManagedTreatWarningsAsErrors" name="Shared build properties.NativeProjects_Configured_CompileAtWarningLevel4AndManagedTreatWarningsAsErrors" time="0.0431" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Packages_Referenced_PinnedInVersionsPropsWithOneLockFilePerManagedProject" name="Shared build properties.Packages_Referenced_PinnedInVersionsPropsWithOneLockFilePerManagedProject" time="0.0346" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Launcher entry point" executed="True" result="Success" success="True" time="0.6438" asserts="0" description="Launcher entry point">
+            <results>
+              <test-case description="Launcher_MainMethod_HasStaThreadAttribute" name="Launcher entry point.Launcher_MainMethod_HasStaThreadAttribute" time="0.0153" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Shell and task resources" executed="True" result="Success" success="True" time="0.7456" asserts="0" description="Shell and task resources">
+            <results>
+              <test-case description="ResourceScripts_Inspected_PerFeatureRc2FilesExistAreEmptyAndIncludedByTheirRc" name="Shell and task resources.ResourceScripts_Inspected_PerFeatureRc2FilesExistAreEmptyAndIncludedByTheirRc" time="0.0387" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="MenuAndHandlerSources_Scanned_ContainNoNumericLiteralCommandIds" name="Shell and task resources.MenuAndHandlerSources_Scanned_ContainNoNumericLiteralCommandIds" time="0.0331" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="StubSources_Listed_AllElevenStubFilesExist" name="Shell and task resources.StubSources_Listed_AllElevenStubFilesExist" time="0.0267" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Documentation" executed="True" result="Success" success="True" time="0.8221" asserts="0" description="Documentation">
+            <results>
+              <test-case description="Docs_Inspected_ContainProjectMapRequiredComponentsAndMenuIdTable" name="Documentation.Docs_Inspected_ContainProjectMapRequiredComponentsAndMenuIdTable" time="0.0602" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="Docs_Inspected_ContainOwnershipRuleAndEvidenceFiles" name="Documentation.Docs_Inspected_ContainOwnershipRuleAndEvidenceFiles" time="0.014" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+    </results>
+  </test-suite>
+</test-results>

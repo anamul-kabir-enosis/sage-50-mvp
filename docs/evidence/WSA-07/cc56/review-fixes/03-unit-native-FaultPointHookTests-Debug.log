@@ -1,0 +1,62 @@
+COMMAND: pwsh -File build/build.ps1 -Configuration Debug -Test -Filter FaultPointHookTests
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.30
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.92
+TestCaseFilter: (FaultPointHookTests)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `(FaultPointHookTests)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Acceptance.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `(FaultPointHookTests)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Core.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+   NUnit3TestExecutor discovered 0 of 0 NUnit test cases using Current Discovery mode, Explicit run
+NUnit Adapter 4.5.0.0: Test execution complete
+No test matches the given testcase filter `(FaultPointHookTests)&(TestCategory!=Integration&TestCategory!=UI&TestCategory!=Acceptance&TestCategory!=Smoke)` in <repo>\.worktrees\wsa-07-acceptance-test-harness-ui\out\Debug\Workshop.Data.Tests.dll
+
+VSTest version 17.14.0 (x64)
+vstest.console.exe is running in emulated mode as x64. For better performance, please consider using the native runner vstest.console.arm64.exe.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Passed Reach_BlockNeverSignalled_ReturnsInjectedCodeAfterTimeout [30 s]
+  Passed Reach_UnknownOrMalformedSetting_ReturnsZero [< 1 ms]
+  Passed Reach_AllNamesSetToFail_ReturnsInjectedCodeForEach [3 ms]
+  Passed Reach_ManagedOnlyModeAtNewPoint_ReturnsZero [< 1 ms]
+
+Test Run Successful.
+Total tests: 4
+     Passed: 4
+ Total time: 34.4061 Seconds
+EXIT=0 seconds=76

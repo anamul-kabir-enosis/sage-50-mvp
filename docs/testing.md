@@ -167,11 +167,67 @@ Set `WSA_FAULTS=point:action[,point:action]` in the environment of the applicati
 
 An unknown point, an entry without `:`, an unknown action and a bad or empty argument are ignored. Spaces around an entry are trimmed. For a repeated point the last valid entry wins.
 
-Points: `provision.after_create_db`, `provision.before_ready`, `posting.after_stock_write`, `posting.before_commit`, `item.before_commit`, `open.after_native_connect`, `open.after_managed_connect`, `close.during_critical_write`, `diag.selftest`. Only `diag.selftest` has a call site today. The startup points `launcher.unhandled_error:throw`, `launcher.log_folder_unavailable:fail`, `shell.start_failure:fail` and `view.hello_open_failure:throw` use the same variable and keep their own actions.
+An ignored entry never changes a test, but it is not silent on the managed side: for each ignored entry, once for each distinct entry of a setting, `FaultPoints` writes one warning, `fault entry '<entry>' ignored: <reason>`, to the sink in `FaultPoints.Log` (or to `Trace`). The reason is `malformed` (no `:`), `unknown point '<point>'`, `unknown mode '<mode>'`, `mode '<mode>' is not allowed at <point>` or `invalid value '<action>' for mode '<mode>'`; the last three list the modes the point allows. The line is written when a point is reached, or when `ActiveMode` or `StateCheckTimesOut` read the setting, and again after the setting or the sink changes. Blank entries and the four startup points are not reported. The native side does not log ignored entries; check a setting that a native point ignores against the table above.
+
+Points: `provision.after_create_db`, `provision.before_ready`, `posting.after_stock_write`, `posting.before_commit`, `item.before_commit`, `open.after_native_connect`, `open.after_managed_connect`, `close.during_critical_write`, `diag.selftest`, `provision.migrate`, `provision.validate`, `provision.reserve_barrier`, `provision.catalog_refusal` (13, the same list in the native header and in `Workshop.Contracts.Testing.FaultPoints.Names`). Only `diag.selftest` has a call site in this repository; the four `provision.*` points added for contract-change #56 are reached by WSA-08 code (see "Provisioning fault modes"). The startup points `launcher.unhandled_error:throw`, `launcher.log_folder_unavailable:fail`, `shell.start_failure:fail` and `view.hello_open_failure:throw` use the same variable and keep their own actions.
 
 A point that has a setting logs `fault <point> side=<native|managed> action=<action> reached`, then `... left` after a delay or a block, and `... code=9001` when it reports the code. Native lines go to the application log. Managed lines go to the sink in `Workshop.Contracts.Testing.FaultPoints.Log`, or to `Trace` when no sink is set.
 
 The self-test (`--diagnostics-selftest`, or Diagnostics > Self-test) reaches `diag.selftest` on both sides and exits with code 12 when either reports 9001. From the menu this ends the application without a message. A delay or block that outlasts the 4000 ms self-test watchdog also ends it with code 12, without a 9001 line.
+
+### Provisioning fault modes
+
+Contract-change #56 (requested by WSA-08) adds modes that exist on the managed side only. They use the grammar `mode[:key[=value]]...`: colon-separated segments, no comma and no semicolon inside, so one `WSA_FAULTS` entry is still `point:action`. `fail`, `delay:<ms>` and `block:<event>` stay valid at every point.
+
+| Point | Modes | Meaning |
+| --- | --- | --- |
+| `provision.after_create_db` | `hold` | holds a second session open on the new database; the step goes on |
+| | `fail_and_hold` | holds the session, then reports 9001 (one mode) |
+| | `drop_connection` | drops the attempt's connection |
+| | `alter_creator` | changes the creator record to another operation id |
+| | `timeout`, `hang` | the step times out, and so does the database state check |
+| `provision.migrate` | `hold`, `drop_connection`, `timeout`, `hang` | as above, at the migrate step |
+| `provision.validate` | `hold`, `drop_connection`, `timeout`, `hang` | as above, at the validate step |
+| | `schema_version`, `missing_mapping`, `identity_mismatch` | validation reports schema version 1 instead of 2, a missing "Accounts Receivable 1100" mapping, or a company identity that differs from the catalog; the point returns normally and the consumer reads the mode |
+| `provision.reserve_barrier` | `barrier:<parties>` | releases `<parties>` callers (2 to 16) together |
+| `provision.catalog_refusal` | `refuse:target=<ready\|failed\|all>:phase=<before_create\|after_create>` | selects a catalog trigger; the point has no call site |
+| `provision.before_ready` | none new | `fail`, `delay`, `block` |
+
+Allow-list rule: each point accepts only the modes in its rows. A mode that the point does not allow, an unknown key, a bad value, a party count outside 2 to 16 or a non-numeric one makes the entry invalid, and an invalid entry is ignored like any malformed entry; the last valid entry still wins. The native header knows the four names and its three actions; a managed-only mode at a new point (for example `provision.migrate:hold`) is ignored natively as any unknown action is.
+
+Two discrepancies between issue #56 and the WSA-08 spec are settled by taking the union. `provision.validate` accepts the four step modes and the three consumer modes, so either reading works; WSA-08 confirms which it uses and unused tokens are harmless. Both `hold` and `fail_and_hold` exist, because WSA-08 pairs a plain `hold` with a failing migrate or validate point.
+
+Reading the setting from test code:
+
+- `FaultPoints.Reach(point, FaultContext)` applies the mode. `Reach(point)` is the same call with no context.
+- `FaultPoints.ActiveMode(point)` returns the mode token of the last valid entry, or null. The consumer reads `schema_version`, `missing_mapping` and `identity_mismatch` with it; `Reach` does nothing for them.
+- `FaultPoints.StateCheckTimesOut(point)` is true while `timeout` or `hang` is active at the point, so the consumer's database state check can time out as well.
+
+`IFaultEffects` and `FaultContext`: `Workshop.Contracts` has no database code, so the modes `hold`, `fail_and_hold`, `drop_connection` and `alter_creator` call a test-supplied `IFaultEffects` (`Hold`, `DropConnection`, `AlterCreator`, `Reset`) registered in `FaultPoints.Effects`. `FaultContext` carries the database name, the operation id and a cancellation token. A WSA-08 fixture implements the seam with Npgsql: `hold` opens a second connection to `DatabaseName` and keeps it, `drop_connection` terminates the attempt's backend, `alter_creator` updates the creator record to another operation id. With no seam registered, such a mode logs a warning and fails with 9001, so a missing consumer is never a silent pass.
+
+`timeout` and `hang`: `timeout` throws `FaultTimeoutException` (a `TimeoutException`) at once. `hang` waits on the context's cancellation token, then throws the same exception; with no token it waits 30 000 ms like `block` and reports 9001. For both, `StateCheckTimesOut` is true.
+
+`barrier:<parties>`: one in-process `System.Threading.Barrier` per point name, so the callers must be tasks of one test process. The first caller waits for the others; a caller that is not joined within 30 000 ms reports 9001. `FaultPoints.ResetBarriers()` disposes the barriers. A barrier across processes is not supported.
+
+`CatalogRefusal`: `CatalogRefusal.Parse("refuse:target=..:phase=..")` returns null for an invalid pair (`before_create` takes `all` only) or else an object with `InstallSql` and `RemoveSql`, fixed SQL literals selected by the two enums and never built from input. `InstallSql` creates the function `wsa_test_catalog_refusal` and the trigger `tr_company_wsa_test_refusal` on `company` of a test catalog and can be run again; `RemoveSql` drops both. A fixture runs them on a catalog database it owns (psql in the harness, Npgsql in WSA-08 tests). Never run them on a shared or real catalog. Guard rule: `InstallSql` starts with a check that raises an error and stops the script, so nothing is installed, unless `current_database()` starts with `wsa_test_` (the prefix of the harness `TempCatalog` and of the WSA-08 `PgTestDatabase` catalogs, for example `wsa_test_wsa07_cat_...`). A catalog named `wsa_catalog_...`, `postgres` or `wsa_c_...` is refused with `wsa_test_catalog_refusal install refused: database <name> is not a test database`. A refused write raises an exception whose message names `tr_company_wsa_test_refusal` (it does not use `wsa_reject`) and ends with the removal statements below. The writes refused, by their names in WSA-08 `CatalogSql`:
+
+| phase | target | Refused writes |
+| --- | --- | --- |
+| `before_create` | `all` | `ReserveInsert`, `ReserveTakeover` |
+| `after_create` | `ready` | `MarkReady` |
+| `after_create` | `failed` | `MarkFailedKeepPointer`, `MarkFailedClearPointer`, `ClearPointer` |
+| `after_create` | `all` | `MarkReady` and the three failed writes; not `MarkProvisioning`, so the row stays in the provisioning state |
+
+`FaultRepeat.Run(reset, body, count = FaultRepeat.FixedCount)` runs a scenario `FixedCount` (20) times. Before each repeat it calls `FaultPoints.ResetBarriers()`, then `IFaultEffects.Reset()` (which releases held sessions), then the caller's `reset(repeat)` (the database fixture reset; WSA-08 passes its own), and only then `body(repeat)`. A failing repeat is logged as `repeat i of n` and the original exception is rethrown unchanged.
+
+Removing the trigger by hand: `RemoveSql` is exactly these statements. Run them with psql on the catalog database that a failed fixture left behind (no guard is needed, and they are safe to run again):
+
+```sql
+DROP TRIGGER IF EXISTS tr_company_wsa_test_refusal ON company;
+DROP FUNCTION IF EXISTS wsa_test_catalog_refusal();
+```
+
+Who uses what (WSA-08 follow-up, not edited by WSA-07): `ProvisionFaultPointsAdapter` should call `FaultPoints.Reach(name, context)` instead of the WSA-03 startup parser, and register an Npgsql `IFaultEffects` in its integration tests. `ReserveRaceIntegrationTests` call `Reach("provision.reserve_barrier")` with `WSA_FAULTS=provision.reserve_barrier:barrier:2` inside `FaultRepeat.Run`. Its US2 rows read `hold`, `fail_and_hold`, `drop_connection`, `alter_creator`, `timeout`, `hang` at `after_create_db`, `migrate` and `validate`, `ActiveMode` for the three validate modes, and `CatalogRefusal` for the catalog refusal rows. Its Release scan adds the new names.
 
 ### Adding a call site
 

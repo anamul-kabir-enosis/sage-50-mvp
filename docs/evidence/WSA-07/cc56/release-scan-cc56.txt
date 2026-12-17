@@ -1,0 +1,39 @@
+WSA-07 T074 - Release scan with the contract-change #56 terms (result for CC56-AC15)
+Commit:  143dbc02aaa95835894659ad8817114e20d0bc1c
+Build:   pwsh -File build/build.ps1 -Configuration Release -Clean (verify row 02), then -Test (row 07)
+Terms:   WSA_FAULTS, Faults, provision.after_create_db, provision.before_ready, posting.after_stock_write, posting.before_commit, item.before_commit, open.after_native_connect, open.after_managed_connect, close.during_critical_write, diag.selftest, launcher.unhandled_error, launcher.log_folder_unavailable, shell.start_failure, view.hello_open_failure, provision.migrate, provision.validate, provision.reserve_barrier, provision.catalog_refusal, wsa_test_catalog_refusal, tr_company_wsa_test_refusal, FaultRepeat, Workshop.Contracts.Testing, IFaultEffects, FaultContext, FaultTimeoutException, CatalogRefusal
+Search:  case-sensitive, over the raw bytes, single-byte and UTF-16LE; same term list as ReleaseBinaryScanTests.Terms (the hook-only markers replace the broad FaultPoint and FaultHook, operator decision t069_scan_terms)
+
+Workshop.Bridge.dll (86528 bytes)
+  terms found: 0
+Workshop.ComServices.dll (9728 bytes)
+  terms found: 0
+Workshop.Contracts.dll (7680 bytes)
+  terms found: 0
+Workshop.Core.dll (13824 bytes)
+  terms found: 0
+Workshop.Data.dll (82432 bytes)
+  terms found: 0
+Workshop.Launcher.exe (10240 bytes)
+  terms found: 0
+Workshop.Posting.dll (8704 bytes)
+  terms found: 0
+Workshop.Shell.dll (41472 bytes)
+  terms found: 0
+Workshop.Tasks.dll (10752 bytes)
+  terms found: 0
+Workshop.UI.dll (3584 bytes)
+  terms found: 0
+
+Total terms found in the 10 product binaries: 0
+
+Positive control (Debug out/Debug/Workshop.Contracts.dll must hold every contract-change #56 term):
+  provision.migrate              found
+  provision.validate             found
+  provision.reserve_barrier      found
+  provision.catalog_refusal      found
+  wsa_test_catalog_refusal       found
+  tr_company_wsa_test_refusal    found
+  FaultRepeat                    found
+
+Test run (verify/07-unit-managed-ReleaseBinaryScanTests-Release.log): 3 of 3 passed (Scan_ReleaseProductBinaries_FindsNoFaultHookText, Scan_DebugContractsBinary_FindsEveryHookOnlyMarker, Scan_DebugContractsBinary_FindsEveryContractChange56Term)

@@ -44,6 +44,10 @@ inline bool IsKnownPoint(const std::wstring& name)
         L"open.after_managed_connect",
         L"close.during_critical_write",
         L"diag.selftest",
+        L"provision.migrate",
+        L"provision.validate",
+        L"provision.reserve_barrier",
+        L"provision.catalog_refusal",
     };
     for (const wchar_t* known : kNames)
     {

@@ -1,0 +1,14 @@
+2026-12-16T18:12:43.591Z INFO process-start
+2026-12-16T18:12:43.596Z INFO [trace] CP01 Program.Main
+2026-12-16T18:12:43.598Z INFO apartment STA
+2026-12-16T18:12:43.716Z INFO [trace] COM1 SessionStatusHost.Start
+2026-12-16T18:12:43.722Z INFO com registered clsid={80637872-10a1-4e96-97c4-40b6b91bcb8d} context=InProcessServer flags=MultipleUse
+2026-12-16T18:12:43.725Z INFO [trace] CP02 BridgeHost::Run
+2026-12-16T18:12:43.744Z INFO [trace] CP03 WsShell_Run
+2026-12-16T18:12:43.819Z INFO [trace] CP04 MainFrame::Open
+2026-12-16T18:12:43.819Z INFO main-window-shown
+2026-12-16T18:12:43.878Z INFO [trace] CP05 MainFrame::OnDiagHello
+2026-12-16T18:12:43.878Z INFO [trace] CP06 WsBridge_OpenView
+2026-12-16T18:12:43.878Z INFO [trace] CP07 HelloViewFactory.Create
+2026-12-16T18:12:43.893Z INFO first-chance InteropException: The Hello view could not be opened.
+2026-12-16T18:12:43.911Z ERROR open view failed: InteropException: The Hello view could not be opened.

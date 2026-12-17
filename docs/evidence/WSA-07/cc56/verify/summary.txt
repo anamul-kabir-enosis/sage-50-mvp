@@ -1,0 +1,13 @@
+01-build-debug-clean                             exit=0 executed=0 passed=0 failed=0 warnings=[0,0,0] 59s
+02-build-release-clean                           exit=0 executed=0 passed=0 failed=0 warnings=[0,0,0] 54s
+03-unit-native-FaultPointHookTests-Debug         exit=0 executed=4 passed=4 failed=0 warnings=[0,0] 68s
+04-unit-managed-Testing-FaultPointsTests-Debug   exit=0 executed=26 passed=26 failed=0 warnings=[0,0] 130s
+05-unit-managed-Interop-FaultPointsTests-Debug   exit=0 executed=2 passed=2 failed=0 warnings=[0,0] 36s
+06-integration-db-CatalogRefusal-Debug           exit=0 executed=5 passed=5 failed=0 warnings=[0,0] 77s
+07-unit-managed-ReleaseBinaryScanTests-Release   exit=0 executed=3 passed=3 failed=0 warnings=[0,0] 35s
+08-regression-Interop-Debug                      exit=0 executed=24 passed=24 failed=0 warnings=[0,0] 69s
+09-regression-Interop-Release                    exit=0 executed=18 passed=18 failed=0 warnings=[0,0] 36s
+10-feature-filter-Debug                          exit=0 executed=71 passed=71 failed=0 warnings=[0,0] 341s
+11-build-tests                                   exit=1 executed=263 passed=256 failed=7 warnings=[0,0] 751s
+11-build-tests failed names: Build command with real builds.Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass
+done

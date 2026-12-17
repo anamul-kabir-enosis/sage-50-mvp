@@ -89,3 +89,62 @@ Run on 2026-12-15 at HEAD be1ba4b under the desktop UI lock, limited to the test
 | WSA-03 Release regression | `StartupReleaseTests` (3 tests) | `ui/ui-20261215-092447/Release/Release.trx` |
 
 The mouse-driven rows stay held back (see the section above and `summary.md`).
+
+## Contract-change #56
+
+Requested by WSA-08 (issue #56, FR-016..FR-024). Verified at code commit 143dbc0 on 2026-12-16; summary and logs in docs/evidence/WSA-07/cc56/ (summary.md, release-scan-cc56.txt, verify/). Tests are in tests/managed/Workshop.Core.Tests/Testing/FaultPointsTests.cs (Core), tests/managed/Workshop.Acceptance/Harness/Tests (Acceptance) and tests/native/Workshop.Native.Tests/Interop/FaultPointHookTests.cpp (Native). All rows passed; the existing rows above are unchanged.
+
+| Requirement | Scenario | Test | Evidence |
+| --- | --- | --- | --- |
+| FR-016 | CC56-AC1 (managed) | Core/Testing.FaultPointsTests/Names_AfterContractChange56_EqualsTheDocumentedThirteenNames | cc56/verify/04-unit-managed-Testing-FaultPointsTests-Debug.log (26 of 26) |
+| FR-016 | CC56-AC1 (native) | Native/FaultPointHookTests/Reach_AllNamesSetToFail_ReturnsInjectedCodeForEach | cc56/verify/03-unit-native-FaultPointHookTests-Debug.log (4 of 4) |
+| FR-017 | CC56-AC2 | Core/Reach_ModeNotAllowedAtPoint_IsIgnored, Reach_UnknownKeyOrBadValue_IsIgnored, Reach_LastValidEntryOfPointWins, Reach_FailDelayBlockAtNewPoints_StillWork | cc56/verify/04-... |
+| FR-018 | CC56-AC3 | Core/Reach_AfterCreateHold_CallsHoldAndReturns, Reach_AfterCreateFailAndHold_CallsHoldThenThrowsInjectedCode | cc56/verify/04-... |
+| FR-018 | CC56-AC4 | Core/Reach_DropConnectionAndAlterCreator_CallTheirEffectOnceWithDatabaseNameAndOperationId | cc56/verify/04-... |
+| FR-018 | CC56-AC5 | Core/Reach_SeamModeWithoutEffects_ThrowsInjectedCodeAndLogsWarning | cc56/verify/04-... |
+| FR-017, FR-018 | CC56-AC6 | Core/Reach_MigrateAndValidateModes_AcceptedAndAlterCreatorOrFailAndHoldRejected | cc56/verify/04-... |
+| FR-019 | CC56-AC7 | Core/Reach_Timeout_ThrowsFaultTimeoutExceptionAtOnce, Reach_HangThenTokenCancelled_ThrowsFaultTimeoutException, Reach_HangWithoutToken_ThrowsInjectedCodeAfterThirtySeconds, StateCheckTimesOut_TimeoutAndHang_TrueAndOtherModesFalse | cc56/verify/04-... |
+| FR-020 | CC56-AC8 | Core/Reach_ValidateConsumerModes_ReturnsNormallyAndActiveModeReportsTheToken | cc56/verify/04-... |
+| FR-021 | CC56-AC9 | Core/Reach_BarrierTwoParties_BothCallersPassTogether, Reach_BarrierPartiesOneSeventeenOrNotNumeric_IsIgnored | cc56/verify/04-... |
+| FR-021 | CC56-AC10 | Core/Reach_BarrierLoneCaller_ThrowsInjectedCodeAfterThirtySeconds, ResetBarriers_AfterFailedRepeat_NextRepeatStartsClean | cc56/verify/04-... |
+| FR-022 | CC56-AC11 | Core/CatalogRefusal_Parse_AcceptsEveryValidTargetAndPhasePair, CatalogRefusal_Parse_RejectsBeforeCreateWithReadyOrFailedAndOtherValues | cc56/verify/04-... |
+| FR-022 | CC56-AC12 | Acceptance/CatalogRefusalTests/Install_BeforeCreateAll_RefusesReserveWritesOnly, Install_AfterCreateReady_RefusesMarkReadyOnly, Install_AfterCreateFailed_RefusesTheThreeFailedWrites, Install_AfterCreateAll_RefusesReadyAndFailedWritesButNotMarkProvisioning, Remove_AfterInstall_EveryWritePasses | cc56/verify/06-integration-db-CatalogRefusal-Debug.log (5 of 5, temporary catalog) |
+| FR-023 | CC56-AC13 | Core/FaultRepeat_Run_DefaultsToTwentyRepeatsAndResetsBarrierThenEffectsThenCallerBeforeEach | cc56/verify/04-... |
+| FR-023 | CC56-AC14 | Core/FaultRepeat_Run_FailingRepeatIsLoggedAsRepeatIOfNAndTheOriginalExceptionReachesTheCaller | cc56/verify/04-... |
+| FR-024 | CC56-AC15 | Acceptance/ReleaseBinaryScanTests/Scan_ReleaseProductBinaries_FindsNoFaultHookText (+ Scan_DebugContractsBinary_FindsEveryHookOnlyMarker, Scan_DebugContractsBinary_FindsEveryContractChange56Term); Debug and Release builds | cc56/verify/07-...Release.log (3 of 3), cc56/release-scan-cc56.txt (0 hits in 10 binaries), cc56/verify/01 and 02 (0 warnings) |
+| FR-024 | CC56-AC16 | Review of docs/testing.md Fault hooks section (points, modes, parameters, SQL, repeat helper, WSA-08 consumers) | docs/testing.md; summary.md |
+| FR-016 (native cases) | CC56-AC1 | Native/FaultPointHookTests: Reach_AllNamesSetToFail_ReturnsInjectedCodeForEach (13 names), Reach_ManagedOnlyModeAtNewPoint_ReturnsZero | cc56/verify/03-... |
+Regression rows: Interop.FaultPointsTests 2 of 2, Interop Debug 24 of 24, Interop Release 18 of 18 (cc56/verify/05, 08, 09); feature filter 71 of 71 (cc56/verify/10).
+
+Held back: no mouse- or keyboard-driven row was added or run in this change (operator decision "Skip mouse tests"); the rows listed under "Phase 8 verify and rows held back" stay held back.
+Known external failures (not WSA-07): 7 WSA-08 Workshop.Data.Tests Provision_* integration tests ("the creator record could not be written", company_creator_record absent from db/, WSA-06 contract-change #58 open) make the build test Build_IntegrationSwitch_LogsIntegrationCategoryIncludedAndZeroTestsPass fail (cc56/verify/11-build-tests.log).
+WSA-08 follow-up (information, not a WSA-07 edit): ProvisionFaultPointsAdapter should call Workshop.Contracts.Testing.FaultPoints.Reach(name, context) and register a Npgsql IFaultEffects fixture; the reserve-barrier call site and the two new Release scan names are WSA-08's. WSA-08 US1-AC6, AC7 and the US2 rows are proved in WSA-08.
+Header line "Verified code commit": existing pattern names the last verified code commit; not updated here.
+
+## UI automation evidence ui-20261216-181148
+
+Run on 2026-12-16 at HEAD 47a01cc (contract-change #56) under the desktop UI lock, limited to the tests that post window messages (operator decision "Skip mouse tests"). Debug 12 of 12 passed, Release 4 of 4 passed; no UI changed in #56. Details, filters and the held-back rows: `docs/evidence/WSA-07/ui/ui-20261216-181148/summary.md`. No screenshots are kept (the harness screenshot shows the whole screen).
+
+| Scenario | Test | UI evidence |
+| --- | --- | --- |
+| US1-AC1 | `SmokeTests/Smoke_OpenHelloAndClose_ApplicationExitsWithCodeZero` | `ui/ui-20261216-181148/Debug/Debug.trx` |
+| US1-AC2 to US1-AC6 | `HarnessBehaviourTests` (5 tests) | `ui/ui-20261216-181148/Debug/Debug.trx`, `ui/ui-20261216-181148/Debug/instance-logs/` |
+| US2-AC1, AC2, AC3, AC5 (UI), AC8 | `SelfTestFaultTests` (5 tests) | `ui/ui-20261216-181148/Debug/Debug.trx`, `ui/ui-20261216-181148/Debug/instance-logs/` |
+| US4-AC1 | `TwoInstancesTests/TwoInstances_FirstClosed_SecondKeepsRunning` | `ui/ui-20261216-181148/Debug/Debug.trx` |
+| US2-AC6 | `ReleaseFaultSettingsTests/Release_StartupFaultSettings_AreIgnored` | `ui/ui-20261216-181148/Release/Release.trx`, `ui/ui-20261216-181148/Release/instance-logs/` |
+| WSA-03 Release regression | `StartupReleaseTests` (3 tests) | `ui/ui-20261216-181148/Release/Release.trx` |
+
+The mouse-driven rows stay held back (see `summary.md`).
+
+## Review fixes SUP501, SUP502
+
+Support review 2026-12-16 (reviews/support-review-2026-12-16.md), commit 2135978. Evidence folder: docs/evidence/WSA-07/cc56/review-fixes/.
+
+| Finding | Requirement | Scenario | Test | Evidence |
+| --- | --- | --- | --- | --- |
+| SUP501 (HIGH): ignored WSA_FAULTS entries leave no trace | FR-017 | CC56-AC2 | Core/Testing/FaultPointsTests: Reach_IgnoredEntries_LogOneWarningEachNamingEntryAndReason, Reach_ModeNotAllowedAtPoint_LogLineListsTheAllowedModes, Reach_ValidBlankAndStartupEntries_LogNoIgnoredLine, Reach_IgnoredEntryRepeated_LogsOncePerEntryAndSetting; existing Reach_ModeNotAllowedAtPoint_IsIgnored, Reach_UnknownKeyOrBadValue_IsIgnored, Reach_UnknownOrMalformedSetting_DoesNothing unchanged | review-fixes/00a (RED 3 of 30 failed), review-fixes/01 (30 of 30), 02 (Interop 2 of 2), 03 (native FaultPointHookTests 4 of 4) |
+| SUP502 (HIGH): refusal trigger has no database-name guard | FR-022 | CC56-AC12 | Acceptance/CatalogRefusalTests: Install_OnDatabaseOutsideTestNamePattern_RefusesAndInstallsNothing, Install_OnTemporaryCatalog_InstallsTriggerAndFunctionAndRunsAgain; the five earlier install and removal tests unchanged | review-fixes/00b (RED), review-fixes/04 (9 of 9, temporary catalog) |
+| SUP502: refused-write message has no removal hint; no removal SQL in the guide | FR-022, FR-024 | CC56-AC16 | Acceptance/CatalogRefusalTests: RefusedWrite_Message_NamesTriggerAndCarriesRemovalHint, DocumentedRemovalSql_AfterInstall_RemovesTriggerAndFunction (runs the sql block of docs/testing.md) | review-fixes/00b (RED), review-fixes/04 (9 of 9) |
+| Builds and Release scan after the fixes | FR-024 | CC56-AC15 | ReleaseBinaryScanTests (3 of 3, Release), Debug and Release clean builds | review-fixes/05, 06 (0 warnings), 07 |
+
+Native side left unchanged for SUP501 (managed only); the mouse- and keyboard-driven rows stay held back as before.
