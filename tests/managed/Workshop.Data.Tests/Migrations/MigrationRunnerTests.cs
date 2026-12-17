@@ -33,8 +33,8 @@ namespace Workshop.Data.Tests.Migrations
             using (var catalog = MigratedDatabase.Empty())
             using (var company = MigratedDatabase.Empty())
             {
-                Assert.That(Run(catalog, MigrationSet.Catalog), Is.EqualTo(new[] { 1 }));
-                Assert.That(Run(company, MigrationSet.Company), Is.EqualTo(new[] { 1, 2 }));
+                Assert.That(Run(catalog, MigrationSet.Catalog), Is.EqualTo(new[] { 1, 2 }));
+                Assert.That(Run(company, MigrationSet.Company), Is.EqualTo(new[] { 1, 2, 3 }));
 
                 AssertRecorded(catalog, MigrationSet.Catalog);
                 AssertRecorded(company, MigrationSet.Company);
@@ -98,12 +98,13 @@ namespace Workshop.Data.Tests.Migrations
         {
             using (var company = MigratedDatabase.Empty())
             {
+                var next = MigrationSet.Company.Migrations.Count + 1;
                 var newer = new MigrationSet(
                     "company",
-                    MigrationSet.Company.Migrations.Concat(new[] { new Migration(3, "newer", "CREATE TABLE newer_thing (id integer);") }));
+                    MigrationSet.Company.Migrations.Concat(new[] { new Migration(next, "newer", "CREATE TABLE newer_thing (id integer);") }));
                 Run(company, newer);
 
-                AssertRefused(company, MigrationSet.Company, MigrationFailure.UnknownVersion, 3);
+                AssertRefused(company, MigrationSet.Company, MigrationFailure.UnknownVersion, next);
             }
         }
 
@@ -134,7 +135,7 @@ namespace Workshop.Data.Tests.Migrations
                     new[] { MigrationSet.Company.Migrations[0], new Migration(2, "broken", "SELECT * FROM no_such_table;") });
                 Assert.Throws<MigrationException>(() => Run(company, broken));
 
-                Assert.That(Run(company, MigrationSet.Company), Is.EqualTo(new[] { 2 }));
+                Assert.That(Run(company, MigrationSet.Company), Is.EqualTo(new[] { 2, 3 }));
                 AssertRecorded(company, MigrationSet.Company);
             }
         }
@@ -151,10 +152,10 @@ namespace Workshop.Data.Tests.Migrations
                 company.Execute("INSERT INTO customer (code, name, billing_address, terms_days) VALUES ('C100', 'Finch Studio', '18 Meadow Way', 30)");
                 var before = company.Rows(customer);
 
-                Assert.That(Run(company, MigrationSet.Company), Is.EqualTo(new[] { 2 }));
+                Assert.That(Run(company, MigrationSet.Company), Is.EqualTo(new[] { 2, 3 }));
                 Assert.That(company.Rows(StarterAccounts), Is.EqualTo(ExpectedAccounts));
                 Assert.That(company.Rows(customer), Is.EqualTo(before));
-                Assert.That(company.Rows("SELECT version FROM schema_info"), Is.EqualTo(new[] { "2" }));
+                Assert.That(company.Rows("SELECT version FROM schema_info"), Is.EqualTo(new[] { "3" }));
             }
         }
 

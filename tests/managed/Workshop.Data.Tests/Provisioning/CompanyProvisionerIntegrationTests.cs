@@ -41,12 +41,6 @@ namespace Workshop.Data.Tests.Provisioning
                 CompanyProvisioner provisioner = Provisioner(company);
                 Assert.That(provisioner.WriteProfile(CompanyId, "ALDER", "Alder Workshop", new DateTime(2026, 7, 1)).IsSuccess, Is.True, "RED: profile");
 
-                // The schema_info row is seeded as db/fixtures/reference_workflow.sql does; no migration inserts it.
-                company.Execute(
-                    "INSERT INTO schema_info (version, company_id) VALUES (@version, @company_id)",
-                    new NpgsqlParameter("version", ProvisioningSchema.RequiredVersion),
-                    new NpgsqlParameter("company_id", CompanyId));
-
                 CompanyStepOutcome outcome = provisioner.ValidateCompany(CompanyId);
 
                 Assert.That(outcome.IsSuccess, Is.True, "RED: " + outcome.Detail);

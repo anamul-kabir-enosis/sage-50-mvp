@@ -334,6 +334,23 @@ namespace Workshop.Data.Tests.Provisioning
             Assert.That(row.CreatorOperationId, Is.EqualTo(OperationId), "RED: pointer kept");
         }
 
+        [Test]
+        [Description("FR-010, FR-011: a failed migration removes the database this attempt created, because its creator record is already written")]
+        public void Provision_MigrationFails_RemovesOwnDatabaseAndClearsPointer()
+        {
+            var rig = new Rig();
+            rig.Migrator.RefuseMigrate = true;
+
+            ProvisionResult result = rig.Provisioner.Provision(Request());
+
+            Assert.That(result.IsSuccess, Is.False, "RED: the attempt fails without throwing");
+            Assert.That(result.Category, Is.EqualTo(ProvisionCategory.MigrationFailed), "RED: category");
+            Assert.That(rig.Order, Does.Contain("write " + Database), "RED: creator record written before the migration");
+            Assert.That(rig.Order.IndexOf("write " + Database), Is.LessThan(rig.Order.IndexOf("migrate " + Database)), "RED: record before migrate");
+            Assert.That(rig.Order, Does.Contain("exec DROP DATABASE \"" + Database + "\""), "RED: own database removed");
+            Assert.That(rig.Catalog.FindByCompanyId(CompanyId).CreatorOperationId, Is.Null, "RED: pointer cleared after verified absence");
+        }
+
         /// <summary>A retry takes the operation identity from the queue; the spare id covers a call that also asks for a company identity.</summary>
         private static void QueueRetry(Rig rig)
         {
@@ -363,6 +380,7 @@ namespace Workshop.Data.Tests.Provisioning
                 Catalog = new FakeCatalogRepository(Order);
                 Admin = new FakeAdminConnection(Order);
                 Records = new FakeCreatorRecordStore(Order);
+                Migrator = new FakeCompanyMigrator(Order);
                 State = new FakeDatabaseStateChecker(Order);
                 Lines = new List<string>();
                 Progress = new FakeProvisionProgress();
@@ -371,7 +389,7 @@ namespace Workshop.Data.Tests.Provisioning
                     Catalog,
                     new DatabaseCreator(Admin),
                     Records,
-                    new FakeCompanyMigrator(Order),
+                    Migrator,
                     database => new CompanyProvisioner(Reader, Writer),
                     new FakeProvisionFaultPoints(Order),
                     new ProvisionLog(Lines.Add),
@@ -396,6 +414,8 @@ namespace Workshop.Data.Tests.Provisioning
             public FakeAdminConnection Admin { get; }
 
             public FakeCreatorRecordStore Records { get; }
+
+            public FakeCompanyMigrator Migrator { get; }
 
             public FakeDatabaseStateChecker State { get; }
 

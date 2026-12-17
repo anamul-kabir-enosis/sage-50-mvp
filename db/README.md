@@ -1,11 +1,11 @@
-# Database guide: schema version 2
+# Database guide: schema version 3
 
 One **catalog** database lists the companies. Each company has its **own** database; no table holds two companies.
 
 | Folder | Content |
 | --- | --- |
-| `catalog/` | migrations of the catalog database (version 1) |
-| `company/` | migrations of a company database (version 2: structure, then starter chart) |
+| `catalog/` | migrations of the catalog database (version 2: structure, then the reader view) |
+| `company/` | migrations of a company database (version 3: structure, starter chart, then creator record) |
 | `fixtures/` | reference data for tests; never shipped |
 | `proof/` | the dual data-path proof of WSA-05; not part of this schema |
 
@@ -47,6 +47,11 @@ erDiagram
         varchar code UK
         text database_name UK
         text status
+    }
+    company_creator_record {
+        uuid company_id
+        uuid operation_id
+        text database_name
     }
 ```
 
@@ -128,10 +133,14 @@ The input is the company identity as 36 lowercase characters with hyphens. ALDER
 
 **Companies and provisioning**
 
-- Provisioning writes `schema_info` and `company_profile`; later migrations keep `version` current. `company_id` cannot be changed afterwards, in the company database or in the catalog, and a retry keeps it.
+- Provisioning writes `schema_info` (version: the highest applied migration) and `company_profile` in one transaction; later migrations keep `version` current. `company_id` cannot be changed afterwards, in the company database or in the catalog, and a retry keeps it.
 - `first_posting_date` and `database_name` are required when a company is reserved.
 - A company code stays unique in every status; a retry reuses the failed or reserved record.
 - Status `provisioning` for a `provisioning_operation_id` records that this operation created the database, so the provisioner sets it only after its own `CREATE DATABASE` succeeded. A failed create (for example, the name exists) drops nothing and ends `failed`, leaving the code free for retry. After a crash between the create and `provisioning`, every retry fails on the existing name (the kept `company_id` fixes `wsa_c_<id>`) until an operator drops that database.
+- **Creator pointer.** The catalog keeps the creator operation of a company in `provisioning_operation_id`; there is no second column. It is unique, set at reserve, kept on every failure and cleared when the company is ready.
+- **Creator record.** `company_creator_record` (`company_id`, `operation_id`, `database_name`) holds one row per company database: the operation that created it. Removal of a failed database compares this row with the operation and the catalog row. Provisioning writes it right after `CREATE DATABASE`, before the first migration, so the writer creates the table itself with the same statements as migration version 3 (`CREATE ... IF NOT EXISTS`); the migration runner ignores this table when it checks for stray objects, and a test keeps the two definitions equal. `workshop_provisioner` is granted `SELECT` and `INSERT` on it, and no `UPDATE` or `DELETE`; the grant is made by the migration, and only when the role exists.
+- **Reader view.** `company_catalog_reader` (catalog version 2) is the read-only view for session open: `company_id`, `code`, `display_name`, `first_posting_date`, `status`, `database_name`, `schema_version` of every company, without the creator pointer. `workshop_app` and `workshop_provisioner` get `SELECT` on it, when they exist. The view reads `company` with its owner's rights, so a reader needs no right on `company`.
+- **Blank set.** `wsa_is_blank` is the same function in both databases and covers the set of .NET `char.IsWhiteSpace` (U+0009 to U+000D, U+0020, U+0085, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F, U+3000). The company name check (`ck_company_display_name`) and the creator record check use it.
 - Residual risk: `schema_info` and `company_profile` have no delete ban, so a delete and re-insert bypasses the fixed `company_id`, and nothing compares the two identities.
 
 **Roles**
@@ -166,11 +175,14 @@ A rejection reports the SQLSTATE and, for the rules below, the constraint name. 
 | `ck_company_display_name`, `ck_company_database_name` | not blank |
 | `ck_company_code_fixed`, `ck_company_company_id_fixed` | a saved code or identity never changes (trigger) |
 
+The catalog has one view, `company_catalog_reader`, with no rules of its own.
+
 ### Company database
 
 | Name | Rule |
 | --- | --- |
-| `uq_schema_info_single`, `uq_company_profile_single` | one identity record each |
+| `uq_schema_info_single`, `uq_company_profile_single`, `uq_company_creator_record_single` | one identity record each, one creator record |
+| `ck_company_creator_record_database_name` | database name not blank |
 | `ck_schema_info_version` | version above 0 |
 | `ck_company_profile_code_form`, `ck_company_profile_display_name` | company code form; name not blank |
 | `pk_account`, `pk_customer`, `pk_vendor`, `pk_item`, `pk_inventory_balance`, `pk_stock_movement`, `pk_journal_entry`, `pk_journal_line`, `pk_sales_invoice`, `pk_sales_invoice_line` | record key is unique |

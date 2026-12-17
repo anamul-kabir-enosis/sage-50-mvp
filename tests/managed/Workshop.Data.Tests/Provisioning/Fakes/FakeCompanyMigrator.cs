@@ -13,9 +13,16 @@ namespace Workshop.Data.Tests.Provisioning.Fakes
 
         public List<string> CallLog { get; }
 
+        /// <summary>When set, Migrate refuses as a failing migration script would.</summary>
+        public bool RefuseMigrate { get; set; }
+
         public void Migrate(DatabaseName database)
         {
             CallLog.Add("migrate " + database.Value);
+            if (RefuseMigrate)
+            {
+                throw new System.InvalidOperationException("The migration failed.");
+            }
         }
     }
 }

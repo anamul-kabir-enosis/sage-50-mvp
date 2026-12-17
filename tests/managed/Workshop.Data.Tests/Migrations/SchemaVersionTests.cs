@@ -11,12 +11,12 @@ namespace Workshop.Data.Tests.Migrations
     {
         [Test]
         [Description("US1-AC6")]
-        public void SupportedSchemaVersion_NativeAndManaged_AreBothTwo()
+        public void SupportedSchemaVersion_NativeAndManaged_AreBothThree()
         {
             var native = SchemaVersionHeader.ReadNativeVersion();
 
             SchemaVersionHeader.AssertVersionsAgree(MigrationRunner.SupportedSchemaVersion, native);
-            Assert.That(native, Is.EqualTo(2));
+            Assert.That(native, Is.EqualTo(3));
         }
 
         [Test]

@@ -21,7 +21,7 @@ namespace Workshop.Data.Tests.Provisioning
         private const string FirstPostingDate = "2026-07-01";
 
         [Test]
-        [Description("US1-AC1: a valid request ends ready with schema version 2 and a chooser entry")]
+        [Description("US1-AC1: a valid request ends ready with schema version 3 and a chooser entry")]
         public void Provision_ValidRequest_EndsReadyWithSchemaVersionAndChooserEntry()
         {
             using (MigratedDatabase catalog = MigratedDatabase.Catalog())

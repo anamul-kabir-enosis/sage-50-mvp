@@ -51,6 +51,9 @@ company_profile.code character varying(16)
 company_profile.display_name text
 company_profile.first_posting_date date
 company_profile.currency character(3) default 'USD'::bpchar
+company_creator_record.company_id uuid
+company_creator_record.operation_id uuid
+company_creator_record.database_name text
 account.account_id bigint identity
 account.account_code text
 account.name text

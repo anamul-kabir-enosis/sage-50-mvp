@@ -137,7 +137,7 @@ namespace Workshop.Data.Tests.Migrations.Support
             string displayName = "Alder Workshop")
         {
             // Every argument is a constant of a test.
-            var identity = "INSERT INTO schema_info (version, company_id) VALUES (2, '" + companyId + "');"
+            var identity = "INSERT INTO schema_info (version, company_id) VALUES (3, '" + companyId + "');"
                 + "INSERT INTO company_profile (company_id, code, display_name, first_posting_date) VALUES ('"
                 + companyId + "', '" + code + "', '" + displayName + "', '2026-01-01');";
             InOneTransaction(identity + OpeningStockRows + SaleRows);
