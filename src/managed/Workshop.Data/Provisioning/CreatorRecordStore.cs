@@ -23,12 +23,19 @@ namespace Workshop.Data.Provisioning
             }
 
             using (NpgsqlConnection connection = NpgsqlConnectionFactory.Open(_settings, DatabaseName.Create(record.DatabaseName)))
-            using (var command = new NpgsqlCommand(CompanyProvisionerSql.InsertCreatorRecord, connection))
             {
-                command.Parameters.Add(new NpgsqlParameter("company_id", NpgsqlDbType.Uuid) { Value = record.CompanyId });
-                command.Parameters.Add(new NpgsqlParameter("operation_id", NpgsqlDbType.Uuid) { Value = record.OperationId });
-                command.Parameters.Add(new NpgsqlParameter("database_name", NpgsqlDbType.Text) { Value = record.DatabaseName });
-                command.ExecuteNonQuery();
+                using (var ensure = new NpgsqlCommand(CompanyProvisionerSql.EnsureCreatorRecordTable, connection))
+                {
+                    ensure.ExecuteNonQuery();
+                }
+
+                using (var command = new NpgsqlCommand(CompanyProvisionerSql.InsertCreatorRecord, connection))
+                {
+                    command.Parameters.Add(new NpgsqlParameter("company_id", NpgsqlDbType.Uuid) { Value = record.CompanyId });
+                    command.Parameters.Add(new NpgsqlParameter("operation_id", NpgsqlDbType.Uuid) { Value = record.OperationId });
+                    command.Parameters.Add(new NpgsqlParameter("database_name", NpgsqlDbType.Text) { Value = record.DatabaseName });
+                    command.ExecuteNonQuery();
+                }
             }
         }
 
