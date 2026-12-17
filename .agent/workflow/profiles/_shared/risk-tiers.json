@@ -10,7 +10,12 @@
         "merge_ready": "optional",
         "ux_acceptance": "optional"
       },
-      "refine_steps": { "spec": false, "plan": false, "tasks": true, "code": true }
+      "refine_steps": { "spec": false, "plan": true, "tasks": false, "code": true },
+      "er_max_iterations": 1,
+      "review_passes": { "spec_review": 1, "customer_review_spec": 1, "architect_review": 1, "tech_lead_review": 2 },
+      "gate_batches": [
+        { "id": "release", "step_ids": ["release.merge_ready", "release.ux_acceptance"] }
+      ]
     },
     "medium": {
       "human_gates": {
@@ -22,7 +27,13 @@
         "merge_ready": "optional",
         "ux_acceptance": "mandatory"
       },
-      "refine_steps": { "spec": true, "plan": true, "tasks": true, "code": true }
+      "refine_steps": { "spec": true, "plan": true, "tasks": true, "code": true },
+      "er_max_iterations": 1,
+      "review_passes": { "spec_review": 1, "customer_review_spec": 1, "architect_review": 1, "tech_lead_review": 2 },
+      "gate_batches": [
+        { "id": "before-implement", "step_ids": ["discovery.spec_signoff", "design.architecture_signoff", "execution.start_implement"] },
+        { "id": "release", "step_ids": ["release.merge_ready", "release.ux_acceptance"] }
+      ]
     },
     "high": {
       "human_gates": {
@@ -34,7 +45,13 @@
         "merge_ready": "mandatory",
         "ux_acceptance": "mandatory"
       },
-      "refine_steps": { "spec": true, "plan": true, "tasks": true, "code": true }
+      "refine_steps": { "spec": true, "plan": true, "tasks": true, "code": true },
+      "er_max_iterations": 2,
+      "review_passes": { "spec_review": 1, "customer_review_spec": 1, "architect_review": 2, "tech_lead_review": 3 },
+      "gate_batches": [
+        { "id": "before-implement", "step_ids": ["design.architecture_signoff", "execution.start_implement"] },
+        { "id": "release", "step_ids": ["release.merge_ready", "release.ux_acceptance"] }
+      ]
     }
   }
 }

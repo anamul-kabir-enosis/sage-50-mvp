@@ -1,6 +1,6 @@
 # Gate transitions
 
-The orchestrator applies this table after each agent envelope or human decision. It writes `workflow-state.json` → `gates.<key>` only through `scripts/Set-GateStatus.ps1` ([gate-revision-binding.md](gate-revision-binding.md)).
+What follows each verdict. The parent records verdicts with `Complete-Unit.ps1`, which writes `workflow-state.json` → `gates.<key>` and prints the next phase. How often a review may run is in [review-lifecycle.md](review-lifecycle.md) § One pass, then the operator.
 
 Persist `GO_WITH_GAPS` with underscores.
 
@@ -8,47 +8,38 @@ Persist `GO_WITH_GAPS` with underscores.
 
 | Gate key | Verdict | Next action |
 | --- | --- | --- |
-| `spec_review` | GO / GO WITH GAPS | `discovery.customer_review_spec` |
-| `spec_review` | NO-GO | Stop → `discovery.clarify` → re-run `spec_review` |
-| `customer_review_spec` | GO / GO WITH GAPS | `discovery.spec_signoff` (or `design.plan` when the gate is `off`) |
-| `customer_review_spec` | NO-GO | Stop → clarify → re-run `customer_review_spec` |
-| `architect_review` | approved | `design.refine_plan` |
-| `architect_review` | approved_with_gaps | `design.refine_plan` (E&R must own every HIGH finding) |
-| `architect_review` | rejected | Stop → fix the plan → re-run `architect_review` |
-| `tech_lead_review` | merge_ready | `release.refine_code` (skip when there are no findings) → `release.merge_ready` |
-| `tech_lead_review` | merge_ready_with_gaps | `release.refine_code` → re-run `tech_lead_review` once (when refine committed). A second `merge_ready_with_gaps` goes to `merge_ready` with the gaps in the brief; no further loop. |
-| `tech_lead_review` | not_merge_ready | Stop → fix → re-run `tech_lead_review` |
-| `customer_review_ux` | GO / GO WITH GAPS | `release.ux_acceptance` |
-| `customer_review_ux` | NO-GO | Stop → fix → re-run `release.ui_automation` and `customer_review_ux` |
+| `spec_review`, `customer_review_spec` | GO / GO WITH GAPS | Next step. Owned HIGH gaps go into the gate brief. |
+| `spec_review`, `customer_review_spec` | NO-GO | Stop and ask the operator |
+| `architect_review` | approved / approved_with_gaps | `design.refine_plan`. The Refiner gets the report and settles every HIGH finding. |
+| `architect_review` | rejected | High risk with a pass left: the Refiner fixes the plan, then one more review. Otherwise stop and ask. |
+| `tech_lead_review` | merge_ready, no HIGH finding | Complete `release.refine_code` without a dispatch |
+| `tech_lead_review` | merge_ready_with_gaps / not_merge_ready | `release.refine_code`, then `tech_lead_review` again for the delta |
+| `tech_lead_review` (delta) | passing | Go on; gaps go into the brief |
+| `tech_lead_review` (delta) | not_merge_ready | Stop and ask. A pass left (high risk) is used only on the operator's yes. |
+| `customer_review_ux` | GO / GO WITH GAPS | Release brief |
+| `customer_review_ux` | NO-GO | Stop and ask. After a fix: final verify, `tech_lead_review` delta, `release.ui_automation`, `customer_review_ux`. |
 
 ## Human gates
 
-| Gate key | Decision | Next action |
+| Gate key | `approve` | `reject` / `defer` |
 | --- | --- | --- |
-| `workflow_approve` | approve | `discovery.specify` |
-| `workflow_approve` | reject | Stop |
-| `spec_signoff` | approve | `design.plan` |
-| `spec_signoff` | defer / reject | Stop |
-| `test_infra_proposal` | accept (`approve`) | Write `test-infra-proposal.md`; continue `design.architect_review` |
-| `test_infra_proposal` | reject | Stop, or set unit-only verification in `workflow.json` |
-| `test_infra_proposal` | skip | See [human-gate-tiers.md](human-gate-tiers.md) |
-| `architecture_signoff` | approve | `execution.acceptance_test_design` |
-| `architecture_signoff` | reject | Stop → fix the plan |
-| `start_implement` | approve | `implement.phase` |
-| `merge_ready` | approve | Release branching in [human-gate-tiers.md](human-gate-tiers.md) |
-| `ux_acceptance` | approve | `status: completed` |
-| `ux_acceptance` | reject | Stop |
+| `workflow_approve` | Create the run | Stop |
+| `spec_signoff` | Go on. In a batch: with the others. | Stop → spec fix |
+| `test_infra_proposal` | A worker writes `test-infra-proposal.md`; then `design.architect_review` | Stop, or unit-only verification. `skip`: [human-gate-tiers.md](human-gate-tiers.md). |
+| `architecture_signoff` | Go on | Stop → plan fix |
+| `start_implement` | `implement.phase` | Stop |
+| `merge_ready`, `ux_acceptance` | `release.open_pr`, with the separate yes to the push | Stop |
+
+When the operator rejects after a batch, the fix starts at the rejected artifact: spec → `sdd-clarify` with the operator's text as `answers`, then plan and tasks are checked by `execution.analyze`.
 
 ## E&R exits
 
-| Status | Action |
+| Exit | Action |
 | --- | --- |
 | `approved` | Next phase |
-| `minor_only_exit` or `approved_with_minor` | Next phase; log the gaps |
-| `max_iterations` with critical findings | Stop |
+| `refined`, nothing critical unresolved | Next phase; unresolved items go into the next brief |
+| `refined` with an unresolved critical item | Stop |
 | `blocked` or `blocked: no-progress` | Stop |
-
-Always pass `max_iterations: 3`.
 
 ## Staleness
 
@@ -58,7 +49,7 @@ Always pass `max_iterations: 3`.
 | `plan.md` | `architect_review`, `architecture_signoff` |
 | `tasks.md` or `acceptance-tests.md` | `start_implement`, unless its status is `pending`, `skipped`, or absent |
 
-Re-run stale gates before proceeding.
+A stale agent gate whose pass is used up is carried into the next gate brief. A stale human gate is asked again with the next gate.
 
 ## Completion
-When the pipeline completes, set the GitHub issue label `agent:review` and open the PR ([pr-description-format.md](../rules/pr-description-format.md)). Never merge.
+`Complete-Feature.ps1 -Push` opens the PR and sets the label `agent:review`. Never merge.

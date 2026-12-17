@@ -16,6 +16,7 @@ Run them through `build/build.ps1` switches or the `test-run` skill. Do not call
 - Integration and UI tests: name by behaviour, `Posting_DemandAboveStockAcrossTwoLines_IsRejected`.
 - Acceptance tests: `T<nn>_<Short_Name>` classes, one per spec acceptance test.
 - Mirror the production folder structure in the test project.
+- Put the scenario id in the test metadata, never in the name: NUnit `[Description("US1-AC1")]`, native `TEST_METHOD_ATTRIBUTE(L"Scenario", L"US1-AC1")`, Pester `-Tag 'US1-AC1'`.
 
 ## Data
 - Integration tests create their own `wsa_test_<feature>_<guid8>` database through the fixtures from WSA-05 and drop it in teardown.

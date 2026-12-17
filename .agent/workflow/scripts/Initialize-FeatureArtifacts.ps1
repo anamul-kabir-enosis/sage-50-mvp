@@ -18,6 +18,8 @@ param(
     [string]$IssueUrl = '',
     [string]$BaseBranch,
     [string]$RepoRoot,
+    # Run the grilling round before specify, in place of clarify (trial; off by default).
+    [switch]$Grill,
     [switch]$Force
 )
 #Requires -Version 7.2
@@ -32,12 +34,13 @@ foreach ($d in '', 'reviews', 'checklists', 'contracts', '.scratchpad') { New-It
 
 $scope = Resolve-WfProfile -OwnedPaths $OwnedPaths -RiskTier $RiskTier
 $prof = $scope.profile
-$steps = New-WfPipelineSteps -Profile $prof -RiskTier $scope.risk_tier -RiskTiers $scope.risk_tiers
+$steps = New-WfPipelineSteps -Profile $prof -RiskTier $scope.risk_tier -RiskTiers $scope.risk_tiers -Grill:$Grill
+$tier = $scope.risk_tiers.risk_tiers[$scope.risk_tier]
 $sharedCircuits = (Read-WfJson (Join-Path (Get-WfRoot) 'profiles/_shared/default-short-circuits.json')).pipeline_short_circuits
 $circuits = if ($prof.Contains('pipeline_short_circuits')) { $prof.pipeline_short_circuits } else { $sharedCircuits }
 $circuits = @(Remove-WfDisabledFromCircuits -Steps $steps -Circuits $circuits)
-$errors = @(Test-WfShortCircuits -Steps $steps -Circuits $circuits)
-if ($errors) { throw "Short-circuit validation failed: $($errors -join '; ')" }
+$errors = @(Test-WfShortCircuits -Steps $steps -Circuits $circuits) + @(Test-WfGateBatches -Steps $steps -GateBatches $tier.gate_batches)
+if ($errors) { throw "Short-circuit or gate-batch validation failed: $($errors -join '; ')" }
 
 $keyLower = $TicketKey.ToLowerInvariant() -replace '-', ''
 $envBlock = [ordered]@{
@@ -75,7 +78,10 @@ $wf = [ordered]@{
         release   = $(if ($prof.ui_surface) { Resolve-WfReviewPolicy $prof $scope.risk_tier 'release' } else { 'none' })
     }
     human_gates             = $scope.human_gates
-    evaluate_and_refine     = [ordered]@{ max_iterations = $cfg.max_er_iterations; rubric = '.agent/workflow/rubrics.md' }
+    gate_batches            = @($tier.gate_batches)
+    review_passes           = $tier.review_passes
+    grill                   = [bool]$Grill
+    evaluate_and_refine     = [ordered]@{ max_iterations = $tier.er_max_iterations; rubric = '.agent/workflow/rubrics.md' }
     environment             = $envBlock
     pipeline_steps          = @($steps)
     pipeline_short_circuits = @($circuits)

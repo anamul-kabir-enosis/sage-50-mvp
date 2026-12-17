@@ -4,7 +4,7 @@
 - No preamble, filler, task restatement, or closing summary.
 - Reply with code, paths, or direct answers.
 - **No reasoning in chat.** Status, paths, and verdicts only. Workflow workers write reasoning to `FEATURE_DIR/.scratchpad/` (see [token-efficiency.md](../workflow/token-efficiency.md)). Never commit the scratchpad.
-- **wsa-feature workers:** deliverables live in feature artifacts and `reviews/`. Chat gets phase status and paths. The parent orchestrator dispatches Task workers for pipeline phases and never runs specify, clarify, plan, implement, or E&R inline. An enabled human gate is a hard stop until the operator records approve or skip.
+- **wsa-feature workers:** deliverables live in feature artifacts and `reviews/`. Chat gets phase status and paths. The parent orchestrator dispatches `wsa-worker` subagents for pipeline phases and never runs specify, clarify, plan, implement, or E&R inline. An enabled human gate is a hard stop until the operator records approve or skip.
 
 ## Architecture first
 - Read [constitution.md](../constitution.md) § I before any design or code change.

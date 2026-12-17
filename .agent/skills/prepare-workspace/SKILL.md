@@ -1,6 +1,6 @@
 ---
 name: prepare-workspace
-description: Copy the graphify graph of src/ from the main checkout into a WSA feature worktree and record it in FEATURE_DIR/graphify-scopes.json. Use at intake after workflow_approve, or when resuming a feature whose worktree has no graph. Does not run graphify update by default.
+description: Copy the graphify graph of src/ from the main checkout into a WSA feature worktree, update it to the worktree's code and record it in FEATURE_DIR/graphify-scopes.json. Use at intake after workflow_approve, or when resuming a feature whose worktree has no graph.
 disable-model-invocation: true
 ---
 

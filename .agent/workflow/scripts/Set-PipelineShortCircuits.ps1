@@ -4,7 +4,7 @@
   -Set upserts the named circuits and keeps the others. Separate several circuits with `;` (`pwsh -File` passes one string).
 .EXAMPLE
   ./Set-PipelineShortCircuits.ps1 -Set 'discovery-write:discovery.specify,discovery.clarify,discovery.strategic_analysis'
-  ./Set-PipelineShortCircuits.ps1 -Set 'design-plan-detect:design.plan,design.test_infra_detect;execution-tasks-scope:execution.tasks,execution.unit_test_scope'
+  ./Set-PipelineShortCircuits.ps1 -Set 'design-plan-detect:design.plan,design.test_infra_detect;discovery-write:discovery.specify,discovery.clarify'
   ./Set-PipelineShortCircuits.ps1 -Remove discovery-write
   ./Set-PipelineShortCircuits.ps1 -Clear
   ./Set-PipelineShortCircuits.ps1 -ValidateOnly

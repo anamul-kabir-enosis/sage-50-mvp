@@ -1,12 +1,12 @@
 # Pipeline short circuits
 
-A short circuit runs **consecutive** `kind: agent` steps in **one** level-2 Task worker instead of one worker per step. It saves orchestrator→worker hops. It does not move work into the parent chat, and it does not remove the level-3 children a phase spawns by design.
+A short circuit runs **consecutive** `kind: agent` steps in **one** level-2 worker instead of one worker per step. It saves orchestrator→worker hops. It does not move work into the parent chat, and it does not remove the level-3 children a phase spawns by design.
 
 | Level | Role | Dispatch |
 | --- | --- | --- |
-| 1 | `wsa-feature-run` parent | Scripts, human gates, one Task per execution unit |
-| 2 | Phase-doc worker | Reads one or more `workflow/phases/*.md` in order; E&R coordinator |
-| 3+ | Children spawned by a phase | E&R evaluator/refiner; product+QA reviewers; success+support reviewers; strategic-analysis lenses |
+| 1 | `wsa-feature-run` parent | Scripts, human gates, one worker per execution unit, and the E&R evaluator and refiner |
+| 2 | `wsa-worker` or a reviewer agent | Reads one or more `workflow/phases/*.md` in order |
+| 3 | Children spawned by a phase | Product+QA reviewers; success+support reviewers; strategic-analysis lenses |
 
 Pipeline skills are `disable-model-invocation: true`. The worker prompt names the phase doc files and says "Read this file and follow it". Never tell a worker to invoke or bypass a skill.
 
@@ -24,7 +24,6 @@ From `profiles/_shared/default-short-circuits.json`. A profile can override them
 | --- | --- |
 | `discovery-write` | `discovery.specify` → `discovery.clarify` |
 | `design-plan-detect` | `design.plan` → `design.test_infra_detect` |
-| `execution-tasks-scope` | `execution.tasks` → `execution.unit_test_scope` |
 
 When `discovery.strategic_analysis` is enabled, it sits right after clarify. Add it to `discovery-write` if you want it in the same worker:
 ```powershell
@@ -33,10 +32,11 @@ pwsh -File .agent/workflow/scripts/Set-PipelineShortCircuits.ps1 -FeatureDir <fd
 To check without writing: `-ValidateOnly`. To remove all circuits: `-Clear`.
 
 ## Dispatch
-`Get-ExecutionUnits.ps1` returns two kinds of unit:
-- `{type: single, step_id, kind, skill}`: one Task (or the parent, for scripts and gates).
-- `{type: short_circuit, id, step_ids}`: one Task whose prompt lists each step's phase doc in order.
+`Get-ExecutionUnits.ps1` returns three kinds of unit:
+- `{type: single, step_id, kind, agent, docs}`: one worker (or the parent, for scripts and gates).
+- `{type: short_circuit, id, step_ids, agent, docs}`: one worker whose prompt lists the docs in order.
+- `{type: gate_batch, id, step_ids, gates}`: human gates asked in one message ([human-gate-tiers.md](human-gate-tiers.md) § Batches).
 
-The worker returns one envelope. `phase_completed` is the last step, and the envelope adds a `steps_completed: [...]` list. The parent appends one history row per completed step.
+The worker returns one envelope. `phase_completed` is the last step, and the envelope adds a `steps_completed: [...]` list. `Complete-Unit.ps1 -Phase <a,b>` adds one history row per step.
 
-If sdd-clarify stops for operator answers inside a circuit, the worker returns `blocked` with the questions. The parent asks the operator, then dispatches the remaining steps of the circuit as a new unit (`Get-ExecutionUnits.ps1 -From discovery.clarify`).
+Specify and clarify share one question round: the worker returns `blocked` once, with both sets of questions. After the answers, the parent dispatches only `sdd-clarify` with `answers`.

@@ -72,14 +72,13 @@ The parent runs `design.test_infra_proposal` when the status is `partial` or `mi
 
 - **Gate mode `mandatory_when_partial`**: the parent shows `proposal_summary` and asks: approve / reject / defer.
 - **Approve**:
-  - The parent writes `FEATURE_DIR/test-infra-proposal.md` from [templates/foundational-test-infra.tasks.md](../templates/foundational-test-infra.tasks.md).
-  - It fills the placeholders from `test-profile.md`.
-  - It runs `Set-GateStatus.ps1 -Gate test_infra_proposal -Status approve`.
+  - A worker writes `FEATURE_DIR/test-infra-proposal.md` from [templates/foundational-test-infra.tasks.md](../templates/foundational-test-infra.tasks.md) and fills the placeholders from `test-profile.md`.
+  - The parent records the gate with `Complete-Unit.ps1 -Phase design.test_infra_proposal -Gate test_infra_proposal -GateStatus approve`.
 - **Gap owned by another ticket (WSA-02/05/07 not merged)**: do not propose to build that harness here. Set the gate to `defer` and record the blocking issue with `Add-ContextPackDecision.ps1`.
 
 ## Orchestrator mode
 
-- Paths come from the pasted `context-pack.md`. Do not run setup scripts that create a second FEATURE_DIR.
+- Paths come from `context-pack.md`. Do not run setup scripts that create a second FEATURE_DIR.
 - Write reasoning to `FEATURE_DIR/.scratchpad/design.test_infra_detect.md`.
 - Chat gets the envelope only.
 

@@ -121,6 +121,18 @@ Describe 'Artifact index and id ranges' {
     It 'extracts gherkin scenario ids' {
         Format-IdRanges (Get-WfIds 'Scenario: US2-AC1 x US1-AC2 y US1-AC1 FR-004') | Should -Be 'FR-004; US1-AC1, US1-AC2, US2-AC1'
     }
+    It 'reads <text> as <want>' -ForEach @(
+        @{ text = 'US1-AC1..US1-AC4'; want = 'US1-AC1,US1-AC2,US1-AC3,US1-AC4' }
+        @{ text = 'US1-AC2..AC4'; want = 'US1-AC2,US1-AC3,US1-AC4' }
+        @{ text = 'US1-AC1 to AC3'; want = 'US1-AC1,US1-AC2,US1-AC3' }
+        @{ text = 'US2-AC1, AC2 and AC7'; want = 'US2-AC1,US2-AC2,US2-AC7' }
+        @{ text = 'US1-AC6/AC7'; want = 'US1-AC6,US1-AC7' }
+        @{ text = 'US1-AC3, US2-AC1..AC2'; want = 'US1-AC3,US2-AC1,US2-AC2' }
+        @{ text = 'US1-AC8..US2-AC2'; want = 'US1-AC8,US2-AC2' }
+        @{ text = 'US1-AC1, AC-03 and CC56-AC7'; want = 'US1-AC1' }
+    ) {
+        (Get-WfScenarioIds $text) -join ',' | Should -Be $want
+    }
     It 'writes an idempotent index' {
         $p = Join-Path ([System.IO.Path]::GetTempPath()) "idx-$([guid]::NewGuid().ToString('N')).md"
         Set-Content $p "# Spec`n## Requirements`n- FR-001 x`n- FR-002 y`n### Edge Cases`ntext"
@@ -163,7 +175,7 @@ Describe 'Pipeline steps and short circuits' {
         $circ = (Read-WfJson (Join-Path $PSScriptRoot '../../profiles/_shared/default-short-circuits.json')).pipeline_short_circuits
         Test-WfShortCircuits -Steps $steps -Circuits $circ | Should -BeNullOrEmpty
         $units = Get-WfExecutionUnits -Steps $steps -Circuits $circ
-        ($units | Where-Object { $_.type -eq 'short_circuit' }).Count | Should -Be 3
+        ($units | Where-Object { $_.type -eq 'short_circuit' }).Count | Should -Be 2
     }
 }
 
@@ -295,6 +307,7 @@ Describe 'Graphify graph of src/' {
         $script:fake = Join-Path $fakeDir 'graphify.ps1'
         Set-Content $fake @'
 Add-Content -LiteralPath $env:FAKE_GRAPHIFY_LOG -Value ("{0}|{1}" -f (Get-Location).Path, ($args -join ' '))
+if ($env:FAKE_GRAPHIFY_BREAK) { Set-Content graphify-out/graph.json '{' }
 if ($env:FAKE_GRAPHIFY_EXIT -and $env:FAKE_GRAPHIFY_EXIT -ne '0') { exit [int]$env:FAKE_GRAPHIFY_EXIT }
 New-Item -ItemType Directory -Path graphify-out -Force | Out-Null
 Set-Content graphify-out/graph.json ('{"nodes":[],"by":"' + $args[0] + '"}')
@@ -329,7 +342,7 @@ exit 0
     }
 
     It 'seeds the worktree graph, records it and puts it on the context pack' {
-        $r = Initialize-WfFeatureGraph -FeatureDir $f.fd
+        $r = Initialize-WfFeatureGraph -FeatureDir $f.fd -NoUpdate
         $r.status | Should -Be 'ready'
         $r.scopes[0].status | Should -Be 'seeded'
         Get-Content (Join-Path $f.wt 'src/graphify-out/graph.json') | Should -Be '{"nodes":["main"]}'
@@ -338,15 +351,15 @@ exit 0
         (Read-WfJson (Join-Path $f.fd 'graphify-scopes.json')).graph | Should -Be $r.scopes[0].worktree_graph
         Get-WfFeatureGraph $f.fd | Should -Be $r.scopes[0].worktree_graph
         Get-Content (Update-WfContextPack $f.fd) -Raw | Should -Match ([regex]::Escape("GRAPH: $($r.scopes[0].worktree_graph)"))
-        Test-Path $fakeLog | Should -BeFalse   # copy only: graphify is not run at intake
+        Test-Path $fakeLog | Should -BeFalse   # -NoUpdate: copy only
     }
 
     It 'keeps an existing worktree graph unless -Force, and copies again with -Force' {
-        [void](Initialize-WfFeatureGraph -FeatureDir $f.fd)
+        [void](Initialize-WfFeatureGraph -FeatureDir $f.fd -NoUpdate)
         Set-Content (Join-Path $f.wt 'src/graphify-out/graph.json') 'worktree'
-        (Initialize-WfFeatureGraph -FeatureDir $f.fd).scopes[0].status | Should -Be 'present'
+        (Initialize-WfFeatureGraph -FeatureDir $f.fd -NoUpdate).scopes[0].status | Should -Be 'present'
         Get-Content (Join-Path $f.wt 'src/graphify-out/graph.json') | Should -Be 'worktree'
-        (Initialize-WfFeatureGraph -FeatureDir $f.fd -Force).scopes[0].status | Should -Be 'seeded'
+        (Initialize-WfFeatureGraph -FeatureDir $f.fd -Force -NoUpdate).scopes[0].status | Should -Be 'seeded'
         Get-Content (Join-Path $f.wt 'src/graphify-out/graph.json') | Should -Be '{"nodes":["main"]}'
     }
 
@@ -376,13 +389,47 @@ exit 0
         Test-Path (Join-Path $f.fd 'graphify-scopes.json') | Should -BeFalse
     }
 
-    It 'runs graphify update in the worktree scope after the copy with -Update' {
-        $r = Initialize-WfFeatureGraph -FeatureDir $f.fd -Update
+    It 'updates the copy in the worktree scope by default' {
+        $r = Initialize-WfFeatureGraph -FeatureDir $f.fd
         $r.scopes[0].update | Should -Be 'updated'
         $call = Get-Content $fakeLog
         $call | Should -HaveCount 1
         $call | Should -BeLike ('*|update .')
         ($call -split '\|')[0] -replace '\\', '/' | Should -Be ((Join-Path $f.wt 'src') -replace '\\', '/')
+    }
+
+    It 'goes back to the copied graph when the update fails, and stays usable' {
+        $env:FAKE_GRAPHIFY_EXIT = '3'; $env:FAKE_GRAPHIFY_BREAK = '1'
+        try { $r = Initialize-WfFeatureGraph -FeatureDir $f.fd } finally { Remove-Item Env:FAKE_GRAPHIFY_BREAK }
+        $r.status | Should -Be 'ready'
+        $r.scopes[0].update | Should -Be 'update_failed'
+        $r.scopes[0].reason | Should -Match 'update failed'
+        Get-Content (Join-Path $f.wt 'src/graphify-out/graph.json') | Should -Be '{"nodes":["main"]}'
+        Get-WfFeatureGraph $f.fd | Should -Be $r.scopes[0].worktree_graph
+    }
+
+    It 'keeps the copy when graphify is not installed' {
+        Mock -ModuleName WorkflowLib Get-WfGraphifyExe { $null }
+        $r = Initialize-WfFeatureGraph -FeatureDir $f.fd
+        $r.status | Should -Be 'ready'
+        $r.scopes[0].update | Should -Be 'graphify_not_on_path'
+    }
+
+    It 'says how far the main graph is behind the base branch' {
+        git init -q -b developemnt $f.main
+        git -C $f.main config user.email t@example.invalid; git -C $f.main config user.name t
+        Set-Content (Join-Path $f.main '.gitignore') 'graphify-out/'
+        Set-Content (Join-Path $f.main 'src/a.cs') '1'; git -C $f.main add .; git -C $f.main commit -q -m one
+        $sha = (git -C $f.main rev-parse HEAD).Trim()
+        $g = Join-Path $f.main 'src/graphify-out/graph.json'
+        Get-WfGraphState -RepoRoot $f.main -BaseRef HEAD | Should -Match '^src: age unknown'
+        Set-Content $g ('{"nodes":[],"built_at_commit":"' + $sha + '"}')
+        Get-WfGraphState -RepoRoot $f.main -BaseRef HEAD | Should -Match '^src: current; .*refreshed at intake'
+        Set-Content (Join-Path $f.main 'b.txt') '1'; Set-Content (Join-Path $f.main 'src/b.cs') '1'
+        git -C $f.main add .; git -C $f.main commit -q -m two
+        Get-WfGraphState -RepoRoot $f.main -BaseRef HEAD | Should -Match '^src: 1 changed file'
+        Remove-Item $g
+        Get-WfGraphState -RepoRoot $f.main -BaseRef HEAD | Should -Match '^src: none'
     }
 
     It 'builds a missing graph only with -Build, offline and code-only' {

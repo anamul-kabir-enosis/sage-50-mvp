@@ -8,6 +8,7 @@
     { "order": 40,  "id": "intake.workflow_approve",   "skill": "parent", "kind": "human_gate", "gate": "workflow_approve" },
     { "order": 50,  "id": "intake.prepare_workspace",  "skill": "parent", "kind": "script", "script": ".agent/workflow/scripts/Initialize-FeatureGraph.ps1" },
 
+    { "order": 95,  "id": "discovery.grill",            "skill": "sdd-grill", "kind": "agent", "optional": true },
     { "order": 100, "id": "discovery.specify",          "skill": "sdd-specify", "kind": "agent" },
     { "order": 110, "id": "discovery.clarify",          "skill": "sdd-clarify", "kind": "agent" },
     { "order": 120, "id": "discovery.strategic_analysis","skill": "strategic-analysis", "kind": "agent", "optional": true },
@@ -23,17 +24,14 @@
     { "order": 240, "id": "design.refine_plan",         "skill": "evaluate-and-refine", "kind": "agent", "evaluate_target": "plan" },
     { "order": 250, "id": "design.architecture_signoff","skill": "parent", "kind": "human_gate", "gate": "architecture_signoff" },
 
-    { "order": 300, "id": "execution.acceptance_test_design", "skill": "wsa-feature-acceptance-test-design", "kind": "agent" },
     { "order": 310, "id": "execution.tasks",            "skill": "sdd-tasks", "kind": "agent" },
-    { "order": 320, "id": "execution.unit_test_scope",  "skill": "wsa-feature-unit-test-scope", "kind": "agent" },
     { "order": 330, "id": "execution.refine_tasks",     "skill": "evaluate-and-refine", "kind": "agent", "evaluate_target": "tasks" },
     { "order": 340, "id": "execution.analyze",          "skill": "sdd-analyze", "kind": "agent" },
-    { "order": 350, "id": "execution.analyze_fix",      "skill": "evaluate-and-refine", "kind": "agent", "optional": true, "evaluate_target": "analyze" },
     { "order": 360, "id": "execution.start_implement",  "skill": "parent", "kind": "human_gate", "gate": "start_implement" },
 
     { "order": 400, "id": "implement.phase",            "skill": "sdd-implement", "kind": "agent", "repeatable": true },
-    { "order": 410, "id": "implement.verify",           "skill": "wsa-feature-implement-verify", "kind": "agent", "repeatable": true },
-    { "order": 420, "id": "implement.converge",         "skill": "sdd-converge", "kind": "agent", "repeatable": true },
+    { "order": 410, "id": "implement.converge",         "skill": "sdd-converge", "kind": "agent", "repeatable": true },
+    { "order": 420, "id": "implement.verify",           "skill": "wsa-feature-implement-verify", "kind": "agent", "repeatable": true },
 
     { "order": 500, "id": "release.tech_lead_review",   "skill": "tech-lead-review", "kind": "agent", "gate": "tech_lead_review" },
     { "order": 510, "id": "release.refine_code",        "skill": "evaluate-and-refine", "kind": "agent", "evaluate_target": "code" },

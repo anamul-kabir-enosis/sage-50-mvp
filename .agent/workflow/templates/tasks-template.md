@@ -11,7 +11,7 @@ Task line format (REQUIRED):
 - [USn] is required in user-story phases and absent from Setup, Foundational and Polish.
 - [test-impact:<tag>] is exactly one of: none, build-only, unit-managed, unit-native, integration-db, ui-automation, acceptance-full.
 - Every path must be inside workflow.json → owned_paths.
-- Test tasks name the test project/class/method from acceptance-tests.md and the scenario ids, e.g. (US1-AC1, US1-AC2).
+- Test tasks name the test project/class/method from acceptance-tests.md and the scenario ids from spec.md, each written out, e.g. (US1-AC1, US1-AC2), no ranges.
 - TDD: tests are REQUIRED. wave = all test tasks of a story, then its implementation tasks.
   canonical = test task → its minimal implementation task, repeated; refactor notes go on the implementation task.
 -->
@@ -60,7 +60,6 @@ Task line format (REQUIRED):
 
 - [ ] T0xx [test-impact:none] Update traceability (requirement → scenario → test → evidence) — `docs/traceability/WSA-[nn].md`
 - [ ] T0xx [test-impact:none] Save verify output, screenshots and logs — `docs/evidence/WSA-[nn]/`
-- [ ] T0xx [test-impact:build-only] Release|x86 build with no new warnings — `build/build.ps1 -Configuration Release`
 
 ## Dependencies & Execution Order
 

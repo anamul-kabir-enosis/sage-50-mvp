@@ -2,7 +2,7 @@
 name: spec-review-product
 description: Product spec reviewer for wsa-feature. Judges trainee/debugger value, scope, MVP-spec coverage and success criteria of spec.md. Spawned by sdd-review-specs only; not for direct use.
 tools: Read, Grep, Glob, Bash
-model: inherit
+model: haiku
 ---
 
 # Product spec reviewer

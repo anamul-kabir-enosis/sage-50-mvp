@@ -1,264 +1,208 @@
 # WSA Feature Run
 
-Orchestrator for one GitHub issue (`[WSA-nn]` ticket) from intake to an open PR. Several runs can go in parallel, one per ticket, each in its own worktree. See [parallel-features.md](parallel-features.md).
+Orchestrator for one GitHub issue (`[WSA-nn]` ticket), from intake to an open PR. Several runs can go in parallel, one per ticket, each in its own worktree ([parallel-features.md](parallel-features.md)).
 
-Related docs:
-- Catalog: [README.md](README.md)
-- Phases: [phases.json](phases.json)
-- Steps: [templates/pipeline-steps.json](templates/pipeline-steps.json)
-- Gates: [gate-transitions.md](gate-transitions.md)
-- Binding: [gate-revision-binding.md](gate-revision-binding.md)
-- Human gates: [human-gate-tiers.md](human-gate-tiers.md)
-- Reviews: [review-lifecycle.md](review-lifecycle.md)
-- Token efficiency: [token-efficiency.md](token-efficiency.md)
-- Verify: [verify-matrix.md](verify-matrix.md)
-- Rubrics: [rubrics.md](rubrics.md)
-- Constitution: [../constitution.md](../constitution.md)
+Read this file only. Open a linked doc when its case comes up.
 
 ## Roles
-The **parent** (this chat) only does these things:
-- runs scripts;
-- holds human gates;
-- builds execution units;
-- dispatches Task workers;
-- writes state through scripts;
-- posts status lines.
+The **parent** (this chat) runs scripts, dispatches workers, asks the operator and posts status lines. It never reads a phase doc, spec.md, plan.md, tasks.md, a review report or a log. Every turn of the parent pays for everything it has read so far, so it keeps only:
+- ticket key, `FEATURE_DIR`, `WORKTREE`;
+- the last `Complete-Unit` line;
+- the gaps to carry into the next gate brief.
 
-It never reads or executes a phase doc inline. That holds even for one-step units and for E&R loops.
+Run the parent on Sonnet: the `/wsa-feature` command sets it for its first turn, and the operator keeps the session on it. Judgement sits in the workers and reviewers.
 
-The parent keeps only these in memory:
-- ticket key and issue number;
-- `FEATURE_DIR` and `WORKTREE`;
-- `current_phase` and gate statuses;
-- critical gaps.
+**Workers** are subagents. Top-level units run one after another. A unit is one agent step, or a **short circuit** of steps run by one worker ([pipeline-short-circuits.md](pipeline-short-circuits.md)).
 
-Artifacts, logs and worker transcripts stay on disk.
-
-**Workers** are Task subagents (`run_in_background: true`). Top-level units run in sequence. A unit is one agent step, or one **short circuit** of consecutive agent steps run by a single level-2 worker ([pipeline-short-circuits.md](pipeline-short-circuits.md)).
-
-Every dispatch prompt contains:
-1. `orchestrator-mode`.
-2. The phase doc path or paths from [phases.json](phases.json) → `phases.<id>.doc`, with the line "Read this file and follow it". Pipeline skills are `disable-model-invocation: true` wrappers, so never tell a worker to invoke a skill.
-3. `FEATURE_DIR/context-pack.md` **pasted verbatim**, with the line "Read context-pack.md first; do not re-derive paths. Only Decisions / Key IDs / Artifacts can be stale."
-4. The return shape below, with `phase_completed` set to the phase id.
-5. Step extras: `evaluate_target` and `max_iterations: 3` for E&R; `customer_review_policy` for customer review; `tdd_mode` and wave/story for implement.
-6. Permission to spawn level-3 children where the phase doc says so (E&R evaluator/refiner, product+QA reviewers, success+support reviewers, strategic-analysis lenses).
-7. "Work only inside WORKTREE for code; only inside FEATURE_DIR for artifacts; edit only `owned_paths`."
-
-### Return shape (all workers)
+### Dispatch
+`Get-ExecutionUnits.ps1 -NextOnly` gives `agent` (the `subagent_type`), `docs` and, for E&R, `evaluate_target`. Never use `general-purpose`. The prompt is this, and nothing more:
 ```text
-status: approved | blocked | GO | GO_WITH_GAPS | NO-GO | pass | fail
-phase_completed: <phase id>
-critical_gaps: [bullets]
-artifacts_touched: [paths]
-<extras named by the phase doc>
+orchestrator-mode
+Read and follow, in this order: <docs>
+Context pack (read it first, do not derive paths again): <FEATURE_DIR>/context-pack.md
+Wave: <wave>. Brief: <brief path>                        (implement.phase)
+role: <evaluator|refiner>, evaluate_target: <t>, round <N>, verdict: <path>   (E&R)
+batch: final                                             (implement.verify)
+save                                                     (architect and tech-lead review: write the report)
+answers: <operator reply> | apply: <ids> | delta: <base>..HEAD   (second dispatches only)
+Return only the envelope the doc defines, with phase_completed: <id>.
 ```
+Give a path, never pasted artifact text. The worker's own rules are in the `wsa-worker` agent.
+
+### After every unit
+One call does the gate, decision, revision sync, context pack, history and next phase:
+```powershell
+pwsh -File .agent/workflow/scripts/Complete-Unit.ps1 -FeatureDir <fd> -Phase <id[,id]> -Skill <agent> [-Gate <key[,key]> -GateStatus <verdict>] [-Decision "<one sentence>"] [-Wave <w> -Commit <sha>] [-UxRunId <id>] [-Status blocked|stopped]
+```
+It prints `{phase, next, gate, stale_gates, over_limit, wave, brief, fresh_session}`. Go on with `next`; when it is `implement.phase`, use `wave` and `brief` as they are.
+
+- A short circuit passes all its step ids. A wave passes `-Wave` and `-Commit` from the envelope.
+- `over_limit` not empty: send the artifact back to its worker once with "shorten to the limit". Still over: ask the operator to split the ticket or accept the size.
+- `stale_gates`: see **Reviews**. Do nothing extra at this point.
+- `fresh_session: true`: see **Session boundaries**.
+- The same wave comes back in `wave` mode although the worker returned `pass`: nothing was ticked. Stop.
+
+Then post the status block (**Chat output**) and dispatch the next unit in the same turn, unless a gate or a stop applies.
 
 ## Input
 | Field | Required | Source |
 | --- | --- | --- |
 | Ticket | yes | `#<issue>`, `WSA-nn`, issue URL, or the `wsa-nn-*` branch on resume |
 | Risk tier | no | `risk:low\|medium\|high`; otherwise the profile default |
-| TDD mode | asked at pre-intake | `tdd:wave\|canonical` |
-| Extra requirements | no | The rest of the message. They are added to specify, plan and tasks. |
-| Resume | no | `resume`, or an existing `FEATURE_DIR/workflow-state.json` |
+| TDD mode | no | `tdd:wave\|canonical`; otherwise asked on the approval screen |
+| Grilling | no | `grill`: one round of decisions before specify, in place of clarify (trial) |
+| Extra requirements | no | The rest of the message. Pass it to specify, plan and tasks. |
+| Resume | no | `resume` |
 
-`gh` must be authenticated for the repository in [config.json](config.json). Before intake, check with `gh auth status`. Never print tokens.
-
-## Intake (parent)
-1. **Pre-intake** ([pre-intake.md](pre-intake.md)):
-   - resolve the issue;
-   - show its owned paths and dependency status;
-   - ask the TDD mode (every run);
-   - confirm the risk tier.
-2. **Run intake** from the main checkout:
+## Intake
+1. **One approval screen.** Follow [pre-intake.md](pre-intake.md): `Invoke-Intake.ps1 ... -WhatIf`, then one message with the whole plan. One yes covers the configuration, the TDD mode, the risk tier, the `agent:*` labels on the issue and the wave commits in the worktree.
+2. **Create.** From the main checkout, run the same command without `-WhatIf`:
    ```powershell
-   pwsh -File .agent/workflow/scripts/Invoke-Intake.ps1 -Issue <n|WSA-nn> -TddMode <wave|canonical> [-RiskTier <tier>] [-ShortName "<words>"]
+   pwsh -File .agent/workflow/scripts/Invoke-Intake.ps1 -Issue <n|WSA-nn> -TddMode <wave|canonical> [-RiskTier <tier>] [-ShortName "<words>"] [-Grill]
    ```
-   Intake runs `intake.profile` → `intake.worktree` → `intake.materialize`. It prints JSON with `feature_dir`, `worktree`, `branch`, `profile_id`, `layers`, `enabled_steps` and `open_dependencies`. Record `FEATURE_DIR` and append history:
+   Apply toggles the operator asked for with `Set-PipelineSteps.ps1 -Enable ... -Disable ...`, then run `Test-PipelineSteps.ps1`.
+3. **Record the approval** when profile, layers, risk tier and steps match the screen. When they differ, show the difference and ask again.
    ```powershell
-   pwsh -File .agent/workflow/scripts/Add-WorkflowHistory.ps1 -FeatureDir <fd> -Phase intake.materialize -SetCurrentPhase intake.workflow_approve -Status in_progress
+   pwsh -File .agent/workflow/scripts/Complete-Unit.ps1 -FeatureDir <fd> -Phase intake.materialize,intake.workflow_approve -Gate workflow_approve -GateStatus approve -Decision "<one sentence>"
    ```
-   Do not touch the issue yet: labels change only after `workflow_approve` (step 3).
-3. **`intake.workflow_approve`** is always a hard stop. Show a one-screen plan:
-   - ticket, branch, worktree, profile and layers, risk tier, tdd_mode, ui_surface;
-   - owned paths;
-   - **open dependencies** (warn: work that needs an unmerged dependency will block at verify);
-   - the full `pipeline_steps` list (`id` and `enabled`), the short circuits, and the `workflow.json` path.
-
-   Wait for `approve` / `reject` / `defer` and any toggles. Apply toggles with `Set-PipelineSteps.ps1 -Enable ... -Disable ...`. It re-validates the short circuits. Then:
-   ```powershell
-   pwsh -File .agent/workflow/scripts/Set-GateStatus.ps1 -FeatureDir <fd> -Gate workflow_approve -Status approve -BoundRevision (git -C <worktree> rev-parse HEAD)
-   pwsh -File .agent/workflow/scripts/Add-ContextPackDecision.ps1 -FeatureDir <fd> -Gate workflow_approve -Text "<one sentence>"
-   ```
-   The plan screen says the run will set the `agent:in-progress` label, so an approve covers it. Then run `gh issue edit <n> --repo <config.github_repo> --add-label agent:in-progress`. Labels are workflow metadata; the approved run covers later label swaps too (`agent:blocked` on a stop, `agent:review` after the PR).
-4. **`intake.prepare_workspace`** (when enabled; on by default while `config.json` → `graphify.enabled` is true) is the first unit after the approval. Run it directly, never as a Task ([phases/prepare-workspace.md](phases/prepare-workspace.md)):
-   ```powershell
-   pwsh -File .agent/workflow/scripts/Initialize-FeatureGraph.ps1 -FeatureDir <fd>
-   ```
-   It copies `src/graphify-out/` from the main checkout into the worktree, writes `FEATURE_DIR/graphify-scopes.json` and puts the graph path on the context pack's `GRAPH:` line. It never stops the run. When it returns `skipped` because the main checkout has no graph, say once that `Update-FeatureGraph.ps1 -Build` on the main checkout builds it, and continue: workers then use grep.
-
-## Pipeline execution
-Source of truth: `FEATURE_DIR/workflow.json` → `pipeline_steps` and `pipeline_short_circuits`.
-
-1. Run `Test-PipelineSteps.ps1 -FeatureDir <fd>`. Abort on errors.
-2. Run `Get-ExecutionUnits.ps1 -FeatureDir <fd> -From <current_phase>`. Walk the units in order.
-3. `kind: script` steps: `intake.profile`, `intake.worktree` and `intake.materialize` already ran inside `Invoke-Intake.ps1`; on resume, skip them unless `force`. `intake.prepare_workspace` runs as described in **Intake** step 4. `release.open_pr` is handled in **Release** below.
-4. `kind: human_gate`: apply **Human gates**. Never fold a gate into the next dispatch.
-5. Gate-bound agent steps (`spec_review`, `customer_review_spec`, `architect_review`, `tech_lead_review`, `customer_review_ux`): first run `Test-GateDispatch.ps1 -Gate <key>`. On `skip`, append history with `-GateStatus unchanged` and move on.
-6. `kind: agent`: send one Task per unit.
-7. Optional steps:
-   - `discovery.strategic_analysis` is off by default. Enable it with `Set-PipelineSteps.ps1` when a `phases.json` → `run_when_any` trigger applies.
-   - `execution.analyze_fix` stays on while `execution.analyze` is on.
-   - `release.ui_automation` and `release.customer_review_ux` follow `ui_surface`.
-
-Steps are never reordered, only toggled.
-
-### After every unit (parent, in this order)
-1. Accept or reject the envelope. `blocked`, `NO-GO`, `fail` or `rejected` → apply [gate-transitions.md](gate-transitions.md) and the **Stop** table.
-   - **Questions.** sdd-specify and sdd-clarify return `blocked` when they need the operator. Their questions are in `FEATURE_DIR/.scratchpad/specify-questions.md` or `clarify-questions.md`. Show that file's questions as they are written (they are the only artifact text allowed in chat). Wait for the answers, then re-dispatch the same step with `answers: <operator reply>`.
-   - **Implement waves.** The sdd-implement worker owns its wave end to end: test tasks, RED verify, implementation, GREEN verify and the wave commit. It returns `wave`, `completed_tasks`, `commit` and `verify`. The parent does not verify or commit the wave again; it records the envelope with `Add-WorkflowHistory.ps1 -Phase implement.phase -Wave <id> -Commit <sha>` (→ `implement.completed_waves`, `implement.commits`).
-2. Write gate results only with `Set-GateStatus.ps1`. The script derives `bound_revision`: artifact hashes for the discovery, design and execution gates; the worktree HEAD sha for `tech_lead_review` and `merge_ready`; the spec hash plus `ux_run_id` for `customer_review_ux` and `ux_acceptance` (pass `-UxRunId` from the ui-automation envelope).
-3. Run `Sync-WorkflowRevisions.ps1`. It recomputes the artifact hashes, marks dependent gates `stale` and regenerates the context pack. Ticking `[X]` boxes in tasks.md does not count as a change.
-4. Run `Add-WorkflowHistory.ps1 -Phase <id> -Skill <skill> [-GateStatus <s>] -SetCurrentPhase <next>`. A short circuit adds one row per step.
-5. If step 3 reported `stale_gates`, apply **Stale gates** below before the next unit.
-6. Post the status block (see **Chat output**) and dispatch the next unit in the same turn, unless a gate or a stop applies.
-
-### Stale gates
-A gate goes `stale` when an artifact it approved changes later, typically after `execution.analyze_fix` edits spec.md or plan.md. The walk stays forward-only:
-1. Finish the current unit.
-2. Before the next unit, re-run each stale gate once, in pipeline order:
-   - an agent gate (`spec_review`, `architect_review`, `customer_review_spec`) is re-dispatched with `delta: <changed artifacts>`, so the reviewer checks only the change;
-   - a human gate (`spec_signoff`, `architecture_signoff`, `start_implement`) gets a short re-ask: the changed artifact, a 3–5 line summary of the change, and the same approve / reject / defer choices.
-3. Do not re-run the steps between the stale gate and the current position. A NO-GO on the re-run stops the run, as usual.
-
-### Human gates (hard stops)
-| Situation | Proceed? |
-| --- | --- |
-| Gate step enabled and tier mode `mandatory` | **No.** Stop and give a one-screen brief (paths plus recommendation, no artifact bodies). Wait for `approve` / `reject` / `defer`. `skip` is not offered. |
-| Gate step enabled and tier mode `optional` | **No.** Same brief. Wait for `approve` / `reject` / `defer` / `skip`. |
-| An agent gate passed (spec_review GO, architect approved, E&R approved) | **No.** It never substitutes for the next human gate. |
-| Tier mode `off`, or the step is disabled | Set the gate `skipped` with `Set-GateStatus.ps1` and continue. |
-| `test_infra_proposal` is `mandatory_when_partial` and test-profile status is `ready` | Skip. |
-
-Record a human decision only from the operator's own words. On every sign-off (`spec_signoff`, `test_infra_proposal`, `architecture_signoff`, `start_implement`, `merge_ready`, `ux_acceptance`), run `Add-ContextPackDecision.ps1` with one sentence. On `reject` or `defer`, set the state status `stopped` (`Add-WorkflowHistory.ps1 -Status stopped`) and the issue label `agent:blocked`, then end the turn.
+   Then `gh issue edit <n> --repo <config.json github_repo> --add-label agent:in-progress`.
+4. **`intake.prepare_workspace`**, when enabled: run `Initialize-FeatureGraph.ps1 -FeatureDir <fd>` yourself, then `Complete-Unit.ps1 -Phase intake.prepare_workspace`. It never stops the run ([phases/prepare-workspace.md](phases/prepare-workspace.md) for `skipped` and `update_failed` results).
 
 ## Pipeline
+`FEATURE_DIR/workflow.json` holds the enabled steps. Steps are toggled, never reordered.
 ```text
-discovery: sdd-specify → sdd-clarify → [triggers] strategic-analysis → E&R(spec)
-           → sdd-review-specs (gate spec_review) → customer review (policy) → human spec_signoff
-design:    sdd-plan → test-infra-detect → [partial|missing] human test_infra_proposal
-           → architect-review (gate) → E&R(plan + test-profile) → human architecture_signoff
-execution: acceptance-test-design → sdd-tasks → unit-test-scope → E&R(tasks)
-           → sdd-analyze → E&R(analyze findings, approved remediation only) → human start_implement
-implement: per wave: sdd-implement (RED verify → GREEN verify → commit) ... then sdd-converge; repeat until converged
-           → implement-verify (final, Debug+Release, evidence commit)
-release:   tech-lead-review (gate) → E&R(code) → human merge_ready
-           → [ui_surface] ui-automation → customer review ux (policy) → human ux_acceptance → open PR
+discovery: [grill] → specify + clarify → [triggers] strategic-analysis → E&R(spec) → spec_review ⟂ → customer review ⟂
+design:    plan + test-infra-detect → [partial|missing] test_infra_proposal → architect-review ⟂ → E&R(plan)
+execution: tasks (with acceptance-tests.md) → E&R(tasks) → analyze (fixes in the same pass)
+           → human gates, asked together → implement waves → converge ... until converged → verify (final)
+release:   tech-lead-review ⟂ → E&R(code) when there are findings → [ui_surface] ui-automation → customer review ux ⟂
+           → human gates and the push question, asked together → open PR
 ```
+⟂ = agent gate.
 
-### Step table
-| Phase id | Worker reads |
+Per unit type:
+1. `kind: script`: run it yourself (intake steps ran inside `Invoke-Intake.ps1`; `release.open_pr` is under **Release**).
+2. `gate_batch` or `kind: human_gate`: **Human gates**.
+3. An agent step with `gate`: **Reviews**.
+4. An agent step with `evaluate_target`: **E&R**.
+5. Any other agent step: one dispatch.
+
+Enable `discovery.strategic_analysis` with `Set-PipelineSteps.ps1` only when one of its triggers applies (`phases.json` → `run_when_any`).
+
+### Questions from a worker
+Specify and clarify share one round; grill has its own. The worker returns `blocked` and the questions are in `FEATURE_DIR/.scratchpad/<specify|clarify|grill>-questions.md`. Show that file as written, the only artifact text allowed in chat. Wait, then dispatch the same step with `answers: <reply>`. In the `discovery-write` unit, dispatch only `sdd-clarify` for the answers.
+
+### E&R
+Cap: `workflow.json` → `evaluate_and_refine.max_iterations` (1, or 2 for high risk).
+1. Dispatch `role: evaluator`. `approved`, or only minor items → done.
+2. Dispatch `role: refiner` with the verdict path.
+3. With a cap of 2, repeat once. Before the second refiner, run `Test-ErProgress.ps1 -Artifact <file> -Iteration 2`; stop when it stalls.
+4. After the last refiner the step is finished. There is no second look. An unresolved critical item stops the run; the others go into the next gate brief.
+
+The plan Refiner also gets the architect's report path. For `code`, see **Release**.
+
+### Reviews
+Before every agent gate, run `Test-GateDispatch.ps1 -FeatureDir <fd> -Gate <key>`:
+
+| Action | Do |
 | --- | --- |
-| `intake.prepare_workspace` | parent runs `scripts/Initialize-FeatureGraph.ps1` per `phases/prepare-workspace.md` |
-| `discovery.specify` / `clarify` | `phases/sdd-specify.md`, `phases/sdd-clarify.md` |
-| `discovery.strategic_analysis` | `phases/strategic-analysis.md` |
-| `discovery.refine_spec`, `design.refine_plan`, `execution.refine_tasks`, `execution.analyze_fix`, `release.refine_code` | `phases/evaluate-and-refine.md` with `evaluate_target`, rubric [rubrics.md](rubrics.md) composed by layers |
-| `discovery.spec_review` | `phases/sdd-review-specs.md` (spawns the product and QA agents) |
-| `discovery.customer_review_spec`, `release.customer_review_ux` | `phases/wsa-feature-review-customer.md` with `customer_review_policy` from workflow.json |
-| `design.plan` | `phases/sdd-plan.md` |
-| `design.test_infra_detect` | `phases/wsa-feature-test-infra-detect.md` |
-| `design.architect_review` | `../agents/architect-review.md` (dispatched as the agent) |
-| `execution.acceptance_test_design` | `phases/wsa-feature-acceptance-test-design.md` |
-| `execution.tasks` / `unit_test_scope` | `phases/sdd-tasks.md`, `phases/wsa-feature-unit-test-scope.md` |
-| `execution.analyze` | `phases/sdd-analyze.md` |
-| `implement.phase` / `verify` / `converge` | `phases/sdd-implement.md`, `phases/wsa-feature-implement-verify.md`, `phases/sdd-converge.md` |
-| `release.tech_lead_review` | `../agents/tech-lead-review.md` (dispatched as the agent). The agent runs the quality checklist from `../skills/quality-review/SKILL.md` itself; the parent never invokes that skill. |
-| `release.ui_automation` | `phases/wsa-feature-ui-automation.md` |
+| `skip` | Already passed at this revision. `Complete-Unit.ps1 -Phase <id>` and go on. |
+| `dispatch` | Run the review. Record the verdict with `Complete-Unit.ps1 -Gate <key> -GateStatus <verdict>`. |
+| `carry` | Passed earlier, the artifact changed since, the passes are used up. No new review. Note it for the next gate brief and go on. |
+| `ask` | Not passed and the passes are used up. The operator decides. |
 
-Customer review policy comes from `workflow.json` → `customer_review_policy.{discovery,release}`:
-- `both`: both agents.
-- `success-review` / `support-review`: that agent only. Pass `agents: <name> only`.
-- `none`: set the gate `skipped` and continue.
+A failed review (`NO-GO`, `rejected`, `not_merge_ready`) with its passes used up: **stop and ask**. Show the blockers (max 5, one line each with the change that settles it) and three choices:
+1. **Fix and accept.** A Refiner applies the listed changes. Record `Complete-Unit.ps1 -Phase <id> -Gate <key> -GateStatus GO_WITH_GAPS -Override -Decision "<who accepted what>"` (`approved_with_gaps` for the architect, `merge_ready_with_gaps` for the tech lead).
+2. **Fix and review once more.** The same fixes, then one dispatch with `force`.
+3. **Stop.**
 
-### Test infra proposal
-When test-infra-detect returns `partial` or `missing` and `foundational_test_infra` is true, stop at `design.test_infra_proposal` with the worker's `proposal_summary`. When `foundational_test_infra` is false, do not stop: the missing harness belongs to another ticket (below). A profile with verification `none` (docs) never needs test infrastructure; test-infra-detect returns `ready` for it.
-- On approve, a worker writes `FEATURE_DIR/test-infra-proposal.md` from `templates/foundational-test-infra.tasks.md`. sdd-tasks later prepends it as Phase 2.
-- On reject, stop. Or, if the operator says so, continue with unit-only verification and record that decision.
+A stale agent gate is never re-run between steps. Only its own step, or the gate brief, deals with it. A stale **human** gate is asked again with the next gate.
 
-A missing dependency harness is not this ticket's work. Examples are WSA-02 build.ps1, WSA-05 TestDb and WSA-07 AppSession. Report it as an open dependency and stop.
+Customer review policy (`workflow.json` → `customer_review_policy`): `none` → record `skipped` without a dispatch; one name → pass `agents: <name> only`.
 
-### Implement loop (TDD)
-Work proceeds in waves:
-- `wave` mode: one wave is one user-story phase from tasks.md. Setup and Foundational are waves of their own.
-- `canonical` mode: a wave is one test→implementation pair, or up to 3 pairs of the same story.
+### Human gates
+| Situation | Proceed? |
+| --- | --- |
+| Gate enabled, mode `mandatory` or `optional` | **No.** One brief, then wait for approve / reject / defer (`skip` only for `optional`). |
+| An agent gate passed or E&R approved | **No.** It never replaces a human gate. |
+| Gate off or step disabled | Not in the units. Go on. |
+| `test_infra_proposal` and test-profile status is `ready` | Record `skipped` and go on. |
 
-For each wave:
-1. Dispatch `implement.phase` with the wave and `tdd_mode`. The worker ([phases/sdd-implement.md](phases/sdd-implement.md)) runs the whole wave:
-   - test tasks, then verify with batch `red` (expect RED), then implementation tasks, then verify with batch `green` (expect GREEN). In canonical mode RED and GREEN alternate per pair. The worker follows [phases/wsa-feature-implement-verify.md](phases/wsa-feature-implement-verify.md) for each run;
-   - on GREEN, `Test-OwnedPaths.ps1`, then `git add` of the owned files it changed and one commit `WSA-nn - <wave summary>` ([../rules/commit-message-format.md](../rules/commit-message-format.md));
-   - when the commit changed files under `src/`, `Update-FeatureGraph.ps1 -FeatureDir <fd>`, so the next wave queries a current graph. The envelope's `graph` field reports the result; a failed update is a note, never a stop.
-   The approved workflow authorizes these commits. Nothing under `specs/`, `.worktrees/`, `.claude/` or `.scratchpad/` is ever staged. **Never push** before `release.open_pr` is approved.
-2. Record the envelope (above). Do not dispatch `implement.verify` per wave.
-3. After the last wave, dispatch `implement.converge`:
-   - `tasks_appended`: loop over the new Convergence phase as more waves.
-   - `converged`: continue.
+**Gates are batched.** A `gate_batch` unit is one message with one brief for all its `gates`; one "approve" answers all of them. Record them in one call with `-Phase` and `-Gate` listing all. When the operator answers one differently, record that one by itself.
 
-   Cap the loop at 3 converge rounds. After that, stop and ask.
-4. Dispatch `implement.verify` once with batch `final`. It runs the feature filter plus a Release build, copies the result files to `docs/evidence/<key>/verify/`, updates `docs/traceability/<key>.md` and commits those two paths (`WSA-nn - Add verification evidence`).
+The brief fits one screen:
+- what was decided, 3–5 lines, from the worker envelopes;
+- artifact paths;
+- per agent gate: the verdict, and `carry` with one line on what changed since;
+- open HIGH gaps with their owner;
+- your recommendation.
 
-An implement worker that returns `fail` or `blocked` after its one deterministic retry leaves the wave uncommitted: stop the run and report the failing tests.
+Record a decision only from the operator's own words. On `reject` or `defer`: `-Status stopped`, label `agent:blocked`, end the turn.
+
+### Session boundaries
+When `Complete-Unit` prints `fresh_session: true`, the operator has just answered and the next phase needs nothing from this chat. Say:
+```text
+Recorded. Continue in a new session to keep the cost down: /wsa-feature WSA-nn resume
+(or reply "continue here")
+```
+End the turn. Everything is on disk. Never add a stop for this: a boundary exists only where the operator already had to answer.
+
+### Test infrastructure
+`partial` or `missing` with `foundational_test_infra: true` → stop at `design.test_infra_proposal` with the worker's `proposal_summary`. On approve, a worker writes `test-infra-proposal.md`, and sdd-tasks makes it Phase 2. On reject, stop, or continue with unit-only verification when the operator says so.
+
+With `foundational_test_infra: false` the missing harness belongs to another ticket (WSA-02 build.ps1, WSA-05 TestDb, WSA-07 AppSession). Report it as an open dependency and stop.
+
+### Implement loop
+1. Dispatch `implement.phase` with `wave` and `brief`. The worker owns the wave: tests, RED, code, GREEN, ownership check, one commit. Do not verify or commit again.
+2. Record it: `Complete-Unit.ps1 -Phase implement.phase -Wave <w> -Commit <sha>`. It returns the next wave, or `implement.converge`.
+3. `implement.converge`: `tasks_appended` → `next` is a wave again. `converged` → `implement.verify`. At most 3 converge rounds, then ask.
+4. `implement.verify` with `batch: final` runs once: feature filter in Debug, Release build, evidence, traceability, evidence commit.
+
+A wave that returns `fail` or `blocked` after its one retry stays uncommitted. Stop and name the failing tests.
+
+Nothing under `specs/`, `.worktrees/`, `.claude/` or `.scratchpad/` is ever staged. Never push before the operator's yes in **Release**.
 
 ### Release
-1. `release.tech_lead_review`: gate bound to the worktree HEAD sha. Then `release.refine_code` (E&R on the code). The Refiner commits each iteration (`WSA-nn - Refine: <summary>`), so the next Evaluator sees the change, and updates the worktree graph after a commit that touched `src/`.
-   - If refine_code committed anything, the tech-lead gate is now bound to an old HEAD. Re-dispatch `release.tech_lead_review` once with `delta: <base sha>..HEAD`. A second `merge_ready_with_gaps` does not loop again: carry the gaps into the merge_ready brief.
-2. `release.merge_ready`: human gate, bound to HEAD when approved.
-3. When `ui_surface` is set: run `release.ui_automation` (FlaUI under the desktop UI lock). It commits only `docs/evidence/<key>/ui/**` and `docs/traceability/<key>.md`. Then `customer_review_ux` with `-UxRunId`. Then the `ux_acceptance` human gate.
-4. `release.open_pr`:
-   1. Run `pwsh -File .agent/workflow/scripts/Complete-Feature.ps1 -FeatureDir <fd>` with no `-Push`. It checks:
-      - the gates;
-      - owned paths and a clean tree;
-      - that every commit after the approved HEAD touches only evidence and traceability.
-      It writes a draft `pr-body.md` from [templates/pr-body-template.md](templates/pr-body-template.md) when none exists.
-   2. A worker fills the draft's placeholders from spec.md, the diff (`git diff <base_commit>..HEAD`) and test-profile.md, following [../rules/pr-description-format.md](../rules/pr-description-format.md). Re-run Complete-Feature; `ready` must be true (no `[...]` placeholders left).
-   3. Show the title, the body path and any problems. **Ask the operator** before pushing: pushing and opening a PR is outward-facing.
-   4. On a yes, run it again with `-Push`. It keeps `pr-body.md` as written, pushes the branch, opens the PR, and swaps the label to `agent:review` only after `gh pr create` succeeds.
-   5. Append history and set the status `completed`.
+1. `release.tech_lead_review` runs at every risk tier. It is bound to the worktree HEAD.
+2. `release.refine_code`, only when the report has a CRITICAL or HIGH finding; otherwise complete the step without a dispatch. The tech-lead report is the verdict, so there is no Evaluator. The Refiner fixes, commits and runs the final verify again.
+3. After a Refiner commit, dispatch `release.tech_lead_review` again with `delta: <reviewed sha>..HEAD`. Passing: go on, gaps go into the brief. `not_merge_ready` again: stop and ask, as under **Reviews**.
+4. With `ui_surface`: `release.ui_automation`, then `release.customer_review_ux` (pass `-UxRunId`).
+5. Prepare the PR before asking: run `Complete-Feature.ps1 -FeatureDir <fd>`, let a worker fill the placeholders of `pr-body.md` ([../rules/pr-description-format.md](../rules/pr-description-format.md)), run it again. The only problems left may be the human gates of step 6.
+6. One message: the gates `merge_ready` (and `ux_acceptance`), the PR title and body path, and the question whether to push and open the PR. Pushing is outward-facing and needs its own explicit yes in the answer.
+7. Record the gates. On a yes to the push, run `Complete-Feature.ps1 -Push`. It opens the PR and swaps the label to `agent:review`. Then `Complete-Unit.ps1 -Phase release.open_pr -Status completed`.
+8. Run `Measure-FeatureRun.ps1 -FeatureDir <fd> [-CompareTo <earlier fd>]` and post its summary line.
+
+**Enforced by script, not by this text.** `Complete-Feature.ps1` and the git `pre-push` hook (`Test-PushAllowed.ps1`) refuse a push when the tech-lead review or the final verify is missing, failed, or older than the code in the push. Only evidence and traceability files may change afterwards. Never use `--no-verify`.
 
 ## Resume
-- Read `workflow-state.json`. Run `Sync-WorkflowRevisions.ps1` first so that edits made while paused mark gates stale.
-- Continue from `current_phase` with `Get-ExecutionUnits.ps1 -From <current_phase>`. Skip phases already in `history` unless `force`. Re-run `stale` gates.
-- If the worktree is missing, re-run `New-FeatureWorktree.ps1 -Branch <branch>`. It re-attaches the existing branch.
-- If `intake.prepare_workspace` is enabled and the worktree has no `src/graphify-out/graph.json` (a re-created worktree, or the graph was built after intake), run `Initialize-FeatureGraph.ps1 -FeatureDir <fd> -Update`. Waves already committed are then in the graph.
+1. `Get-FeaturePrerequisites.ps1 -PathsOnly` → `FEATURE_DIR`. Then `Sync-WorkflowRevisions.ps1`, so that edits made while paused mark gates stale.
+2. `Get-ExecutionUnits.ps1 -FeatureDir <fd> -From <current_phase> -NextOnly` and go on. `current_phase` is in `workflow-state.json`.
+3. For `implement.phase`, get the wave and brief without adding history: `Get-NextWave.ps1 -FeatureDir <fd>`.
+4. Missing worktree: `New-FeatureWorktree.ps1 -Branch <branch>`. No `src/graphify-out/graph.json` in it: `Initialize-FeatureGraph.ps1 -FeatureDir <fd>`.
 
 ## Chat output
-After each unit, post only this:
+After each unit, only this:
 ```text
 Phase: <id> — <status>
 Artifacts: <paths>
 Next: <phase or gate> | blocked: <one line>
 ```
-Once `workflow_approve` is approved, the run is **continuous**. It proceeds to the next enabled human gate, a stop condition, or a worker that returns blocked, NO-GO or fail. Do not ask "shall I continue?" between agent units.
+After `workflow_approve` the run is **continuous** until a human gate, a worker that returns `blocked`, or a failed gate. Never ask "shall I continue?" between units.
 
 ## Ask before acting
-- Ask about ambiguous scope, harness gaps, analyze remediation, implement deviations, and anything outside `owned_paths`. A change outside `owned_paths` needs a `contract-change` issue, and only the operator decides to open it.
-- Stop until answered.
-- One deterministic retry is allowed for a compiler error with file:line, a single failing test, or a lint error on a changed file.
+Ask about ambiguous scope, harness gaps, unresolved CRITICAL analyze findings, deviations from the plan, and anything outside `owned_paths` (it needs a `contract-change` issue, which only the operator opens).
+
+One deterministic retry is allowed for a compiler error with file:line, a single failing test, or a lint error on a changed file. The worker does it, not you.
 
 ## Stop
-| Condition | Action |
+| Condition | What unblocks it |
 | --- | --- |
-| Enabled human gate without a recorded decision | Hard stop |
-| `spec_review` / `customer_review_spec` NO-GO | Stop. Loop back to clarify, then re-run the review. |
-| `architect_review` rejected | Stop. Fix the plan. |
-| E&R `blocked`, `blocked: no-progress`, or `max_iterations` with criticals left | Stop |
-| analyze CRITICAL and the operator declines remediation | Stop |
-| Verify fails after retry, or `blocked: ui-lock` timeout | Stop the phase |
-| `Test-OwnedPaths.ps1` violation | Stop. Revert the stray edit, or the operator files a contract-change. |
-| `tech_lead_review` not_merge_ready | Stop |
-| Worktree or intake script failure | Stop and report the script's stderr |
+| Human gate without a recorded decision | The operator's answer |
+| Review failed and its passes are used up | One of the three choices under **Reviews** |
+| E&R `blocked`, stalled, or an unresolved critical item | A decision on that item |
+| analyze `blocked` on a CRITICAL finding | Yes or no to the proposed change; on yes dispatch again with `apply: <ids>` |
+| Verify fails after the retry, or `blocked: ui-lock` | A fix, or the lock's owner finishing |
+| `Test-OwnedPaths.ps1` violation | Revert the edit, or a contract-change |
+| A script fails | Its stderr |
 
-On every stop:
-- set the label `agent:blocked`;
-- set the state status `blocked` or `stopped`;
-- give one line that says what unblocks the run.
+On every stop: `Complete-Unit.ps1 -Phase <id> -Status blocked` (or `stopped`), label `agent:blocked`, and one line that says what unblocks the run.

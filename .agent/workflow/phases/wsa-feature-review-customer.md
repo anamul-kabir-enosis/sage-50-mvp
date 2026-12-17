@@ -20,19 +20,19 @@ Phase ids: `discovery.customer_review_spec` (gate `customer_review_spec`) and `r
 
 - `FEATURE_DIR/reviews/success-review-YYYY-MM-DD.md` and/or `support-review-YYYY-MM-DD.md`, written by the agents when `save` is given.
 - `FEATURE_DIR/reviews/customer-review-gate-YYYY-MM-DD.md` with `save`.
-- `workflow-state.json` → `gates.<gate_context>`, written only through `Set-GateStatus.ps1`.
+- The verdict for `gates.<gate_context>`. The parent records it with `Complete-Unit.ps1`; standalone, this session records it with `Set-GateStatus.ps1`.
 
 ## Steps
 
 1. Run `Sync-WorkflowRevisions.ps1`. Read `spec_revision`. For the ux gate, read `ux_run_id`.
    - If `ux_run_id` is null, return `blocked: run release.ui_automation first`.
-2. Run `Test-GateDispatch.ps1 -Gate <gate_context>`. On `skip`, append history with `-GateStatus unchanged` and return the stored status. `force` overrides the skip.
-3. With policy `none`: run `Set-GateStatus.ps1 -Gate <gate_context> -Status skipped` and return `pass`.
-4. Dispatch the agents as parallel Task children (`run_in_background: true`). Never run both lenses in one session.
+2. Standalone only: run `Test-GateDispatch.ps1 -Gate <gate_context>`. On `skip`, return the stored status. `force` overrides the skip. In the pipeline the parent has run this check.
+3. With policy `none`: return `skipped`.
+4. Dispatch the agents in parallel, by agent type (`subagent_type`). Never run both lenses in one session.
 
    | Policy | Agents |
    | --- | --- |
-   | `both` | `.agent/agents/success-review.md` and `.agent/agents/support-review.md` |
+   | `both` | `success-review` and `support-review` |
    | `success-review` | Success only |
    | `support-review` | Support only |
 
@@ -44,7 +44,7 @@ Phase ids: `discovery.customer_review_spec` (gate `customer_review_spec`) and `r
    Agents are read-only unless `apply-fixes` is given.
 5. Collect the envelopes only. Merge with the customer review gate rules in `review-lifecycle.md`. When only one agent ran, merge that envelope only.
 6. With `save`, write the gate report: header, verdict table, combined gate, shared blockers, Success-only (top 5), Support-only (top 5), Override.
-7. Record the gate:
+7. Standalone only, record the gate:
 
    ```powershell
    pwsh -File .agent/workflow/scripts/Set-GateStatus.ps1 -FeatureDir <FEATURE_DIR> -Gate <gate_context> -Status <GO|GO WITH GAPS|NO-GO> `
@@ -52,7 +52,7 @@ Phase ids: `discovery.customer_review_spec` (gate `customer_review_spec`) and `r
    ```
 
    The script stores `GO WITH GAPS` as `GO_WITH_GAPS`. For the ux gate it binds the revision to `spec sha:ux_run_id`.
-8. On `GO WITH GAPS`, record the owned HIGH items: `Add-ContextPackDecision.ps1 -Gate <gate_context> -Text "<n> HIGH gaps owned: <ids>"`.
+8. On `GO WITH GAPS`, list the owned HIGH items in `critical_gaps`. The parent records them as the gate's decision line.
 
 ## Review focus for this product
 
@@ -74,7 +74,7 @@ Resolve paths with `Get-FeaturePrerequisites.ps1`. Ask for `gate_context` when i
 status: GO | GO_WITH_GAPS | NO-GO | skipped | blocked
 phase_completed: discovery.customer_review_spec | release.customer_review_ux
 critical_gaps: [top blockers with ids and owners]
-artifacts_touched: [FEATURE_DIR/reviews/*.md, FEATURE_DIR/workflow-state.json]
+artifacts_touched: [FEATURE_DIR/reviews/*.md]
 agents: { success: <verdict|n/a>, support: <verdict|n/a> }
 bound_revision: <hash[:ux_run_id]>
 ```
@@ -82,7 +82,7 @@ bound_revision: <hash[:ux_run_id]>
 ## Next
 
 Per gate-transitions.md:
-- `customer_review_spec`: GO / GO_WITH_GAPS → `discovery.spec_signoff`, or `design.plan` when sign-off is off. NO-GO → stop, run clarify, re-review.
+- `customer_review_spec`: GO / GO_WITH_GAPS → `discovery.spec_signoff`, or `design.plan` when sign-off is off. NO-GO → stop; the operator decides ([review-lifecycle.md](../review-lifecycle.md) § One pass, then the operator).
 - `customer_review_ux`: GO / GO_WITH_GAPS → `release.ux_acceptance`. NO-GO → stop, fix, re-run `release.ui_automation`.
 
 ## Never

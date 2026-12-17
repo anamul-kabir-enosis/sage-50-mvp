@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  release.open_pr. Checks the release gates, owned paths, a clean tree and that nothing but evidence changed after the
+  release.open_pr. Checks the release gates, that tech_lead_review and the final verify cover HEAD, owned paths, a clean tree and that nothing but evidence changed after the
   approved HEAD. Writes a draft FEATURE_DIR/pr-body.md from templates/pr-body-template.md when none exists (a worker then
   fills its placeholders). Only with -Push, after the operator approved it in chat: pushes the branch, opens the PR and
   swaps the issue labels. -Push never rewrites pr-body.md.
@@ -25,8 +25,8 @@ function Get-GateField([string]$Gate, [string]$Field) {
 function Test-GateOff([string]$Gate) { $m = $wf.human_gates[$Gate]; return ($null -eq $m -or $m -eq 'off' -or $m -eq $false) }
 
 # Gates
-$tl = Get-GateField 'tech_lead_review' 'status'
-if ($tl -notin 'merge_ready', 'merge_ready_with_gaps') { $problems += "tech_lead_review is '$tl' (needs merge_ready or merge_ready_with_gaps)" }
+# tech_lead_review and the final verify are required at every risk tier, and must cover the code in HEAD.
+$problems += @(Get-WfReleaseProblems -FeatureDir $fd)
 $mr = Get-GateField 'merge_ready' 'status'
 if (-not (Test-GateOff 'merge_ready')) {
     $okMr = if ($wf.human_gates.merge_ready -eq 'mandatory') { @('approve') } else { @('approve', 'skip', 'skipped') }
@@ -44,18 +44,16 @@ if (-not $owned.ok) { $problems += "owned-path violations: $($owned.violations -
 $dirty = git -C $wf.worktree status --porcelain
 if ($dirty) { $problems += 'worktree has uncommitted changes (the step that wrote them must commit them)' }
 
-# Nothing but evidence may change after the approved HEAD (merge_ready when it ran, else tech_lead_review).
-$approvedSha = if ($mr -eq 'approve') { Get-GateField 'merge_ready' 'bound_revision' } else { Get-GateField 'tech_lead_review' 'bound_revision' }
-if ($approvedSha) {
-    git -C $wf.worktree merge-base --is-ancestor $approvedSha HEAD 2>$null
-    if ($LASTEXITCODE -ne 0) { $problems += "approved commit $approvedSha is not an ancestor of HEAD (history rewritten after approval)" }
+# Nothing but evidence may change after the human approval either.
+if ($mr -eq 'approve') {
+    $approvedSha = Get-GateField 'merge_ready' 'bound_revision'
+    if (-not $approvedSha) { $problems += 'merge_ready has no approved HEAD recorded (bound_revision missing)' }
     else {
-        $after = @(git -C $wf.worktree diff --name-only $approvedSha HEAD | Where-Object { $_ })
-        $evidenceRx = '^docs/(evidence/' + [regex]::Escape($key) + '/|traceability/' + [regex]::Escape($key) + '\.md$)'
-        $late = @($after | Where-Object { $_ -notmatch $evidenceRx })
-        if ($late) { $problems += "files changed after approval at $($approvedSha.Substring(0, 8)): $($late -join ', ') - re-run tech_lead_review / merge_ready" }
+        $late = Get-WfLateChanges -Repo $wf.worktree -Key $key -From $approvedSha
+        if ($late.rewritten) { $problems += "approved commit $approvedSha is not an ancestor of HEAD (history rewritten after approval)" }
+        elseif (-not $late.ok) { $problems += "files changed after approval at $($approvedSha.Substring(0, 8)): $($late.files -join ', ') - re-run tech_lead_review / merge_ready" }
     }
-} else { $problems += 'no approved HEAD recorded on merge_ready or tech_lead_review (bound_revision missing)' }
+}
 
 # PR body: draft once from the template, never overwrite.
 $title = "$key - $($wf.title)"

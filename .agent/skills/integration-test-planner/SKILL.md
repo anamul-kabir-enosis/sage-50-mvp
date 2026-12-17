@@ -9,7 +9,7 @@ Plan integration tests only for behaviour that depends on a real external system
 
 ## When to use
 - "What integration tests does X need?", "plan DB tests for posting", "is the migration covered?".
-- Companions: `unit-test-planner` takes pure-logic rows. `wsa-feature-acceptance-test-design` maps UI scenarios to FlaUI tests.
+- Companions: `unit-test-planner` takes pure-logic rows. `sdd-tasks` maps UI scenarios to FlaUI tests.
 
 ## Inputs
 - The target: class, function, migration or task. Ask when missing.

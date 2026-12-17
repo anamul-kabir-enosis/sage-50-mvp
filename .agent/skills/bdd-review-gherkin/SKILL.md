@@ -1,6 +1,6 @@
 ---
 name: bdd-review-gherkin
-description: Review Gherkin scenarios in spec.md, acceptance-tests.md or a .feature file against the project Gherkin conventions and return a table of problems with rewrites. Use when asked to review, critique, audit or fix Gherkin scenarios, or to remove UI detail from them.
+description: Review Gherkin scenarios in spec.md or pasted text against the project Gherkin conventions and return a table of problems with rewrites. Use when asked to review, critique, audit or fix Gherkin scenarios, or to remove UI detail from them.
 ---
 
 # BDD Review Gherkin
@@ -8,7 +8,7 @@ description: Review Gherkin scenarios in spec.md, acceptance-tests.md or a .feat
 Check Gherkin scenarios against the conventions and return findings with rewrites.
 
 ## When to use
-- Scenarios in spec.md, acceptance-tests.md or a `.feature` file need review.
+- Scenarios in spec.md or in pasted text need review.
 - Companion: `bdd-write-gherkin` creates new scenarios. In the pipeline, the QA reviewer (`spec-review-qa`) checks AC-5 with the same rules.
 
 ## Inputs
@@ -20,7 +20,7 @@ Check Gherkin scenarios against the conventions and return findings with rewrite
 3. Check each scenario id: format `US<n>-AC<m>`, unique, and not renumbered.
 4. Check each scenario title against rule D1.
 5. Check each step against rules S1–S6, F1 and F2.
-6. Check the placement rules: no `Feature:` per story in spec.md; `Background:` and `Scenario Outline:` only where the conventions allow them.
+6. Check the placement rules: Gherkin only in spec.md, with no `Feature:` line; `Background:` and `Scenario Outline:` only where the conventions allow them.
 7. Write a rewrite for each finding. Keep the original intent.
 8. Report the findings in the output format.
 9. Apply the rewrites only when the user asks. A spec.md edit after spec_review makes that gate stale; say so.

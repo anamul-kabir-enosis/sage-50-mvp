@@ -1,0 +1,11 @@
+#!/bin/sh
+# wsa-feature pre-push check (installed by .agent/setup-links.ps1; edit .agent/hooks/pre-push, not the copy in .git/hooks).
+# Refuses to push a wsa-nn-* branch that has a feature folder until tech_lead_review and the final verify passed for its code.
+# The operator can push anyway with: git push --no-verify
+common=$(git rev-parse --path-format=absolute --git-common-dir) || exit 0
+script="$(dirname "$common")/.agent/workflow/scripts/Test-PushAllowed.ps1"
+if [ ! -f "$script" ] || ! command -v pwsh >/dev/null 2>&1; then
+    echo "wsa-feature: release checks skipped (Test-PushAllowed.ps1 or pwsh not found)" >&2
+    exit 0
+fi
+exec pwsh -NoProfile -NonInteractive -File "$script" -Refs "$(cat | tr '\n' ';')"

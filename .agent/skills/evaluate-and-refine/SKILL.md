@@ -1,6 +1,6 @@
 ---
 name: evaluate-and-refine
-description: Run the evaluator/refiner loop on a spec, plan, tasks, analyze report or code against the rubrics until approved or stalled. Manual invocation only; the wsa-feature-run orchestrator dispatches the phase doc directly.
+description: Evaluate a spec, plan, tasks or code against the rubrics with a fresh evaluator, then fix the findings with a fresh refiner (one round, two for high risk). Manual invocation only; the wsa-feature-run orchestrator dispatches the phase doc directly.
 disable-model-invocation: true
 ---
 

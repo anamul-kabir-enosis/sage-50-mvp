@@ -56,6 +56,7 @@ Phase id: `release.ui_automation`. This step replaces the browser/Playwright ste
 ## Orchestrator mode
 
 Chat gets the envelope only. The parent then dispatches `release.customer_review_ux` with `ux_run_id`.
+- A wait for the UI lock can outlast one shell call: run the command in the background and wait for it to finish.
 
 ## Standalone mode
 

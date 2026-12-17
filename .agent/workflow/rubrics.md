@@ -50,14 +50,14 @@ Severity tags in `Required changes` (machine-parsed by `Test-ErProgress.ps1`):
 | T3 | Every task has exactly one `[test-impact:<tag>]` from the verify matrix. |
 | T4 | A foundational test-infra phase is present when test-profile.md status is not `ready`. |
 | T5 | Every task has an id `T###`, a story label in story phases, and an exact repo-relative file path inside `owned_paths`. |
-| T6 | MVP slice is identifiable. Every P1 scenario id appears in at least one test task. |
+| T6 | MVP slice is identifiable. Every P1 scenario id appears in at least one test task. Every scenario id comes from spec.md. |
 
 ## Code (refine_code; diff against base branch)
 | ID | Criterion |
 | --- | --- |
 | C1 | `build/build.ps1` succeeds for Debug\|x86 and Release\|x86. Attach fresh output. |
 | C2 | Tests for the changed scope pass, at the highest test-impact in tasks.md. Attach the command and result. |
-| C3 | P1 acceptance scenarios are implemented and each has a passing test that names its scenario id in acceptance-tests.md. |
+| C3 | P1 acceptance scenarios are implemented and each has a passing test, named in its acceptance-tests.md row, that carries the scenario id. |
 | C4 | Layer conventions hold (rules listed in `workflow.json` → `rules`). |
 | C5 | No secrets, debug output, commented-out code, or test-only branches without a named fault point. |
 | C6 | `Test-OwnedPaths.ps1` passes. Evidence and traceability files for the ticket are updated. |

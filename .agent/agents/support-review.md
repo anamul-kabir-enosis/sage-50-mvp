@@ -2,7 +2,7 @@
 name: support-review
 description: Support reviewer for wsa-feature. Judges error and recovery paths, message quality, confusing-state risk and operational impact. Spawned by wsa-feature-review-customer; not for direct use.
 tools: Read, Grep, Glob, Bash
-model: inherit
+model: haiku
 ---
 
 # Support reviewer

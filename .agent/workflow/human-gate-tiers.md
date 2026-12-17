@@ -2,7 +2,23 @@
 
 Pipeline steps of `kind: human_gate` are **hard stops** for `wsa-feature-run`. The parent does not continue to the next agent step until the operator's decision is recorded in `workflow-state.json` → `gates.<key>`. An agent gate GO, an E&R `approved`, or orchestrator confidence never satisfies a human gate.
 
-Modes come from `workflow.json` → `human_gates`. Intake copies them from `profiles/_shared/risk-tiers.json` for the feature's risk tier.
+Modes come from `workflow.json` → `human_gates`. Intake copies them from `profiles/_shared/risk-tiers.json` for the feature's risk tier, together with `gate_batches`.
+
+## Batches
+Gates of one batch are asked in one message, at the place of the last one. The steps between them run before the question.
+
+| Tier | Stops of a run without a UI surface |
+| --- | --- |
+| low | approval screen · `merge_ready` + push |
+| medium | approval screen · questions · `spec_signoff` + `architecture_signoff` + `start_implement` · `merge_ready` + push |
+| high | approval screen · questions · `spec_signoff` · `architecture_signoff` + `start_implement` · `merge_ready` + push |
+
+- With a UI surface, `ux_acceptance` joins `merge_ready`.
+- `test_infra_proposal` is never batched: the plan depends on its answer.
+- A batch trades stops for possible rework: a spec rejected at the medium batch also costs the plan and tasks. High risk therefore keeps `spec_signoff` apart. Change `gate_batches` in risk-tiers.json, not the docs, to move a stop.
+- An approval of the batch is one recorded decision per gate.
+
+## Modes
 
 | Mode | Orchestrator behaviour |
 | --- | --- |
@@ -30,13 +46,13 @@ Agent gates use their own statuses (`GO`, `approved`, `merge_ready`, …) — se
 3. In an unattended run, treat a missing answer as `defer` and stop.
 
 ## Release branching
-After `merge_ready` → `approve`:
+After `release.refine_code`:
 
 | Condition | Next phase |
 | --- | --- |
-| `workflow.json` → `ui_surface: true` (MFC dialog or WinForms form changed) | `release.ui_automation` → `release.customer_review_ux` → `release.ux_acceptance` |
+| `workflow.json` → `ui_surface: true` (MFC dialog or WinForms form changed) | `release.ui_automation` → `release.customer_review_ux` → `merge_ready` + `ux_acceptance` together |
 | `human_gates.ux_acceptance` is `mandatory` and the spec has a P1 UI acceptance criterion | Same as above |
-| Otherwise (data, posting, schema, build, or bridge-only change) | Skip `release.ui_automation` and `release.customer_review_ux`. Complete when `ux_acceptance` is `off`, `skipped`, or `skip`. |
+| Otherwise (data, posting, schema, build, or bridge-only change) | Skip `release.ui_automation` and `release.customer_review_ux`. `merge_ready` is asked alone. |
 
 ## `test_infra_proposal` skip
 When the operator chooses `skip`:

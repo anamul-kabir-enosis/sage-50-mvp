@@ -37,7 +37,8 @@
     "db_ready": false,
     "last_build": null,
     "last_verify_command": null,
-    "last_impact": null
+    "last_impact": null,
+    "final_verify": null
   },
   "implement": {
     "completed_waves": [],

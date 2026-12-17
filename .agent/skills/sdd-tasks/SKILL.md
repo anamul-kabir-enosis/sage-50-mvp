@@ -1,6 +1,6 @@
 ---
 name: sdd-tasks
-description: Generate the dependency-ordered, TDD-ordered tasks.md for a WSA feature from spec, plan and acceptance tests. Manual invocation only; the wsa-feature-run orchestrator dispatches the phase doc directly.
+description: Map a WSA feature's scenarios to named tests (acceptance-tests.md) and generate the dependency-ordered, TDD-ordered tasks.md from spec and plan. Manual invocation only; the wsa-feature-run orchestrator dispatches the phase doc directly.
 disable-model-invocation: true
 ---
 

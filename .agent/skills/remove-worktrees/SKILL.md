@@ -10,6 +10,13 @@ Clean up feature worktrees after their PRs are merged or abandoned.
 ## When to use
 - "Remove the worktrees", "clean up finished features", "prune WSA-09".
 
+## All merged worktrees at once
+1. Run `pwsh -File .agent/workflow/scripts/Remove-MergedWorktrees.ps1`. It only reports: folder, PR, size, and why a worktree is kept.
+2. Show the removable ones with the total size. Say that removal deletes the folders for good, keeps the branches unless the user also wants them deleted, and archives each `FEATURE_DIR` to `specs/.archive/`. Ask.
+3. On a yes: the same command with `-Remove` (and `-DeleteBranch` when asked). Report the result.
+
+Use the steps below for one named worktree, an abandoned branch, or to drop databases.
+
 ## Inputs
 - Branch names or ticket keys. When missing, list the candidates and ask.
 - Whether to delete the local branch and drop the feature databases (default: keep both).

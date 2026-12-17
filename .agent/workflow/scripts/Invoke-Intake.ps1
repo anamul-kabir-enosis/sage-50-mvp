@@ -4,7 +4,7 @@
   Run from the main checkout. Prints one JSON object (the intake summary) on stdout.
 .EXAMPLE
   ./Invoke-Intake.ps1 -Issue 10 -TddMode wave
-  ./Invoke-Intake.ps1 -Issue WSA-09 -TddMode canonical -RiskTier high -WhatIf
+  ./Invoke-Intake.ps1 -Issue WSA-09 -TddMode canonical -RiskTier high -WhatIf   # the approval screen; creates nothing
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
@@ -13,6 +13,8 @@ param(
     [ValidateSet('', 'low', 'medium', 'high')][string]$RiskTier = '',
     [string]$ShortName,
     [string]$BaseBranch,
+    # Run the grilling round before specify, in place of clarify (trial; off by default).
+    [switch]$Grill,
     # Accept owned paths that match no profile (they then add no layer). Use only after checking the ticket.
     [switch]$AllowUnmatched
 )
@@ -56,14 +58,28 @@ $summary = [ordered]@{
     profile_id = $scope.profile_id; layers = $scope.layers; risk_tier = $scope.risk_tier; tdd_mode = $TddMode
     owned_paths = $info.owned_paths; unmatched_paths = $scope.unmatched; open_dependencies = $openDeps
 }
-if ($WhatIfPreference) { $summary.what_if = $true; $summary | Out-WfJson; return }
+if ($WhatIfPreference) {
+    # Everything the operator needs to approve the run before it is created (pre-intake.md).
+    $tier = $scope.risk_tiers.risk_tiers[$scope.risk_tier]
+    $steps = New-WfPipelineSteps -Profile $scope.profile -RiskTier $scope.risk_tier -RiskTiers $scope.risk_tiers -Grill:$Grill
+    $summary.ui_surface = [bool]$scope.profile.ui_surface
+    $summary.enabled_steps = @($steps | Where-Object { $_.enabled } | ForEach-Object { $_.id })
+    $summary.disabled_steps = @($steps | Where-Object { -not $_.enabled } | ForEach-Object { $_.id })
+    $summary.human_stops = @(Get-WfExecutionUnits -Steps $steps -Circuits @() -GateBatches $tier.gate_batches |
+            Where-Object { $_.type -eq 'gate_batch' -or $_.kind -eq 'human_gate' } |
+            ForEach-Object { if ($_.type -eq 'gate_batch') { $_.step_ids -join ' + ' } else { $_.step_id } })
+    $summary.er_max_iterations = $tier.er_max_iterations
+    $summary.review_passes = $tier.review_passes
+    $summary.code_graph = @(Get-WfGraphState -RepoRoot $repoRoot -BaseRef $baseRef)
+    $summary.what_if = $true; $summary | Out-WfJson; return
+}
 
 $wtJson = & (Join-Path $PSScriptRoot 'New-FeatureWorktree.ps1') -Branch $branch -BaseBranch $BaseBranch | Select-Object -Last 1
 $wt = $wtJson | ConvertFrom-Json
 
 $init = & (Join-Path $PSScriptRoot 'Initialize-FeatureArtifacts.ps1') -TicketKey $info.ticket_key -IssueNumber $info.number `
     -Title $info.ticket_title -Branch $branch -Worktree $wt.worktree -OwnedPaths $info.owned_paths -TddMode $TddMode `
-    -RiskTier $scope.risk_tier -DependsOn $info.depends_on -IssueUrl $info.url -BaseBranch $wt.base_branch | ConvertFrom-Json
+    -RiskTier $scope.risk_tier -DependsOn $info.depends_on -IssueUrl $info.url -BaseBranch $wt.base_branch -Grill:$Grill | ConvertFrom-Json
 
 $summary.worktree = $wt.worktree
 $summary.worktree_action = $wt.action

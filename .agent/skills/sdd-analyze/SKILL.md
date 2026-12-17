@@ -1,6 +1,6 @@
 ---
 name: sdd-analyze
-description: Run the read-only cross-artifact consistency analysis of spec, plan and tasks and write reviews/analyze-YYYY-MM-DD.md. Manual invocation only; the wsa-feature-run orchestrator dispatches the phase doc directly.
+description: Check spec, plan, tasks and acceptance tests against each other, fix what only the task artifacts need, and write reviews/analyze-YYYY-MM-DD.md. Manual invocation only; the wsa-feature-run orchestrator dispatches the phase doc directly.
 disable-model-invocation: true
 ---
 

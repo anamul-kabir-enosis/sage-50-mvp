@@ -37,7 +37,7 @@ When a field is missing, take it from the spec. If it is not there, return `bloc
 ## Steps
 
 1. Frame the decision with the template. Write it to the top of the output file.
-2. **Stage 1.** Spawn 5 parallel Task children. Give each child its role, the framed decision and the input paths. Each returns 150–250 words, fully in role, with no compromise view.
+2. **Stage 1.** Spawn 5 parallel children of type `wsa-worker`. Give each child its role, the framed decision and the input paths. Each returns 150–250 words, fully in role, with no compromise view.
 
    | Role | Lens |
    | --- | --- |
@@ -49,7 +49,7 @@ When a field is missing, take it from the spec. If it is not there, return `bloc
 
 3. **Stage 2.**
    - Shuffle the five answers into Perspectives A–E and hide the roles.
-   - Spawn one child to answer three questions:
+   - Spawn one `wsa-worker` child to answer three questions:
      1. Which perspective names the most critical factor, and why?
      2. Which has the largest blind spot?
      3. What variable did all five miss?
@@ -86,7 +86,7 @@ recommendation: <one line>
 
 ## Next
 
-`discovery.refine_spec`. The spec changed, so spec gates are re-evaluated.
+`discovery.refine_spec`.
 
 ## Never
 

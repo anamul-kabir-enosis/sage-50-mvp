@@ -2,7 +2,7 @@
 name: architect-review
 description: Architect plan reviewer for wsa-feature. Checks constitution conformance, layer boundaries, data paths and the verification model of plan.md. Spawned by wsa-feature-run at design.architect_review; not for direct use.
 tools: Read, Grep, Glob, Bash
-model: inherit
+model: sonnet
 ---
 
 # Architect reviewer

@@ -1,4 +1,4 @@
-<!-- FEATURE_DIR/reviews/er-<artifact-stem>-<NN>.md  (e.g. er-spec-01.md, er-plan-02.md, er-tasks-01.md, er-code-03.md) -->
+<!-- FEATURE_DIR/reviews/er-<artifact-stem>-<NN>.md  (e.g. er-spec-01.md, er-plan-02.md, er-tasks-01.md). Code has no verdict file: the tech-lead report is the verdict. -->
 <!-- "Required changes" lines are machine-parsed by Test-ErProgress.ps1: ^\d+\.\s*\[(critical|important|minor)\]\s*(.+)$ -->
 
 ## Verdict
@@ -22,8 +22,3 @@
 ## Preserve
 
 - [Parts that pass and must not regress]
-
-## Verification evidence *(code only)*
-
-- build: [pass | fail] — `[command]`
-- tests: [pass | fail] — `[command]` — [n passed / n failed]

@@ -54,10 +54,10 @@ The update is not part of the commit. A failed or skipped update never blocks a 
 Never run graphify with the repository root as the scan root, and never commit `graphify-out/`.
 
 ## Building the main graph
-Once per clone, and after `git pull` on the main checkout:
+Once per clone. Run it again now and then on the main checkout, so that your own queries there see current code:
 ```powershell
 pwsh -File .agent/workflow/scripts/Update-FeatureGraph.ps1 -Build
 ```
-`-Build` runs `graphify extract . --code-only` in each scope that has no graph yet, and `graphify update .` in the others. Each new feature worktree gets a copy of this graph at `intake.prepare_workspace`.
+`-Build` runs `graphify extract . --code-only` in each scope that has no graph yet, and `graphify update .` in the others. Each new feature worktree gets a copy of this graph at `intake.prepare_workspace`, updated to the worktree's code.
 
 Use the `graphify` skill for anything beyond query, path, explain and update: a visual export, a wiki, or a full rebuild.

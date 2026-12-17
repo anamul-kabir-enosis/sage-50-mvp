@@ -6,4 +6,4 @@ disable-model-invocation: true
 
 # WSA Feature Run
 
-Manual-invocation wrapper — read and follow [workflow/wsa-feature-run.md](../../workflow/wsa-feature-run.md). Pass `$ARGUMENTS` through unchanged: `<#issue|WSA-nn> [risk:low|medium|high] [tdd:wave|canonical] [resume]`.
+Manual-invocation wrapper — read and follow [workflow/wsa-feature-run.md](../../workflow/wsa-feature-run.md). Pass `$ARGUMENTS` through unchanged: `<#issue|WSA-nn> [risk:low|medium|high] [tdd:wave|canonical] [grill] [resume]`.

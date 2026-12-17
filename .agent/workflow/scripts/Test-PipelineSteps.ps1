@@ -1,4 +1,4 @@
-<# Validates workflow.json pipeline_steps against phases.json and validates pipeline_short_circuits. Exit 1 on errors. #>
+<# Validates workflow.json pipeline_steps against phases.json and validates pipeline_short_circuits and gate_batches. Exit 1 on errors. #>
 [CmdletBinding()]
 param([string]$FeatureDir)
 #Requires -Version 7.2
@@ -12,6 +12,7 @@ $errors = @()
 foreach ($s in $wf.pipeline_steps) {
     if (-not $phases.Contains($s.id)) { $errors += "step $($s.id) missing from phases.json" }
 }
+if ($wf.Contains('gate_batches')) { $errors += @(Test-WfGateBatches -Steps $wf.pipeline_steps -GateBatches $wf.gate_batches) }
 $errors += @(Test-WfShortCircuits -Steps $wf.pipeline_steps -Circuits $wf.pipeline_short_circuits)
 [ordered]@{ ok = ($errors.Count -eq 0); errors = @($errors) } | Out-WfJson
 if ($errors.Count) { exit 1 }

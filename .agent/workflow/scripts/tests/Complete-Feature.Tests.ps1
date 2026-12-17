@@ -48,6 +48,9 @@ BeforeAll {
             }) (Join-Path $fd 'workflow.json')
         Copy-Item (Join-Path $PSScriptRoot '../../templates/workflow-state.initial.json') (Join-Path $fd 'workflow-state.json')
         Set-WfGateStatus -FeatureDir $fd -Gate tech_lead_review -Status merge_ready | Out-Null
+        $state = Read-WfJson (Join-Path $fd 'workflow-state.json')
+        $state.test_session.final_verify = [ordered]@{ status = 'pass'; commit = (git -C $repo rev-parse HEAD).Trim(); command = 'x'; impact = 'build-only' }
+        Write-WfJson $state (Join-Path $fd 'workflow-state.json')
         Set-Content (Join-Path $fd 'pr-body.md') 'Closes #99'
         Set-Content (Join-Path $stub 'gh.cmd') (@('@echo off') + $GhBody)
 

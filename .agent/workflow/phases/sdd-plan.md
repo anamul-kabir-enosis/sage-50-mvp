@@ -33,7 +33,8 @@ All in `FEATURE_DIR`: `plan.md` (indexed), `research.md`, `data-model.md` (only 
 10. Check every listed path against `owned_paths`. A path outside them goes to **Contract changes** with the owning ticket and the change needed.
 11. Fill **Verification**: the test projects, filters, and test-impact tags per story; database names from the context pack; UI lock use.
 12. Re-evaluate the Constitution Check after design. Record any justified deviation in **Complexity Tracking**.
-13. Run `Update-ArtifactIndex.ps1 -Path FEATURE_DIR/plan.md`.
+13. Keep plan.md short: a decision in one line, no repeat of spec text (cite the id), no code beyond a signature. `New-WaveBrief.ps1` copies the sections that name a wave's files into that wave's brief, so give each component its own `###` section with its file paths.
+14. Run `Update-ArtifactIndex.ps1 -Path FEATURE_DIR/plan.md`.
 
 ## Design rules
 - Native writes go through COM ADO/psqlODBC. Managed reads and writes go through Npgsql. Posting stays in the native posting DLL inside one transaction.

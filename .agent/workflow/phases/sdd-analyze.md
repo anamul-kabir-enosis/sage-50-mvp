@@ -1,77 +1,77 @@
 # sdd-analyze
 
-Run a read-only consistency analysis across spec.md, plan.md, and tasks.md before implementation.
+Check spec.md, plan.md, tasks.md and acceptance-tests.md against each other before implementation, and fix in the same pass what only the task artifacts need.
 
-Pipeline step: `execution.analyze`. Remediation happens only in `execution.analyze_fix` after the user approves.
+Pipeline step: `execution.analyze`. It includes the former analyze-fix step. There is no second analysis.
 
 ## Inputs
-- `FEATURE_DIR`, spec.md, plan.md, tasks.md (all required), acceptance-tests.md.
+- `FEATURE_DIR`: spec.md, plan.md, tasks.md and acceptance-tests.md (all required).
 - `.agent/constitution.md` (authority: a conflict is CRITICAL).
 - `workflow.json` → `owned_paths`, `layers`.
 - Template: `.agent/workflow/templates/analyze-report-template.md`.
 
-## Output
-`FEATURE_DIR/reviews/analyze-YYYY-MM-DD.md`. No other file changes.
+## Outputs
+- `FEATURE_DIR/reviews/analyze-YYYY-MM-DD.md`.
+- Direct fixes in tasks.md and acceptance-tests.md only.
 
 ## Steps
-1. Resolve paths. A missing artifact → return `blocked` and name the phase to run (`sdd-specify`, `sdd-plan`, `sdd-tasks`).
-2. Load progressively:
-   - spec: overview, FRs, success criteria, stories and scenarios, edge cases, scope.
-   - plan: technical context, Constitution Check, project structure, contract changes, verification.
-   - tasks: ids, descriptions, phases, `[P]`, tags, file paths.
-   - constitution: principle names, MUST statements, conformance table.
-3. Build internal models:
-   - Requirement inventory keyed by `FR-###`, buildable `SC-###`, and scenario ids `US<n>-AC<m>`.
-   - Task coverage map (explicit id or keyword match).
-   - Constitution rule set.
-4. Run the detection passes. Keep at most 50 findings; summarise the overflow.
+1. Resolve paths. A missing artifact → return `blocked` and name the phase to run.
+2. Load by section:
+   - spec: FRs, success criteria, scenarios, edge cases, scope;
+   - plan: Constitution Check, Project Structure, Contract changes, Verification;
+   - tasks: ids, descriptions, phases, tags, paths;
+   - constitution: MUST statements and the conformance table.
+3. Build the requirement inventory (`FR-###`, buildable `SC-###`, `US<n>-AC<m>`) and the task coverage map.
+4. Run the detection passes. Keep at most 50 findings and summarise the overflow.
 
 | Pass | Category | Looks for |
 | --- | --- | --- |
 | A | Duplication | Near-duplicate requirements or scenarios |
 | B | Ambiguity | Vague adjectives, placeholders (`TODO`, `???`, `<placeholder>`) |
-| C | Underspecification | Verbs without measurable outcome; tasks naming files or components absent from the plan |
-| D | Constitution | MUST conflicts; missing Constitution Check rows; missing evidence/traceability tasks |
-| E | Coverage | Requirements or scenarios with zero tasks; tasks with no requirement; P1 scenarios with no test task |
-| F | Inconsistency | Terminology drift; records in plan but not spec; ordering contradictions; TDD order broken |
-| G | Ownership | Task file paths outside `owned_paths`; plan contract changes with no contract-change issue named |
+| C | Underspecification | Verbs without a measurable outcome; tasks naming files or components absent from the plan |
+| D | Constitution | MUST conflicts; missing Constitution Check rows; missing evidence or traceability tasks |
+| E | Coverage | Requirements or scenarios with zero tasks; tasks with no requirement; P1 scenarios with no test task; a scenario that is neither a table row nor under `## Not automated` in acceptance-tests.md; a scenario id that spec.md does not define |
+| F | Inconsistency | Terminology drift; ordering contradictions; TDD order broken; a missing or wrong test-impact tag |
+| G | Ownership | Task paths outside `owned_paths`; plan contract changes with no contract-change issue named |
 | H | Architecture conformance | A task or plan item that implies a forbidden substitute or crosses a layer without the bridge |
 
 5. Assign severity:
    - CRITICAL: constitution MUST violation (D, H), missing core artifact, a P1 requirement with zero coverage, any G finding on product code.
-   - HIGH: conflicting requirements, untestable acceptance scenario, ambiguous money/date/session behaviour.
+   - HIGH: conflicting requirements, untestable scenario, ambiguous money, date or session behaviour.
    - MEDIUM: terminology drift, missing non-functional coverage, underspecified edge case.
    - LOW: wording, minor redundancy.
-6. Give each finding a stable id: category letter + number (`A1`, `G2`). Rerunning on the same inputs gives the same ids.
-7. Write the report from the template: findings table, coverage table, constitution issues, unmapped tasks, metrics (requirements, tasks, coverage %, ambiguity, duplication, critical count).
-8. End the report with **Next Actions**:
-   - CRITICAL present → resolve before `start_implement`.
-   - Only MEDIUM/LOW → may proceed; list suggestions.
-   - Name the command: rerun `sdd-specify`/`sdd-plan`, or edit tasks.md to cover `<key>`.
+6. Give each finding a stable id: category letter + number (`A1`, `G2`).
+7. **Fix directly** every finding that an edit of tasks.md or acceptance-tests.md settles: coverage, order, tags, scenario links, paths inside `owned_paths`. Add tasks at the end of their phase and renumber only within that phase. Run `Update-ArtifactIndex.ps1` on both files.
+8. **Do not fix** a finding that needs a change to spec.md, plan.md, the constitution or `owned_paths`. Write the proposed change, word for word, under `## Needs a decision` in the report.
+9. Write the report from the template. Mark each finding `fixed`, `needs decision` or `noted`. The metrics describe the state after the fixes.
 
-## Orchestrator mode
-- Write the full report to the file only.
-- Return `blocked` when CRITICAL findings exist. The parent asks the user whether to run `execution.analyze_fix`.
-- Do not offer or apply remediation edits yourself.
+## Status
+| Situation | Status |
+| --- | --- |
+| Every CRITICAL and HIGH finding is fixed | `pass` |
+| An unfixed HIGH finding, no unfixed CRITICAL | `pass`. List it in `critical_gaps`; it goes to the next gate brief. |
+| An unfixed CRITICAL finding | `blocked`, with its id and the proposed change |
+
+After a `blocked`, the parent asks the operator. On a yes, the step is dispatched again with `apply: <ids>`: apply exactly those proposed changes, update the report and return `pass`.
 
 ## Standalone mode
-- Run `pwsh -File .agent/workflow/scripts/Get-FeaturePrerequisites.ps1 -RequirePlan -RequireTasks`.
-- After the report, ask: "Do you want concrete remediation edits for the top N issues?" Apply nothing until the user approves.
+Run `pwsh -File .agent/workflow/scripts/Get-FeaturePrerequisites.ps1 -RequirePlan -RequireTasks`. Show the findings and ask before step 7.
 
 ## Return envelope
 ```text
 status: pass | blocked
 phase_completed: execution.analyze
-critical_gaps: [CRITICAL finding ids with one-line summaries]
-artifacts_touched: [FEATURE_DIR/reviews/analyze-YYYY-MM-DD.md]
+critical_gaps: [unfixed CRITICAL and HIGH ids with one-line summaries]
+artifacts_touched: [FEATURE_DIR/reviews/analyze-YYYY-MM-DD.md, tasks.md, acceptance-tests.md]
 counts: critical=<n> high=<n> medium=<n> low=<n>
+fixed: <n>
 coverage: <percent>
 ```
 
 ## Next
-`execution.analyze_fix` (evaluate-and-refine with `evaluate_target: analyze`) when findings need fixing, then `execution.start_implement`.
+`execution.start_implement`, or `implement.phase` when that gate is off.
 
 ## Never
-- Never modify spec.md, plan.md, or tasks.md in this phase.
+- Never edit spec.md or plan.md without `apply`.
 - Never invent a missing section; report it.
 - Never weaken a constitution principle to resolve a finding.

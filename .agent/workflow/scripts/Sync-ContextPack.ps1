@@ -1,4 +1,4 @@
-<# Regenerates FEATURE_DIR/context-pack.md (pasted verbatim into every worker dispatch). #>
+<# Regenerates FEATURE_DIR/context-pack.md (every worker dispatch names its path). #>
 [CmdletBinding()]
 param([string]$FeatureDir)
 #Requires -Version 7.2

@@ -18,8 +18,11 @@ Several `/wsa-feature` runs can work at the same time, each in its own Claude Co
 - Merge order follows the issue dependency graph. After a dependency merges, rebase the dependent branch: `git -C <worktree> fetch origin; git -C <worktree> rebase origin/<base>`. Then run `Sync-WorkflowRevisions.ps1` and re-run verify. A rebase after `release.tech_lead_review` rewrites the approved commits: re-run `tech_lead_review` and `merge_ready` afterwards (`Complete-Feature.ps1` refuses otherwise).
 
 ## Cleanup
-After the PR merges, run the `remove-worktrees` skill, or:
+Merged worktrees cost about 350 MB each and slow every search in the repository. List them, then remove them after the operator's yes:
 ```powershell
-pwsh -File .agent/workflow/scripts/Remove-FeatureWorktree.ps1 -Branch wsa-nn-<slug> -DeleteBranch -DropDatabases
+pwsh -File .agent/workflow/scripts/Remove-MergedWorktrees.ps1
+pwsh -File .agent/workflow/scripts/Remove-MergedWorktrees.ps1 -Remove -DeleteBranch
 ```
-It removes the worktree, optionally drops the feature's databases, and archives `FEATURE_DIR` to `specs/.archive/`.
+The first line only reports. A worktree is removed only when its PR is merged at the branch's current commit and its tree is clean. Pre-intake runs the report for every new ticket.
+
+For one branch, also one that was abandoned, use the `remove-worktrees` skill or `Remove-FeatureWorktree.ps1 -Branch wsa-nn-<slug> [-DeleteBranch] [-DropDatabases]`. It archives `FEATURE_DIR` to `specs/.archive/`.

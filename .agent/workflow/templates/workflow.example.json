@@ -24,7 +24,10 @@
   "test_projects": ["tests/native/Workshop.Native.Tests", "tests/managed/Workshop.Acceptance", "tests/managed/Workshop.Data.Tests"],
   "customer_review_policy": { "discovery": "both", "release": "both" },
   "human_gates": { "workflow_approve": "mandatory", "test_infra_proposal": "mandatory_when_partial", "spec_signoff": "mandatory", "architecture_signoff": "mandatory", "start_implement": "mandatory", "merge_ready": "mandatory", "ux_acceptance": "mandatory" },
-  "evaluate_and_refine": { "max_iterations": 3, "rubric": ".agent/workflow/rubrics.md" },
+  "gate_batches": [{ "id": "before-implement", "step_ids": ["design.architecture_signoff", "execution.start_implement"] }, { "id": "release", "step_ids": ["release.merge_ready", "release.ux_acceptance"] }],
+  "review_passes": { "spec_review": 1, "customer_review_spec": 1, "architect_review": 2, "tech_lead_review": 3 },
+  "grill": false,
+  "evaluate_and_refine": { "max_iterations": 2, "rubric": ".agent/workflow/rubrics.md" },
   "environment": {
     "WSA_CATALOG_DB": "wsa_catalog_wsa09",
     "WSA_TEST_DB_PREFIX": "wsa_test_wsa09_",

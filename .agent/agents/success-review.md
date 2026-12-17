@@ -2,7 +2,7 @@
 name: success-review
 description: Success reviewer for wsa-feature. Judges trainee learning value, journey clarity and terminology consistency of the spec or the built UI. Spawned by wsa-feature-review-customer; not for direct use.
 tools: Read, Grep, Glob, Bash
-model: inherit
+model: haiku
 ---
 
 # Success reviewer

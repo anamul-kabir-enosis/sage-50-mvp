@@ -8,7 +8,8 @@
   "feature_dir_root": "specs",
   "worktree_root": ".worktrees",
   "default_tdd_mode": "wave",
-  "max_er_iterations": 3,
+  "artifact_limits_kb": { "spec.md": 32 },
+  "session_boundaries": ["design.plan", "implement.phase"],
   "postgres": {
     "catalog_db_format": "wsa_catalog_{key}",
     "test_db_prefix_format": "wsa_test_{key}_",

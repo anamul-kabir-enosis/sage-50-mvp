@@ -2,7 +2,7 @@
 
 Compare the code in the worktree against spec.md, plan.md, and tasks.md, and append the remaining work as new tasks.
 
-Pipeline step: `implement.converge` (repeatable). Runs after an implement wave on the current tasks.md.
+Pipeline step: `implement.converge` (repeatable, at most 3 rounds). Runs after the last open wave of tasks.md and before the final verify.
 
 ## Inputs
 - `FEATURE_DIR`: spec.md, plan.md, tasks.md (required); acceptance-tests.md.
@@ -53,7 +53,8 @@ Pipeline step: `implement.converge` (repeatable). Runs after an implement wave o
    - CRITICAL and HIGH first. Constitution findings first, described as `CRITICAL`.
    - Place the new phase below any earlier Convergence phase.
 10. No findings → report "Converged: the implementation satisfies the spec, plan, and tasks." Leave tasks.md untouched.
-11. When tasks were appended, run `Update-ArtifactIndex.ps1 -Path FEATURE_DIR/tasks.md`.
+11. Keep a Convergence phase within one worker context: at most about 12 tasks. LOW findings go to the report only, not to tasks.md.
+12. When tasks were appended, run `Update-ArtifactIndex.ps1 -Path FEATURE_DIR/tasks.md`.
 
 ## Orchestrator mode
 - Chat output is the envelope only.
@@ -74,7 +75,7 @@ appended: <n>
 
 ## Next
 - `tasks_appended` → `implement.phase` for the new phase, then converge again.
-- `converged` → `release.tech_lead_review`.
+- `converged` → `implement.verify` (batch `final`).
 
 ## Never
 - Never modify spec.md or plan.md.

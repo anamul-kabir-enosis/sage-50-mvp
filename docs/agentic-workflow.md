@@ -48,17 +48,17 @@ The seven phases run in this order: Understand → Plan → Implement → Verify
 
 | Phase | Pipeline steps |
 | --- | --- |
-| Understand | `intake.profile`, `intake.worktree`, `intake.materialize`, `intake.workflow_approve`, `discovery.specify`, `discovery.clarify`, `discovery.strategic_analysis` (optional, off by default), `discovery.refine_spec`, `discovery.spec_review`, `discovery.customer_review_spec` (gate-bound), `discovery.spec_signoff` |
-| Plan | `design.plan`, `design.test_infra_detect`, `design.test_infra_proposal`, `design.architect_review`, `design.refine_plan`, `design.architecture_signoff` (then the plan-summary issue comment), `execution.acceptance_test_design`, `execution.tasks`, `execution.unit_test_scope`, `execution.refine_tasks`, `execution.analyze`, `execution.analyze_fix`, `execution.start_implement` |
-| Implement | `implement.phase`, `implement.converge` |
-| Verify | `implement.verify` (batches red, green, final), `release.tech_lead_review`, `release.refine_code`, `release.ui_automation` |
+| Understand | `intake.profile`, `intake.worktree`, `intake.materialize`, `intake.workflow_approve`, `discovery.grill` (optional, off by default; replaces clarify), `discovery.specify`, `discovery.clarify`, `discovery.strategic_analysis` (optional, off by default), `discovery.refine_spec`, `discovery.spec_review`, `discovery.customer_review_spec` (gate-bound), `discovery.spec_signoff` |
+| Plan | `design.plan`, `design.test_infra_detect`, `design.test_infra_proposal`, `design.architect_review`, `design.refine_plan`, `design.architecture_signoff` (then the plan-summary issue comment), `execution.tasks`, `execution.refine_tasks`, `execution.analyze`, `execution.start_implement`. At low and medium risk the sign-offs are off or asked together at `execution.start_implement`. |
+| Implement | `implement.phase` (each wave with its red and green runs), `implement.converge` |
+| Verify | `implement.verify` (batch final, after converge), `release.tech_lead_review`, `release.refine_code`, `release.ui_automation` |
 | Evidence | `implement.verify` batch final, and the ticket's evidence tasks |
 | Trace | `implement.verify` batch final, and the ticket's traceability tasks |
 | PR | `release.merge_ready`, `release.customer_review_ux`, `release.ux_acceptance`, `release.open_pr` (`Complete-Feature.ps1`) |
 
 ### Understand
 The agent reads the ticket (the GitHub issue: goal, *Depends on*, owned paths, acceptance criteria, verification block), the spec sections it cites in `docs/spec/workshop-accounting-mvp-specification.md`, and the contracts it consumes (files that earlier tickets own and have merged).
-Produces: `spec.md` in the feature folder, with Gherkin scenarios `USn-ACm`, signed off at `discovery.spec_signoff`.
+Produces: `spec.md` in the feature folder, with Gherkin scenarios `USn-ACm`, at most 32 KB, signed off at `discovery.spec_signoff`.
 
 ### Plan
 `plan.md` in the feature folder is the authoritative plan.
@@ -89,6 +89,7 @@ Produces: an open PR against `developemnt` and the label `agent:review`.
 
 - Title: `WSA-nn - <title>`. The body starts with `Closes #<issue>`.
 - `Complete-Feature.ps1` drafts `pr-body.md` in the feature folder from `.agent/workflow/templates/pr-body-template.md` and refuses while a placeholder is left or `Closes #<issue>` is missing.
+- `Complete-Feature.ps1` and the git `pre-push` hook refuse a push when the tech lead review or the final verify is missing, failed or older than the pushed code, at every risk tier.
 - The operator says yes before anything is pushed. Then `Complete-Feature.ps1 -Push` pushes the branch, opens the PR with base `developemnt`, and, only after the PR exists, adds `agent:review` and removes `agent:in-progress`.
 - A PR opened by hand uses `.github/pull_request_template.md`; the person who opens it sets `agent:review` and removes `agent:in-progress`.
 - The PR carries the provenance statement and links the evidence folder and the traceability file.
@@ -124,7 +125,7 @@ A ticket never adds a project to `Workshop.sln`, a project reference or a resour
 
 - On every stop (a gate rejected or deferred, a failed verify after its one retry, an ownership violation, a script failure) the engine sets `agent:blocked` on the issue, records the stop in `workflow-state.json` in the feature folder, and prints one line that says what unblocks the run. A failed implement wave stays uncommitted.
 - To resume: remove the cause (answer the question, record the operator's decision, or wait until the contract change is merged and rebase), remove `agent:blocked`, then run `/wsa-feature #<issue>` again with `resume`.
-- The engine reads `workflow-state.json`, runs `Sync-WorkflowRevisions.ps1` so that edits made while paused mark gates stale, and continues from the current phase with `Get-ExecutionUnits.ps1`. Phases already done are skipped; stale gates run again.
+- The engine reads `workflow-state.json`, runs `Sync-WorkflowRevisions.ps1` so that edits made while paused mark gates stale, and continues from the current phase with `Get-ExecutionUnits.ps1`. Phases already done are skipped; a stale human gate is asked again, and a stale review is named in the next gate brief.
 - A missing worktree is re-attached with `New-FeatureWorktree.ps1 -Branch wsa-<nn>-<slug>`.
 
 ## Unblocking tool

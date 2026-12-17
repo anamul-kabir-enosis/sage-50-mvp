@@ -26,6 +26,8 @@ $script:GateArtifacts = [ordered]@{
 $script:HeadBoundGates = @('tech_lead_review', 'merge_ready')
 # Gates whose revision also includes workflow-state.json -> ux_run_id.
 $script:UxBoundGates = @('customer_review_ux', 'ux_acceptance')
+# Gates decided by a reviewer agent: each recorded verdict counts as one pass against workflow.json -> review_passes.
+$script:AgentGates = @('spec_review', 'customer_review_spec', 'architect_review', 'tech_lead_review', 'customer_review_ux')
 $script:PassingStatuses = @('GO', 'GO_WITH_GAPS', 'approved', 'approved_with_gaps', 'merge_ready', 'merge_ready_with_gaps', 'approve')
 $script:NonStaleable = @($null, '', 'pending', 'skipped')
 $script:ForbiddenCircuitKinds = @('script', 'human_gate')
@@ -96,6 +98,7 @@ function Sync-WfRevisions {
             foreach ($gate in @($script:StaleOnRevision[$name])) {
                 if (-not $gate) { continue }
                 if ($state.gates.Contains($gate) -and ($script:NonStaleable -notcontains $state.gates[$gate].status)) {
+                    if ($state.gates[$gate].status -ne 'stale') { $state.gates[$gate].stale_from = $state.gates[$gate].status }
                     $state.gates[$gate].status = 'stale'; $stale += $gate
                 }
             }
@@ -147,17 +150,25 @@ function Set-WfGateStatus {
     param(
         [Parameter(Mandatory)][string]$FeatureDir, [Parameter(Mandatory)][string]$Gate,
         [Parameter(Mandatory)][string]$Status, [string]$BoundRevision, [string]$AgentsJson,
-        [string[]]$HumanOwner, [string]$UxRunId
+        [string[]]$HumanOwner, [string]$UxRunId, [switch]$Override
     )
     $statePath = Get-StatePath $FeatureDir
     $state = Read-WfJson $statePath
     $norm = $Status.Trim() -replace ' ', '_'
     if (-not $state.gates.Contains($Gate)) { $state.gates[$Gate] = [ordered]@{} }
     $g = $state.gates[$Gate]
+    $oldStatus = if ($g.Contains('status')) { $g.status } else { $null }
+    $oldRev = if ($g.Contains('bound_revision')) { $g.bound_revision } else { $null }
     $g.status = $norm
     $g.at = Get-UtcStamp
+    if ($g.Contains('stale_from')) { $g.Remove('stale_from') }
     if ($UxRunId) { $g.ux_run_id = $UxRunId; $state['ux_run_id'] = $UxRunId }
     $rev = if ($BoundRevision) { $BoundRevision } else { Get-WfGateRevision $state $FeatureDir $Gate }
+    # One pass per verdict. Recording the same verdict for the same revision twice (worker, then parent) counts once.
+    if ($Override) { $g.override = $true }
+    elseif ($script:AgentGates -contains $Gate -and $norm -notin 'pending', 'skipped', 'stale' -and -not ($oldStatus -eq $norm -and $oldRev -and $oldRev -eq $rev)) {
+        $g.passes = 1 + $(if ($g.Contains('passes')) { [int]$g.passes } else { 0 })
+    }
     if ($rev) { $g.bound_revision = $rev }
     if ($AgentsJson) { $g.agents = ($AgentsJson | ConvertFrom-Json -AsHashtable) }
     if ($HumanOwner) { $g.human_owner = @($HumanOwner) }
@@ -165,17 +176,40 @@ function Set-WfGateStatus {
     return $g
 }
 
+# skip     passed, bound revision unchanged
+# dispatch run the review
+# carry    the review passed earlier, its artifact changed since and the pass cap is used up: list it in the next gate brief
+# ask      the review failed (or HEAD / the UI run moved) and the pass cap is used up: the operator decides
 function Get-WfGateDispatchDecision {
     param([Parameter(Mandatory)][string]$FeatureDir, [Parameter(Mandatory)][string]$Gate)
     $state = Read-WfJson (Get-StatePath $FeatureDir)
     if (-not $state.gates.Contains($Gate)) { return [ordered]@{ action = 'dispatch'; reason = 'gate not recorded' } }
     $g = $state.gates[$Gate]
-    if ($script:PassingStatuses -notcontains $g.status) { return [ordered]@{ action = 'dispatch'; reason = "status $($g.status)" } }
-    $current = Get-WfGateRevision $state $FeatureDir $Gate
-    if (-not $current) { return [ordered]@{ action = 'dispatch'; reason = 'no derivable revision (bind explicitly)' } }
-    $bound = if ($g.Contains('bound_revision')) { $g.bound_revision } else { $null }
-    if ($bound -and $bound -eq $current) { return [ordered]@{ action = 'skip'; reason = 'passed and bound revision unchanged' } }
-    return [ordered]@{ action = 'dispatch'; reason = 'revision changed since gate passed' }
+    $status = $g.status
+    $verdict = if ($status -eq 'stale' -and $g.Contains('stale_from')) { $g.stale_from } else { $status }
+    $passed = $script:PassingStatuses -contains $verdict
+    if ($passed -and $status -ne 'stale') {
+        $current = Get-WfGateRevision $state $FeatureDir $Gate
+        if (-not $current) { return [ordered]@{ action = 'dispatch'; reason = 'no derivable revision (bind explicitly)' } }
+        $bound = if ($g.Contains('bound_revision')) { $g.bound_revision } else { $null }
+        if ($bound -and $bound -eq $current) { return [ordered]@{ action = 'skip'; reason = 'passed and bound revision unchanged' } }
+        $why = 'revision changed since gate passed'
+    } else { $why = "status $status" }
+    $passes = if ($g.Contains('passes')) { [int]$g.passes } else { 0 }
+    $cap = Get-WfReviewPassCap $FeatureDir $Gate
+    if ($null -eq $cap -or $passes -lt $cap) { return [ordered]@{ action = 'dispatch'; reason = $why } }
+    $capText = "$why; review passes used: $passes of $cap"
+    if ($passed -and $script:HeadBoundGates -notcontains $Gate -and $script:UxBoundGates -notcontains $Gate) { return [ordered]@{ action = 'carry'; reason = $capText } }
+    return [ordered]@{ action = 'ask'; reason = $capText }
+}
+
+function Get-WfReviewPassCap {
+    param([string]$FeatureDir, [string]$Gate)
+    $p = Get-WorkflowPath $FeatureDir
+    if (-not (Test-Path -LiteralPath $p)) { return $null }
+    $wf = Read-WfJson $p
+    if (-not $wf.Contains('review_passes') -or -not $wf.review_passes -or -not $wf.review_passes.Contains($Gate)) { return $null }
+    return [int]$wf.review_passes[$Gate]
 }
 
 function Add-WfHistory {
@@ -199,6 +233,95 @@ function Add-WfHistory {
     if ($Status) { $state.status = $Status }
     Write-WfJson $state $statePath
     return $row
+}
+
+# ---------------------------------------------------------------- verify results / release checks
+# Reduces a build or test log to PASS / FAIL / UNKNOWN plus the error lines. The exit code decides when it is known;
+# without one, a log needs a recognised success line to pass: silence is UNKNOWN, never PASS.
+function Get-WfVerifyDigest {
+    param([AllowEmptyCollection()][AllowEmptyString()][string[]]$Lines = @(), [Nullable[int]]$ExitCode, [int]$MaxLines = 25)
+    $clean = @($Lines | ForEach-Object { "$_" -replace '\x1b\[[0-9;]*[A-Za-z]', '' })
+    $errRx = '(?i)(\berror\s+[A-Z]{1,5}\d+|\bfatal error\b|\b(MSB|LNK)\d{4}\b|Assert\w*Exception|\bExpected\b.*\bbut (was|got)\b|^\s*(Expected|But was|Actual)\s*:|\bRED:|Unhandled exception|Cannot bind parameter|^\s*\[-\]\s|^\s*Failed\s+[A-Za-z_]\w+)'
+    $failRx = '(?i)(^\s*Failed!\s|Test Run Failed|\b(Build|Restore|Clean|Output check|Tests) failed\b|^\s*Failed:\s*[1-9]|,\s*Failed:\s*[1-9]|^\s*failed=[1-9]|^\s*exit\s*[=:]\s*-?[1-9]|\bFailedCount\s*[:=]\s*[1-9]|^\s*[1-9]\d* Error\(s\))'
+    $passRx = '(?i)(^\s*Passed!\s|Test Run Successful|Build succeeded|^\s*Tests Passed:\s*[1-9]|^\s*0 Error\(s\)|^\s*exit\s*[=:]\s*0\b)'
+    $hits = @($clean | Where-Object { $_ -match $errRx } | ForEach-Object { $_.Trim() } | Select-Object -Unique)
+    $failed = @($clean | Where-Object { $_ -match $failRx })
+    # vstest prints "No test matches" for every assembly without a match. It is a failure only when no test ran at all.
+    $noMatch = @($clean | Where-Object { $_ -match 'No test matches the given testcase filter' })
+    $ran = @($clean | Where-Object { $_ -match '(?i)^\s*(Total tests|Tests Passed|Passed|Failed)\s*:\s*[1-9]|^\s*(Passed|Failed)!\s' }).Count -gt 0
+    $empty = $noMatch.Count -gt 0 -and -not $ran
+    if ($empty) { $failed += 'no test ran: the filter matches no test' }
+    $status = if ($empty) { 'FAIL' } elseif ($null -ne $ExitCode) { if ($ExitCode -eq 0) { 'PASS' } else { 'FAIL' } }
+    elseif ($failed.Count -or $hits.Count) { 'FAIL' }
+    elseif (@($clean | Where-Object { $_ -match $passRx }).Count) { 'PASS' }
+    else { 'UNKNOWN' }
+    $summary = @($clean | Where-Object { $_ -match '(?i)^\s*(Passed!|Failed!|Total tests:|Passed:|Failed:|Skipped:|Tests Passed:|\d+ Warning\(s\)|\d+ Error\(s\))' } | Select-Object -Last 6 | ForEach-Object { $_.Trim() })
+    $errors = @(if ($status -ne 'PASS') { @($failed | ForEach-Object { $_.Trim() }) + $hits | Select-Object -Unique })
+    return [ordered]@{ status = $status; summary = $summary; errors = @($errors | Select-Object -First $MaxLines); more = [Math]::Max(0, $errors.Count - $MaxLines) }
+}
+
+# Paths a ticket may change after its review and final verify without invalidating them.
+function Get-WfLateChanges {
+    param([Parameter(Mandatory)][string]$Repo, [Parameter(Mandatory)][string]$Key, [Parameter(Mandatory)][string]$From, [string]$To = 'HEAD')
+    git -C $Repo merge-base --is-ancestor $From $To 2>$null
+    if ($LASTEXITCODE -ne 0) { return [ordered]@{ ok = $false; rewritten = $true; files = @() } }
+    $rx = '^docs/(evidence/' + [regex]::Escape($Key) + '/|traceability/' + [regex]::Escape($Key) + '\.md$)'
+    $late = @(git -C $Repo diff --name-only $From $To | Where-Object { $_ -and $_ -notmatch $rx })
+    return [ordered]@{ ok = ($late.Count -eq 0); rewritten = $false; files = $late }
+}
+
+# The two checks no risk tier turns off: tech_lead_review passed and the final verify passed, both for the code in $Head.
+# Complete-Feature.ps1 and the pre-push hook both call this.
+function Get-WfReleaseProblems {
+    param([Parameter(Mandatory)][string]$FeatureDir, [string]$Head = 'HEAD')
+    $wf = Read-WfJson (Get-WorkflowPath $FeatureDir)
+    $state = Read-WfJson (Get-StatePath $FeatureDir)
+    $problems = @()
+    $g = if ($state.gates.Contains('tech_lead_review')) { $state.gates.tech_lead_review } else { @{ status = $null } }
+    $fv = if ($state.Contains('test_session') -and $state.test_session.Contains('final_verify')) { $state.test_session.final_verify } else { $null }
+    $checks = @(
+        @{ name = 'tech_lead_review'; ok = ($g.status -in 'merge_ready', 'merge_ready_with_gaps'); status = $g.status; sha = $(if ($g.Contains('bound_revision')) { $g.bound_revision } else { $null }); need = 'merge_ready or merge_ready_with_gaps' }
+        @{ name = 'final verify'; ok = ($fv -and $fv.status -eq 'pass'); status = $(if ($fv) { $fv.status } else { 'not run' }); sha = $(if ($fv) { $fv.commit } else { $null }); need = 'a passing Invoke-Verify.ps1 -Batch final' }
+    )
+    foreach ($c in $checks) {
+        if (-not $c.ok) { $problems += "$($c.name) is '$($c.status)' (needs $($c.need))"; continue }
+        if (-not $c.sha) { $problems += "$($c.name) has no recorded commit"; continue }
+        # An override accepts the findings of a review; it does not replace the review.
+        if ($c.name -eq 'tech_lead_review' -and $g.Contains('override') -and -not $g.Contains('passes')) { $problems += 'tech_lead_review was overridden but never ran'; continue }
+        $late = Get-WfLateChanges -Repo $wf.worktree -Key $wf.ticket_key -From $c.sha -To $Head
+        $short = $c.sha.Substring(0, [Math]::Min(8, $c.sha.Length))
+        if ($late.rewritten) { $problems += "$($c.name) commit $short is not an ancestor of $Head (history rewritten): run it again" }
+        elseif (-not $late.ok) { $problems += "files changed after $($c.name) at ${short}: $($late.files -join ', '): run it again" }
+    }
+    return $problems
+}
+
+# ---------------------------------------------------------------- artifact size limits / waves
+# Returns '' when the artifact is within config.json -> artifact_limits_kb, else a one-line message.
+function Get-WfOverLimit {
+    param([Parameter(Mandatory)][string]$Path)
+    $cfg = Get-WfConfig
+    $leaf = Split-Path -Leaf $Path
+    if (-not $cfg.Contains('artifact_limits_kb') -or -not $cfg.artifact_limits_kb.Contains($leaf) -or -not (Test-Path -LiteralPath $Path)) { return '' }
+    $kb = [Math]::Round((Get-Item -LiteralPath $Path).Length / 1KB, 1)
+    $max = $cfg.artifact_limits_kb[$leaf]
+    if ($kb -le $max) { return '' }
+    return "OVER LIMIT: $leaf is $kb KB, the limit is $max KB"
+}
+
+# The "## Phase N: ..." sections of tasks.md, with their open task count.
+function Get-WfWaves {
+    param([Parameter(Mandatory)][string]$FeatureDir)
+    $p = Join-Path $FeatureDir 'tasks.md'
+    if (-not (Test-Path -LiteralPath $p)) { return @() }
+    $waves = @(); $cur = $null
+    foreach ($l in Get-Content -LiteralPath $p -Encoding utf8) {
+        if ($l -match '^## ') {
+            if ($l -match '^##\s+(Phase\s+(?:\d+|N))\b:?\s*(.*)$') { $cur = [ordered]@{ wave = $Matches[1]; title = $Matches[2].Trim(); open = 0; total = 0 }; $waves += $cur }
+            else { $cur = $null }
+        } elseif ($cur -and $l -match '^\s*- \[([ xX])\]\s+T\d+') { $cur.total++; if ($Matches[1] -eq ' ') { $cur.open++ } }
+    }
+    return @($waves)
 }
 
 # ---------------------------------------------------------------- evaluate-and-refine progress
@@ -262,9 +385,25 @@ function Format-IdRanges {
     return ($parts -join '; ')
 }
 
-function Get-WfIds([string]$Text) {
+# Scenario ids in a text, in order. Also reads the short forms: "US1-AC1..US1-AC4", "US1-AC1 to AC4", "US1-AC1, AC3 and AC5".
+function Get-WfScenarioIds([string]$Text) {
     $ids = @()
-    foreach ($m in [regex]::Matches($Text, '\bUS(\d+)-AC(\d+)\b')) { $ids += "US$($m.Groups[1].Value)-AC$($m.Groups[2].Value)" }
+    foreach ($m in [regex]::Matches($Text, '\bUS(\d+)-AC(\d+)\b(?:\s*(?:\.\.|\u2013|,|/|\band\b|\bto\b)\s*(?:US\d+-)?AC\d+\b)*')) {
+        $story = [int]$m.Groups[1].Value; $prev = $null
+        foreach ($t in [regex]::Matches($m.Value, '(?<sep>\.\.|\u2013|,|/|and|to)?\s*(?:US(?<s>\d+)-)?AC(?<n>\d+)')) {
+            $sameStory = -not $t.Groups['s'].Success -or [int]$t.Groups['s'].Value -eq $story
+            if ($t.Groups['s'].Success) { $story = [int]$t.Groups['s'].Value }
+            $n = [int]$t.Groups['n'].Value
+            if ($t.Groups['sep'].Value -in '..', "`u{2013}", 'to' -and $sameStory -and $null -ne $prev -and $n -gt $prev) { foreach ($i in ($prev + 1)..$n) { $ids += "US$story-AC$i" } }
+            else { $ids += "US$story-AC$n" }
+            $prev = $n
+        }
+    }
+    return @($ids | Select-Object -Unique)
+}
+
+function Get-WfIds([string]$Text) {
+    $ids = @(Get-WfScenarioIds $Text)
     foreach ($m in [regex]::Matches($Text, '\b(AC|FR|NFR|SC|US|CO|MD|IN)-(\d{1,4})\b')) { $ids += "$($m.Groups[1].Value)-$($m.Groups[2].Value)" }
     foreach ($m in [regex]::Matches($Text, '\bT(\d{3,4})\b')) { $ids += "T$($m.Groups[1].Value)" }
     return $ids
@@ -344,12 +483,13 @@ function Get-WfStepEnabledDefault {
     }
     switch ($Step.id) {
         'discovery.strategic_analysis' { return $false }
+        'discovery.grill' { return $false }
         'intake.prepare_workspace' { return [bool](Get-WfGraphifyConfig).enabled }
         'release.ui_automation' { return [bool]$Profile.ui_surface }
         'release.customer_review_ux' { return ([bool]$Profile.ui_surface -and (Resolve-WfReviewPolicy $Profile $RiskTier 'release') -ne 'none') }
         'discovery.customer_review_spec' { return ((Resolve-WfReviewPolicy $Profile $RiskTier 'discovery') -ne 'none') }
     }
-    if ($Step.Contains('evaluate_target') -and $Step.evaluate_target -ne 'analyze') {
+    if ($Step.Contains('evaluate_target')) {
         return [bool]$tier.refine_steps[$Step.evaluate_target]
     }
     return $true
@@ -365,7 +505,7 @@ function Resolve-WfReviewPolicy {
 }
 
 function New-WfPipelineSteps {
-    param($Profile, [string]$RiskTier, $RiskTiers)
+    param($Profile, [string]$RiskTier, $RiskTiers, [switch]$Grill)
     $catalog = Read-WfJson (Join-Path (Get-WfRoot) 'templates/pipeline-steps.json')
     $steps = foreach ($s in $catalog.steps) {
         $o = [ordered]@{}
@@ -373,8 +513,11 @@ function New-WfPipelineSteps {
         $o.enabled = Get-WfStepEnabledDefault $s $Profile $RiskTier $RiskTiers
         $o
     }
-    $analyze = $steps | Where-Object { $_.id -eq 'execution.analyze' }
-    if ($analyze.enabled) { ($steps | Where-Object { $_.id -eq 'execution.analyze_fix' }).enabled = $true }
+    # Grilling settles the decisions before the spec is written, so it replaces clarify.
+    if ($Grill) {
+        ($steps | Where-Object { $_.id -eq 'discovery.grill' }).enabled = $true
+        ($steps | Where-Object { $_.id -eq 'discovery.clarify' }).enabled = $false
+    }
     return @($steps)
 }
 
@@ -418,23 +561,70 @@ function Test-WfShortCircuits {
     return @($errors)
 }
 
+# Gate batches: human gates that are asked together. The enabled members of a batch are presented at the position of the
+# last one; the earlier ones are passed over there. A batch with fewer than two enabled members changes nothing.
+function Get-WfActiveGateBatches {
+    param($Steps, $GateBatches)
+    $byId = @{}; foreach ($s in $Steps) { $byId[$s.id] = $s }
+    $out = foreach ($b in @($GateBatches | Where-Object { $_ })) {
+        $ids = @($b.step_ids | Where-Object { $byId.ContainsKey($_) -and $byId[$_].enabled } | Sort-Object { [int]$byId[$_].order })
+        if ($ids.Count -ge 2) { [ordered]@{ id = $b.id; step_ids = $ids; anchor = $ids[-1] } }
+    }
+    return @($out)
+}
+
+function Test-WfGateBatches {
+    param($Steps, $GateBatches)
+    $errors = @(); $seen = @{}
+    $byId = @{}; foreach ($s in $Steps) { $byId[$s.id] = $s }
+    foreach ($b in @($GateBatches | Where-Object { $_ })) {
+        foreach ($i in @($b.step_ids)) {
+            if (-not $byId.ContainsKey($i)) { $errors += "$($b.id): unknown step $i"; continue }
+            if ($byId[$i].kind -ne 'human_gate') { $errors += "$($b.id): step $i is not a human gate" }
+            if ($seen.ContainsKey($i)) { $errors += "$($b.id): step $i already in batch $($seen[$i])" }
+            $seen[$i] = $b.id
+        }
+    }
+    return @($errors)
+}
+
 function Get-WfExecutionUnits {
-    param($Steps, $Circuits)
+    param($Steps, $Circuits, $GateBatches)
     $stepToCircuit = @{}
-    foreach ($c in @($Circuits)) { foreach ($i in $c.step_ids) { $stepToCircuit[$i] = $c } }
+    foreach ($c in @($Circuits | Where-Object { $_ })) { foreach ($i in $c.step_ids) { $stepToCircuit[$i] = $c } }
+    $stepToBatch = @{}
+    foreach ($b in @(Get-WfActiveGateBatches -Steps $Steps -GateBatches $GateBatches)) { foreach ($i in $b.step_ids) { $stepToBatch[$i] = $b } }
     $units = @(); $emitted = @{}
     foreach ($s in ($Steps | Sort-Object { [int]$_.order })) {
         if (-not $s.enabled) { continue }
+        if ($stepToBatch.ContainsKey($s.id)) {
+            $b = $stepToBatch[$s.id]
+            if ($s.id -eq $b.anchor) { $units += [ordered]@{ type = 'gate_batch'; id = $b.id; step_ids = @($b.step_ids) } }
+            continue
+        }
         if ($stepToCircuit.ContainsKey($s.id)) {
             $c = $stepToCircuit[$s.id]
             if ($emitted.ContainsKey($c.id)) { continue }
             $members = @($c.step_ids | Where-Object { $sid = $_; ($Steps | Where-Object { $_.id -eq $sid }).enabled })
             if ($members.Count -ge 2) { $units += [ordered]@{ type = 'short_circuit'; id = $c.id; step_ids = $members }; $emitted[$c.id] = $true; continue }
         }
-        $u = [ordered]@{ type = 'single'; step_id = $s.id; kind = $s.kind; skill = $s.skill }
-        $units += $u
+        $units += [ordered]@{ type = 'single'; step_id = $s.id; kind = $s.kind; skill = $s.skill }
     }
     return @($units)
+}
+
+# The step that becomes current_phase after $After: the next enabled step by order, passing over gates that a later
+# batch will ask. 'done' when nothing is left; $null for an unknown step id.
+function Get-WfNextStep {
+    param($Workflow, [Parameter(Mandatory)][string]$After)
+    $steps = @($Workflow.pipeline_steps)
+    $me = $steps | Where-Object { $_.id -eq $After } | Select-Object -First 1
+    if (-not $me) { return $null }
+    $batches = if ($Workflow.Contains('gate_batches')) { $Workflow.gate_batches } else { @() }
+    $deferred = @(Get-WfActiveGateBatches -Steps $steps -GateBatches $batches | ForEach-Object { $b = $_; $b.step_ids | Where-Object { $_ -ne $b.anchor } })
+    $next = $steps | Where-Object { $_.enabled -and [int]$_.order -gt [int]$me.order -and $deferred -notcontains $_.id } | Sort-Object { [int]$_.order } | Select-Object -First 1
+    if ($next) { return $next.id }
+    return 'done'
 }
 
 # ---------------------------------------------------------------- profiles
@@ -669,9 +859,29 @@ function Test-WfPathIgnored {
     return ($LASTEXITCODE -eq 0)
 }
 
-# Seeds the worktree's <scope>/graphify-out from the main checkout (copy only; -Update also runs graphify update).
+# How far the main checkout's graph is behind BaseRef, in one line for the approval screen. Reads only.
+function Get-WfGraphState {
+    param([Parameter(Mandatory)][string]$RepoRoot, [Parameter(Mandatory)][string]$BaseRef)
+    $gc = Get-WfGraphifyConfig
+    if (-not $gc.enabled) { return 'off (config.json graphify.enabled)' }
+    foreach ($scope in $gc.scopes) {
+        $graph = Join-Path $RepoRoot "$scope/$($gc.out_dir)/graph.json"
+        if (-not (Test-Path -LiteralPath $graph)) { "$($scope): none. Build it with Update-FeatureGraph.ps1 -Build, or the run uses grep"; continue }
+        $commit = [regex]::Match((Get-Content -LiteralPath $graph -Raw -Encoding utf8), '"built_at_commit":\s*"([0-9a-f]{7,40})"').Groups[1].Value
+        $changed = $null
+        if ($commit) {
+            $names = git -C $RepoRoot diff --name-only $commit $BaseRef -- $scope 2>$null
+            if ($LASTEXITCODE -eq 0) { $changed = @($names | Where-Object { $_ }).Count }
+        }
+        $age = if ($null -eq $changed) { 'age unknown' } elseif ($changed) { "$changed changed file(s) behind $BaseRef" } else { 'current' }
+        $next = if (Get-WfGraphifyExe) { 'the worktree copy is refreshed at intake' } else { 'graphify is not on PATH, so the copy is not refreshed' }
+        "$($scope): $age; $next"
+    }
+}
+
+# Seeds the worktree's <scope>/graphify-out from the main checkout, then updates it to the worktree's code (-NoUpdate: copy only).
 function Initialize-WfFeatureGraph {
-    param([Parameter(Mandatory)][string]$FeatureDir, [switch]$Update, [switch]$Force, [switch]$WhatIf)
+    param([Parameter(Mandatory)][string]$FeatureDir, [switch]$NoUpdate, [switch]$Force, [switch]$WhatIf)
     $wf = Read-WfJson (Get-WorkflowPath $FeatureDir)
     $gc = Get-WfGraphifyConfig
     $results = foreach ($scope in $gc.scopes) {
@@ -697,8 +907,17 @@ function Initialize-WfFeatureGraph {
             Copy-Item -LiteralPath $src -Destination $dstRoot -Recurse -Force
             $r.status = 'seeded'
         }
-        if ($Update -and -not $WhatIf -and $r.status -in 'seeded', 'present') {
-            $r.update = (Update-WfGraph -RepoRoot $wf.worktree -Scopes $scope).status
+        if (-not $NoUpdate -and -not $WhatIf -and $r.status -in 'seeded', 'present') {
+            $u = Update-WfGraph -RepoRoot $wf.worktree -Scopes $scope
+            $r.update = $u.status
+            if ($u.status -eq 'update_failed') {
+                $r.reason = "graphify update failed: $($u.output)"
+                # A failed update can leave a half-written graph: go back to the copy.
+                if ($r.status -eq 'seeded') {
+                    Remove-Item -LiteralPath $dst -Recurse -Force -ErrorAction SilentlyContinue
+                    Copy-Item -LiteralPath $src -Destination $dstRoot -Recurse -Force
+                }
+            }
         }
         $r
     }

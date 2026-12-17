@@ -10,8 +10,8 @@ One row per (requirement, scenario). Requirement ids come from the MVP spec: CO-
 
 | Requirement | Scenario | Test | Evidence |
 | --- | --- | --- | --- |
-| [MD-02] | US1-AC1 | `Workshop.Acceptance/ItemMaintenanceTests/Items_SaveNewItem_AppearsInList` | `docs/evidence/WSA-[nn]/ui-automation-[date].trx` |
-| [MD-02] | US1-AC2 | `Workshop.Native.Tests/ItemRulesTests/Save_DuplicateCode_IsRejected` | `docs/evidence/WSA-[nn]/unit-native-[date].trx` |
+| [MD-03] | US1-AC1 | `Workshop.Acceptance/ItemMaintenanceTests/Items_SaveNewItem_AppearsInList` | `docs/evidence/WSA-[nn]/ui-automation-[date].trx` |
+| [MD-04] | US1-AC2 | `Workshop.Native.Tests/ItemRulesTests/Save_DuplicateCode_IsRejected` | `docs/evidence/WSA-[nn]/unit-native-[date].trx` |
 
 ## Not automated
 

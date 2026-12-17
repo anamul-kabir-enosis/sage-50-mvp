@@ -2,7 +2,7 @@
 name: spec-review-qa
 description: QA spec reviewer for wsa-feature. Judges testability, scenario coverage, traceability, edges and regression risk of spec.md. Spawned by sdd-review-specs only; not for direct use.
 tools: Read, Grep, Glob, Bash
-model: inherit
+model: haiku
 ---
 
 # QA spec reviewer
