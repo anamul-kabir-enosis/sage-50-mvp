@@ -10,7 +10,7 @@ namespace Workshop.Data.Migrations
     public sealed class MigrationRunner
     {
         /// <summary>The company schema version this build works with. Mirrored in SchemaVersion.h.</summary>
-        public const int SupportedSchemaVersion = 2;
+        public const int SupportedSchemaVersion = 3;
 
         /// <summary>
         /// Applies the pending migrations, one transaction each, and returns their versions. The connection must be
@@ -162,7 +162,7 @@ namespace Workshop.Data.Migrations
         {
             const string sql =
                 "SELECT EXISTS (SELECT 1 FROM pg_catalog.pg_class WHERE relnamespace = 'public'::regnamespace "
-                + "AND relkind IN ('r', 'p', 'v', 'm', 'S', 'f') AND relname <> 'schema_migrations') "
+                + "AND relkind IN ('r', 'p', 'v', 'm', 'S', 'f') AND relname NOT IN ('schema_migrations', 'company_creator_record')) "
                 + "OR EXISTS (SELECT 1 FROM pg_catalog.pg_proc WHERE pronamespace = 'public'::regnamespace)";
             using (var command = new NpgsqlCommand(sql, connection))
             {

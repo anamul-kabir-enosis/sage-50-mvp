@@ -22,4 +22,10 @@
   <data name="company__V002__starter_chart" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\..\..\..\db\company\V002__starter_chart.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
+  <data name="catalog__V002__company_catalog_reader" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\..\..\..\db\catalog\V002__company_catalog_reader.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="company__V003__creator_record" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\..\..\..\db\company\V003__creator_record.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
 </root>

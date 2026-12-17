@@ -5,7 +5,7 @@
 -- One transaction: a second load, or a record that already exists, leaves the database unchanged.
 BEGIN;
 
-INSERT INTO schema_info (version, company_id) VALUES (2, 'c3f6c619-76c0-4ce8-ab6c-80052b2fdd22');
+INSERT INTO schema_info (version, company_id) VALUES (3, 'c3f6c619-76c0-4ce8-ab6c-80052b2fdd22');
 INSERT INTO company_profile (company_id, code, display_name, first_posting_date, currency)
     VALUES ('c3f6c619-76c0-4ce8-ab6c-80052b2fdd22', 'ALDER', 'Alder Workshop', '2026-01-01', 'USD');
 

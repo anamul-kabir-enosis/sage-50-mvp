@@ -46,7 +46,7 @@ namespace Workshop.Data.Tests.Migrations
                 Assert.That(company.Rows(OpeningJournals), Is.EqualTo(new[] { "1" }));
                 Assert.That(
                     company.Rows("SELECT version::text || '|' || company_id::text FROM schema_info"),
-                    Is.EqualTo(new[] { "2|c3f6c619-76c0-4ce8-ab6c-80052b2fdd22" }));
+                    Is.EqualTo(new[] { "3|c3f6c619-76c0-4ce8-ab6c-80052b2fdd22" }));
                 Assert.That(
                     company.Rows("SELECT company_id::text || '|' || code || '|' || display_name || '|' "
                         + "|| to_char(first_posting_date, 'YYYY-MM-DD') || '|' || currency FROM company_profile"),

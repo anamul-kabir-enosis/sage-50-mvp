@@ -79,7 +79,7 @@ namespace Workshop.Data.Tests.Provisioning
         }
 
         [Test]
-        [Description("US4-AC2: a ready company is found with its database name, status ready and schema version 2")]
+        [Description("US4-AC2: a ready company is found with its database name, status ready and schema version 3")]
         public void Find_ReadyCompany_ReturnsDatabaseNameStatusAndSchemaVersion()
         {
             using (MigratedDatabase catalog = MigratedDatabase.Catalog())

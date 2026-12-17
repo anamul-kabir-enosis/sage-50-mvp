@@ -18,9 +18,9 @@ namespace Workshop.Data.Tests.Migrations
             {
                 var runner = new MigrationRunner();
 
-                Assert.That(runner.Run(catalog.OpenAsAppRole(), MigrationSet.Catalog), Is.EqualTo(new[] { 1 }));
+                Assert.That(runner.Run(catalog.OpenAsAppRole(), MigrationSet.Catalog), Is.EqualTo(new[] { 1, 2 }));
                 var app = company.OpenAsAppRole();
-                Assert.That(runner.Run(app, MigrationSet.Company), Is.EqualTo(new[] { 1, 2 }));
+                Assert.That(runner.Run(app, MigrationSet.Company), Is.EqualTo(new[] { 1, 2, 3 }));
 
                 // The app role owns the tables it made, so the history is read on its connection.
                 using (var command = new NpgsqlCommand("SELECT max(version) FROM schema_migrations", app))

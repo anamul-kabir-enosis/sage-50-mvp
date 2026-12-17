@@ -223,7 +223,7 @@ namespace Workshop.Data.Tests.Migrations
         public void IdentityRecord_Second_IsRejected(string table)
         {
             var sql = table == "schema_info"
-                ? "INSERT INTO schema_info (version, company_id) VALUES (2, '9d8c7b6a-5f4e-4d3c-8b2a-190807060504')"
+                ? "INSERT INTO schema_info (version, company_id) VALUES (3, '9d8c7b6a-5f4e-4d3c-8b2a-190807060504')"
                 : "INSERT INTO company_profile (company_id, code, display_name, first_posting_date) "
                     + "VALUES ('9d8c7b6a-5f4e-4d3c-8b2a-190807060504', 'BIRCH', 'Birch Workshop', '2026-01-01')";
 

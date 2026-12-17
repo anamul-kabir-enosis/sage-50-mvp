@@ -4,7 +4,7 @@ using Workshop.Data.Migrations;
 
 namespace Workshop.Data.Provisioning
 {
-    /// <summary>Runs the company migration set (V001 structure and V002 starter chart) through MigrationRunner.</summary>
+    /// <summary>Runs the company migration set (V001 structure, V002 starter chart and V003 creator record) through MigrationRunner.</summary>
     public sealed class CompanyMigrator : ICompanyMigrator
     {
         private readonly ConnectionSettings _settings;
